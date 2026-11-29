@@ -1,0 +1,11 @@
+# Corpus de referência restrito à instalação local; não publicar.
+corpus/matos-soares/
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+!.env.example
+.pi/sessions/
+.pi/settings.json

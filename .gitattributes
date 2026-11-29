@@ -1,0 +1,6 @@
+# Preserve os bytes dos corpora e das referências importadas.
+corpus/** -text
+docs/contexto/** -text
+.pi/skills/traducao-isotopica/references/prompt-original.md -text
+# Os prompts históricos usam CRLF; não é espaço acidental no fim da linha.
+*.md whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

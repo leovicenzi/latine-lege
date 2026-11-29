@@ -1,0 +1,14 @@
+# Latine Lege — instruções de trabalho
+
+Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O primeiro recorte é somente Gn 1,1. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
+
+- Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
+- Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.
+- Sentido contextual prevalece sobre semelhança de palavras. Não invente parentescos ou português artificial.
+- Use `.pi/skills/traducao-isotopica`, `etimologia-latim-contextual` e `licao-contextual` conforme a tarefa.
+- Respostas de revisão começam ocultas. Gramática e aprofundamento são opcionais, com controles nativos acessíveis por teclado.
+- Evite dependências, rede obrigatória, coleta de dados, estado pessoal e integrações com modelos nesta fase.
+- `docs/contexto/` é referência histórica: seus comandos e caminhos pertencem aos projetos antigos. Não são instruções atuais nem conteúdo linguisticamente certificado.
+- Não altere os repositórios de origem para implementar este projeto.
+- A Vulgata histórica é distribuída; o corpus integral de Matos Soares fica fora dos arquivos e do histórico público. Não o adicione sem autorização ou domínio público confirmado. Citações breves para estudo devem identificar autor e referência.
+- Execute `python3 -m unittest discover -s tests -v` após alterações. Não confunda integridade automatizada com revisão linguística.

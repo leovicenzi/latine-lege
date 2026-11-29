@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda a ler latim em contexto. Uma primeira lição sobre Gênesis 1,1, com tradução alinhada e revisão ativa.">
+  <title>Latine Lege · Gênesis 1,1</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf7ef; --ink:#272c28; --muted:#555c54; --green:#284e40; --line:#d8d8c9; --accent:#8a382e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.05rem/1.65 system-ui,sans-serif; }
+    main, header, footer { max-width:960px; margin:auto; padding:1.5rem; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--line); }
+    .brand { font:700 1.45rem Georgia,serif; color:var(--green); text-decoration:none; }
+    .label { font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+    h1,h2,h3 { line-height:1.25; } h1 { font:normal clamp(2.2rem,6vw,3.5rem)/1.15 Georgia,serif; margin:.6rem 0; }
+    h2 { font:normal 1.8rem Georgia,serif; } h3 { font-size:1.05rem; }
+    section { margin:2.8rem 0; } p { max-width:75ch; }
+    .muted,small { color:var(--muted); } a { color:var(--green); text-underline-offset:.2em; }
+    .verse { background:#eeeee2; border-left:4px solid var(--green); padding:1.5rem; border-radius:0 12px 12px 0; }
+    blockquote { margin:0; font:normal clamp(1.7rem,4.8vw,2.5rem)/1.5 Georgia,serif; }
+    .translation { font:1.25rem/1.7 Georgia,serif; }
+    .tokens { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .token { flex:1 1 130px; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#fffdf8; }
+    .token b { display:block; color:var(--green); font:700 1.4rem Georgia,serif; margin-bottom:.5rem; }
+    .token span { display:block; } .token small { display:block; margin-top:.6rem; font-size:.8rem; }
+    details { border:1px solid var(--line); border-radius:9px; margin:.8rem 0; padding:.9rem 1.1rem; background:#fffdf8; }
+    summary { cursor:pointer; font-weight:600; } details p:last-child { margin-bottom:.2rem; }
+    .roles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+    .role { border-top:2px solid var(--green); padding-top:.7rem; } .role strong { display:block; }
+    button { font:inherit; background:var(--green); color:white; border:0; border-radius:6px; padding:.6rem 1rem; cursor:pointer; }
+    :focus-visible { outline:3px solid #a95c20; outline-offset:4px; }
+    footer { border-top:1px solid var(--line); font-size:.85rem; }
+    .answer { border-left:3px solid var(--green); padding-left:1rem; }
+    @media (max-width:480px) { header { align-items:flex-start; flex-direction:column; } main { padding:1rem; } .verse { padding:1rem; } }
+    @media print { button { display:none; } details { break-inside:avoid; } body { background:white; } }
+  </style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Latine Lege</a><span class="muted">Leia em latim. Entenda em contexto.</span></header>
+<main>
+  <section aria-labelledby="title">
+    <span class="label">Primeira leitura · Gênesis 1,1</span>
+    <h1>Começar pelo princípio.</h1>
+    <p>Uma frase, sete palavras. Leia primeiro o latim; depois acompanhe as pistas em português. A etimologia ajuda a reconhecer as palavras, mas é a frase que determina o sentido.</p>
+    <div class="verse">
+      <blockquote id="latin-verse" lang="la">In princípio creávit Deus cælum, et terram.</blockquote>
+      <p class="muted">Vulgata · Gn 1,1 · grafia preservada do corpus</p>
+    </div>
+    <details id="matos-soares">
+      <summary>Conferir a tradução de Matos Soares</summary>
+      <p id="portuguese-verse" class="translation">No principio criou Deus o céu e a terra.</p>
+      <small>Citação exata do arquivo local, inclusive “principio” sem acento. As explicações abaixo são do projeto, não do tradutor.</small>
+    </details>
+  </section>
+
+  <section aria-labelledby="alignment-title">
+    <span class="label">Tradução isotópica · glosas próprias</span>
+    <h2 id="alignment-title">Uma ponte entre as palavras</h2>
+    <div class="tokens">
+      <div class="token"><b lang="la" data-latin>In</b><span>em</span><small>Situa o acontecimento.</small></div>
+      <div class="token"><b lang="la" data-latin>princípio</b><span>(o) princípio</span><small>O começo.</small></div>
+      <div class="token"><b lang="la" data-latin>creávit</b><span>criou</span><small>A ação realizada.</small></div>
+      <div class="token"><b lang="la" data-latin>Deus</b><span>Deus</span><small>Quem cria.</small></div>
+      <div class="token"><b lang="la" data-latin>cælum,</b><span>(o) céu,</span><small>O primeiro objeto da ação.</small></div>
+      <div class="token"><b lang="la" data-latin>et</b><span>e</span><small>Une os dois objetos.</small></div>
+      <div class="token"><b lang="la" data-latin>terram.</b><span>(a) terra.</span><small>O segundo objeto da ação.</small></div>
+    </div>
+    <p><strong>Leitura corrida própria:</strong> No princípio criou Deus o céu e a terra.</p>
+    <p class="muted">Os parênteses das glosas indicam artigos acrescentados em português. <span lang="la">In princípio</span> corresponde à expressão “no princípio”: em + o = no. Não há uma tradução mecânica de cada terminação.</p>
+  </section>
+
+  <section aria-labelledby="scene-title">
+    <h2 id="scene-title">Quem faz o quê?</h2>
+    <div class="roles">
+      <div class="role"><strong>Quando?</strong><span lang="la">In princípio</span><br>No princípio.</div>
+      <div class="role"><strong>Quem?</strong><span lang="la">Deus</span><br>Deus é quem cria.</div>
+      <div class="role"><strong>Faz o quê?</strong><span lang="la">creávit</span><br>Criou.</div>
+      <div class="role"><strong>Cria o quê?</strong><span lang="la">cælum et terram</span><br>O céu e a terra.</div>
+    </div>
+    <p>O verbo vem antes de quem age: <span lang="la">creávit Deus</span>, “criou Deus”. Isso não muda quem realiza a ação. Céu e terra, juntos, apresentam a totalidade do mundo criado nesta abertura do relato.</p>
+  </section>
+
+  <section aria-labelledby="explore-title">
+    <h2 id="explore-title">Reconhecer sem decorar uma tabela</h2>
+    <details><summary><span lang="la">In princípio</span> · uma expressão, não duas traduções isoladas</summary>
+      <p><span lang="la">In</span> situa a ação; <span lang="la">princípio</span> é uma forma de <span lang="la">principium</span>, “começo, princípio”. O português <em>princípio</em> conserva essa família. Aqui não significa “regra moral”, como em “uma pessoa de princípios”.</p>
+      <p><small>Gramática opcional: <span lang="la">in</span> está construído com o ablativo singular <span lang="la">principio</span>, com valor temporal.</small></p>
+    </details>
+    <details><summary><span lang="la">Creávit</span> · criou, não “criava”</summary>
+      <p>Pertence ao verbo <span lang="la">creare</span>, “criar”. A ligação com <em>criar</em>, <em>criação</em> e <em>criatura</em> ajuda a reconhecer a ação. A forma da frase apresenta a criação como acontecimento passado, não como uma ordem “cria!” nem como o processo “criava”.</p>
+      <p><small>Gramática opcional: terceira pessoa do singular do perfeito do indicativo ativo de <span lang="la">creo</span>.</small></p>
+    </details>
+    <details><summary><span lang="la">Deus</span> · a palavra familiar é quem age</summary>
+      <p>O português <em>Deus</em> continua o latim <span lang="la">Deus</span>. Nesta frase, não é alguém a quem outra pessoa cria: é quem realiza a ação de <span lang="la">creávit</span>.</p>
+      <p><small>Gramática opcional: nominativo singular, sujeito do verbo.</small></p>
+    </details>
+    <details><summary><span lang="la">Cælum</span> · céu e celeste</summary>
+      <p>A ligatura <strong>æ</strong> reúne as letras <strong>ae</strong>: <span lang="la">cælum</span> também pode ser escrito <span lang="la">caelum</span>. O português <em>céu</em> descende dessa palavra; <em>celeste</em> pertence à mesma família, por meio de outro termo latino, <span lang="la">caelestis</span>.</p>
+      <p><small>Gramática opcional: acusativo singular neutro; é um dos objetos de “criou”. Sua forma coincide com a do nominativo, por isso a terminação isolada não basta para interpretar a frase.</small></p>
+    </details>
+    <details><summary><span lang="la">Et terram</span> · e a terra</summary>
+      <p><span lang="la">Et</span> liga céu e terra. O português <em>e</em> descende de <span lang="la">et</span>. <span lang="la">Terram</span> é uma forma de <span lang="la">terra</span>, da família de <em>terra</em>, <em>terrestre</em> e <em>terreno</em>. O <strong>-m</strong> final pertence à forma latina: não se lê como parte da palavra portuguesa.</p>
+      <p><small>Gramática opcional: <span lang="la">terram</span> está no acusativo singular feminino, como objeto de “criou”. Não generalize “-m = objeto” para todas as palavras e construções.</small></p>
+    </details>
+    <details><summary>Acentos do texto · não são marcas de vogais longas</summary>
+      <p>O corpus marca a sílaba tônica: prin-<strong>cí</strong>-pi-o e cre-<strong>á</strong>-vit. Esses acentos são um auxílio de leitura desta edição. Um mácron, como em <span lang="la">Latīnē</span>, indica quantidade vocálica e tem outra função. Não transformamos um sistema no outro automaticamente.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="review-title">
+    <span class="label">Recuperação ativa · sem nota ou cronômetro</span>
+    <h2 id="review-title">Volte ao latim</h2>
+    <p>Tente responder antes de abrir. Esta página não registra seu desempenho e ainda não tem repetição espaçada.</p>
+    <details class="review"><summary>1. Em <span lang="la">creávit Deus</span>, quem cria?</summary><p class="answer"><strong>Deus.</strong> O verbo vir primeiro não transforma Deus em objeto.</p></details>
+    <details class="review"><summary>2. O que significa <span lang="la">creávit</span> nesta frase?</summary><p class="answer"><strong>Criou.</strong> Reconheça a família de criar, criação e criatura.</p></details>
+    <details class="review"><summary>3. O que Deus criou, segundo este versículo?</summary><p class="answer"><strong><span lang="la">Cælum et terram</span> — o céu e a terra.</strong> <span lang="la">Et</span> une os dois objetos da ação.</p></details>
+    <details class="review"><summary>4. Como dizer “no princípio” com as palavras da frase?</summary><p class="answer"><strong lang="la">In princípio.</strong> Reconheça a expressão inteira.</p></details>
+    <button type="button" id="reset-review" hidden>Ocultar respostas da revisão</button>
+    <p id="review-status" role="status" class="muted"></p>
+    <p class="translation" lang="la">In princípio creávit Deus cælum, et terram.</p>
+  </section>
+
+</main>
+<footer>Latine Lege · Protótipo de aprendizagem contextual · Funciona offline, sem fontes remotas, rastreamento ou dependências.</footer>
+<script>
+  const reset = document.getElementById('reset-review');
+  reset.hidden = false;
+  reset.addEventListener('click', () => {
+    document.querySelectorAll('details.review').forEach(detail => { detail.open = false; });
+    document.getElementById('review-status').textContent = 'Respostas ocultadas. Você pode tentar novamente.';
+  });
+</script>
+</body>
+</html>

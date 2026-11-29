@@ -1,0 +1,371 @@
+{
+  "algorithm": "sha256",
+  "source_project": "jgabc",
+  "files": [
+    {
+      "path": "corpus/vulgate/Abdias.txt",
+      "bytes": 3033,
+      "sha256": "bbee623a49c39c81d77e2c321230347ce077cdfcb18a503e8ceecdf07a8ed202"
+    },
+    {
+      "path": "corpus/vulgate/Actus Apostolorum.txt",
+      "bytes": 125426,
+      "sha256": "bc73178dc92f9340483edc2a024cc2b488bdee33252f99aa4a187197309a0791"
+    },
+    {
+      "path": "corpus/vulgate/Ad Colossenses.txt",
+      "bytes": 10746,
+      "sha256": "af6e247cea95332d58bf2bf51074d21409087002904c86970df23d5af98d2a0e"
+    },
+    {
+      "path": "corpus/vulgate/Ad Corinthios 1.txt",
+      "bytes": 47091,
+      "sha256": "713b807e612572b50d213a8b2fba286a9ea73d523af0653c97216ae99f87e415"
+    },
+    {
+      "path": "corpus/vulgate/Ad Corinthios 2.txt",
+      "bytes": 31267,
+      "sha256": "8fb83c6e9b947e2f006077333e1a3950e3ddc34aaa584dd1c897c38214e786c3"
+    },
+    {
+      "path": "corpus/vulgate/Ad Ephesios.txt",
+      "bytes": 16113,
+      "sha256": "4b8f4f922502f610e86687b207f1b193dac0cec0e00e473d97244715206d64c6"
+    },
+    {
+      "path": "corpus/vulgate/Ad Galatas.txt",
+      "bytes": 15578,
+      "sha256": "f2f4eddf6b83d4b10574c41668a02d5058afd216ff3090dcf8fe43fc96a4ddec"
+    },
+    {
+      "path": "corpus/vulgate/Ad Hebræos.txt",
+      "bytes": 35707,
+      "sha256": "6eb5f17d2d82a41eaba77dd679c2f63214d27b92c30f4598a856623c2d1d511e"
+    },
+    {
+      "path": "corpus/vulgate/Ad Philemonem.txt",
+      "bytes": 2188,
+      "sha256": "52deba66627284b95142f987092eebad9ea26d4acb094896ce3dc80fe11c7535"
+    },
+    {
+      "path": "corpus/vulgate/Ad Philippenses.txt",
+      "bytes": 11276,
+      "sha256": "a3dab6f2c5c48317857286b93e290ebbb220312b20ca706d8b535f499fb4c36a"
+    },
+    {
+      "path": "corpus/vulgate/Ad Romanos.txt",
+      "bytes": 48224,
+      "sha256": "88c921d9d9ad1ccd735c9692724f75bfb740844f0b7cfda4fa21239c8fb03d79"
+    },
+    {
+      "path": "corpus/vulgate/Ad Thessalonicenses 1.txt",
+      "bytes": 9917,
+      "sha256": "1564bdcf04c91e0d43809db5f3fbc8b4a92049cd3cfcea5556dbfa2ef3a6702b"
+    },
+    {
+      "path": "corpus/vulgate/Ad Thessalonicenses 2.txt",
+      "bytes": 5339,
+      "sha256": "7b1cb1b0815964243b5ac18d8783606e87685378d199b2ceaada8c2ff7a641a9"
+    },
+    {
+      "path": "corpus/vulgate/Ad Timotheum 1.txt",
+      "bytes": 12265,
+      "sha256": "c72b6dc92ea59868d97db41bd35b7e404fbf890d33f30ecb478e2283a3bfce66"
+    },
+    {
+      "path": "corpus/vulgate/Ad Timotheum 2.txt",
+      "bytes": 8749,
+      "sha256": "60006be774ab7285aa1230ac432278c01ff5be74032f22d76f3629f9ce07d1ce"
+    },
+    {
+      "path": "corpus/vulgate/Ad Titum.txt",
+      "bytes": 5094,
+      "sha256": "3dae0d1bb4e9a6b52b57fa6f07601ea520fbe22e568c9d4f131bd7b837628a88"
+    },
+    {
+      "path": "corpus/vulgate/Aggæus.txt",
+      "bytes": 5648,
+      "sha256": "6648aefbef384707ac23dedeb0e0923615c06becf78ca55c7eeef49f27c1c074"
+    },
+    {
+      "path": "corpus/vulgate/Amos.txt",
+      "bytes": 20044,
+      "sha256": "2210f64720bb17eab4601ed3dbad707f1b83c966231def688e80d2ad17bf09c7"
+    },
+    {
+      "path": "corpus/vulgate/Apocalypsis.txt",
+      "bytes": 58415,
+      "sha256": "8a7812c06e6e61f39eec9c2d4b0c1eaa4a5df9696fa24ccd5a75ba27cdaafcd0"
+    },
+    {
+      "path": "corpus/vulgate/Baruch.txt",
+      "bytes": 25963,
+      "sha256": "b14df06841f57a61035729ce4ef3ac168b9a51ef540f63bdefc1a468bbd050b9"
+    },
+    {
+      "path": "corpus/vulgate/Canticum Canticorum.txt",
+      "bytes": 13220,
+      "sha256": "67b27ef6a97b408b4bca878faa0bede5489987c895459b886671776d30781b3e"
+    },
+    {
+      "path": "corpus/vulgate/Daniel.txt",
+      "bytes": 78824,
+      "sha256": "b330febb50f84b2ceeb5a7a0a9a7ef4d0bf9192f73b57956bab228a58306188b"
+    },
+    {
+      "path": "corpus/vulgate/Deuteronomium.txt",
+      "bytes": 132867,
+      "sha256": "44a67ccbb78701fd9215c5f7a1f43a113a0335f295797f5a379204fac981cccd"
+    },
+    {
+      "path": "corpus/vulgate/Ecclesiastes.txt",
+      "bytes": 27193,
+      "sha256": "f4368e0343a2fe5f84bff6eacf402ab5507205df43ac71b641a5cccdb3e8b602"
+    },
+    {
+      "path": "corpus/vulgate/Ecclesiasticus.txt",
+      "bytes": 156148,
+      "sha256": "a6854082b0a4b00528ec13259ec5d1f64a58610960e4cc363437702a57697ce9"
+    },
+    {
+      "path": "corpus/vulgate/Esdræ.txt",
+      "bytes": 37610,
+      "sha256": "55671d4b476633821d55bbff47bbe1dc899217da974e50eeb1c95e987a452660"
+    },
+    {
+      "path": "corpus/vulgate/Esther.txt",
+      "bytes": 45477,
+      "sha256": "f22194e5a4358dddb6b41a6f71555a2f4b6dd6d4d177aba55736bb6bd1c55afa"
+    },
+    {
+      "path": "corpus/vulgate/Exodus.txt",
+      "bytes": 150550,
+      "sha256": "b1fbb4a65e645381ba5825efeafd99af0f5b36c4ff744dda6f9650458e461cb2"
+    },
+    {
+      "path": "corpus/vulgate/Ezechiel.txt",
+      "bytes": 191094,
+      "sha256": "2b6ed38e18b82f89fffe80a65d839ba4000333ad6fb49bc48ad8afb3d23e1b10"
+    },
+    {
+      "path": "corpus/vulgate/Genesis.txt",
+      "bytes": 183682,
+      "sha256": "91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481"
+    },
+    {
+      "path": "corpus/vulgate/Habacuc.txt",
+      "bytes": 7276,
+      "sha256": "c858fa7b707a074aabbc394ac49a0eead4f35e9a3f2a6b7e5ba6864dd39904ec"
+    },
+    {
+      "path": "corpus/vulgate/Isaias.txt",
+      "bytes": 178425,
+      "sha256": "3bebbe9b20148f3c774a4fc903b5d732def0cb18eab6bdf077c2937426f974ef"
+    },
+    {
+      "path": "corpus/vulgate/Jacobi.txt",
+      "bytes": 12360,
+      "sha256": "f465f8cbdec0b4f2048b6f693471ce2920b414c087b1c8cd54af9b5de2576199"
+    },
+    {
+      "path": "corpus/vulgate/Jeremias.txt",
+      "bytes": 209944,
+      "sha256": "cd7829cbec0445be347d40e2fdc8060b36cd5bd375be0c94382bc948f59a6625"
+    },
+    {
+      "path": "corpus/vulgate/Joannes.txt",
+      "bytes": 95282,
+      "sha256": "829248a4fb054023a417b9c5de0a6f568ed92107a8607ac9a8e6f73b94169a8f"
+    },
+    {
+      "path": "corpus/vulgate/Joannis 1.txt",
+      "bytes": 12442,
+      "sha256": "2e65b2aba4c7790b2ad9987a064545e90e43cbb3d11819d654235ab2de22bc3e"
+    },
+    {
+      "path": "corpus/vulgate/Joannis 2.txt",
+      "bytes": 1499,
+      "sha256": "5e2b6162b4197c8dfabb3f88ae9a4e077471f1ec9ecd67bdb4505bd6dae0ace5"
+    },
+    {
+      "path": "corpus/vulgate/Joannis 3.txt",
+      "bytes": 1576,
+      "sha256": "195fa84f0b6f7170fe86a84cd0da8dc8a13c7ae602ce2defa0cf7b900be10fe5"
+    },
+    {
+      "path": "corpus/vulgate/Job.txt",
+      "bytes": 93180,
+      "sha256": "481c9890c1eecfb180c60426e2d35b89f712ea9f7db92cf6d7d60d1401db7f22"
+    },
+    {
+      "path": "corpus/vulgate/Joel.txt",
+      "bytes": 9909,
+      "sha256": "e51e78aa44a95f3fea6b950f7ae3c27057a133d202b3428779a7d4cf64ad5be2"
+    },
+    {
+      "path": "corpus/vulgate/Jonas.txt",
+      "bytes": 6352,
+      "sha256": "f0c34d58f50fdbaff75be98a819f8095185572086248d2d48e666b853b2141ca"
+    },
+    {
+      "path": "corpus/vulgate/Josue.txt",
+      "bytes": 90845,
+      "sha256": "0288054c570c12245028e2c5d69e118c098a4e4ddc5d71ffaaffec8f53ad5264"
+    },
+    {
+      "path": "corpus/vulgate/Judicum.txt",
+      "bytes": 93408,
+      "sha256": "906e5d0fd4f7076bbfc7f0b3683d7762fca3d9b5ea6c175485f15461170d1ceb"
+    },
+    {
+      "path": "corpus/vulgate/Judith.txt",
+      "bytes": 48859,
+      "sha256": "0f2b74b1066914b4098a1a3a8bbea0aaf3835b0dc9dc2c9097b6101cadeac76c"
+    },
+    {
+      "path": "corpus/vulgate/Judæ.txt",
+      "bytes": 3551,
+      "sha256": "470389fdd2bf6539ed911a951f43d76d5b36a150cfbfb7e23d29a0ee380d83c7"
+    },
+    {
+      "path": "corpus/vulgate/Lamentationes.txt",
+      "bytes": 18273,
+      "sha256": "85be85c1e532d08bdb4d6031c682ca54b23a895f51dbdebcecade1f1767aea97"
+    },
+    {
+      "path": "corpus/vulgate/Leviticus.txt",
+      "bytes": 104340,
+      "sha256": "0d3657192e0e0dfd847604310fa508685231bb9acf8c1159b28152b3263f7f5f"
+    },
+    {
+      "path": "corpus/vulgate/Lucas.txt",
+      "bytes": 128619,
+      "sha256": "d3082dcfd4d1ad8ab07b1cb35659a7654b8be735bd138b4aea04d5d485c61140"
+    },
+    {
+      "path": "corpus/vulgate/Machabæorum 1.txt",
+      "bytes": 119875,
+      "sha256": "151ea2605409a77db88deb6a5c47c03fc4cf9d82a9e9e4170a89d4b7b49747ca"
+    },
+    {
+      "path": "corpus/vulgate/Machabæorum 2.txt",
+      "bytes": 82844,
+      "sha256": "bb740f340b10205f96b8212716d35ac8223334a673c68b2524c7ccfb25441dbd"
+    },
+    {
+      "path": "corpus/vulgate/Malachias.txt",
+      "bytes": 8601,
+      "sha256": "ff2c679bb23b3d884cf6e53b7533972744162cfe21fd4a0958609cfb0eb4417b"
+    },
+    {
+      "path": "corpus/vulgate/Marcus.txt",
+      "bytes": 74250,
+      "sha256": "80af98e096fa1be93be827fe3f1bb1141afb97b12c24b061e0ab602af41f8dbe"
+    },
+    {
+      "path": "corpus/vulgate/Matthæus.txt",
+      "bytes": 119126,
+      "sha256": "c5cc5d3c1f5d72498a2e027eadc5af186856a77fc2ebedb12bbc78ed4cb6e28d"
+    },
+    {
+      "path": "corpus/vulgate/Michæa.txt",
+      "bytes": 14862,
+      "sha256": "107924db46a8b7aed5eab13f2e52c08df7323f28baaba8a6e94250c2bfddb8c3"
+    },
+    {
+      "path": "corpus/vulgate/Nahum.txt",
+      "bytes": 6382,
+      "sha256": "eb68547f0cc2f78949d39ec87f2745ff09ed298666383b8e10bdaef8a442da52"
+    },
+    {
+      "path": "corpus/vulgate/Nehemiæ.txt",
+      "bytes": 53928,
+      "sha256": "8909b05447d8ccf5ffc2b5638b13049e4d090f40e6a9874bbe019ef6f4cd24c4"
+    },
+    {
+      "path": "corpus/vulgate/Numeri.txt",
+      "bytes": 149265,
+      "sha256": "4859ab3543677d7e862ef66683a77948754c101ba462093cf8da63ba50f5d7e2"
+    },
+    {
+      "path": "corpus/vulgate/Osee.txt",
+      "bytes": 25170,
+      "sha256": "a90acb0151709fb573e1dfe011826b5f509ba3e22baf567485344b182c6c48e2"
+    },
+    {
+      "path": "corpus/vulgate/Paralipomenon 1.txt",
+      "bytes": 106552,
+      "sha256": "f1087efb58ca16adc5c1ecbd0c4dd7a84545689551620e6ad6e974be387097df"
+    },
+    {
+      "path": "corpus/vulgate/Paralipomenon 2.txt",
+      "bytes": 133474,
+      "sha256": "d2249a8515a04e23cc0eb54ec7f7d6cb4f4b0d5b458b0d87cf1203da3aa9f012"
+    },
+    {
+      "path": "corpus/vulgate/Petri 1.txt",
+      "bytes": 12940,
+      "sha256": "4da85c06372834317c6c4619e897403492aa127e1d806d53869fb9ed81fa9101"
+    },
+    {
+      "path": "corpus/vulgate/Petri 2.txt",
+      "bytes": 8255,
+      "sha256": "358324dba0c92e7e1347f7ab4bb0e63143296ba3ac711e3637184e0fe29e98b0"
+    },
+    {
+      "path": "corpus/vulgate/Proverbia.txt",
+      "bytes": 79266,
+      "sha256": "d2c53cd37e7b696aba17534f51f306b11b199a531901014522836023a3f468be"
+    },
+    {
+      "path": "corpus/vulgate/Psalmi.txt",
+      "bytes": 228965,
+      "sha256": "9548f1fd1ff0bd95a91992d5087548bcd85835dc5d1043b51c5e29427c668ab7"
+    },
+    {
+      "path": "corpus/vulgate/Regum 1.txt",
+      "bytes": 127414,
+      "sha256": "ad017420fc426950de5f39eaa1239e1c23ee20f09afcbacb1faab1a2d4ef7c9d"
+    },
+    {
+      "path": "corpus/vulgate/Regum 2.txt",
+      "bytes": 102582,
+      "sha256": "50210b131566097b10b37a7504597933b41a350c8f891f91efb0774afc17930c"
+    },
+    {
+      "path": "corpus/vulgate/Regum 3.txt",
+      "bytes": 122919,
+      "sha256": "1452bca1003e66edf5b035a30854307ad6ac7256d33f03a5ac30fd6764c04857"
+    },
+    {
+      "path": "corpus/vulgate/Regum 4.txt",
+      "bytes": 114448,
+      "sha256": "a7983c34da2d9b8e48a691b8b5eb473046ffd58fe24cd2facbf3e6922d8427ea"
+    },
+    {
+      "path": "corpus/vulgate/Ruth.txt",
+      "bytes": 12648,
+      "sha256": "66c8576d2abeaac2f91cd7022c7be0f711f8d6e723e530fc0618ba7ba29bbe87"
+    },
+    {
+      "path": "corpus/vulgate/Sapientia.txt",
+      "bytes": 55982,
+      "sha256": "755ecadab70016cc9058587be2e714b0cb11e1c9b576f2bda73c6df22efbc197"
+    },
+    {
+      "path": "corpus/vulgate/Sophonias.txt",
+      "bytes": 7787,
+      "sha256": "10eb0d3349b2933c31294c3de887da4b50650aa14e18d93ff9db86a3d44cae2c"
+    },
+    {
+      "path": "corpus/vulgate/Tobiæ.txt",
+      "bytes": 36311,
+      "sha256": "db13ef4f356378551eeb8b4925011ea09f6e3bb6e1a374647134d95962bc2dea"
+    },
+    {
+      "path": "corpus/vulgate/Zacharias.txt",
+      "bytes": 30428,
+      "sha256": "e5b8fbe9a8a2f656afd97b2e675c8636973a4f2b2e8dbd73421188e99612b0b4"
+    }
+  ]
+}
