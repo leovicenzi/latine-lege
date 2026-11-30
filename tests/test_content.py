@@ -72,11 +72,22 @@ class ContentTests(unittest.TestCase):
         # Breve citação de Gn 1,1 conferida no corpus local antes de sua exclusão da publicação.
         self.assertEqual(self.page.ids['portuguese-verse']['text'],
                          'No principio criou Deus o céu e a terra.')
+        self.assertEqual(self.page.ids['latin-verse-2']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=2))
+        self.assertEqual(self.page.ids['portuguese-verse-2']['text'],
+                         'A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.')
 
     def test_word_alignment(self):
-        latin = verse(ROOT / 'corpus/vulgate/Genesis.txt')
-        self.assertEqual([n['text'] for n in self.page.tokens], latin.split())
-        self.assertEqual(len(self.page.tokens), 7)
+        readings = json.loads((ROOT / 'data/leituras.json').read_text())
+        def tokens_within(node):
+            if 'data-latin' in node['attrs']:
+                yield node['text']
+            for child in node['children']:
+                yield from tokens_within(child)
+        for reading in readings['verses']:
+            container = self.page.ids[reading['token_container']]
+            latin = verse(ROOT / 'corpus/vulgate/Genesis.txt', reading['chapter'], reading['verse'])
+            self.assertEqual(list(tokens_within(container)), latin.split())
+        self.assertEqual(len(self.page.tokens), 25)
         self.assertTrue(all(n['attrs'].get('lang') == 'la' for n in self.page.tokens))
 
     def test_corpus_integrity(self):
@@ -94,13 +105,14 @@ class ContentTests(unittest.TestCase):
         self.assertFalse((ROOT / 'corpus/matos-soares').exists())
 
     def test_review_initially_hidden(self):
-        self.assertEqual(len(self.page.reviews), 4)
+        self.assertEqual(len(self.page.reviews), 7)
         self.assertTrue(all('open' not in node['attrs'] for node in self.page.reviews))
         for node in self.page.reviews:
             self.assertEqual(node['children'][0]['tag'], 'summary')
             self.assertTrue(any(child['attrs'].get('class') == 'answer' for child in node['children']))
             self.assertGreater(len(node['text'].strip()), 30)
         self.assertNotIn('open', self.page.ids['matos-soares']['attrs'])
+        self.assertNotIn('open', self.page.ids['matos-soares-2']['attrs'])
         self.assertIn('detail.open = false', self.html)
         self.assertEqual(self.page.ids['reset-review']['tag'], 'button')
         self.assertEqual(self.page.ids['review-status']['attrs']['role'], 'status')
@@ -109,7 +121,10 @@ class ContentTests(unittest.TestCase):
         self.assertTrue(all(not resource for resource in self.page.resources))
         self.assertNotRegex(self.html, r'@import|fetch\(|https?://[^\s"\']+\.(?:js|css)')
         for link in self.page.links:
-            if not link or link.startswith(('https://', 'http://', '#')):
+            if link.startswith('#'):
+                self.assertIn(link[1:], self.page.ids)
+                continue
+            if not link or link.startswith(('https://', 'http://')):
                 continue
             self.assertTrue((ROOT / link.split('#')[0]).is_file(), link)
 

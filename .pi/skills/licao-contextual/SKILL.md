@@ -15,6 +15,7 @@ Leia `AGENTS.md`, `docs/METODO.md` e os arquivos atuais antes de alterar a liç�
 - As perguntas de revisão devem ocultar respostas até ação explícita, ser acessíveis por teclado e não depender de hover.
 - Uma pergunta, uma pista principal. Ofereça contexto suficiente no cartão. Não imponha cotas ou encerramento por tempo.
 - Preserve IDs e histórico se houver agendador no futuro. Esta versão não tem repetição espaçada nem coleta de desempenho.
+- Ao ampliar o percurso, leia `docs/FREQUENCIA.md` e anote cada ocorrência em `data/leituras.json`. Diferencie forma, lema e base didática; mantenha a classificação contextual manual e execute `python3 scripts/frequencia.py`. Não edite a região gerada do HTML nem duplique um versículo para contar revisões.
 - Não copie estado pessoal, sessões, credenciais ou histórico de revisão dos projetos de origem.
 - Não acrescente backend, bibliotecas, fontes remotas ou chamadas a modelos para uma lição estática.
 - Teste citações, ordem e integridade dos tokens, recursos offline e exibição/ocultação das respostas. Testes de software não provam etimologia.

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Versículos incorporados às lições, em ordem de leitura; não a Vulgata inteira.",
+  "verses": [
+    {
+      "book": "Genesis", "chapter": 1, "verse": 1, "reference": "Gn 1,1", "token_container": "tokens-1",
+      "tokens": [
+        {"surface": "In", "lemma": "in", "base": null},
+        {"surface": "princípio", "lemma": "principium", "base": "principi-"},
+        {"surface": "creávit", "lemma": "creo", "base": "crea-"},
+        {"surface": "Deus", "lemma": "deus", "base": "de-"},
+        {"surface": "cælum,", "lemma": "caelum", "base": "cael-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "terram.", "lemma": "terra", "base": "terr-"}
+      ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 2, "reference": "Gn 1,2", "token_container": "tokens-2",
+      "tokens": [
+        {"surface": "Terra", "lemma": "terra", "base": "terr-"},
+        {"surface": "autem", "lemma": "autem", "base": null},
+        {"surface": "erat", "lemma": "sum", "base": "era-"},
+        {"surface": "inánis", "lemma": "inanis", "base": "inan-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "vácua,", "lemma": "vacuus", "base": "vacu-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "ténebræ", "lemma": "tenebrae", "base": "tenebr-"},
+        {"surface": "erant", "lemma": "sum", "base": "era-"},
+        {"surface": "super", "lemma": "super", "base": null},
+        {"surface": "fáciem", "lemma": "facies", "base": "facie-"},
+        {"surface": "abýssi:", "lemma": "abyssus", "base": "abyss-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "Spíritus", "lemma": "spiritus", "base": "spirit-"},
+        {"surface": "Dei", "lemma": "deus", "base": "de-"},
+        {"surface": "ferebátur", "lemma": "fero", "base": "fer-"},
+        {"surface": "super", "lemma": "super", "base": null},
+        {"surface": "aquas.", "lemma": "aqua", "base": "aqu-"}
+      ]
+    }
+  ]
+}

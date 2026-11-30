@@ -1,0 +1,57 @@
+# Log acumulado das leituras
+
+> Gerado por `python3 scripts/frequencia.py`. Não editar contagens à mão.
+
+Versículos incorporados às lições, em ordem de leitura; não a Vulgata inteira.
+
+## Gn 1,1
+
++7 ocorrências; acumulado: 7.
+Formas distintas: 7; lemas: 7; bases anotadas: 5.
+
+Reencontros de versículos anteriores:
+- Formas: nenhuma.
+- Lemas: nenhum.
+- Bases: nenhuma.
+
+## Gn 1,2
+
++18 ocorrências; acumulado: 25.
+Formas distintas: 21; lemas: 18; bases anotadas: 14.
+
+Reencontros de versículos anteriores:
+- Formas: et.
+- Lemas: deus, et, terra.
+- Bases: de-, terr-.
+
+## Cada ocorrência e seus encontros anteriores
+
+“Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
+
+| Referência | Token | Grafia | Forma | Lema | Base | Anteriores: forma / lema / base | Versículos anteriores: forma / lema / base |
+|---|---:|---|---|---|---|---|---|
+| Gn 1,1 | 1 | In | in | in | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,1 | 2 | princípio | principio | principium | principi- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,1 | 3 | creávit | creavit | creo | crea- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,1 | 4 | Deus | deus | deus | de- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,1 | 5 | cælum, | caelum | caelum | cael- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,1 | 6 | et | et | et | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,1 | 7 | terram. | terram | terra | terr- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 1 | Terra | terra | terra | terr- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,2 | 2 | autem | autem | autem | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,2 | 3 | erat | erat | sum | era- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 4 | inánis | inanis | inanis | inan- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 5 | et | et | et | — | 1 / 1 / — | 1 / 1 / — |
+| Gn 1,2 | 6 | vácua, | vacua | vacuus | vacu- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 7 | et | et | et | — | 2 / 2 / — | 1 / 1 / — |
+| Gn 1,2 | 8 | ténebræ | tenebrae | tenebrae | tenebr- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 9 | erant | erant | sum | era- | 0 / 1 / 1 | 0 / 0 / 0 |
+| Gn 1,2 | 10 | super | super | super | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,2 | 11 | fáciem | faciem | facies | facie- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 12 | abýssi: | abyssi | abyssus | abyss- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 13 | et | et | et | — | 3 / 3 / — | 1 / 1 / — |
+| Gn 1,2 | 14 | Spíritus | spiritus | spiritus | spirit- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 15 | Dei | dei | deus | de- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,2 | 16 | ferebátur | ferebatur | fero | fer- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,2 | 17 | super | super | super | — | 1 / 1 / — | 0 / 0 / — |
+| Gn 1,2 | 18 | aquas. | aquas | aqua | aqu- | 0 / 0 / 0 | 0 / 0 / 0 |

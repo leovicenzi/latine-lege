@@ -29,7 +29,13 @@ Os prompts originais contêm exemplos que precisam de revisão. Por exemplo, `es
 
 ## Evidências
 
-Uma fonte deve trazer URL, obra, afirmação sustentada e estado de consulta. Não chamar um link sugerido de fonte consultada. Não remover marcadores como “talvez”. O material de Gn 1,1 tem validação contra o corpus local; as explicações etimológicas são preliminares, com links para futura conferência externa.
+Uma fonte deve trazer URL, obra, afirmação sustentada e estado de consulta. Não chamar um link sugerido de fonte consultada. Não remover marcadores como “talvez”. O material de Gn 1,1–2 tem validação contra o corpus local; as explicações etimológicas são preliminares, com links para futura conferência externa.
+
+## Registro progressivo de palavras
+
+Cada novo versículo recebe anotações por ocorrência em `data/leituras.json`. O gerador confere o texto contra o corpus e atualiza o log e o ranking estático da página. Conte apenas o percurso incorporado às lições, sem confundir esse recorte com o corpus integral ou com desempenho pessoal.
+
+Separe forma normalizada, lema contextual e base didática. Terra/terram são formas diferentes do mesmo lema, com base terr-. Sujeito não é sinônimo de agente: em Gn 1,2 a terra é sujeito de uma descrição de estado. Veja `FREQUENCIA.md` para critérios, limites e contexto da análise anterior.
 
 ## Escopo de publicação
 
