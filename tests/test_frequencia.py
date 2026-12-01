@@ -26,21 +26,24 @@ class FrequencyTests(unittest.TestCase):
 
     def test_totals_and_counts(self):
         self.assertEqual(self.report['totals'], {
-            'verses': 2, 'tokens': 25, 'distinct_forms': 21, 'distinct_lemmas': 18,
-            'distinct_bases': 14, 'tokens_with_base': 17,
+            'verses': 3, 'tokens': 33, 'distinct_forms': 26, 'distinct_lemmas': 22,
+            'distinct_bases': 19, 'tokens_with_base': 24,
         })
         forms = {r['key']: r['count'] for r in self.report['forms']}
         lemmas = {r['key']: r['count'] for r in self.report['lemmas']}
         bases = {r['key']: r['count'] for r in self.report['bases']}
-        self.assertEqual((forms['et'], forms['super'], forms['terra'], forms['terram']), (4, 2, 1, 1))
-        self.assertEqual((lemmas['terra'], lemmas['deus'], lemmas['sum']), (2, 2, 2))
-        self.assertEqual((bases['terr-'], bases['de-'], bases['era-']), (2, 2, 2))
-        self.assertEqual(sum(forms.values()), 25)
-        self.assertEqual(sum(lemmas.values()), 25)
-        self.assertEqual(sum(bases.values()), 17)
+        self.assertEqual((forms['et'], forms['super'], forms['terra'], forms['terram']), (5, 2, 1, 1))
+        self.assertEqual((lemmas['terra'], lemmas['deus'], lemmas['sum']), (2, 3, 3))
+        self.assertEqual((bases['terr-'], bases['de-'], bases['era-']), (2, 3, 2))
+        self.assertEqual(sum(forms.values()), 33)
+        self.assertEqual(sum(lemmas.values()), 33)
+        self.assertEqual(sum(bases.values()), 24)
+        self.assertEqual((forms['lux'], lemmas['lux'], bases['lux-']), (2, 2, 2))
+        self.assertEqual((lemmas['fio'], lemmas['facio']), (1, 1))
+        self.assertNotIn('que', forms)
         for ranking in ('forms', 'lemmas', 'bases'):
             self.assertEqual(self.report[ranking], sorted(self.report[ranking], key=lambda r: (-r['count'], r['key'])))
-        self.assertEqual({r['rank'] for r in self.report['lemmas'] if r['count'] == 2}, {2})
+        self.assertEqual({r['rank'] for r in self.report['lemmas'] if r['count'] == 2}, {4})
 
     def test_reencounters_and_internal_repetition(self):
         occurrences = self.report['occurrences']
@@ -56,9 +59,17 @@ class FrequencyTests(unittest.TestCase):
         self.assertEqual(supers[1]['previous_in_prior_verses']['form'], 0)
         self.assertIsNone(supers[1]['base'])
         progression = self.report['progression']
-        self.assertEqual([p['cumulative_tokens'] for p in progression], [7, 25])
+        self.assertEqual([p['cumulative_tokens'] for p in progression], [7, 25, 33])
         self.assertEqual(progression[1]['repeated_forms_from_prior_verses'], ['et'])
         self.assertEqual(progression[1]['repeated_lemmas_from_prior_verses'], ['deus', 'et', 'terra'])
+        self.assertEqual(progression[2]['repeated_forms_from_prior_verses'], ['deus', 'et'])
+        self.assertEqual(progression[2]['repeated_lemmas_from_prior_verses'], ['deus', 'et', 'sum'])
+        est = next(o for o in occurrences if o['surface'] == 'est')
+        self.assertEqual(est['previous_in_prior_verses'], {'form': 0, 'lemma': 2, 'base': 0})
+        self.assertEqual(est['base'], 'es-')
+        light = [o for o in occurrences if o['form'] == 'lux']
+        self.assertEqual(light[1]['previous_in_reading']['form'], 1)
+        self.assertEqual(light[1]['previous_in_prior_verses']['form'], 0)
 
     def test_generated_files_are_current_and_deterministic(self):
         first = freq.outputs()

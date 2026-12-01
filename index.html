@@ -3,33 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aprenda a ler latim em contexto. Leituras de Gênesis 1,1–2, com tradução alinhada, revisão ativa e registro de palavras recorrentes.">
-  <title>Latine Lege · Gênesis 1,1–2</title>
+  <meta name="description" content="Aprenda a ler latim em contexto. Leituras de Gênesis 1,1–3, com tradução alinhada, revisão ativa e registro de palavras recorrentes.">
+  <title>Latine Lege · Gênesis 1,1–3</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('latine-lege-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (_) { /* Sem armazenamento: o tema do sistema continua funcionando. */ }
+    })();
+  </script>
   <style>
-    :root { color-scheme: light; --paper:#faf7ef; --ink:#272c28; --muted:#555c54; --green:#284e40; --line:#d8d8c9; --accent:#8a382e; }
+    :root { color-scheme:light; --paper:#faf7ef; --surface:#fffdf8; --verse:#eeeee2; --ink:#272c28; --muted:#555c54; --green:#284e40; --line:#d8d8c9; --accent:#8a382e; --button-ink:#ffffff; --focus:#a95c20; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { color-scheme:dark; --paper:#181d1a; --surface:#212923; --verse:#28342c; --ink:#e8eade; --muted:#b9c1b6; --green:#a8d7bc; --line:#455148; --accent:#efab97; --button-ink:#13261b; --focus:#efbd7d; }
+    }
+    :root[data-theme="dark"] { color-scheme:dark; --paper:#181d1a; --surface:#212923; --verse:#28342c; --ink:#e8eade; --muted:#b9c1b6; --green:#a8d7bc; --line:#455148; --accent:#efab97; --button-ink:#13261b; --focus:#efbd7d; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font:1.05rem/1.65 system-ui,sans-serif; }
     main, header, footer { max-width:960px; margin:auto; padding:1.5rem; }
-    header { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--line); }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--line); }
     .brand { font:700 1.45rem Georgia,serif; color:var(--green); text-decoration:none; }
     .label { font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
     h1,h2,h3 { line-height:1.25; } h1 { font:normal clamp(2.2rem,6vw,3.5rem)/1.15 Georgia,serif; margin:.6rem 0; }
     h2 { font:normal 1.8rem Georgia,serif; } h3 { font-size:1.05rem; }
     section { margin:2.8rem 0; } p { max-width:75ch; }
     .muted,small { color:var(--muted); } a { color:var(--green); text-underline-offset:.2em; }
-    .verse { background:#eeeee2; border-left:4px solid var(--green); padding:1.5rem; border-radius:0 12px 12px 0; }
+    .verse { background:var(--verse); border-left:4px solid var(--green); padding:1.5rem; border-radius:0 12px 12px 0; }
     blockquote { margin:0; font:normal clamp(1.7rem,4.8vw,2.5rem)/1.5 Georgia,serif; }
     .translation { font:1.25rem/1.7 Georgia,serif; }
     .tokens { display:flex; flex-wrap:wrap; gap:.75rem; }
-    .token { flex:1 1 130px; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#fffdf8; }
+    .token { flex:1 1 130px; padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
     .token b { display:block; color:var(--green); font:700 1.4rem Georgia,serif; margin-bottom:.5rem; }
     .token span { display:block; } .token small { display:block; margin-top:.6rem; font-size:.8rem; }
-    details { border:1px solid var(--line); border-radius:9px; margin:.8rem 0; padding:.9rem 1.1rem; background:#fffdf8; }
+    details { border:1px solid var(--line); border-radius:9px; margin:.8rem 0; padding:.9rem 1.1rem; background:var(--surface); }
     summary { cursor:pointer; font-weight:600; } details p:last-child { margin-bottom:.2rem; }
     .roles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
     .role { border-top:2px solid var(--green); padding-top:.7rem; } .role strong { display:block; }
-    button { font:inherit; background:var(--green); color:white; border:0; border-radius:6px; padding:.6rem 1rem; cursor:pointer; }
-    :focus-visible { outline:3px solid #a95c20; outline-offset:4px; }
+    button { font:inherit; background:var(--green); color:var(--button-ink); border:0; border-radius:6px; padding:.6rem 1rem; cursor:pointer; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:.4rem; }
+    .theme-controls { font-size:.9rem; white-space:nowrap; }
     footer { border-top:1px solid var(--line); font-size:.85rem; }
     .answer { border-left:3px solid var(--green); padding-left:1rem; }
     nav { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
@@ -40,13 +54,27 @@
     th,td { padding:.6rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
     th { color:var(--green); }
     @media (max-width:480px) { header { align-items:flex-start; flex-direction:column; } main { padding:1rem; } .verse { padding:1rem; } }
-    @media print { button { display:none; } details { break-inside:avoid; } body { background:white; } }
+    @media print {
+      :root, :root:not([data-theme]), :root[data-theme] { color-scheme:light; --paper:#ffffff; --surface:#ffffff; --verse:#eeeeee; --ink:#111111; --muted:#444444; --green:#284e40; --line:#aaaaaa; --accent:#8a382e; }
+      button, .theme-controls { display:none; } details { break-inside:avoid; }
+    }
   </style>
 </head>
 <body>
-<header><a class="brand" href="index.html">Latine Lege</a><span class="muted">Leia em latim. Entenda em contexto.</span></header>
+<header>
+  <a class="brand" href="index.html">Latine Lege</a>
+  <span class="muted">Leia em latim. Entenda em contexto.</span>
+  <div class="theme-controls" id="theme-controls" hidden>
+    <label for="theme-select">Tema</label>
+    <select id="theme-select">
+      <option value="system" selected>Sistema</option>
+      <option value="light">Claro</option>
+      <option value="dark">Escuro</option>
+    </select>
+  </div>
+</header>
 <main>
-  <nav aria-label="Leituras e vocabulário"><a href="#title">Gn 1,1</a><a href="#verse-2-title">Gn 1,2</a><a href="#frequency-title">Palavras que voltam</a></nav>
+  <nav aria-label="Leituras e vocabulário"><a href="#title">Gn 1,1</a><a href="#verse-2-title">Gn 1,2</a><a href="#verse-3-title">Gn 1,3</a><a href="#frequency-title">Palavras que voltam</a></nav>
   <section aria-labelledby="title">
     <span class="label">Primeira leitura · Gênesis 1,1</span>
     <h1 id="title">Começar pelo princípio.</h1>
@@ -188,16 +216,67 @@
     <details class="review"><summary>7. Que par corresponde a “estava / estavam”?</summary><p class="answer"><strong lang="la">Erat / erant.</strong> A terra estava; as trevas estavam. Ambas as formas pertencem ao lema sum.</p></details>
   </section>
 
+  <section class="next-verse" aria-labelledby="verse-3-title">
+    <span class="label">Terceira leitura · Gênesis 1,3</span>
+    <h2 id="verse-3-title">Da palavra ao acontecimento.</h2>
+    <div class="verse">
+      <blockquote id="latin-verse-3" lang="la">Dixítque Deus: Fiat lux. Et facta est lux.</blockquote>
+      <p class="muted">Vulgata · Gn 1,3 · 8 palavras</p>
+    </div>
+    <details id="matos-soares-3">
+      <summary>Conferir a tradução de Matos Soares · Gn 1,3</summary>
+      <p id="portuguese-verse-3" class="translation">E Deus disse: Exista a luz. E a luz existiu.</p>
+      <small>Breve citação para estudo. O alinhamento e as explicações seguintes são próprios.</small>
+    </details>
+    <h3>Tradução isotópica · glosas próprias</h3>
+    <div class="tokens" id="tokens-3">
+      <div class="token"><b lang="la" data-latin>Dixítque</b><span>e disse</span><small>Dixit + -que: o “e” está ligado ao verbo.</small></div>
+      <div class="token"><b lang="la" data-latin>Deus:</b><span>Deus:</span><small>Quem fala.</small></div>
+      <div class="token"><b lang="la" data-latin>Fiat</b><span>seja feita</span><small>Uma ordem para que a luz venha a existir.</small></div>
+      <div class="token"><b lang="la" data-latin>lux.</b><span>(a) luz.</span><small>O que deve existir.</small></div>
+      <div class="token"><b lang="la" data-latin>Et</b><span>e</span><small>A conjunção reaparece.</small></div>
+      <div class="token"><b lang="la" data-latin>facta</b><span>feita</span><small>Junto de est: foi feita, veio a existir.</small></div>
+      <div class="token"><b lang="la" data-latin>est</b><span>foi</span><small>Aqui integra facta est; não traduzimos o conjunto como “é feita”.</small></div>
+      <div class="token"><b lang="la" data-latin>lux.</b><span>(a) luz.</span><small>A mesma palavra, agora no acontecimento narrado.</small></div>
+    </div>
+    <p><strong>Leitura corrida própria:</strong> E disse Deus: Seja feita a luz. E a luz foi feita.</p>
+    <p class="muted">No alinhamento, <span lang="la">facta est</span> segue a ordem latina, “feita foi”; a leitura corrida reorganiza para “foi feita”. O sentido do conjunto orienta a tradução de suas partes.</p>
+    <div class="roles">
+      <div class="role"><strong>Quem fala?</strong><span lang="la">Deus</span><br>Deus disse.</div>
+      <div class="role"><strong>O que diz?</strong><span lang="la">Fiat lux.</span><br>Seja feita a luz.</div>
+      <div class="role"><strong>O que acontece?</strong><span lang="la">Facta est lux.</span><br>A luz foi feita, veio a existir.</div>
+    </div>
+    <details><summary><span lang="la">Dixítque</span> · duas partes, uma palavra escrita</summary>
+      <p><span lang="la">Dixit</span> significa “disse”; <span lang="la">-que</span> é uma conjunção ligada ao fim da palavra, com o sentido de “e”. Assim, <span lang="la">Dixítque Deus</span> é “e disse Deus”. O verbo pertence ao lema <span lang="la">dico</span>, cujo infinitivo é <span lang="la">dicere</span>, dizer.</p>
+      <p>No ranking, <span lang="la">dixitque</span> conta como uma única forma e recebe o lema <span lang="la">dico</span>. Não somamos esse <span lang="la">-que</span> à contagem de <span lang="la">et</span>, apesar do sentido próximo. A base anotada <span lang="la">dix-</span> não representa todas as bases de <span lang="la">dico</span>.</p>
+    </details>
+    <details><summary><span lang="la">Fiat</span> e <span lang="la">facta est</span> · ordem e realização</summary>
+      <p><span lang="la">Fiat lux</span> expressa a ordem: “seja feita a luz”. <span lang="la">Facta est lux</span> narra o acontecimento: “a luz foi feita”. Não são duas ordens seguidas.</p>
+      <p><small>Gramática opcional: <span lang="la">fiat</span> é terceira pessoa do singular do presente do subjuntivo de <span lang="la">fio</span>, com valor de ordem. <span lang="la">Fio</span> funciona aqui como passivo de <span lang="la">facio</span>, fazer. <span lang="la">Facta est</span> é o perfeito passivo de <span lang="la">facio</span>: o particípio <span lang="la">facta</span> concorda com <span lang="la">lux</span>, feminino singular, e se combina com <span lang="la">est</span>, forma de <span lang="la">sum</span>.</small></p>
+      <p>No ranking, adotamos as entradas de dicionário separadas <span lang="la">fio</span> para <span lang="la">fiat</span> e <span lang="la">facio</span> para <span lang="la">facta</span>, sem apagar sua relação gramatical. As bases didáticas <span lang="la">fi-</span> e <span lang="la">fact-</span> ficam separadas; não inventamos uma transformação regular entre elas.</p>
+      <p><span lang="la">Est</span> reencontra o lema <span lang="la">sum</span>, de <span lang="la">erat / erant</span>, mas agora como auxiliar. Sua base anotada <span lang="la">es-</span> é diferente de <span lang="la">era-</span>. Um lema pode, portanto, reunir mais de uma base didática.</p>
+    </details>
+    <details><summary><span lang="la">Lux</span> · luz, duas vezes</summary>
+      <p><span lang="la">Lux</span> significa “luz” e é feminino em latim, assim como em português. É sujeito tanto na ordem quanto no acontecimento. A grafia não muda entre essas duas ocorrências.</p>
+      <p>O lema é <span lang="la">lux</span>. Nem toda forma dessa palavra terá a mesma aparência: o dicionário também apresenta <span lang="la">lucis</span>. Nesta leitura anotamos apenas a base visível <span lang="la">lux-</span>, sem antecipar que todas as formas devam conservá-la.</p>
+    </details>
+    <h3>Recupere a diferença</h3>
+    <details class="review"><summary>8. Onde está o “e” em <span lang="la">Dixítque Deus</span>?</summary><p class="answer"><strong>Em -que.</strong> É a conjunção ligada a dixit: “e disse Deus”. A contagem conserva dixitque como uma forma escrita.</p></details>
+    <details class="review"><summary>9. Qual trecho dá a ordem e qual narra o resultado?</summary><p class="answer"><strong lang="la">Fiat lux</strong> dá a ordem; <strong lang="la">facta est lux</strong> narra que a luz veio a existir.</p></details>
+    <details class="review"><summary>10. Por que não traduzir <span lang="la">facta est</span> como “é feita”?</summary><p class="answer"><strong>Porque o conjunto narra um acontecimento passado:</strong> “foi feita”. Est integra a forma verbal composta; não deve ser interpretado isoladamente aqui.</p></details>
+  </section>
+
   <!-- FREQUENCY:START -->
   <section aria-labelledby="frequency-title">
     <span class="label">Registro do percurso · contagem acumulada</span>
     <h2 id="frequency-title">Palavras que voltam</h2>
-    <p><strong>2 versículos · 25 ocorrências · 21 formas · 18 lemas.</strong> Contamos apenas os versículos incorporados às lições, uma vez cada. Não é um ranking da Vulgata inteira nem um registro de quantas vezes você abriu a página.</p>
+    <p><strong>3 versículos · 33 ocorrências · 26 formas · 22 lemas.</strong> Contamos apenas os versículos incorporados às lições, uma vez cada. Não é um ranking da Vulgata inteira nem um registro de quantas vezes você abriu a página.</p>
     <p>Uma <strong>forma</strong> é a palavra escrita normalizada, sem pontuação ou acentos: Terra → terra. Um <strong>lema</strong> reúne flexões da mesma palavra: terra e terram → terra. Uma <strong>base didática</strong> destaca a parte reconhecível anotada: terr-. Ela não é necessariamente uma raiz etimológica.</p>
     <h3>Log: o que voltou ao avançar?</h3>
     <ol>
       <li><strong>Gn 1,1</strong>: +7 ocorrências; 7 acumuladas. Formas de versículos anteriores: nenhuma. Lemas reencontrados: nenhum. Bases reencontradas: nenhuma.</li>
       <li><strong>Gn 1,2</strong>: +18 ocorrências; 25 acumuladas. Formas de versículos anteriores: et. Lemas reencontrados: deus, et, terra. Bases reencontradas: de-, terr-.</li>
+      <li><strong>Gn 1,3</strong>: +8 ocorrências; 33 acumuladas. Formas de versículos anteriores: deus, et. Lemas reencontrados: deus, et, sum. Bases reencontradas: de-.</li>
     </ol>
     <p>Dentro de Gn 1,2, et volta três vezes e super aparece duas vezes. Ao fim de Gn 1,2, et chega a quatro ocorrências no percurso. Terra é uma forma nova, mas seu lema terra e sua base terr- já estavam em terram. O mesmo acontece com Deus / Dei; erat / erant repetem o lema sum dentro do segundo versículo.</p>
 <div class="table-scroll">
@@ -205,7 +284,9 @@
 <caption>Formas que se repetiram (duas ou mais ocorrências)</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Forma normalizada</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="forms" data-key="et" data-count="4"><td>1</td><td lang="la">et</td><td>4</td><td lang="la">et</td></tr>
+<tr data-ranking="forms" data-key="et" data-count="5"><td>1</td><td lang="la">et</td><td>5</td><td lang="la">et · Et</td></tr>
+<tr data-ranking="forms" data-key="deus" data-count="2"><td>2</td><td lang="la">deus</td><td>2</td><td lang="la">Deus · Deus:</td></tr>
+<tr data-ranking="forms" data-key="lux" data-count="2"><td>2</td><td lang="la">lux</td><td>2</td><td lang="la">lux.</td></tr>
 <tr data-ranking="forms" data-key="super" data-count="2"><td>2</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
 </tbody></table></div>
 <div class="table-scroll">
@@ -213,20 +294,22 @@
 <caption>Lemas que se repetiram (duas ou mais ocorrências)</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Lema</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="lemmas" data-key="et" data-count="4"><td>1</td><td lang="la">et</td><td>4</td><td lang="la">et</td></tr>
-<tr data-ranking="lemmas" data-key="deus" data-count="2"><td>2</td><td lang="la">deus</td><td>2</td><td lang="la">Deus · Dei</td></tr>
-<tr data-ranking="lemmas" data-key="sum" data-count="2"><td>2</td><td lang="la">sum</td><td>2</td><td lang="la">erat · erant</td></tr>
-<tr data-ranking="lemmas" data-key="super" data-count="2"><td>2</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
-<tr data-ranking="lemmas" data-key="terra" data-count="2"><td>2</td><td lang="la">terra</td><td>2</td><td lang="la">terram. · Terra</td></tr>
+<tr data-ranking="lemmas" data-key="et" data-count="5"><td>1</td><td lang="la">et</td><td>5</td><td lang="la">et · Et</td></tr>
+<tr data-ranking="lemmas" data-key="deus" data-count="3"><td>2</td><td lang="la">deus</td><td>3</td><td lang="la">Deus · Dei · Deus:</td></tr>
+<tr data-ranking="lemmas" data-key="sum" data-count="3"><td>2</td><td lang="la">sum</td><td>3</td><td lang="la">erat · erant · est</td></tr>
+<tr data-ranking="lemmas" data-key="lux" data-count="2"><td>4</td><td lang="la">lux</td><td>2</td><td lang="la">lux.</td></tr>
+<tr data-ranking="lemmas" data-key="super" data-count="2"><td>4</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
+<tr data-ranking="lemmas" data-key="terra" data-count="2"><td>4</td><td lang="la">terra</td><td>2</td><td lang="la">terram. · Terra</td></tr>
 </tbody></table></div>
 <div class="table-scroll">
 <table>
 <caption>Bases anotadas que se repetiram</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Base didática</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="bases" data-key="de-" data-count="2"><td>1</td><td lang="la">de-</td><td>2</td><td lang="la">Deus · Dei</td></tr>
-<tr data-ranking="bases" data-key="era-" data-count="2"><td>1</td><td lang="la">era-</td><td>2</td><td lang="la">erat · erant</td></tr>
-<tr data-ranking="bases" data-key="terr-" data-count="2"><td>1</td><td lang="la">terr-</td><td>2</td><td lang="la">terram. · Terra</td></tr>
+<tr data-ranking="bases" data-key="de-" data-count="3"><td>1</td><td lang="la">de-</td><td>3</td><td lang="la">Deus · Dei · Deus:</td></tr>
+<tr data-ranking="bases" data-key="era-" data-count="2"><td>2</td><td lang="la">era-</td><td>2</td><td lang="la">erat · erant</td></tr>
+<tr data-ranking="bases" data-key="lux-" data-count="2"><td>2</td><td lang="la">lux-</td><td>2</td><td lang="la">lux.</td></tr>
+<tr data-ranking="bases" data-key="terr-" data-count="2"><td>2</td><td lang="la">terr-</td><td>2</td><td lang="la">terram. · Terra</td></tr>
 </tbody></table></div>
     <details><summary>Ver o ranking completo deste recorte</summary>
 <div class="table-scroll">
@@ -234,80 +317,110 @@
 <caption>Todas as formas do percurso</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Forma normalizada</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="forms" data-key="et" data-count="4"><td>1</td><td lang="la">et</td><td>4</td><td lang="la">et</td></tr>
+<tr data-ranking="forms" data-key="et" data-count="5"><td>1</td><td lang="la">et</td><td>5</td><td lang="la">et · Et</td></tr>
+<tr data-ranking="forms" data-key="deus" data-count="2"><td>2</td><td lang="la">deus</td><td>2</td><td lang="la">Deus · Deus:</td></tr>
+<tr data-ranking="forms" data-key="lux" data-count="2"><td>2</td><td lang="la">lux</td><td>2</td><td lang="la">lux.</td></tr>
 <tr data-ranking="forms" data-key="super" data-count="2"><td>2</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
-<tr data-ranking="forms" data-key="abyssi" data-count="1"><td>3</td><td lang="la">abyssi</td><td>1</td><td lang="la">abýssi:</td></tr>
-<tr data-ranking="forms" data-key="aquas" data-count="1"><td>3</td><td lang="la">aquas</td><td>1</td><td lang="la">aquas.</td></tr>
-<tr data-ranking="forms" data-key="autem" data-count="1"><td>3</td><td lang="la">autem</td><td>1</td><td lang="la">autem</td></tr>
-<tr data-ranking="forms" data-key="caelum" data-count="1"><td>3</td><td lang="la">caelum</td><td>1</td><td lang="la">cælum,</td></tr>
-<tr data-ranking="forms" data-key="creavit" data-count="1"><td>3</td><td lang="la">creavit</td><td>1</td><td lang="la">creávit</td></tr>
-<tr data-ranking="forms" data-key="dei" data-count="1"><td>3</td><td lang="la">dei</td><td>1</td><td lang="la">Dei</td></tr>
-<tr data-ranking="forms" data-key="deus" data-count="1"><td>3</td><td lang="la">deus</td><td>1</td><td lang="la">Deus</td></tr>
-<tr data-ranking="forms" data-key="erant" data-count="1"><td>3</td><td lang="la">erant</td><td>1</td><td lang="la">erant</td></tr>
-<tr data-ranking="forms" data-key="erat" data-count="1"><td>3</td><td lang="la">erat</td><td>1</td><td lang="la">erat</td></tr>
-<tr data-ranking="forms" data-key="faciem" data-count="1"><td>3</td><td lang="la">faciem</td><td>1</td><td lang="la">fáciem</td></tr>
-<tr data-ranking="forms" data-key="ferebatur" data-count="1"><td>3</td><td lang="la">ferebatur</td><td>1</td><td lang="la">ferebátur</td></tr>
-<tr data-ranking="forms" data-key="in" data-count="1"><td>3</td><td lang="la">in</td><td>1</td><td lang="la">In</td></tr>
-<tr data-ranking="forms" data-key="inanis" data-count="1"><td>3</td><td lang="la">inanis</td><td>1</td><td lang="la">inánis</td></tr>
-<tr data-ranking="forms" data-key="principio" data-count="1"><td>3</td><td lang="la">principio</td><td>1</td><td lang="la">princípio</td></tr>
-<tr data-ranking="forms" data-key="spiritus" data-count="1"><td>3</td><td lang="la">spiritus</td><td>1</td><td lang="la">Spíritus</td></tr>
-<tr data-ranking="forms" data-key="tenebrae" data-count="1"><td>3</td><td lang="la">tenebrae</td><td>1</td><td lang="la">ténebræ</td></tr>
-<tr data-ranking="forms" data-key="terra" data-count="1"><td>3</td><td lang="la">terra</td><td>1</td><td lang="la">Terra</td></tr>
-<tr data-ranking="forms" data-key="terram" data-count="1"><td>3</td><td lang="la">terram</td><td>1</td><td lang="la">terram.</td></tr>
-<tr data-ranking="forms" data-key="vacua" data-count="1"><td>3</td><td lang="la">vacua</td><td>1</td><td lang="la">vácua,</td></tr>
+<tr data-ranking="forms" data-key="abyssi" data-count="1"><td>5</td><td lang="la">abyssi</td><td>1</td><td lang="la">abýssi:</td></tr>
+<tr data-ranking="forms" data-key="aquas" data-count="1"><td>5</td><td lang="la">aquas</td><td>1</td><td lang="la">aquas.</td></tr>
+<tr data-ranking="forms" data-key="autem" data-count="1"><td>5</td><td lang="la">autem</td><td>1</td><td lang="la">autem</td></tr>
+<tr data-ranking="forms" data-key="caelum" data-count="1"><td>5</td><td lang="la">caelum</td><td>1</td><td lang="la">cælum,</td></tr>
+<tr data-ranking="forms" data-key="creavit" data-count="1"><td>5</td><td lang="la">creavit</td><td>1</td><td lang="la">creávit</td></tr>
+<tr data-ranking="forms" data-key="dei" data-count="1"><td>5</td><td lang="la">dei</td><td>1</td><td lang="la">Dei</td></tr>
+<tr data-ranking="forms" data-key="dixitque" data-count="1"><td>5</td><td lang="la">dixitque</td><td>1</td><td lang="la">Dixítque</td></tr>
+<tr data-ranking="forms" data-key="erant" data-count="1"><td>5</td><td lang="la">erant</td><td>1</td><td lang="la">erant</td></tr>
+<tr data-ranking="forms" data-key="erat" data-count="1"><td>5</td><td lang="la">erat</td><td>1</td><td lang="la">erat</td></tr>
+<tr data-ranking="forms" data-key="est" data-count="1"><td>5</td><td lang="la">est</td><td>1</td><td lang="la">est</td></tr>
+<tr data-ranking="forms" data-key="faciem" data-count="1"><td>5</td><td lang="la">faciem</td><td>1</td><td lang="la">fáciem</td></tr>
+<tr data-ranking="forms" data-key="facta" data-count="1"><td>5</td><td lang="la">facta</td><td>1</td><td lang="la">facta</td></tr>
+<tr data-ranking="forms" data-key="ferebatur" data-count="1"><td>5</td><td lang="la">ferebatur</td><td>1</td><td lang="la">ferebátur</td></tr>
+<tr data-ranking="forms" data-key="fiat" data-count="1"><td>5</td><td lang="la">fiat</td><td>1</td><td lang="la">Fiat</td></tr>
+<tr data-ranking="forms" data-key="in" data-count="1"><td>5</td><td lang="la">in</td><td>1</td><td lang="la">In</td></tr>
+<tr data-ranking="forms" data-key="inanis" data-count="1"><td>5</td><td lang="la">inanis</td><td>1</td><td lang="la">inánis</td></tr>
+<tr data-ranking="forms" data-key="principio" data-count="1"><td>5</td><td lang="la">principio</td><td>1</td><td lang="la">princípio</td></tr>
+<tr data-ranking="forms" data-key="spiritus" data-count="1"><td>5</td><td lang="la">spiritus</td><td>1</td><td lang="la">Spíritus</td></tr>
+<tr data-ranking="forms" data-key="tenebrae" data-count="1"><td>5</td><td lang="la">tenebrae</td><td>1</td><td lang="la">ténebræ</td></tr>
+<tr data-ranking="forms" data-key="terra" data-count="1"><td>5</td><td lang="la">terra</td><td>1</td><td lang="la">Terra</td></tr>
+<tr data-ranking="forms" data-key="terram" data-count="1"><td>5</td><td lang="la">terram</td><td>1</td><td lang="la">terram.</td></tr>
+<tr data-ranking="forms" data-key="vacua" data-count="1"><td>5</td><td lang="la">vacua</td><td>1</td><td lang="la">vácua,</td></tr>
 </tbody></table></div>
 <div class="table-scroll">
 <table>
 <caption>Todos os lemas anotados</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Lema</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="lemmas" data-key="et" data-count="4"><td>1</td><td lang="la">et</td><td>4</td><td lang="la">et</td></tr>
-<tr data-ranking="lemmas" data-key="deus" data-count="2"><td>2</td><td lang="la">deus</td><td>2</td><td lang="la">Deus · Dei</td></tr>
-<tr data-ranking="lemmas" data-key="sum" data-count="2"><td>2</td><td lang="la">sum</td><td>2</td><td lang="la">erat · erant</td></tr>
-<tr data-ranking="lemmas" data-key="super" data-count="2"><td>2</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
-<tr data-ranking="lemmas" data-key="terra" data-count="2"><td>2</td><td lang="la">terra</td><td>2</td><td lang="la">terram. · Terra</td></tr>
-<tr data-ranking="lemmas" data-key="abyssus" data-count="1"><td>6</td><td lang="la">abyssus</td><td>1</td><td lang="la">abýssi:</td></tr>
-<tr data-ranking="lemmas" data-key="aqua" data-count="1"><td>6</td><td lang="la">aqua</td><td>1</td><td lang="la">aquas.</td></tr>
-<tr data-ranking="lemmas" data-key="autem" data-count="1"><td>6</td><td lang="la">autem</td><td>1</td><td lang="la">autem</td></tr>
-<tr data-ranking="lemmas" data-key="caelum" data-count="1"><td>6</td><td lang="la">caelum</td><td>1</td><td lang="la">cælum,</td></tr>
-<tr data-ranking="lemmas" data-key="creo" data-count="1"><td>6</td><td lang="la">creo</td><td>1</td><td lang="la">creávit</td></tr>
-<tr data-ranking="lemmas" data-key="facies" data-count="1"><td>6</td><td lang="la">facies</td><td>1</td><td lang="la">fáciem</td></tr>
-<tr data-ranking="lemmas" data-key="fero" data-count="1"><td>6</td><td lang="la">fero</td><td>1</td><td lang="la">ferebátur</td></tr>
-<tr data-ranking="lemmas" data-key="in" data-count="1"><td>6</td><td lang="la">in</td><td>1</td><td lang="la">In</td></tr>
-<tr data-ranking="lemmas" data-key="inanis" data-count="1"><td>6</td><td lang="la">inanis</td><td>1</td><td lang="la">inánis</td></tr>
-<tr data-ranking="lemmas" data-key="principium" data-count="1"><td>6</td><td lang="la">principium</td><td>1</td><td lang="la">princípio</td></tr>
-<tr data-ranking="lemmas" data-key="spiritus" data-count="1"><td>6</td><td lang="la">spiritus</td><td>1</td><td lang="la">Spíritus</td></tr>
-<tr data-ranking="lemmas" data-key="tenebrae" data-count="1"><td>6</td><td lang="la">tenebrae</td><td>1</td><td lang="la">ténebræ</td></tr>
-<tr data-ranking="lemmas" data-key="vacuus" data-count="1"><td>6</td><td lang="la">vacuus</td><td>1</td><td lang="la">vácua,</td></tr>
+<tr data-ranking="lemmas" data-key="et" data-count="5"><td>1</td><td lang="la">et</td><td>5</td><td lang="la">et · Et</td></tr>
+<tr data-ranking="lemmas" data-key="deus" data-count="3"><td>2</td><td lang="la">deus</td><td>3</td><td lang="la">Deus · Dei · Deus:</td></tr>
+<tr data-ranking="lemmas" data-key="sum" data-count="3"><td>2</td><td lang="la">sum</td><td>3</td><td lang="la">erat · erant · est</td></tr>
+<tr data-ranking="lemmas" data-key="lux" data-count="2"><td>4</td><td lang="la">lux</td><td>2</td><td lang="la">lux.</td></tr>
+<tr data-ranking="lemmas" data-key="super" data-count="2"><td>4</td><td lang="la">super</td><td>2</td><td lang="la">super</td></tr>
+<tr data-ranking="lemmas" data-key="terra" data-count="2"><td>4</td><td lang="la">terra</td><td>2</td><td lang="la">terram. · Terra</td></tr>
+<tr data-ranking="lemmas" data-key="abyssus" data-count="1"><td>7</td><td lang="la">abyssus</td><td>1</td><td lang="la">abýssi:</td></tr>
+<tr data-ranking="lemmas" data-key="aqua" data-count="1"><td>7</td><td lang="la">aqua</td><td>1</td><td lang="la">aquas.</td></tr>
+<tr data-ranking="lemmas" data-key="autem" data-count="1"><td>7</td><td lang="la">autem</td><td>1</td><td lang="la">autem</td></tr>
+<tr data-ranking="lemmas" data-key="caelum" data-count="1"><td>7</td><td lang="la">caelum</td><td>1</td><td lang="la">cælum,</td></tr>
+<tr data-ranking="lemmas" data-key="creo" data-count="1"><td>7</td><td lang="la">creo</td><td>1</td><td lang="la">creávit</td></tr>
+<tr data-ranking="lemmas" data-key="dico" data-count="1"><td>7</td><td lang="la">dico</td><td>1</td><td lang="la">Dixítque</td></tr>
+<tr data-ranking="lemmas" data-key="facies" data-count="1"><td>7</td><td lang="la">facies</td><td>1</td><td lang="la">fáciem</td></tr>
+<tr data-ranking="lemmas" data-key="facio" data-count="1"><td>7</td><td lang="la">facio</td><td>1</td><td lang="la">facta</td></tr>
+<tr data-ranking="lemmas" data-key="fero" data-count="1"><td>7</td><td lang="la">fero</td><td>1</td><td lang="la">ferebátur</td></tr>
+<tr data-ranking="lemmas" data-key="fio" data-count="1"><td>7</td><td lang="la">fio</td><td>1</td><td lang="la">Fiat</td></tr>
+<tr data-ranking="lemmas" data-key="in" data-count="1"><td>7</td><td lang="la">in</td><td>1</td><td lang="la">In</td></tr>
+<tr data-ranking="lemmas" data-key="inanis" data-count="1"><td>7</td><td lang="la">inanis</td><td>1</td><td lang="la">inánis</td></tr>
+<tr data-ranking="lemmas" data-key="principium" data-count="1"><td>7</td><td lang="la">principium</td><td>1</td><td lang="la">princípio</td></tr>
+<tr data-ranking="lemmas" data-key="spiritus" data-count="1"><td>7</td><td lang="la">spiritus</td><td>1</td><td lang="la">Spíritus</td></tr>
+<tr data-ranking="lemmas" data-key="tenebrae" data-count="1"><td>7</td><td lang="la">tenebrae</td><td>1</td><td lang="la">ténebræ</td></tr>
+<tr data-ranking="lemmas" data-key="vacuus" data-count="1"><td>7</td><td lang="la">vacuus</td><td>1</td><td lang="la">vácua,</td></tr>
 </tbody></table></div>
 <div class="table-scroll">
 <table>
 <caption>Todas as bases anotadas</caption>
 <thead><tr><th scope="col">Posição</th><th scope="col">Base didática</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>
 <tbody>
-<tr data-ranking="bases" data-key="de-" data-count="2"><td>1</td><td lang="la">de-</td><td>2</td><td lang="la">Deus · Dei</td></tr>
-<tr data-ranking="bases" data-key="era-" data-count="2"><td>1</td><td lang="la">era-</td><td>2</td><td lang="la">erat · erant</td></tr>
-<tr data-ranking="bases" data-key="terr-" data-count="2"><td>1</td><td lang="la">terr-</td><td>2</td><td lang="la">terram. · Terra</td></tr>
-<tr data-ranking="bases" data-key="abyss-" data-count="1"><td>4</td><td lang="la">abyss-</td><td>1</td><td lang="la">abýssi:</td></tr>
-<tr data-ranking="bases" data-key="aqu-" data-count="1"><td>4</td><td lang="la">aqu-</td><td>1</td><td lang="la">aquas.</td></tr>
-<tr data-ranking="bases" data-key="cael-" data-count="1"><td>4</td><td lang="la">cael-</td><td>1</td><td lang="la">cælum,</td></tr>
-<tr data-ranking="bases" data-key="crea-" data-count="1"><td>4</td><td lang="la">crea-</td><td>1</td><td lang="la">creávit</td></tr>
-<tr data-ranking="bases" data-key="facie-" data-count="1"><td>4</td><td lang="la">facie-</td><td>1</td><td lang="la">fáciem</td></tr>
-<tr data-ranking="bases" data-key="fer-" data-count="1"><td>4</td><td lang="la">fer-</td><td>1</td><td lang="la">ferebátur</td></tr>
-<tr data-ranking="bases" data-key="inan-" data-count="1"><td>4</td><td lang="la">inan-</td><td>1</td><td lang="la">inánis</td></tr>
-<tr data-ranking="bases" data-key="principi-" data-count="1"><td>4</td><td lang="la">principi-</td><td>1</td><td lang="la">princípio</td></tr>
-<tr data-ranking="bases" data-key="spirit-" data-count="1"><td>4</td><td lang="la">spirit-</td><td>1</td><td lang="la">Spíritus</td></tr>
-<tr data-ranking="bases" data-key="tenebr-" data-count="1"><td>4</td><td lang="la">tenebr-</td><td>1</td><td lang="la">ténebræ</td></tr>
-<tr data-ranking="bases" data-key="vacu-" data-count="1"><td>4</td><td lang="la">vacu-</td><td>1</td><td lang="la">vácua,</td></tr>
+<tr data-ranking="bases" data-key="de-" data-count="3"><td>1</td><td lang="la">de-</td><td>3</td><td lang="la">Deus · Dei · Deus:</td></tr>
+<tr data-ranking="bases" data-key="era-" data-count="2"><td>2</td><td lang="la">era-</td><td>2</td><td lang="la">erat · erant</td></tr>
+<tr data-ranking="bases" data-key="lux-" data-count="2"><td>2</td><td lang="la">lux-</td><td>2</td><td lang="la">lux.</td></tr>
+<tr data-ranking="bases" data-key="terr-" data-count="2"><td>2</td><td lang="la">terr-</td><td>2</td><td lang="la">terram. · Terra</td></tr>
+<tr data-ranking="bases" data-key="abyss-" data-count="1"><td>5</td><td lang="la">abyss-</td><td>1</td><td lang="la">abýssi:</td></tr>
+<tr data-ranking="bases" data-key="aqu-" data-count="1"><td>5</td><td lang="la">aqu-</td><td>1</td><td lang="la">aquas.</td></tr>
+<tr data-ranking="bases" data-key="cael-" data-count="1"><td>5</td><td lang="la">cael-</td><td>1</td><td lang="la">cælum,</td></tr>
+<tr data-ranking="bases" data-key="crea-" data-count="1"><td>5</td><td lang="la">crea-</td><td>1</td><td lang="la">creávit</td></tr>
+<tr data-ranking="bases" data-key="dix-" data-count="1"><td>5</td><td lang="la">dix-</td><td>1</td><td lang="la">Dixítque</td></tr>
+<tr data-ranking="bases" data-key="es-" data-count="1"><td>5</td><td lang="la">es-</td><td>1</td><td lang="la">est</td></tr>
+<tr data-ranking="bases" data-key="facie-" data-count="1"><td>5</td><td lang="la">facie-</td><td>1</td><td lang="la">fáciem</td></tr>
+<tr data-ranking="bases" data-key="fact-" data-count="1"><td>5</td><td lang="la">fact-</td><td>1</td><td lang="la">facta</td></tr>
+<tr data-ranking="bases" data-key="fer-" data-count="1"><td>5</td><td lang="la">fer-</td><td>1</td><td lang="la">ferebátur</td></tr>
+<tr data-ranking="bases" data-key="fi-" data-count="1"><td>5</td><td lang="la">fi-</td><td>1</td><td lang="la">Fiat</td></tr>
+<tr data-ranking="bases" data-key="inan-" data-count="1"><td>5</td><td lang="la">inan-</td><td>1</td><td lang="la">inánis</td></tr>
+<tr data-ranking="bases" data-key="principi-" data-count="1"><td>5</td><td lang="la">principi-</td><td>1</td><td lang="la">princípio</td></tr>
+<tr data-ranking="bases" data-key="spirit-" data-count="1"><td>5</td><td lang="la">spirit-</td><td>1</td><td lang="la">Spíritus</td></tr>
+<tr data-ranking="bases" data-key="tenebr-" data-count="1"><td>5</td><td lang="la">tenebr-</td><td>1</td><td lang="la">ténebræ</td></tr>
+<tr data-ranking="bases" data-key="vacu-" data-count="1"><td>5</td><td lang="la">vacu-</td><td>1</td><td lang="la">vácua,</td></tr>
 </tbody></table></div>
     </details>
-    <p class="muted">As 14 bases cobrem 17 das 25 ocorrências; preposições e conjunções ficam sem base anotada. de- é somente o recorte de Deus / Dei, não inclui a preposição de. era- reúne erat / erant, mas não representa todas as bases do verbo sum. Não há agrupamento automático por prefixo, nem retirada automática de terminações. Empates compartilham posição, com ordem alfabética para exibição.</p>
+    <p class="muted">As 19 bases cobrem 24 das 33 ocorrências; preposições e conjunções ficam sem base anotada. de- é somente o recorte de Deus / Dei, não inclui a preposição de. era- reúne erat / erant, mas não representa todas as bases do verbo sum. Não há agrupamento automático por prefixo, nem retirada automática de terminações. Empates compartilham posição, com ordem alfabética para exibição.</p>
     <p><a href="data/repeticoes.json">Log completo por ocorrência (JSON)</a> · <a href="docs/FREQUENCIA.md">Método e contexto da análise anterior</a></p>
   </section>
   <!-- FREQUENCY:END -->
 </main>
 <footer>Latine Lege · Protótipo de aprendizagem contextual · Funciona offline, sem fontes remotas, rastreamento ou dependências.</footer>
 <script>
+  const themeSelect = document.getElementById('theme-select');
+  themeSelect.value = document.documentElement.dataset.theme || 'system';
+  document.getElementById('theme-controls').hidden = false;
+  themeSelect.addEventListener('change', () => {
+    const theme = themeSelect.value;
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.dataset.theme = theme;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try {
+      if (theme === 'system') localStorage.removeItem('latine-lege-theme');
+      else localStorage.setItem('latine-lege-theme', theme);
+    } catch (_) { /* A seleção ainda funciona nesta página sem armazenamento. */ }
+  });
+
   const reset = document.getElementById('reset-review');
   reset.hidden = false;
   reset.addEventListener('click', () => {

@@ -36,6 +36,19 @@
         {"surface": "super", "lemma": "super", "base": null},
         {"surface": "aquas.", "lemma": "aqua", "base": "aqu-"}
       ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 3, "reference": "Gn 1,3", "token_container": "tokens-3",
+      "tokens": [
+        {"surface": "Dixítque", "lemma": "dico", "base": "dix-"},
+        {"surface": "Deus:", "lemma": "deus", "base": "de-"},
+        {"surface": "Fiat", "lemma": "fio", "base": "fi-"},
+        {"surface": "lux.", "lemma": "lux", "base": "lux-"},
+        {"surface": "Et", "lemma": "et", "base": null},
+        {"surface": "facta", "lemma": "facio", "base": "fact-"},
+        {"surface": "est", "lemma": "sum", "base": "es-"},
+        {"surface": "lux.", "lemma": "lux", "base": "lux-"}
+      ]
     }
   ]
 }

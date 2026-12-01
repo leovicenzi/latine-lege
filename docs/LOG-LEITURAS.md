@@ -24,6 +24,16 @@ Reencontros de versículos anteriores:
 - Lemas: deus, et, terra.
 - Bases: de-, terr-.
 
+## Gn 1,3
+
++8 ocorrências; acumulado: 33.
+Formas distintas: 26; lemas: 22; bases anotadas: 19.
+
+Reencontros de versículos anteriores:
+- Formas: deus, et.
+- Lemas: deus, et, sum.
+- Bases: de-.
+
 ## Cada ocorrência e seus encontros anteriores
 
 “Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
@@ -55,3 +65,11 @@ Reencontros de versículos anteriores:
 | Gn 1,2 | 16 | ferebátur | ferebatur | fero | fer- | 0 / 0 / 0 | 0 / 0 / 0 |
 | Gn 1,2 | 17 | super | super | super | — | 1 / 1 / — | 0 / 0 / — |
 | Gn 1,2 | 18 | aquas. | aquas | aqua | aqu- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,3 | 1 | Dixítque | dixitque | dico | dix- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,3 | 2 | Deus: | deus | deus | de- | 1 / 2 / 2 | 1 / 2 / 2 |
+| Gn 1,3 | 3 | Fiat | fiat | fio | fi- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,3 | 4 | lux. | lux | lux | lux- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,3 | 5 | Et | et | et | — | 4 / 4 / — | 4 / 4 / — |
+| Gn 1,3 | 6 | facta | facta | facio | fact- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,3 | 7 | est | est | sum | es- | 0 / 2 / 0 | 0 / 2 / 0 |
+| Gn 1,3 | 8 | lux. | lux | lux | lux- | 1 / 1 / 1 | 0 / 0 / 0 |

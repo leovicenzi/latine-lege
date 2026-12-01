@@ -2,7 +2,7 @@
 
 Aprender a ler latim em contexto, combinando tradução alinhada, famílias de palavras e recuperação ativa.
 
-Primeiro protótipo: **Gênesis 1,1–2**, em uma única página HTML, sem instalação, backend, fontes remotas ou dependências. A página funciona sem JavaScript, exceto pelo botão de ocultar todas as respostas da revisão.
+Primeiro protótipo: **Gênesis 1,1–3**, em uma única página HTML, sem instalação, backend, fontes remotas ou dependências. A leitura, os rankings e a revelação de respostas funcionam sem JavaScript; o seletor manual de tema e o botão de ocultar todas as respostas usam JavaScript.
 
 ## Abrir
 
@@ -19,17 +19,19 @@ Visite `http://localhost:8080`. Os links externos são opcionais; toda a lição
 - Citação latina exata e tradução de Matos Soares separada das explicações próprias.
 - Alinhamento por palavra com glosas portuguesas.
 - Explicação da cena, gramática e etimologia opcionais.
-- Sete perguntas com respostas inicialmente ocultas; sem nota, cronômetro ou histórico pessoal.
+- Dez perguntas com respostas inicialmente ocultas; sem nota, cronômetro ou histórico pessoal.
+- Tema claro/escuro seguindo o sistema por padrão; seletor Sistema / Claro / Escuro no cabeçalho.
+- Gn 1,3: Dixítque, a ordem Fiat lux e sua realização facta est lux.
 - Contraste contextual entre terram (objeto de criou) e Terra (sujeito de estava).
 - Log por ocorrência e rankings progressivos por forma, lema e base didática anotada.
-- 73 livros da Vulgata, copiados sem alterações. O corpus completo de Matos Soares não faz parte da publicação; a página mantém apenas breves citações de Gn 1,1–2.
+- 73 livros da Vulgata, copiados sem alterações. O corpus completo de Matos Soares não faz parte da publicação; a página mantém apenas breves citações de Gn 1,1–3.
 - Skills de tradução isotópica, pesquisa etimológica e preparação de lições.
 - Contexto selecionado do Missale e de `jgabc/estudo-latim`, sem estados pessoais de revisão.
 
 ## Estrutura
 
 ```text
-index.html                  leituras de Gn 1,1–2 e ranking offline
+index.html                  leituras de Gn 1,1–3 e ranking offline
 data/leituras.json          referências e anotações manuais por ocorrência
 data/repeticoes.json        log e rankings gerados
 scripts/frequencia.py       gerador reproduzível, sem dependências
@@ -55,9 +57,13 @@ Inicie o Pi na raiz deste repositório. As skills de projeto ficam em `.pi/skill
 
 Se já houver uma skill global com o mesmo nome, confira qual foi carregada; a skill de etimologia foi copiada da versão global existente. Não há chamada automática a modelos nem pipeline de tradução implementado.
 
+## Tema
+
+Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o sistema mudar enquanto ela está aberta. O seletor permite fixar Claro ou Escuro e salva somente essa preferência em `localStorage`. Selecionar Sistema apaga a preferência e volta a acompanhar o sistema. Sem acesso ao armazenamento, a seleção funciona apenas durante a página atual; sem JavaScript, o CSS continua seguindo o sistema. A impressão sempre usa fundo branco.
+
 ## Atualizar contagens e testar
 
-O ranking conta apenas os versículos anotados em `data/leituras.json`, uma vez cada — não a Vulgata inteira ou o número de visitas à página. No recorte atual há **25 ocorrências, 21 formas distintas e 18 lemas**. terra/terram são formas diferentes do mesmo lema, com a base didática terr-.
+O ranking conta apenas os versículos anotados em `data/leituras.json`, uma vez cada — não a Vulgata inteira ou o número de visitas à página. No recorte atual há **33 ocorrências, 26 formas distintas e 22 lemas**. terra/terram são formas diferentes do mesmo lema, com a base didática terr-.
 
 ```sh
 python3 scripts/frequencia.py        # gera JSON, log e região marcada do HTML
@@ -67,11 +73,21 @@ python3 -m unittest discover -s tests -v
 
 Veja `docs/FREQUENCIA.md` para os critérios e para acrescentar leituras sem duplicar contagens. Lemas e bases são anotações manuais em contexto, não resultados de stemming automático.
 
+Teste de navegador opcional (requer Playwright e Chromium já instalados no ambiente de desenvolvimento):
+
+```sh
+node tests/theme-browser.cjs
+# Ou usando o Google Chrome instalado:
+PLAYWRIGHT_CHANNEL=chrome node tests/theme-browser.cjs
+```
+
+Ele verifica temas do sistema e manuais, persistência, mudança ao vivo, impressão, contraste, tela de celular, armazenamento bloqueado e funcionamento sem JavaScript. Playwright não é dependência da página.
+
 Os testes conferem integridade dos corpora, citações, alinhamento, links locais, perguntas e recursos offline. Não certificam a verdade linguística nem substituem revisão visual e de acessibilidade no navegador.
 
 ## Publicação
 
-O corpus completo de Matos Soares foi excluído dos arquivos e do histórico preparado para publicação. A página conserva apenas breves citações atribuídas de Gn 1,1–2, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
+O corpus completo de Matos Soares foi excluído dos arquivos e do histórico preparado para publicação. A página conserva apenas breves citações atribuídas de Gn 1,1–3, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
 
 Nenhuma licença geral foi escolhida para o código e as notas novas. Repositório público não significa licença irrestrita; consulte `docs/PROVENIENCIA.md`.
 

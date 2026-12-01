@@ -8,7 +8,7 @@ Cada linha tem capítulo, versículo e texto separados por tabulação. Os nomes
 
 ## Matos Soares: somente citações breves
 
-A página inicial conserva apenas breves citações de Gn 1,1–2, explicitamente atribuídas a Matos Soares. A citação de Gn 1,2 foi conferida na cópia local antes de incorporada à lição; o corpus português integral continua fora do projeto público. A ortografia “No principio” é a do arquivo consultado; as glosas próprias usam a ortografia atual. O corpus completo foi retirado dos arquivos e do histórico preparado para a primeira publicação. Uma cópia de referência foi preservada fora do repositório na instalação local; o projeto público não depende dela.
+A página inicial conserva apenas breves citações de Gn 1,1–3, explicitamente atribuídas a Matos Soares. As citações de Gn 1,2–3 foram conferidas na cópia local antes de incorporadas à lição; o corpus português integral continua fora do projeto público. A ortografia “No principio” é a do arquivo consultado; as glosas próprias usam a ortografia atual. O corpus completo foi retirado dos arquivos e do histórico preparado para a primeira publicação. Uma cópia de referência foi preservada fora do repositório na instalação local; o projeto público não depende dela.
 
 O scraper do projeto de origem aponta para https://www.liriocatolico.com.br/biblia_online/biblia_matos_soares/. A página consultada disponibiliza leitura, mas não foi encontrada nela uma autorização explícita de redistribuição integral. O endereço é pista de procedência, não identificação definitiva da edição de cada arquivo.
 

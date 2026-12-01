@@ -75,6 +75,9 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(self.page.ids['latin-verse-2']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=2))
         self.assertEqual(self.page.ids['portuguese-verse-2']['text'],
                          'A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.')
+        self.assertEqual(self.page.ids['latin-verse-3']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=3))
+        self.assertEqual(self.page.ids['portuguese-verse-3']['text'],
+                         'E Deus disse: Exista a luz. E a luz existiu.')
 
     def test_word_alignment(self):
         readings = json.loads((ROOT / 'data/leituras.json').read_text())
@@ -87,7 +90,7 @@ class ContentTests(unittest.TestCase):
             container = self.page.ids[reading['token_container']]
             latin = verse(ROOT / 'corpus/vulgate/Genesis.txt', reading['chapter'], reading['verse'])
             self.assertEqual(list(tokens_within(container)), latin.split())
-        self.assertEqual(len(self.page.tokens), 25)
+        self.assertEqual(len(self.page.tokens), 33)
         self.assertTrue(all(n['attrs'].get('lang') == 'la' for n in self.page.tokens))
 
     def test_corpus_integrity(self):
@@ -105,7 +108,7 @@ class ContentTests(unittest.TestCase):
         self.assertFalse((ROOT / 'corpus/matos-soares').exists())
 
     def test_review_initially_hidden(self):
-        self.assertEqual(len(self.page.reviews), 7)
+        self.assertEqual(len(self.page.reviews), 10)
         self.assertTrue(all('open' not in node['attrs'] for node in self.page.reviews))
         for node in self.page.reviews:
             self.assertEqual(node['children'][0]['tag'], 'summary')
@@ -113,6 +116,7 @@ class ContentTests(unittest.TestCase):
             self.assertGreater(len(node['text'].strip()), 30)
         self.assertNotIn('open', self.page.ids['matos-soares']['attrs'])
         self.assertNotIn('open', self.page.ids['matos-soares-2']['attrs'])
+        self.assertNotIn('open', self.page.ids['matos-soares-3']['attrs'])
         self.assertIn('detail.open = false', self.html)
         self.assertEqual(self.page.ids['reset-review']['tag'], 'button')
         self.assertEqual(self.page.ids['review-status']['attrs']['role'], 'status')
@@ -139,6 +143,16 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(self.page.stack, [])
         self.assertIn('name="viewport"', self.html)
         self.assertNotIn('<script src=', self.html)
+
+    def test_theme_defaults_to_system(self):
+        select = self.page.ids['theme-select']
+        options = [node for node in select['children'] if node['tag'] == 'option']
+        self.assertEqual([n['attrs']['value'] for n in options], ['system', 'light', 'dark'])
+        self.assertIn('selected', options[0]['attrs'])
+        self.assertIn('@media (prefers-color-scheme: dark)', self.html)
+        self.assertIn(':root:not([data-theme])', self.html)
+        self.assertIn(':root[data-theme="dark"]', self.html)
+        self.assertIn("localStorage.removeItem('latine-lege-theme')", self.html)
 
     def test_skills(self):
         skills = list(ROOT.glob('.pi/skills/*/SKILL.md'))
