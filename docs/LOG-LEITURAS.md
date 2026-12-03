@@ -34,6 +34,16 @@ Reencontros de versículos anteriores:
 - Lemas: deus, et, sum.
 - Bases: de-.
 
+## Gn 1,4
+
++12 ocorrências; acumulado: 45.
+Formas distintas: 34; lemas: 27; bases anotadas: 23.
+
+Reencontros de versículos anteriores:
+- Formas: deus, et.
+- Lemas: deus, et, lux, sum, tenebrae.
+- Bases: de-, es-, tenebr-.
+
 ## Cada ocorrência e seus encontros anteriores
 
 “Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
@@ -73,3 +83,15 @@ Reencontros de versículos anteriores:
 | Gn 1,3 | 6 | facta | facta | facio | fact- | 0 / 0 / 0 | 0 / 0 / 0 |
 | Gn 1,3 | 7 | est | est | sum | es- | 0 / 2 / 0 | 0 / 2 / 0 |
 | Gn 1,3 | 8 | lux. | lux | lux | lux- | 1 / 1 / 1 | 0 / 0 / 0 |
+| Gn 1,4 | 1 | Et | et | et | — | 5 / 5 / — | 5 / 5 / — |
+| Gn 1,4 | 2 | vidit | vidit | video | vid- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,4 | 3 | Deus | deus | deus | de- | 2 / 3 / 3 | 2 / 3 / 3 |
+| Gn 1,4 | 4 | lucem | lucem | lux | luc- | 0 / 2 / 0 | 0 / 2 / 0 |
+| Gn 1,4 | 5 | quod | quod | quod | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,4 | 6 | esset | esset | sum | es- | 0 / 3 / 1 | 0 / 3 / 1 |
+| Gn 1,4 | 7 | bona: | bona | bonus | bon- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,4 | 8 | et | et | et | — | 6 / 6 / — | 5 / 5 / — |
+| Gn 1,4 | 9 | divísit | divisit | divido | divis- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,4 | 10 | lucem | lucem | lux | luc- | 1 / 3 / 1 | 0 / 2 / 0 |
+| Gn 1,4 | 11 | a | a | a | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,4 | 12 | ténebris. | tenebris | tenebrae | tenebr- | 0 / 1 / 1 | 0 / 1 / 1 |

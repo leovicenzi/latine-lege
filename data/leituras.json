@@ -49,6 +49,23 @@
         {"surface": "est", "lemma": "sum", "base": "es-"},
         {"surface": "lux.", "lemma": "lux", "base": "lux-"}
       ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 4, "reference": "Gn 1,4", "token_container": "tokens-4",
+      "tokens": [
+        {"surface": "Et", "lemma": "et", "base": null},
+        {"surface": "vidit", "lemma": "video", "base": "vid-"},
+        {"surface": "Deus", "lemma": "deus", "base": "de-"},
+        {"surface": "lucem", "lemma": "lux", "base": "luc-"},
+        {"surface": "quod", "lemma": "quod", "base": null},
+        {"surface": "esset", "lemma": "sum", "base": "es-"},
+        {"surface": "bona:", "lemma": "bonus", "base": "bon-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "divísit", "lemma": "divido", "base": "divis-"},
+        {"surface": "lucem", "lemma": "lux", "base": "luc-"},
+        {"surface": "a", "lemma": "a", "base": null},
+        {"surface": "ténebris.", "lemma": "tenebrae", "base": "tenebr-"}
+      ]
     }
   ]
 }

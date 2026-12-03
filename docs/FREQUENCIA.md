@@ -2,7 +2,7 @@
 
 ## Escopo
 
-Esta primeira contagem acompanha **somente Gn 1,1–3**, os versículos incorporados às lições. Cada versículo entra uma única vez. A contagem não muda quando alguém recarrega a página: não há rastreamento, progresso pessoal ou frequência de revisões.
+Esta primeira contagem acompanha **somente Gn 1,1–4**, os versículos incorporados às lições. Cada versículo entra uma única vez. A contagem não muda quando alguém recarrega a página: não há rastreamento, progresso pessoal ou frequência de revisões.
 
 O corpus integral continua disponível, mas não entra automaticamente neste ranking. O objetivo é construir aos poucos um registro verificável dos reencontros na leitura.
 
@@ -26,6 +26,8 @@ Da análise de cithara em outra conversa aproveitamos a distinção entre flexõ
 O agrupamento por lema e por base pode coincidir neste recorte, mas não são a mesma coisa. era- é a base visível em erat/erant e não em todas as flexões de sum; fer- de ferebatur não permite inventar uma evolução para outras bases do verbo. Uma palavra pode ganhar outra base anotada ao longo da leitura sem mudar de lema.
 
 Em Gn 1,3, dixitque é uma forma escrita única: recebe o lema dico e a base dix-, sem acrescentar uma ocorrência de et para a conjunção enclítica -que. fiat recebe o lema fio; facta recebe facio. Mantemos essas duas entradas de dicionário distintas, embora fio funcione como passivo de facio nesta passagem. A relação gramatical é explicada na lição, não transformada silenciosamente em fusão de lemas. est recebe sum e base es-, enquanto erat/erant mantêm era-. lux aparece duas vezes com a base didática visível lux-, sem supor que futuras formas como lucis conservem essa grafia.
+
+Em Gn 1,4, lucem reencontra o lema lux, mas introduz a base didática luc-, distinta de lux-. ténebris reencontra o lema tenebrae e a base tenebr-. esset reencontra sum e es-. quod é anotado como conjunção quod, não como pronome qui, pois introduz aqui o conteúdo da percepção. bona recebe o lema de adjetivo bonus, feminino singular no contexto; vidit recebe video e divisit recebe divido. Não fundimos esses dois verbos por semelhança gráfica.
 
 As bases são escolhas de segmentação pedagógica, não uma análise morfológica completa: spirit- não descreve sozinho todo o tema flexional de spiritus. de- só anota o segmento de Deus/Dei; não agrupa a preposição de nem outras palavras que comecem com essas letras. Partículas como et, in, autem e super recebem base `null` e continuam contadas por forma e lema. O ranking de bases é, portanto, parcial e explicita sua cobertura.
 
