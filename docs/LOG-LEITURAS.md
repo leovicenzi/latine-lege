@@ -44,6 +44,16 @@ Reencontros de versículos anteriores:
 - Lemas: deus, et, lux, sum, tenebrae.
 - Bases: de-, es-, tenebr-.
 
+## Gn 1,5
+
++13 ocorrências; acumulado: 58.
+Formas distintas: 43; lemas: 33; bases anotadas: 28.
+
+Reencontros de versículos anteriores:
+- Formas: est, et, lucem.
+- Lemas: et, facio, lux, sum, tenebrae.
+- Bases: es-, fact-, luc-, tenebr-.
+
 ## Cada ocorrência e seus encontros anteriores
 
 “Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
@@ -95,3 +105,16 @@ Reencontros de versículos anteriores:
 | Gn 1,4 | 10 | lucem | lucem | lux | luc- | 1 / 3 / 1 | 0 / 2 / 0 |
 | Gn 1,4 | 11 | a | a | a | — | 0 / 0 / — | 0 / 0 / — |
 | Gn 1,4 | 12 | ténebris. | tenebris | tenebrae | tenebr- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,5 | 1 | Appellavítque | appellavitque | appello | appella- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,5 | 2 | lucem | lucem | lux | luc- | 2 / 4 / 2 | 2 / 4 / 2 |
+| Gn 1,5 | 3 | Diem, | diem | dies | die- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,5 | 4 | et | et | et | — | 7 / 7 / — | 7 / 7 / — |
+| Gn 1,5 | 5 | ténebras | tenebras | tenebrae | tenebr- | 0 / 2 / 2 | 0 / 2 / 2 |
+| Gn 1,5 | 6 | Noctem: | noctem | nox | noct- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,5 | 7 | factúmque | factumque | facio | fact- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,5 | 8 | est | est | sum | es- | 1 / 4 / 2 | 1 / 4 / 2 |
+| Gn 1,5 | 9 | véspere | vespere | vesper | vesper- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,5 | 10 | et | et | et | — | 8 / 8 / — | 7 / 7 / — |
+| Gn 1,5 | 11 | mane, | mane | mane | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,5 | 12 | dies | dies | dies | die- | 0 / 1 / 1 | 0 / 0 / 0 |
+| Gn 1,5 | 13 | unus. | unus | unus | un- | 0 / 0 / 0 | 0 / 0 / 0 |

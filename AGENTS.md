@@ -1,6 +1,6 @@
 # Latine Lege — instruções de trabalho
 
-Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O recorte atual é Gn 1,1–4. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
+Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O recorte atual é Gn 1,1–5. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
 
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
 - Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.

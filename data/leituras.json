@@ -66,6 +66,24 @@
         {"surface": "a", "lemma": "a", "base": null},
         {"surface": "ténebris.", "lemma": "tenebrae", "base": "tenebr-"}
       ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 5, "reference": "Gn 1,5", "token_container": "tokens-5",
+      "tokens": [
+        {"surface": "Appellavítque", "lemma": "appello", "base": "appella-"},
+        {"surface": "lucem", "lemma": "lux", "base": "luc-"},
+        {"surface": "Diem,", "lemma": "dies", "base": "die-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "ténebras", "lemma": "tenebrae", "base": "tenebr-"},
+        {"surface": "Noctem:", "lemma": "nox", "base": "noct-"},
+        {"surface": "factúmque", "lemma": "facio", "base": "fact-"},
+        {"surface": "est", "lemma": "sum", "base": "es-"},
+        {"surface": "véspere", "lemma": "vesper", "base": "vesper-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "mane,", "lemma": "mane", "base": null},
+        {"surface": "dies", "lemma": "dies", "base": "die-"},
+        {"surface": "unus.", "lemma": "unus", "base": "un-"}
+      ]
     }
   ]
 }

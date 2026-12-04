@@ -81,6 +81,9 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(self.page.ids['latin-verse-4']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=4))
         self.assertEqual(self.page.ids['portuguese-verse-4']['text'],
                          'E Deus viu que a luz era boa, e separou a luz das trevas.')
+        self.assertEqual(self.page.ids['latin-verse-5']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=5))
+        self.assertEqual(self.page.ids['portuguese-verse-5']['text'],
+                         'Chamou à luz dia. e às trevas noite. E fez-se tarde e manhã, (e foi) o primeiro dia.')
 
     def test_word_alignment(self):
         readings = json.loads((ROOT / 'data/leituras.json').read_text())
@@ -93,7 +96,7 @@ class ContentTests(unittest.TestCase):
             container = self.page.ids[reading['token_container']]
             latin = verse(ROOT / 'corpus/vulgate/Genesis.txt', reading['chapter'], reading['verse'])
             self.assertEqual(list(tokens_within(container)), latin.split())
-        self.assertEqual(len(self.page.tokens), 45)
+        self.assertEqual(len(self.page.tokens), 58)
         self.assertTrue(all(n['attrs'].get('lang') == 'la' for n in self.page.tokens))
 
     def test_corpus_integrity(self):
@@ -111,7 +114,7 @@ class ContentTests(unittest.TestCase):
         self.assertFalse((ROOT / 'corpus/matos-soares').exists())
 
     def test_review_initially_hidden(self):
-        self.assertEqual(len(self.page.reviews), 13)
+        self.assertEqual(len(self.page.reviews), 16)
         self.assertTrue(all('open' not in node['attrs'] for node in self.page.reviews))
         for node in self.page.reviews:
             self.assertEqual(node['children'][0]['tag'], 'summary')
@@ -121,6 +124,7 @@ class ContentTests(unittest.TestCase):
         self.assertNotIn('open', self.page.ids['matos-soares-2']['attrs'])
         self.assertNotIn('open', self.page.ids['matos-soares-3']['attrs'])
         self.assertNotIn('open', self.page.ids['matos-soares-4']['attrs'])
+        self.assertNotIn('open', self.page.ids['matos-soares-5']['attrs'])
         self.assertIn('detail.open = false', self.html)
         self.assertEqual(self.page.ids['reset-review']['tag'], 'button')
         self.assertEqual(self.page.ids['review-status']['attrs']['role'], 'status')
