@@ -26,9 +26,17 @@ Na configuração do repositório: **Settings → Pages → Build and deployment
 
 ## Internet e uso offline
 
-Acesso pelo endereço público exige internet para baixar a página e os arquivos necessários. Não há service worker ou garantia de que o navegador guarde o site inteiro para uso offline. Os índices integrais são carregados sob demanda e têm aproximadamente 14 MB antes da compressão da transferência.
+Acesso pelo endereço público exige internet para baixar a página e os arquivos necessários. Não há service worker ou garantia de que o navegador guarde o site inteiro para uso offline. Os índices integrais são carregados sob demanda e têm aproximadamente 16,9 MB antes da compressão da transferência.
 
 O funcionamento offline original permanece: baixe o projeto completo e abra `index.html`. O relatório de pesquisa vem de sua branch e também pode ser baixado separadamente; seu HTML é autossuficiente para leitura, com links opcionais aos anexos e fontes externas.
+
+## Atualizações e cache
+
+O gerador acrescenta `?v=SHA256` às URLs dos scripts e estilos do leitor e das lições, e à URL dos índices carregados sob demanda. O identificador depende do conteúdo do arquivo: uma atualização muda a URL, sem duplicar assets, adicionar dependências ou exigir rede no projeto baixado. Isso evita reutilizar uma versão antiga desses arquivos com um HTML novo.
+
+Se a consulta receber índices incompatíveis, faz **uma única tentativa automática** com uma URL que evita reutilizar a mesma entrada de cache. Se continuar incompatível, apresenta uma mensagem e permite nova tentativa em Estatísticas; não entra em recarga infinita nem apaga dados do navegador. Arquivos offline de versões diferentes precisam ser substituídos juntos.
+
+Uma página que já estava aberta ou cujo próprio HTML está em cache pode precisar ser reaberta ou atualizada com recarga completa (Cmd+Shift+R no Mac; Ctrl+Shift+R no Windows/Linux). Recarregar limpa as marcações e respostas transitórias da sessão, mas não muda a preferência de tema.
 
 ## Estado pessoal e privacidade
 

@@ -7,6 +7,7 @@ import re
 import sys
 import subprocess
 import unittest
+from urllib.parse import urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -139,7 +140,7 @@ class ContentTests(unittest.TestCase):
             for resource in page.resources:
                 if resource:
                     self.assertFalse(resource.startswith(('http:', 'https:', '//')))
-                    self.assertTrue((ROOT / resource).is_file(), resource)
+                    self.assertTrue((ROOT / urlsplit(resource).path).is_file(), resource)
             for link in page.links:
                 if link.startswith('#'):
                     self.assertIn(link[1:], page.ids)
@@ -148,6 +149,17 @@ class ContentTests(unittest.TestCase):
         self.assertNotIn('Texto, autoria e limites', self.html)
         self.assertEqual(self.page.ids['frequency-scope']['tag'], 'select')
         self.assertIn('licoes.html', self.html)
+
+    def test_asset_urls_are_versioned_by_content(self):
+        for page in (self.page, self.fallback):
+            for resource in filter(None, page.resources):
+                url = urlsplit(resource)
+                digest = hashlib.sha256((ROOT / url.path).read_bytes()).hexdigest()
+                self.assertEqual(parse_qs(url.query), {'v':[digest]}, resource)
+        source = urlsplit(self.boot['indexes']['src'])
+        self.assertEqual(source.path, 'assets/indices-data.js')
+        self.assertEqual(parse_qs(source.query), {'v':[hashlib.sha256((ROOT / source.path).read_bytes()).hexdigest()]})
+        self.assertEqual(self.boot['indexes']['schema_version'],2)
 
     def test_theme_and_four_views(self):
         self.assertIn('prefers-color-scheme:dark', (ROOT / 'assets/style.css').read_text())

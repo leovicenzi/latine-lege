@@ -19,13 +19,19 @@
   function frequencyRank(count, ranks, kind) {
     return `<br><span class="frequency-rank" data-ranking="${kind}">Ranking de frequência: <strong>${number(ranks.get(count))}/${number(ranks.size)}</strong></span>`;
   }
-  function load() {
+  function load(recovering = false) {
     if (!loading) loading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'assets/indices-data.js';
+      const source = boot.indexes?.src || 'assets/indices-data.js?v=2';
+      script.src = recovering ? source + (source.includes('?') ? '&' : '?') + 'retry=' + Date.now() : source;
       script.onload = () => {
         data = window.LatineLegeIndexes;
-        if (!data || data.schema_version !== 2) { script.remove(); loading = null; reject(new Error('Arquivos de versões diferentes. Recarregue a página; no projeto baixado, gere ou copie todos os assets juntos.')); return; }
+        if (!data || data.schema_version !== 2) {
+          script.remove(); loading = null;
+          // Uma única recuperação automática; arquivos offline realmente incompatíveis continuam explícitos.
+          if (!recovering) { load(true).then(resolve,reject); return; }
+          reject(new Error('Não foi possível atualizar os índices. Reabra a página com recarga completa; no projeto baixado, copie todos os assets da mesma versão.')); return;
+        }
         ids = new Map(data.forms.map((row, i) => [row[0], i + 1]));
         exactRows = vocabulary.rows(data,'exact');
         lowerRows = vocabulary.rows(data,'lowercase');

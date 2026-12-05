@@ -7,6 +7,7 @@ Verificação sem escrita: python3 scripts/construir.py --check
 import argparse
 from collections import Counter
 from html import escape
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -115,7 +116,9 @@ def generate(root=ROOT):
     indexes = build_indexes(library, catalog, root)
     if indexes['summary']['tokens'] != global_frequency['tokens']:
         raise ValueError('As duas tokenizações discordam sobre o total de palavras')
-    boot = {'version': 1, 'catalog': catalog, 'lessons': prepared, 'report': report, 'initial': {'book': 'Genesis', 'chapter': 1, 'verse': 1, 'verses': library['Genesis']['1']}}
+    index_source = 'window.LatineLegeIndexes = ' + js_json(indexes) + ';\n'
+    index_url = 'assets/indices-data.js?v=' + hashlib.sha256(index_source.encode('utf-8')).hexdigest()
+    boot = {'indexes': {'src': index_url, 'schema_version': indexes['schema_version']}, 'version': 1, 'catalog': catalog, 'lessons': prepared, 'report': report, 'initial': {'book': 'Genesis', 'chapter': 1, 'verse': 1, 'verses': library['Genesis']['1']}}
     options = ''.join(f'<option value="{escape(b["id"], quote=True)}">{escape(b["title"])}</option>' for b in catalog)
     log = '<ol>' + ''.join(f'<li>{escape(p["reference"])}: +{p["added_tokens"]} ocorrências; {p["cumulative_tokens"]} acumuladas no conteúdo preparado.</li>' for p in report['progression']) + '</ol>'
     template = (root / 'templates/index.html').read_text()
@@ -129,7 +132,7 @@ def generate(root=ROOT):
     output[root / 'data/catalogo.json'] = json.dumps(catalog, ensure_ascii=False, indent=2) + '\n'
     for meta in catalog:
         output[root / meta['file']] = f'window.LatineLegeBooks = window.LatineLegeBooks || {{}}; window.LatineLegeBooks[{js_json(meta["id"])}] = {js_json(library[meta["id"]])};\n'
-    output[root / 'assets/indices-data.js'] = 'window.LatineLegeIndexes = ' + js_json(indexes) + ';\n'
+    output[root / 'assets/indices-data.js'] = index_source
     output[root / 'data/estatisticas-indices.json'] = json.dumps({key: indexes[key] for key in ('schema_version', 'family_revision', 'summary', 'books')}, ensure_ascii=False, indent=2) + '\n'
     output[root / 'assets/corpus-frequency.js'] = 'window.LatineLegeCorpusFrequency = ' + js_json(global_frequency) + ';\n'
     parts = []
@@ -139,6 +142,15 @@ def generate(root=ROOT):
         parts.append(f'<section id="{escape(key.replace(":", "-"))}"><h2>{escape(lesson["reference"])}</h2><blockquote lang="la">{escape(verse)}</blockquote>{support_html(lesson, interactive=False)}<h3>Recuperação ativa</h3>{cards}</section>')
     theme_script = "<script>try { const t = localStorage.getItem('latine-lege-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}</script>"
     output[root / 'licoes.html'] = '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Latine Lege · Lições estáticas</title>' + theme_script + '<link rel="stylesheet" href="assets/style.css"></head><body><main class="fallback"><a href="index.html">Voltar ao leitor</a><h1>Lições em formato estático</h1><p>Consulta completa, sem JavaScript. O leitor principal mantém o texto em foco e abre ajuda sob demanda.</p>' + ''.join(parts) + '</main></body></html>\n'
+    # URLs estáveis por conteúdo: evita misturar HTML novo e scripts/CSS antigos em cache.
+    # A query não muda os arquivos locais e funciona também com file://.
+    def version_reference(match):
+        asset = match[2]
+        revision = hashlib.sha256((root / asset).read_bytes()).hexdigest()
+        return match[1] + asset + '?v=' + revision + match[3]
+    for name in ('index.html', 'licoes.html'):
+        path = root / name
+        output[path] = re.sub(r'((?:src|href)=")(assets/[^"?]+\.(?:js|css))(")', version_reference, output[path])
     return output
 
 

@@ -160,21 +160,37 @@ const {chromium} = require('playwright');
     assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     // Um asset ausente não bloqueia o leitor; a aba permite tentar de novo.
     const missing = await browser.newPage(); missing.on('pageerror',e=>errors.push(e.message));
-    await missing.route('**/indices-data.js',route=>route.abort());
+    await missing.route('**/indices-data.js*',route=>route.abort());
     await missing.goto(url);
     await missing.click('#tab-statistics');
     await missing.waitForSelector('#statistics-retry:not([hidden])');
     assert.match(await missing.locator('#statistics-status').textContent(),/Não foi possível carregar/);
-    await missing.unroute('**/indices-data.js');
+    await missing.unroute('**/indices-data.js*');
     await missing.click('#statistics-retry');
     await missing.waitForSelector('#statistics-summary .statistic');
     const incompatible = await browser.newPage();incompatible.on('pageerror',e=>errors.push(e.message));
-    await incompatible.route('**/indices-data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.LatineLegeIndexes = {schema_version:1};'}));
+    let incompatibleRequests=0;
+    await incompatible.route('**/indices-data.js*',route=>{incompatibleRequests++;return route.fulfill({contentType:'application/javascript',body:'window.LatineLegeIndexes = {schema_version:1};'});});
     await incompatible.goto(url);await incompatible.click('#tab-statistics');
     await incompatible.waitForSelector('#statistics-retry:not([hidden])');
-    assert.match(await incompatible.locator('#statistics-status').textContent(),/Arquivos de versões diferentes/);
-    await incompatible.unroute('**/indices-data.js');await incompatible.click('#statistics-retry');
+    assert.match(await incompatible.locator('#statistics-status').textContent(),/Não foi possível atualizar os índices/);
+    assert.equal(incompatibleRequests,2); // Sem repetição infinita quando os arquivos estão realmente incompatíveis.
+    await incompatible.unroute('**/indices-data.js*');await incompatible.click('#statistics-retry');
     await incompatible.waitForSelector('#statistics-summary .statistic');
+    // Reproduz HTML atual recebendo uma cópia antiga do índice: a consulta se recupera sozinha.
+    const stale = await browser.newPage();stale.on('pageerror',e=>errors.push(e.message));
+    const requested=[];
+    await stale.route('**/indices-data.js*',route=>{
+      requested.push(route.request().url());
+      return requested.length===1 ? route.fulfill({contentType:'application/javascript',body:'window.LatineLegeIndexes = {schema_version:1};'}) : route.continue();
+    });
+    await stale.goto(url);await stale.locator('#verse-1 [data-token="0"]').hover();
+    await stale.waitForSelector('#word-index-popup dl');
+    assert.equal(requested.length,2);
+    assert.match(requested[0],/\?v=[a-f0-9]{64}$/);
+    assert.match(requested[1],/\?v=[a-f0-9]{64}&retry=\d+$/);
+    assert.match(await stale.locator('#word-index-popup dd').first().textContent(),/#1.*788/);
+    assert.equal(await stale.evaluate(()=>window.LatineLegeIndexes.schema_version),2);
     assert.deepEqual(errors,[]);
     console.log('Índices integrais: numeração, grafias, famílias propostas, próximos encontros, navegação precisa, teclado, estatísticas, filtros, paginação e toque: OK.');
   } finally {await browser.close();}
