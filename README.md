@@ -4,7 +4,17 @@ Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavr
 
 **Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–6.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
-## Abrir
+## Acessar pela internet
+
+Sem instalação ou conta no GitHub, inclusive pelo celular:
+
+- **Leitor e Estatísticas:** https://leovicenzi.github.io/latine-lege/
+- **Lições estáticas:** https://leovicenzi.github.io/latine-lege/licoes.html
+- **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
+
+A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
+
+## Abrir offline
 
 Abra `index.html` diretamente no navegador. Ou, na raiz do projeto:
 

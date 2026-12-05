@@ -1,0 +1,86 @@
+name: Publicar páginas no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Conferir e preparar o site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o leitor da main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Conferir os arquivos publicados
+        run: |
+          python3 scripts/construir.py --check
+          python3 scripts/frequencia.py --check
+          python3 -m unittest discover -s tests -v
+
+      - name: Obter o relatório da branch de pesquisa
+        uses: actions/checkout@v4
+        with:
+          ref: pesquisa/indice-2-semantico
+          path: _research
+          sparse-checkout: pesquisa/indice-2-semantico
+
+      - name: Montar o site estático sem arquivos de desenvolvimento
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          site = Path('_site')
+          site.mkdir()
+          for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'data', 'docs', 'corpus'):
+              source = Path(name)
+              target = site / name
+              if source.is_dir():
+                  shutil.copytree(source, target)
+              else:
+                  shutil.copy2(source, target)
+          research = Path('_research/pesquisa/indice-2-semantico')
+          shutil.copytree(research, site / 'pesquisa/indice-2-semantico')
+          (site / '.nojekyll').touch()
+          assert (site / 'index.html').is_file()
+          assert (site / 'assets/indices-data.js').is_file()
+          assert (site / 'pesquisa/indice-2-semantico/index.html').is_file()
+          PY
+
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar o site
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configurar o GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
