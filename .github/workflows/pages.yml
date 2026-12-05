@@ -32,6 +32,7 @@ jobs:
           python3 scripts/construir.py --check
           python3 scripts/frequencia.py --check
           python3 -m unittest discover -s tests -v
+          node tests/vocabulary-model.cjs
 
       - name: Obter o relatório da branch de pesquisa
         uses: actions/checkout@v4

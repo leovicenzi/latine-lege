@@ -86,6 +86,39 @@ class IndexTests(unittest.TestCase):
         self.assertLess(s['proposed_tokens'],s['tokens'])
         self.assertGreater(s['pending_groups'],0)
 
+    def test_lowercase_is_only_lowercase_and_never_casefold_or_unicode_normalization(self):
+        text = 'CÆLUM cælum caelum CÁLUM cálum calum á a\u0301 ß ss ſ s ẞ Æ æ Œ œ'
+        library = {'Genesis': {'1': [{'verse':1, 'text':text}]}}
+        data = build_indexes(library, [{'id':'Genesis'}], ROOT)
+        labels = [group['label'] for group in data['lowercase_groups']]
+        self.assertEqual(labels, ['cælum','caelum','cálum','calum','á','a\u0301','ß','ss','ſ','s','æ','œ'])
+        self.assertEqual(data['lowercase_ids'][:3], [1,1,2])
+        self.assertEqual(data['lowercase_groups'][0]['forms'], [1,2])
+        self.assertEqual(data['summary']['tokens'], 17)
+
+    def test_lowercase_partition_ids_positions_and_real_ligature_example(self):
+        forms, groups, ids = self.data['forms'], self.data['lowercase_groups'], self.data['lowercase_ids']
+        self.assertEqual(self.data['schema_version'], 2)
+        self.assertEqual(len(groups), 46570)
+        self.assertEqual(len(ids), len(forms))
+        self.assertEqual(sorted(fid for group in groups for fid in group['forms']), list(range(1,len(forms)+1)))
+        starts, total = [], 0
+        for lid, group in enumerate(groups,1):
+            positions = sorted(pos for fid in group['forms'] for pos in forms[fid-1][2])
+            starts.append(positions[0]); total += len(positions)
+            for fid in group['forms']:
+                self.assertEqual(ids[fid-1], lid)
+                self.assertEqual(forms[fid-1][0].lower(), group['label'])
+        self.assertEqual(starts, sorted(starts))
+        self.assertEqual(total, 612431)
+        group = next(group for group in groups if group['label']=='cælum')
+        self.assertEqual({forms[fid-1][0]:len(forms[fid-1][2]) for fid in group['forms']}, {'cælum':172,'Cælum':8})
+        self.assertEqual(self.data['summary']['lowercase_types'],46570)
+        for book in self.data['books']:
+            lines = (ROOT / 'corpus/vulgate' / (book['book']+'.txt')).read_text().splitlines()
+            labels = {exact_word(token).lower() for line in lines if line.strip() for token in line.split('\t',2)[2].split()}
+            self.assertEqual(book['lowercase_types'],len(labels))
+
     def test_mean_occurrences_per_exact_spelling(self):
         counts = [len(form[2]) for form in self.data['forms']]
         tokens, types = sum(counts), len(counts)

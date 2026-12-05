@@ -8,7 +8,7 @@ O leitor separa três recortes, sem misturar preparação editorial com aprendiz
 2. **Marcado como lido nesta sessão:** somente versículos explicitamente marcados pelo leitor. Navegar ou consultar uma palavra não marca leitura. As formas são contadas a partir do texto; lemas/bases cobrem apenas as passagens que também têm anotação editorial. Desmarcar remove o versículo; marcar novamente não duplica. Tudo fica na memória da página e desaparece ao recarregar.
 3. **Vulgata inteira:** contagem reproduzível de **formas**, sem lematização global ou inferência de bases. Os 73 livros atuais têm 35.809 linhas de versículo, 612.431 ocorrências e 46.316 formas. `et` aparece 51.038 vezes com esta normalização.
 
-A aba **Estatísticas** mantém, separadamente, os novos índices de primeira aparição: 51.272 grafias exatas e 46.259 grupos provisórios. Esses IDs não são posições nos rankings. O primeiro preserva caixa/acentos/ligaturas; o segundo tem análise lexical parcial, não lematização integral. Veja `INDICES.md` para os critérios, a cobertura das famílias propostas e a concordância completa.
+A aba **Estatísticas** mantém três índices de primeira aparição: **51.272 grafias exatas**, **46.570 grafias após somente minúsculas** e **46.259 agrupamentos provisórios**. Esses IDs não são posições nos rankings. O índice 1 preserva caixa/acentos/ligaturas; o 2 aplica apenas `str.lower()`, sem a normalização abaixo; o 3 conserva a análise lexical parcial do antigo índice 2, não uma lematização integral. Veja `INDICES.md` para os critérios, a cobertura das famílias propostas e a concordância completa.
 
 Os rankings exibem recorte e cobertura. Ocorrência não significa compreensão, memorização ou domínio. Não há perfil pessoal persistido, rastreamento, agenda de revisão ou mistura das respostas com as contagens.
 
@@ -41,7 +41,9 @@ Em Gn 1,6, aquárum, aquas e aquis reencontram aqua/aqu-. Dívidat reencontra o 
 
 As bases são escolhas de segmentação pedagógica, não uma análise morfológica completa: spirit- não descreve sozinho todo o tema flexional de spiritus. de- só anota o segmento de Deus/Dei; não agrupa a preposição de nem outras palavras que comecem com essas letras. Partículas como et, in, autem e super recebem base `null` e continuam contadas por forma e lema. O ranking de bases é, portanto, parcial e explicita sua cobertura.
 
-## Normalização
+## Normalização de Explorar e fallback do índice 3
+
+**Não é o critério dos índices 1 ou 2.** O primeiro é exato; o segundo converte somente para minúsculas.
 
 1. Usar apenas o campo textual de cada versículo selecionado, sem capítulo/versículo numéricos.
 2. Converter para minúsculas.
@@ -91,3 +93,59 @@ Rankings usam contagem decrescente; empates têm a mesma posição e ordem alfab
 3. Revisar ambiguidades de lema e base; não usar apenas semelhança gráfica. Bases desconhecidas ficam `null`. Não transferir glosas automaticamente de outra ocorrência.
 4. Executar `python3 scripts/construir.py` e os testes; conferir texto, totais e reencontros no diff. A construção inclui o gerador de frequência.
 5. Não confundir o número de ocorrências no recorte com frequência no corpus integral ou desempenho do estudante.
+
+## Diagnósticos de frequência em Estatísticas
+
+A pesquisa separada sobre Zipf, Pareto e Mandelbrot motivou dois diagnósticos **exploratórios** para os três índices. Eles não modificam IDs, frequências, rankings ou anotações das lições. Não geram rótulos certificados de raridade, dificuldade ou domínio.
+
+### Variante operacional inspirada em head/tail breaks
+
+1. Calcular a média das frequências de todas as entradas do índice escolhido.
+2. Definir a cabeça por `frequência × número de entradas > soma das frequências`; a cauda é o complemento, incluindo igualdade. Não comparar médias arredondadas.
+3. Aceitar a divisão somente se a cabeça for não vazia e tiver **menos de 50%** das entradas do subconjunto atual.
+4. Guardar a cauda como uma faixa e repetir apenas na cabeça. Quando a divisão for rejeitada, guardar o restante como última faixa.
+5. Nunca repartir um empate. Os limites inteiros são o piso das médias aceitas; intervalos podem incluir frequências não observadas.
+
+Esta política é inspirada em Jiang, mas usa regra de parada explicitamente operacional. **Não é teste estatístico de cauda pesada nem classificação universal.** Na pesquisa, limites de cabeça <30% geraram seis classes exatas, enquanto <40% e <50% geraram sete; esse resultado revela sensibilidade à escolha. Não adotamos nomes arbitrários como “muito raro” ou “essencial”.
+
+Para o índice 1, as sete faixas são:
+
+| Ocorrências por grafia | Grafias distintas |
+|---|---:|
+| 1–11 | 46.055 |
+| 12–96 | 4.519 |
+| 97–536 | 561 |
+| 537–1.914 | 110 |
+| 1.915–6.078 | 21 |
+| 6.079–15.927 | 4 |
+| 15.928–44.453 | 2 |
+
+O próximo corte seria 1/2 e é rejeitado. Hapax são uma propriedade explícita e têm filtro próprio, não uma classe separada descoberta pelo algoritmo. Os índices 2 e 3 recalculam seus próprios cortes; não herdam os limites do índice 1.
+
+As antigas faixas expositivas fixas (1, 2, 3–5, 6–10, 11–100, >100) foram retiradas da interface para não sugerir uma justificativa que não tinham. A distribuição exata por frequência permanece no JSON e no ranking denso.
+
+### Cobertura acumulada e Pareto
+
+As metas **50/80/90/95/99%** são cenários editoriais de cobertura, não números deduzidos de uma lei. Percorremos as frequências da maior para a menor e incluímos **todo o empate** que alcança a meta. Os núcleos são cumulativos, não classes disjuntas. Não separam artificialmente entradas igualmente frequentes; podem ultrapassar a meta ou coincidir.
+
+No índice 1, 80% exigem **4.226 grafias**, incluindo todos os empatados em 15 ocorrências: **8,24% dos tipos**, cobrindo **80,15% das ocorrências**. Para 99%, o empate dos hapax obriga incluir todas as 51.272 grafias, atingindo 100%. Um cálculo que divide o empate daria um número menor, mas não é a política das consultas.
+
+As primeiras 10.255 grafias, aproximadamente 20% dos tipos, cobrem **88,52%**, não 80%. Esse ponto descritivo pode atravessar um empate e é identificado como tal. Pareto não implica a regra universal 80/20. Cobrir tokens não implica compreender essa parcela do texto; grafias não são necessariamente lexemas ou sentidos.
+
+### Curva de Zipf e presença em livros
+
+O SVG mostra a curva observada em escalas log–log, com **posição ordinal** 1…N e todos os patamares de empate. É diferente dos 461/465/461 níveis dos rankings densos. Não há ajuste de expoentes, Zipf–Mandelbrot ou teste formal de potência; uma curva visualmente reta ou R² elevado não seria prova suficiente.
+
+A coluna **Livros com ocorrências** é uma primeira informação sobre abrangência: conta presença em livros, sem corrigir seus tamanhos. Não é a dispersão ajustada de Gries, nem substitui análises por gênero, dependência textual ou estabilidade. Esses experimentos continuam pendentes.
+
+### Fontes e limites da transferência
+
+As fontes foram consultadas e registradas no [relatório de pesquisa](https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/#zipf-pareto), juntamente com o escopo de consulta. O relatório usa um retrato anterior dos dados e a numeração histórica do agrupamento provisório. O texto latino e as contagens exatas usados aqui não mudaram.
+
+- **Jiang (2013; preprint 2012), Head/tail Breaks**: https://arxiv.org/abs/1209.2801 — inspiração metodológica, originalmente geográfica; a transferência ao corpus e a política de parada acima são escolhas locais, não validação publicada destas classes.
+- **Newman (2005)**: https://arxiv.org/abs/cond-mat/0412004 — leis de potência, Pareto e Zipf; não fornece limites universais de frequência lexical.
+- **Clauset, Shalizi e Newman (2009)**: https://arxiv.org/abs/0706.1062 — estimação, teste e comparação de alternativas; estes procedimentos **não foram executados** no leitor.
+- **Piantadosi (2014)**: https://pmc.ncbi.nlm.nih.gov/articles/PMC4176592/ — revisão de Zipf em linguagem e variantes; não confundir ranking ordinal com distribuição de contagens.
+- **Gries (2008)**: https://stgries.info/research/2008_STG_Dispersion_IJCL.pdf — importância de dispersão além da frequência; medidas ajustadas permanecem trabalho futuro.
+
+Os cálculos são locais, em `assets/vocabulary.js`, compartilhados pelos painéis e verificáveis com `node tests/vocabulary-model.cjs`, sem dependências externas. A interface em `assets/distribution.js` oferece consultas que aplicam os intervalos à lista de índices, preservando os denominadores e rankings globais.

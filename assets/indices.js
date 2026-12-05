@@ -10,7 +10,8 @@
   const normalized = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/æ/g, 'ae').replace(/œ/g, 'oe');
   const exact = text => text.match(/[\p{L}\p{M}]+/u)?.[0];
   const status = group => group.status === 'proposed' ? 'Família editorial proposta · revisão contextual pendente' : 'Apenas variantes gráficas · flexões ainda não agrupadas';
-  let loading, data, ids, exactRows, groupRows, exactRanks, groupRanks;
+  const vocabulary = window.LatineLegeVocabulary;
+  let loading, data, ids, exactRows, lowerRows, groupRows, exactRanks, lowerRanks, groupRanks;
   // Ranking denso: cada frequência distinta ocupa uma posição, sem saltos.
   function denseRanks(rows) {
     return new Map([...new Set(rows.map(row => row.positions.length))].sort((a,b) => b-a).map((count,index) => [count,index+1]));
@@ -24,11 +25,13 @@
       script.src = 'assets/indices-data.js';
       script.onload = () => {
         data = window.LatineLegeIndexes;
-        if (!data || data.schema_version !== 1) { loading = null; reject(new Error('Índices locais incompatíveis. Gere novamente o projeto.')); return; }
+        if (!data || data.schema_version !== 2) { script.remove(); loading = null; reject(new Error('Arquivos de versões diferentes. Recarregue a página; no projeto baixado, gere ou copie todos os assets juntos.')); return; }
         ids = new Map(data.forms.map((row, i) => [row[0], i + 1]));
-        exactRows = data.forms.map(([label, gid, positions], i) => ({id:i+1, label, gid, positions, status:data.groups[gid-1].status}));
-        groupRows = data.groups.map((group, i) => ({...group, id:i+1}));
+        exactRows = vocabulary.rows(data,'exact');
+        lowerRows = vocabulary.rows(data,'lowercase');
+        groupRows = vocabulary.rows(data,'group');
         exactRanks = denseRanks(exactRows);
+        lowerRanks = denseRanks(lowerRows);
         groupRanks = denseRanks(groupRows);
         document.dispatchEvent(new CustomEvent('latinelege:indexes-ready', {detail:data}));
         resolve(data);
@@ -44,13 +47,7 @@
     while (left < right) { const middle = (left + right) >>> 1; if (key(array[middle]) <= value) left = middle + 1; else right = middle; }
     return left;
   }
-  function location(position) {
-    const row = data.locations[upperBound(data.locations, position, row => row[0]) - 1];
-    if (!row || position >= row[0] + row[4]) throw new Error('Posição fora do corpus.');
-    const [start, bi, chapter, verse] = row;
-    const book = boot.catalog[bi];
-    return {href:`#${encodeURIComponent(book.id)}/${chapter}/${verse}/${position-start+1}`, label:`${book.title} ${chapter},${verse} · palavra ${position-start+1}`};
-  }
+  function location(position) { return vocabulary.reference(data,boot.catalog,position); }
   function link(position, label) {
     if (position === undefined) return '<span>Nenhuma ocorrência posterior na Bíblia.</span>';
     const ref = location(position);
@@ -61,8 +58,8 @@
     const id = ids.get(exact(text));
     if (!id || !data.forms[id-1][2].includes(position)) return '<p>Palavra não encontrada nesta posição. Recarregue os arquivos do leitor e dos índices juntos.</p>';
     const [word, gid, positions] = data.forms[id-1];
-    const group = data.groups[gid-1];
-    return `<h3 lang="la">${esc(word)}</h3><dl class="index-facts"><dt>Índice 1 · grafia exata</dt><dd><strong>#${id}</strong> · ${quantity(positions.length, 'ocorrência', 'ocorrências')}${frequencyRank(positions.length, exactRanks, 'exact')}</dd><dt>Próxima grafia igual</dt><dd>${nextLink(positions, position)}</dd><dt>Índice 2 · ${esc(group.label)}</dt><dd><strong>#${gid}</strong> · ${quantity(group.positions.length, 'ocorrência', 'ocorrências')} no grupo · ${quantity(group.forms.length, 'grafia', 'grafias')}${frequencyRank(group.positions.length, groupRanks, 'group')}</dd><dt>Próxima ocorrência do grupo</dt><dd>${nextLink(group.positions, position)}</dd></dl><small>Ranking denso: empates compartilham posição; o total conta frequências distintas, não palavras.</small><p class="muted">${esc(status(group))}. Não é uma raiz histórica certificada.</p><details><summary>Primeiras aparições e grafias do grupo</summary><p>Esta grafia: ${link(positions[0])}. Grupo: ${link(group.positions[0])}.</p><p lang="la">${group.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p></details>`;
+    const group = data.groups[gid-1], lid = data.lowercase_ids[id-1], lower = lowerRows[lid-1];
+    return `<h3 lang="la">${esc(word)}</h3><dl class="index-facts"><dt>Índice 1 · grafia exata</dt><dd><strong>#${id}</strong> · ${quantity(positions.length, 'ocorrência', 'ocorrências')}${frequencyRank(positions.length, exactRanks, 'exact')}</dd><dt>Próxima grafia igual</dt><dd>${nextLink(positions, position)}</dd><dt>Índice 2 · sem distinção de caixa</dt><dd><strong>#${lid}</strong> · <span lang="la">${esc(lower.label)}</span> · ${quantity(lower.positions.length, 'ocorrência', 'ocorrências')}${frequencyRank(lower.positions.length, lowerRanks, 'lowercase')}</dd><dt>Próxima grafia sem distinção de caixa</dt><dd>${nextLink(lower.positions, position)}</dd><dt>Índice 3 · ${esc(group.label)}</dt><dd><strong>#${gid}</strong> · ${quantity(group.positions.length, 'ocorrência', 'ocorrências')} no grupo · ${quantity(group.forms.length, 'grafia', 'grafias')}${frequencyRank(group.positions.length, groupRanks, 'group')}</dd><dt>Próxima ocorrência do grupo</dt><dd>${nextLink(group.positions, position)}</dd></dl><small>Ranking denso: empates compartilham posição; o total conta frequências distintas, não palavras.</small><p class="muted">${esc(status(group))}. Não é uma raiz histórica certificada.</p><details><summary>Primeiras aparições e grafias de origem</summary><p>Esta grafia: ${link(positions[0])}. Sem distinção de caixa: ${link(lower.positions[0])}.</p><p lang="la">${lower.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p><p>Índice 2: só minúsculas; acentos, ligaturas e sequência Unicode não são normalizados. Índice 3: ${link(group.positions[0])}.</p><p lang="la">${group.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p></details>`;
   }
 
   const popup = $('word-index-popup');
@@ -133,7 +130,7 @@
     catch (error) { if (ticket === panelTicket && panel.isConnected) panel.textContent = error.message; }
   });
 
-  let page = 0, statsTicket = 0, meanPage = 0, meanRows;
+  let page = 0, statsTicket = 0, meanPage = 0, meanRows, frequencyRange = null;
   function renderMeanMembers() {
     if (!meanRows) return;
     const query = normalized($('mean-search').value.trim());
@@ -165,7 +162,8 @@
     const s = data.summary;
     const cards = [
       ['Palavras no corpus', number(s.tokens)], ['Grafias exatas · índice 1', number(s.exact_types)],
-      ['Grupos provisórios · índice 2', number(s.group_types)], ['Formas normalizadas (comparação)', number(s.normalized_types)],
+      ['Grafias sem distinção de caixa · índice 2', number(s.lowercase_types)],
+      ['Grupos provisórios · índice 3', number(s.group_types)], ['Formas normalizadas (comparação)', number(s.normalized_types)],
       ['Livros / capítulos / versículos', `${s.books} / ${number(s.chapters)} / ${number(s.verses)}`],
       ['Grafias que aparecem uma só vez', `${number(s.exact_hapax)} (${decimal(100*s.exact_hapax/s.exact_types)}% das grafias)`],
       ['Grupos que aparecem uma só vez', number(s.group_hapax)],
@@ -177,14 +175,7 @@
     ];
     $('statistics-summary').innerHTML = cards.map(([label,value])=>`<div class="statistic"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
     renderMean();
-    const buckets = [['1 vez',1,1],['2 vezes',2,2],['3–5 vezes',3,5],['6–10 vezes',6,10],['11–100 vezes',11,100],['Mais de 100 vezes',101,Infinity]];
-    $('statistics-distribution').innerHTML = buckets.map(([label,low,high]) => {
-      const values = s.frequency_distribution.filter(([frequency]) => frequency >= low && frequency <= high);
-      const types = values.reduce((sum,[,count])=>sum+count,0);
-      const tokens = values.reduce((sum,[frequency,count])=>sum+frequency*count,0);
-      return `<tr><th scope="row">${label}</th><td>${number(types)}</td><td>${number(tokens)}</td><td>${decimal(100*tokens/s.tokens)}%</td></tr>`;
-    }).join('');
-    $('statistics-books').innerHTML = data.books.map((book,i)=>`<tr><th scope="row">${esc(boot.catalog[i].title)}</th><td>${number(book.tokens)}</td><td>${number(book.exact_types)}</td><td>${number(book.group_types)}</td></tr>`).join('');
+    $('statistics-books').innerHTML = data.books.map((book,i)=>`<tr><th scope="row">${esc(boot.catalog[i].title)}</th><td>${number(book.tokens)}</td><td>${number(book.exact_types)}</td><td>${number(book.lowercase_types)}</td><td>${number(book.group_types)}</td></tr>`).join('');
   }
   async function renderStats() {
     const ticket = ++statsTicket;
@@ -192,22 +183,41 @@
     try {
       await load(); if (ticket !== statsTicket) return;
       if (!$('statistics-summary').children.length) renderSummary();
-      $('statistics-status').textContent = 'Cobertura: toda a Bíblia. Índice 1 completo; índice 2 numerado integralmente, mas com agrupamento lexical parcial e provisório. As demais entradas reúnem somente variantes gráficas, não todas as flexões da palavra.';
-      const grouped = $('index-kind').value === 'group';
+      $('statistics-status').textContent = 'Cobertura: toda a Bíblia. Índices 1 e 2 completos para seus critérios gráficos; índice 3 com agrupamento lexical parcial e provisório. Não é um inventário certificado de lemas, sentidos ou conceitos.';
+      const kind = $('index-kind').value, grouped = kind === 'group';
+      $('index-status').disabled = !grouped;
+      if (!grouped) $('index-status').value = 'all';
       const query = normalized($('index-search').value.trim());
       const numeric = /^#\d+$/.test(query) ? Number(query.slice(1)) : null;
       const filter = $('index-status').value;
-      let rows = (grouped ? groupRows : exactRows).filter(row => (filter === 'all' || row.status === filter) && (numeric !== null ? row.id === numeric : normalized(row.label).includes(query) || (grouped && row.forms.some(fid=>normalized(data.forms[fid-1][0]).includes(query)))));
+      const population = vocabulary.analysis(data,kind), frequency = $('index-frequency').value;
+      $('index-frequency-note').textContent = frequency === 'range' && frequencyRange ? `Filtro: ${frequencyRange.label}. ${number(frequencyRange.low)}–${number(frequencyRange.high)} ocorrências por entrada. Os totais e rankings globais não mudam.` : frequency === 'all' ? '' : `Filtro de frequência: ${$('index-frequency').selectedOptions[0].textContent}. Média global deste índice: ${decimal(population.mean,5)}.`;
+      let rows = vocabulary.rows(data,kind).filter(row => (filter === 'all' || row.status === filter) && (numeric !== null ? row.id === numeric : normalized(row.label).includes(query) || (grouped && row.forms.some(fid=>normalized(data.forms[fid-1][0]).includes(query)))));
+      rows = rows.filter(row => {
+        const count = row.positions.length;
+        return frequency === 'above' ? count*population.types>population.total : frequency === 'below' ? count*population.types<population.total : frequency === 'hapax' ? count===1 : frequency === 'range' && frequencyRange ? count>=frequencyRange.low && count<=frequencyRange.high : true;
+      });
       if ($('index-sort').value === 'count') rows = [...rows].sort((a,b)=>b.positions.length-a.positions.length || a.id-b.id);
       page = Math.max(0, Math.min(page, Math.max(0, Math.ceil(rows.length/40)-1)));
-      $('index-caption').textContent = grouped ? 'Índice 2 · grupos provisórios' : 'Índice 1 · grafia exata';
-      $('index-word-heading').textContent = grouped ? 'Grupo' : 'Grafia exata';
-      $('index-rows').innerHTML = rows.slice(page*40,(page+1)*40).map(row=>`<tr><td>#${row.id}</td><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td><td>${grouped ? `${quantity(row.forms.length, 'grafia', 'grafias')} · ${esc(status(row))}` : `#${row.gid} · ${esc(status(data.groups[row.gid-1]))}`}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma entrada nesta busca.</td></tr>';
+      $('index-caption').textContent = vocabulary.names[kind];
+      $('index-word-heading').textContent = grouped ? 'Grupo provisório' : kind === 'lowercase' ? 'Grafia em minúsculas' : 'Grafia exata';
+      $('index-rows').innerHTML = rows.slice(page*40,(page+1)*40).map(row=>`<tr><td>#${row.id}</td><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td><td>${number(vocabulary.bookCount(data,row.positions))} / ${data.books.length}</td><td>${kind === 'exact' ? `Índice 2 #${data.lowercase_ids[row.id-1]} · índice 3 #${row.gid}` : `<details><summary>${quantity(row.forms.length, 'grafia de origem', 'grafias de origem')}</summary><span lang="la">${row.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</span></details>${grouped ? esc(status(row)) : 'Apenas conversão para minúsculas.'}`}</td></tr>`).join('') || '<tr><td colspan="6">Nenhuma entrada nesta busca.</td></tr>';
       $('index-results').textContent = rows.length ? `${number(page*40+1)}–${number(Math.min((page+1)*40,rows.length))} de ${number(rows.length)} entradas. Números dos índices não são posições no ranking de frequência.` : 'Nenhuma entrada.';
       $('index-previous').disabled = page === 0; $('index-next').disabled = (page+1)*40 >= rows.length;
     } catch (error) { $('statistics-status').textContent = error.message; $('statistics-retry').hidden = false; }
   }
-  for (const id of ['index-kind','index-sort','index-status']) $(id).addEventListener('change',()=>{page=0;renderStats();});
+  for (const id of ['index-kind','index-sort','index-status','index-frequency']) $(id).addEventListener('change',()=>{
+    if (id === 'index-kind' && $('index-frequency').value === 'range') { $('index-frequency').value='all'; frequencyRange=null; }
+    page=0;renderStats();
+  });
+  document.addEventListener('latinelege:frequency-filter',event=>{
+    const {kind,low,high,label} = event.detail;
+    if (!Object.hasOwn(vocabulary.names,kind) || !Number.isFinite(low) || !Number.isFinite(high) || low<1 || high<low) return;
+    frequencyRange={low,high,label}; page=0;
+    $('index-kind').value=kind; $('index-sort').value='count'; $('index-status').value='all';
+    $('index-search').value=''; $('index-frequency').value='range';
+    renderStats().then(()=>{ $('index-consult-title').scrollIntoView({block:'start'}); $('index-consult-title').focus({preventScroll:true}); });
+  });
   $('index-search').addEventListener('input',()=>{page=0;renderStats();});
   $('index-previous').addEventListener('click',()=>{page--;renderStats();});
   $('index-next').addEventListener('click',()=>{page++;renderStats();});

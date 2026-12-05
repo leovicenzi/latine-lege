@@ -30,15 +30,19 @@ Visite `http://localhost:8080`. Os arquivos necessários estão no repositório:
 - **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **19 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
 - **Explorar:** busca e rankings separados por **conteúdo preparado**, **marcado como lido nesta sessão** e **Vulgata inteira**. A contagem global cobre somente formas, sem lematização automática. Lemas e bases exigem anotação editorial e mostram sua cobertura.
 
-- **Estatísticas:** dois índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, ordenação por frequência, totais, palavras que aparecem uma vez e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 é provisório e separa famílias propostas de agrupamentos apenas gráficos, ainda pendentes de análise lexical.
+- **Estatísticas:** três índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, filtros de frequência e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 reúne **somente diferenças de caixa**, sem retirar acentos ou expandir ligaturas; o índice 3 conserva os agrupamentos provisórios e seus IDs anteriores, distinguindo famílias propostas de grupos apenas gráficos.
 
-Em **Estatísticas**, a seção **Quantas palavras dividem cada posição?** apresenta as 461 posições do ranking denso em um gráfico de barras interativo. A altura indica quantas grafias ou grupos estão empatados. Alterne entre escala logarítmica e linear, selecione uma posição e consulte a lista de palavras ou a tabela acessível. A comparação entre parcela do vocabulário e parcela do texto destaca, por exemplo, que as 24.942 grafias de ocorrência única representam 48,65% das grafias, mas apenas 4,07% das ocorrências.
+Em **Estatísticas**, a seção **Quantas entradas dividem cada posição?** apresenta o ranking denso em um gráfico de barras interativo: **461 níveis** de grafias exatas, **465** sem distinção de caixa e **461** de grupos provisórios. A altura indica quantas grafias ou grupos estão empatados. Alterne entre escala logarítmica e linear, selecione uma posição e consulte a lista de palavras ou a tabela acessível. A comparação entre parcela do vocabulário e parcela do texto destaca, por exemplo, que as 24.942 grafias de ocorrência única representam 48,65% das grafias, mas apenas 4,07% das ocorrências.
 
 Em **Estatísticas**, a média **612.431 ÷ 51.272 ≈ 11,94475** significa cerca de 12 ocorrências por grafia exata distinta, não que toda palavra apareça 12 vezes. **5.217 grafias** estão acima da média (12 ou mais ocorrências) e **46.055** abaixo (11 ou menos). Como a lista acima da média é extensa, um painel expansível permite consultá-la integralmente, com busca, páginas de 40 e links para a primeira aparição. Os totais permanecem globais, independentemente dos filtros.
 
-Passe o ponteiro sobre uma palavra para ver seu número nos dois índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
+O novo painel **Faixas de frequência e cobertura do texto** compara uma hierarquia exploratória por médias sucessivas com núcleos cumulativos de cobertura, em qualquer índice. Mostra tipos, ocorrências e percentuais, explica os cortes e mantém empates inteiros. Os botões consultam as entradas da faixa ou do núcleo na lista abaixo. Não atribuímos rótulos universais de “raro/comum”, níveis de aprendizado ou categorias semânticas. Uma curva ordinal log–log permite explorar Zipf sem alegar ajuste estatístico. Veja [critérios e fontes](docs/FREQUENCIA.md).
 
-**Índices integrais:** 612.431 ocorrências, **51.272 grafias exatas** e **46.259 grupos provisórios**. O segundo total **não é um número certificado de lemas ou raízes**: há 13 famílias editoriais propostas, cobrindo 14.113 ocorrências; o restante agrupa apenas variantes gráficas e precisa de análise lexical. Veja [o método e os limites](docs/INDICES.md).
+A consulta também permite filtrar hapax ou entradas acima/abaixo da média do índice escolhido e ver **em quantos livros cada entrada ocorre**. Presença em livros não é dispersão ajustada: livros têm tamanhos diferentes. Filtros não alteram rankings ou totais globais.
+
+Passe o ponteiro sobre uma palavra para ver seu número nos três índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
+
+**Índices integrais:** 612.431 ocorrências, **51.272 grafias exatas**, **46.570 grafias sem distinção de caixa** e **46.259 grupos provisórios**. Exemplo real do índice 2: `cælum` (172) + `Cælum` (8) = 180, sem confundir æ com ae. O último total **não é um número certificado de lemas ou raízes**: há 13 famílias editoriais propostas, cobrindo 14.113 ocorrências; o restante agrupa apenas variantes gráficas e precisa de análise lexical. Veja [o método e os limites](docs/INDICES.md).
 
 A navegação não marca leitura automaticamente. Marcações e respostas ficam **somente na memória da página**, desaparecendo ao recarregar; não há histórico pessoal persistido. Só o tema é salvo. A referência atual fica no endereço, por exemplo `index.html#Genesis/1/6`, e pode ser guardada como favorito.
 
@@ -67,11 +71,13 @@ assets/style.css            estilos responsivos, temas e impressão
 assets/app.js               interface offline e estado transitório
 assets/books/*.js           73 livros locais gerados, carregados sob demanda
 assets/corpus-frequency.js  contagem global de formas normalizadas, gerada
-assets/indices.js           caixas por palavra e aba Estatísticas
+assets/indices.js           caixas por palavra, filtros e aba Estatísticas
+assets/vocabulary.js        modelo compartilhado dos três índices e diagnósticos
 assets/ranking.js           gráfico de empates e consulta das posições do ranking
-assets/indices-data.js      dois índices e concordância gerados; carga sob demanda
+assets/distribution.js      faixas por médias, cobertura e curva ordinal log–log
+assets/indices-data.js      três índices e concordância gerados; carga sob demanda
 data/familias.json          regras editoriais propostas, editáveis
-data/estatisticas-indices.json resumo gerado dos dois índices
+data/estatisticas-indices.json resumo gerado dos três índices
 scripts/indices.py          construção dos índices, sem stemming automático
 docs/INDICES.md             numeração, identidade, concordância e limites
 data/licoes/*.json          apoio editorial, glosas e perguntas por versículo
@@ -104,6 +110,7 @@ python3 scripts/construir.py          # leitor, livros, versão estática e cont
 python3 scripts/construir.py --check  # confere tudo, sem escrever
 python3 scripts/frequencia.py --check # confere JSON e log editorial
 python3 -m unittest discover -s tests -v
+node tests/vocabulary-model.cjs       # teste do modelo, só Node, sem pacotes
 ```
 
 O recorte preparado tem **6 versículos, 71 ocorrências, 51 formas, 36 lemas e 31 bases didáticas**, cobrindo 51 ocorrências com base anotada. Cada versículo entra uma vez, independentemente de visitas, marcações ou revisão. A Vulgata inteira tem **612.431 ocorrências e 46.316 formas normalizadas** nesta tokenização. Veja `docs/FREQUENCIA.md` para critérios e limites.
@@ -115,11 +122,12 @@ node tests/theme-browser.cjs
 node tests/reader-browser.cjs
 node tests/indices-browser.cjs
 node tests/ranking-browser.cjs
+node tests/distribution-browser.cjs
 # Ou, para cada teste, use o Google Chrome instalado:
 PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs
 ```
 
-Eles verificam temas, contraste, impressão, armazenamento bloqueado, alternativa sem JavaScript, navegação entre livros, painel móvel, consulta contextual, revisão, rankings separados, índices exatos/provisórios, próximas ocorrências, estatísticas e ausência de persistência de estudo. Playwright não é dependência da aplicação.
+Eles verificam temas, contraste, impressão, armazenamento bloqueado, alternativa sem JavaScript, navegação entre livros, painel móvel, consulta contextual, revisão, rankings separados, três índices, próximas ocorrências, médias sucessivas, cobertura sem dividir empates, presença em livros, estatísticas e ausência de persistência de estudo. Playwright não é dependência da aplicação.
 
 Integridade automatizada não certifica a análise linguística nem substitui revisão de acessibilidade com leitor de tela.
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "family_revision": "83f134ee3d2bc456bbf31686f6729bb3a95606f964b546c5e0ccceb14d86a2fe",
   "summary": {
     "books": 73,
@@ -7,7 +7,9 @@
     "verses": 35809,
     "tokens": 612431,
     "exact_types": 51272,
+    "lowercase_types": 46570,
     "group_types": 46259,
+    "lowercase_hapax": 21741,
     "normalized_types": 46316,
     "exact_hapax": 24942,
     "group_hapax": 21556,
@@ -1868,438 +1870,511 @@
       "book": "Genesis",
       "tokens": 25455,
       "exact_types": 6101,
+      "lowercase_types": 5701,
       "group_types": 5652
     },
     {
       "book": "Exodus",
       "tokens": 20213,
       "exact_types": 4996,
+      "lowercase_types": 4686,
       "group_types": 4644
     },
     {
       "book": "Leviticus",
       "tokens": 13810,
       "exact_types": 3382,
+      "lowercase_types": 3235,
       "group_types": 3212
     },
     {
       "book": "Numeri",
       "tokens": 19414,
       "exact_types": 4613,
+      "lowercase_types": 4354,
       "group_types": 4322
     },
     {
       "book": "Deuteronomium",
       "tokens": 18562,
       "exact_types": 4685,
+      "lowercase_types": 4472,
       "group_types": 4433
     },
     {
       "book": "Josue",
       "tokens": 12254,
       "exact_types": 3323,
+      "lowercase_types": 3156,
       "group_types": 3125
     },
     {
       "book": "Judicum",
       "tokens": 12697,
       "exact_types": 3815,
+      "lowercase_types": 3605,
       "group_types": 3576
     },
     {
       "book": "Ruth",
       "tokens": 1793,
       "exact_types": 869,
+      "lowercase_types": 824,
       "group_types": 818
     },
     {
       "book": "Regum 1",
       "tokens": 18395,
       "exact_types": 4259,
+      "lowercase_types": 4007,
       "group_types": 3977
     },
     {
       "book": "Regum 2",
       "tokens": 14724,
       "exact_types": 3812,
+      "lowercase_types": 3573,
       "group_types": 3545
     },
     {
       "book": "Regum 3",
       "tokens": 17318,
       "exact_types": 4017,
+      "lowercase_types": 3800,
       "group_types": 3762
     },
     {
       "book": "Regum 4",
       "tokens": 16061,
       "exact_types": 3681,
+      "lowercase_types": 3445,
       "group_types": 3412
     },
     {
       "book": "Paralipomenon 1",
       "tokens": 14409,
       "exact_types": 3952,
+      "lowercase_types": 3770,
       "group_types": 3746
     },
     {
       "book": "Paralipomenon 2",
       "tokens": 18020,
       "exact_types": 4517,
+      "lowercase_types": 4292,
       "group_types": 4254
     },
     {
       "book": "Esdræ",
       "tokens": 5134,
       "exact_types": 1710,
+      "lowercase_types": 1651,
       "group_types": 1637
     },
     {
       "book": "Nehemiæ",
       "tokens": 7390,
       "exact_types": 2341,
+      "lowercase_types": 2266,
       "group_types": 2245
     },
     {
       "book": "Tobiæ",
       "tokens": 5041,
       "exact_types": 1960,
+      "lowercase_types": 1866,
       "group_types": 1849
     },
     {
       "book": "Judith",
       "tokens": 6643,
       "exact_types": 2426,
+      "lowercase_types": 2339,
       "group_types": 2314
     },
     {
       "book": "Esther",
       "tokens": 6110,
       "exact_types": 2378,
+      "lowercase_types": 2290,
       "group_types": 2272
     },
     {
       "book": "Job",
       "tokens": 12568,
       "exact_types": 4432,
+      "lowercase_types": 4188,
       "group_types": 4138
     },
     {
       "book": "Psalmi",
       "tokens": 30339,
       "exact_types": 6306,
+      "lowercase_types": 5723,
       "group_types": 5656
     },
     {
       "book": "Proverbia",
       "tokens": 10199,
       "exact_types": 3679,
+      "lowercase_types": 3440,
       "group_types": 3401
     },
     {
       "book": "Ecclesiastes",
       "tokens": 3823,
       "exact_types": 1568,
+      "lowercase_types": 1501,
       "group_types": 1484
     },
     {
       "book": "Canticum Canticorum",
       "tokens": 1799,
       "exact_types": 871,
+      "lowercase_types": 831,
       "group_types": 826
     },
     {
       "book": "Sapientia",
       "tokens": 7283,
       "exact_types": 2966,
+      "lowercase_types": 2837,
       "group_types": 2810
     },
     {
       "book": "Ecclesiasticus",
       "tokens": 20754,
       "exact_types": 5966,
+      "lowercase_types": 5625,
       "group_types": 5580
     },
     {
       "book": "Isaias",
       "tokens": 24659,
       "exact_types": 6533,
+      "lowercase_types": 6197,
       "group_types": 6147
     },
     {
       "book": "Jeremias",
       "tokens": 29588,
       "exact_types": 5785,
+      "lowercase_types": 5479,
       "group_types": 5439
     },
     {
       "book": "Lamentationes",
       "tokens": 2433,
       "exact_types": 1145,
+      "lowercase_types": 1092,
       "group_types": 1078
     },
     {
       "book": "Baruch",
       "tokens": 3642,
       "exact_types": 1434,
+      "lowercase_types": 1377,
       "group_types": 1360
     },
     {
       "book": "Ezechiel",
       "tokens": 26906,
       "exact_types": 5239,
+      "lowercase_types": 4996,
       "group_types": 4961
     },
     {
       "book": "Daniel",
       "tokens": 10850,
       "exact_types": 3151,
+      "lowercase_types": 3016,
       "group_types": 2979
     },
     {
       "book": "Osee",
       "tokens": 3510,
       "exact_types": 1407,
+      "lowercase_types": 1351,
       "group_types": 1336
     },
     {
       "book": "Joel",
       "tokens": 1358,
       "exact_types": 657,
+      "lowercase_types": 633,
       "group_types": 622
     },
     {
       "book": "Amos",
       "tokens": 2801,
       "exact_types": 1120,
+      "lowercase_types": 1092,
       "group_types": 1080
     },
     {
       "book": "Abdias",
       "tokens": 428,
       "exact_types": 248,
+      "lowercase_types": 240,
       "group_types": 239
     },
     {
       "book": "Jonas",
       "tokens": 967,
       "exact_types": 438,
+      "lowercase_types": 425,
       "group_types": 418
     },
     {
       "book": "Michæa",
       "tokens": 2077,
       "exact_types": 986,
+      "lowercase_types": 960,
       "group_types": 946
     },
     {
       "book": "Nahum",
       "tokens": 853,
       "exact_types": 510,
+      "lowercase_types": 494,
       "group_types": 490
     },
     {
       "book": "Habacuc",
       "tokens": 1003,
       "exact_types": 589,
+      "lowercase_types": 570,
       "group_types": 562
     },
     {
       "book": "Sophonias",
       "tokens": 1066,
       "exact_types": 549,
+      "lowercase_types": 535,
       "group_types": 526
     },
     {
       "book": "Aggæus",
       "tokens": 797,
       "exact_types": 360,
+      "lowercase_types": 346,
       "group_types": 341
     },
     {
       "book": "Zacharias",
       "tokens": 4375,
       "exact_types": 1445,
+      "lowercase_types": 1390,
       "group_types": 1375
     },
     {
       "book": "Malachias",
       "tokens": 1220,
       "exact_types": 581,
+      "lowercase_types": 559,
       "group_types": 550
     },
     {
       "book": "Machabæorum 1",
       "tokens": 16615,
       "exact_types": 3710,
+      "lowercase_types": 3614,
       "group_types": 3598
     },
     {
       "book": "Machabæorum 2",
       "tokens": 10500,
       "exact_types": 4146,
+      "lowercase_types": 4026,
       "group_types": 3998
     },
     {
       "book": "Matthæus",
       "tokens": 16545,
       "exact_types": 4225,
+      "lowercase_types": 3950,
       "group_types": 3906
     },
     {
       "book": "Marcus",
       "tokens": 10314,
       "exact_types": 3085,
+      "lowercase_types": 2913,
       "group_types": 2886
     },
     {
       "book": "Lucas",
       "tokens": 18082,
       "exact_types": 4709,
+      "lowercase_types": 4437,
       "group_types": 4398
     },
     {
       "book": "Joannes",
       "tokens": 14092,
       "exact_types": 2791,
+      "lowercase_types": 2563,
       "group_types": 2528
     },
     {
       "book": "Actus Apostolorum",
       "tokens": 16780,
       "exact_types": 4785,
+      "lowercase_types": 4521,
       "group_types": 4477
     },
     {
       "book": "Ad Romanos",
       "tokens": 6607,
       "exact_types": 2095,
+      "lowercase_types": 1973,
       "group_types": 1956
     },
     {
       "book": "Ad Corinthios 1",
       "tokens": 6448,
       "exact_types": 2090,
+      "lowercase_types": 1956,
       "group_types": 1940
     },
     {
       "book": "Ad Corinthios 2",
       "tokens": 4299,
       "exact_types": 1520,
+      "lowercase_types": 1458,
       "group_types": 1442
     },
     {
       "book": "Ad Galatas",
       "tokens": 2129,
       "exact_types": 935,
+      "lowercase_types": 878,
       "group_types": 869
     },
     {
       "book": "Ad Ephesios",
       "tokens": 2150,
       "exact_types": 921,
+      "lowercase_types": 883,
       "group_types": 869
     },
     {
       "book": "Ad Philippenses",
       "tokens": 1560,
       "exact_types": 720,
+      "lowercase_types": 694,
       "group_types": 685
     },
     {
       "book": "Ad Colossenses",
       "tokens": 1464,
       "exact_types": 689,
+      "lowercase_types": 670,
       "group_types": 662
     },
     {
       "book": "Ad Thessalonicenses 1",
       "tokens": 1404,
       "exact_types": 589,
+      "lowercase_types": 557,
       "group_types": 545
     },
     {
       "book": "Ad Thessalonicenses 2",
       "tokens": 751,
       "exact_types": 388,
+      "lowercase_types": 374,
       "group_types": 368
     },
     {
       "book": "Ad Timotheum 1",
       "tokens": 1591,
       "exact_types": 850,
+      "lowercase_types": 818,
       "group_types": 813
     },
     {
       "book": "Ad Timotheum 2",
       "tokens": 1170,
       "exact_types": 669,
+      "lowercase_types": 646,
       "group_types": 641
     },
     {
       "book": "Ad Titum",
       "tokens": 663,
       "exact_types": 403,
+      "lowercase_types": 396,
       "group_types": 393
     },
     {
       "book": "Ad Philemonem",
       "tokens": 322,
       "exact_types": 195,
+      "lowercase_types": 192,
       "group_types": 192
     },
     {
       "book": "Ad Hebræos",
       "tokens": 4598,
       "exact_types": 1945,
+      "lowercase_types": 1860,
       "group_types": 1838
     },
     {
       "book": "Jacobi",
       "tokens": 1650,
       "exact_types": 865,
+      "lowercase_types": 828,
       "group_types": 821
     },
     {
       "book": "Petri 1",
       "tokens": 1662,
       "exact_types": 870,
+      "lowercase_types": 838,
       "group_types": 828
     },
     {
       "book": "Petri 2",
       "tokens": 1053,
       "exact_types": 626,
+      "lowercase_types": 608,
       "group_types": 598
     },
     {
       "book": "Joannis 1",
       "tokens": 1886,
       "exact_types": 499,
+      "lowercase_types": 471,
       "group_types": 462
     },
     {
       "book": "Joannis 2",
       "tokens": 218,
       "exact_types": 152,
+      "lowercase_types": 148,
       "group_types": 147
     },
     {
       "book": "Joannis 3",
       "tokens": 211,
       "exact_types": 154,
+      "lowercase_types": 152,
       "group_types": 151
     },
     {
       "book": "Judæ",
       "tokens": 442,
       "exact_types": 300,
+      "lowercase_types": 295,
       "group_types": 292
     },
     {
       "book": "Apocalypsis",
       "tokens": 8484,
       "exact_types": 2217,
+      "lowercase_types": 2150,
       "group_types": 2122
     }
   ]

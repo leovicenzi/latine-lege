@@ -81,14 +81,29 @@ def build_indexes(library, catalog, root):
                     book_groups.add(gid)
                     position += 1
                     book_tokens += 1
-        books.append({'book': meta['id'], 'tokens': book_tokens, 'exact_types': len(book_forms), 'group_types': len(book_groups)})
+        books.append({'book': meta['id'], 'tokens': book_tokens, 'exact_types': len(book_forms),
+                      'lowercase_types': len({forms[fid-1][0].lower() for fid in book_forms}),
+                      'group_types': len(book_groups)})
+    # Índice 2: exclusivamente Unicode str.lower, sem casefold, NFC ou remoção de marcas.
+    # As posições permanecem canônicas em forms; o navegador reúne listas só quando necessário.
+    lowercase_groups, lowercase_ids, lowercase_lookup = [], [], {}
+    for fid, (word, _, positions) in enumerate(forms, 1):
+        label = word.lower()
+        if label not in lowercase_lookup:
+            lowercase_lookup[label] = len(lowercase_groups)+1
+            lowercase_groups.append({'label': label, 'forms': []})
+        lid = lowercase_lookup[label]
+        lowercase_groups[lid-1]['forms'].append(fid)
+        lowercase_ids.append(lid)
+    lowercase_counts = [sum(len(forms[fid-1][2]) for fid in group['forms']) for group in lowercase_groups]
     total = position - 1
     proposed = [g for g in groups if g['status'] == 'proposed']
     counts = sorted((len(row[2]) for row in forms), reverse=True)
     histogram = Counter(counts)
     summary = {
         'books': len(books), 'chapters': sum(len(b) for b in library.values()), 'verses': len(locations),
-        'tokens': total, 'exact_types': len(forms), 'group_types': len(groups),
+        'tokens': total, 'exact_types': len(forms), 'lowercase_types': len(lowercase_groups), 'group_types': len(groups),
+        'lowercase_hapax': sum(count == 1 for count in lowercase_counts),
         'normalized_types': len({normalize(row[0]) for row in forms}),
         'exact_hapax': histogram[1], 'group_hapax': sum(len(g['positions']) == 1 for g in groups),
         'proposed_families': len(proposed),
@@ -98,8 +113,9 @@ def build_indexes(library, catalog, root):
         'top10_exact_tokens': sum(counts[:10]),
         'frequency_distribution': sorted(histogram.items()),
     }
-    return {'schema_version': 1, 'family_revision': fingerprint,
-            'forms': forms, 'groups': groups, 'locations': locations, 'summary': summary, 'books': books}
+    return {'schema_version': 2, 'family_revision': fingerprint,
+            'forms': forms, 'lowercase_groups': lowercase_groups, 'lowercase_ids': lowercase_ids,
+            'groups': groups, 'locations': locations, 'summary': summary, 'books': books}
 
 
 def next_position(positions, current):

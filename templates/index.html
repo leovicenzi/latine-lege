@@ -72,9 +72,9 @@
     <details><summary>Sessão de estudo</summary><p>Marcações de leitura, seleções de revisão e respostas ficam apenas na memória desta página. Recarregar limpa tudo isso. Só a preferência de tema é salva no navegador; não há conta nem envio de dados. A referência atual aparece no endereço e pode ser guardada como favorito.</p><button id="clear-study" class="secondary">Limpar marcações desta sessão</button></details>
   </section>
   <section id="view-statistics" role="tabpanel" aria-labelledby="tab-statistics" hidden>
-    <h1>Palavras da Bíblia, desde o princípio.</h1>
+    <h1>Grafias e frequências da Bíblia.</h1>
     <p>Os números dos índices seguem a <strong>primeira aparição</strong> na ordem dos 73 livros, não a frequência. Uma repetição reutiliza o número original.</p>
-    <details><summary>O que distingue os dois índices?</summary><p><strong>Índice 1 · grafia exata:</strong> preserva maiúsculas, acentos, ligaturas e sequência Unicode. Retira só os delimitadores: <span lang="la">Deus:</span> e <span lang="la">Deus</span> são a mesma palavra; <span lang="la">In</span> e <span lang="la">in</span> são diferentes. O corpus escreve <span lang="la">princípio</span> e <span lang="la">creávit</span>.</p><p><strong>Índice 2 · agrupamento em construção:</strong> reúne variantes gráficas normalizadas e famílias de flexões explicitamente propostas, como <span lang="la">terra / terram</span>. Toda palavra recebe um número, mas <strong>isso não é uma lematização completa da Bíblia</strong>. Sem regra editorial, não inferimos raiz por terminação: o grupo permanece apenas gráfico e pendente de análise lexical. Famílias propostas também podem conter homógrafos e precisam de revisão contextual. Não contamos estes grupos como “raízes certificadas”.</p><p><a href="docs/INDICES.md">Método, ordem e limites</a> · <a href="data/estatisticas-indices.json">Resumo reproduzível (JSON)</a> · <a href="data/familias.json">Regras editoriais</a></p></details>
+    <details><summary>O que distingue os três índices?</summary><p><strong>Índice 1 · grafias exatas:</strong> preserva caixa, acentos, ligaturas e sequência Unicode. Retira só delimitadores: <span lang="la">Deus:</span> e <span lang="la">Deus</span> são a mesma grafia; <span lang="la">In</span> e <span lang="la">in</span> são distintas.</p><p><strong>Índice 2 · grafias sem distinção de caixa:</strong> compara apenas após converter para minúsculas, sem remover acentos, expandir ligaturas, normalizar Unicode ou agrupar flexões. Um exemplo real é <span lang="la">cælum / Cælum</span>: duas grafias exatas, uma entrada no índice 2. Isso não resolve sentidos diferentes de uma mesma grafia.</p><p><strong>Índice 3 · agrupamentos lexicais provisórios:</strong> é o antigo índice 2, preservado com os mesmos IDs e regras. Reúne variantes gráficas normalizadas e poucas famílias flexionais propostas, como <span lang="la">terra / terram</span>. A maior parte é apenas gráfica: <strong>não é lematização completa, inventário de sentidos ou índice de conceitos</strong>. Homógrafos exigem revisão contextual; não inferimos raízes por terminação.</p><p><strong>Camadas futuras:</strong> lexemas, sentidos e conceitos precisam de decisões por ocorrência e evidências. Grafias iguais podem representar itens distintos; lexemas diferentes podem compartilhar um sentido contextual. Não publicamos atribuições semânticas automáticas como fatos.</p><p><a href="docs/INDICES.md">Método, ordem e limites</a> · <a href="data/estatisticas-indices.json">Resumo reproduzível (JSON)</a> · <a href="data/familias.json">Regras editoriais</a> · <a href="https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/">Pesquisa e próximos passos</a></p></details>
     <p id="statistics-status" role="status">Abra esta aba para carregar os índices locais.</p><button id="statistics-retry" hidden>Tentar carregar novamente</button>
     <div id="statistics-summary" class="statistics-grid"></div>
     <section id="statistics-mean" aria-labelledby="mean-title">
@@ -94,12 +94,29 @@
         </details>
       </div>
     </section>
+    <section id="distribution-dashboard" aria-labelledby="distribution-title">
+      <h2 id="distribution-title">Faixas de frequência e cobertura do texto</h2>
+      <p>Dois diagnósticos exploratórios: uma hierarquia calculada por <strong>médias sucessivas na cabeça</strong>, inspirada em head/tail breaks, e núcleos que cobrem uma parcela das ocorrências. Não são níveis de aprendizado nem classes naturais impostas por Zipf ou Pareto.</p>
+      <div class="filters"><label>Índice analisado <select id="distribution-kind"><option value="exact">1 · Grafias exatas</option><option value="lowercase">2 · Grafias sem distinção de caixa</option><option value="group">3 · Grupos provisórios</option></select></label></div>
+      <div id="distribution-content" hidden>
+        <p id="distribution-summary" role="status"></p>
+        <p class="muted">Selecione um intervalo ou uma meta na primeira coluna para consultar suas entradas na lista de índices abaixo. No celular, as tabelas deslizam horizontalmente para mostrar as demais colunas.</p>
+        <div class="table-scroll"><table><caption>Hierarquia exploratória de frequência</caption><thead><tr><th scope="col">Ocorrências por entrada</th><th scope="col">Entradas distintas</th><th scope="col">Ocorrências somadas</th><th scope="col">Parcela do texto</th></tr></thead><tbody id="distribution-classes"></tbody></table></div>
+        <details><summary>Como os cortes são calculados?</summary><p id="distribution-rule"></p><p>Começamos pela média das frequências de todas as entradas e repetimos apenas no subconjunto acima da média. A cauda de cada etapa forma uma faixa; o restante final forma a última. Outra regra de parada pode produzir outras faixas. Hapax continuam identificáveis pelo filtro “Ocorrência única” e não são uma classe separada descoberta pelo algoritmo.</p></details>
+        <h3>Cobertura acumulada · empates preservados</h3>
+        <p id="distribution-pareto"></p>
+        <div class="table-scroll"><table><caption>Núcleos cumulativos, não faixas disjuntas · todos os empatados entram juntos</caption><thead><tr><th scope="col">Meta de cobertura</th><th scope="col">Entradas necessárias</th><th scope="col">Cobertura obtida</th><th scope="col">Frequência mínima</th></tr></thead><tbody id="distribution-coverage"></tbody></table></div>
+        <p><a href="docs/FREQUENCIA.md">Critérios, fontes e limites dos diagnósticos</a></p>
+        <p class="muted">As metas 50/80/90/95/99% são cenários de leitura, não cortes deduzidos de uma lei. Preservar empates pode ultrapassar a meta; metas no mesmo empate não criam classes diferentes. Cobrir ocorrências não significa compreender essa parcela do texto.</p>
+        <details><summary>Curva posição ordinal × frequência · diagnóstico de Zipf</summary><div class="ranking-chart-wrap"><svg id="distribution-zipf" class="distribution-chart" viewBox="0 0 1000 370" role="img" aria-labelledby="distribution-zipf-title distribution-zipf-description"></svg></div><p id="distribution-zipf-note" class="muted"></p></details>
+      </div>
+    </section>
     <section id="ranking-dashboard" aria-labelledby="ranking-title">
-      <h2 id="ranking-title">Quantas palavras dividem cada posição?</h2>
+      <h2 id="ranking-title">Quantas entradas dividem cada posição?</h2>
       <p>Uma barra por posição do <strong>ranking denso</strong>. A altura mostra quantas entradas estão empatadas — não quantas vezes elas aparecem no texto. Clique nas barras ou use os controles abaixo.</p>
       <p id="ranking-loading" class="muted">O gráfico será exibido quando os índices locais forem carregados.</p>
       <div id="ranking-content" hidden>
-        <div class="filters"><label>Índice <select id="ranking-kind"><option value="exact">1 · Grafias exatas</option><option value="group">2 · Grupos provisórios</option></select></label><label>Escala vertical <select id="ranking-scale"><option value="log">Logarítmica · realça empates menores</option><option value="linear">Linear · proporções diretas</option></select></label></div>
+        <div class="filters"><label>Índice <select id="ranking-kind"><option value="exact">1 · Grafias exatas</option><option value="lowercase">2 · Grafias sem distinção de caixa</option><option value="group">3 · Grupos provisórios</option></select></label><label>Escala vertical <select id="ranking-scale"><option value="log">Logarítmica · realça empates menores</option><option value="linear">Linear · proporções diretas</option></select></label></div>
         <p id="ranking-definition" class="muted"></p>
         <div class="ranking-chart-wrap"><svg id="ranking-chart" viewBox="0 0 1000 340" role="img" aria-labelledby="ranking-chart-title ranking-chart-description"></svg></div>
         <p id="ranking-scale-note" class="muted"></p>
@@ -109,12 +126,13 @@
         <details id="ranking-table-details"><summary>Ranking posição por posição · tabela acessível</summary><div class="table-scroll"><table><caption id="ranking-table-caption">Ranking denso · grafias exatas</caption><thead><tr><th scope="col">Posição</th><th scope="col">Ocorrências por entrada</th><th id="ranking-ties-heading" scope="col">Grafias empatadas</th><th scope="col">Parcela do texto</th></tr></thead><tbody id="ranking-rows"></tbody></table></div><div class="actions"><button id="ranking-previous">‹ Posições anteriores</button><span id="ranking-tier-page"></span><button id="ranking-next">Próximas posições ›</button></div></details>
       </div>
     </section>
-    <details><summary>Comparação por livro</summary><div class="table-scroll"><table><thead><tr><th scope="col">Livro</th><th scope="col">Palavras</th><th scope="col">Grafias exatas distintas</th><th scope="col">Grupos provisórios distintos</th></tr></thead><tbody id="statistics-books"></tbody></table></div><p class="muted">Tipos distintos por livro não são somáveis: uma mesma palavra pode aparecer em vários livros.</p></details>
-    <details><summary>Distribuição da frequência · grafias exatas</summary><div class="table-scroll"><table><thead><tr><th scope="col">Frequência de cada grafia</th><th scope="col">Grafias distintas</th><th scope="col">Ocorrências somadas</th><th scope="col">Parcela do texto</th></tr></thead><tbody id="statistics-distribution"></tbody></table></div><p class="muted">A distribuição conta grafias exatas, não lemas, raízes ou palavras aprendidas.</p></details>
-    <h2>Consultar os índices</h2>
-    <div class="filters"><label>Índice <select id="index-kind"><option value="exact">1 · Grafia exata</option><option value="group">2 · Grupos provisórios</option></select></label><label>Ordem <select id="index-sort"><option value="id">Primeira aparição · número</option><option value="count">Mais frequentes</option></select></label><label>Buscar <input type="search" id="index-search" placeholder="Palavra ou #número"></label><label>Situação <select id="index-status"><option value="all">Todas</option><option value="proposed">Famílias propostas</option><option value="orthographic">Apenas gráfico · pendente</option></select></label></div>
+    <details><summary>Comparação por livro</summary><div class="table-scroll"><table><thead><tr><th scope="col">Livro</th><th scope="col">Palavras</th><th scope="col">Grafias exatas distintas</th><th scope="col">Sem distinção de caixa</th><th scope="col">Grupos provisórios distintos</th></tr></thead><tbody id="statistics-books"></tbody></table></div><p class="muted">Tipos distintos por livro não são somáveis: uma mesma palavra pode aparecer em vários livros.</p></details>
+    <h2 id="index-consult-title" tabindex="-1">Consultar os índices</h2>
+    <div class="filters"><label>Índice <select id="index-kind"><option value="exact">1 · Grafia exata</option><option value="lowercase">2 · Sem distinção de caixa</option><option value="group">3 · Grupos provisórios</option></select></label><label>Ordem <select id="index-sort"><option value="id">Primeira aparição · número</option><option value="count">Mais frequentes</option></select></label><label>Buscar <input type="search" id="index-search" placeholder="Palavra ou #número"></label><label>Frequência <select id="index-frequency"><option value="all">Todas</option><option value="above">Acima da média deste índice</option><option value="below">Abaixo da média deste índice</option><option value="hapax">Ocorrência única · hapax</option><option value="range" disabled>Faixa selecionada nos painéis acima</option></select></label><label>Situação lexical · índice 3 <select id="index-status"><option value="all">Todas</option><option value="proposed">Famílias propostas</option><option value="orthographic">Apenas gráfico · pendente</option></select></label></div>
+    <p id="index-frequency-note" class="muted"></p>
+    <p class="muted">A busca textual aceita caixa, acentos e ligaturas normalizados, mas não funde as entradas. “Livros” indica presença, não uma medida de dispersão ajustada: livros têm tamanhos diferentes. Filtros só afetam esta lista, não os totais ou rankings globais.</p>
     <p id="index-results" role="status"></p>
-    <div class="table-scroll"><table><caption id="index-caption">Índice 1 · grafia exata</caption><thead><tr><th scope="col">Número</th><th scope="col" id="index-word-heading">Grafia exata</th><th scope="col">Ocorrências</th><th scope="col">Primeira aparição</th><th scope="col">Grupo / situação</th></tr></thead><tbody id="index-rows"></tbody></table></div>
+    <div class="table-scroll"><table><caption id="index-caption">Índice 1 · grafia exata</caption><thead><tr><th scope="col">Número</th><th scope="col" id="index-word-heading">Grafia exata</th><th scope="col">Ocorrências</th><th scope="col">Primeira aparição</th><th scope="col">Livros com ocorrências</th><th scope="col">Origem / situação</th></tr></thead><tbody id="index-rows"></tbody></table></div>
     <div class="actions"><button id="index-previous">‹ Anteriores</button><button id="index-next">Próximas ›</button></div>
   </section>
 </main>
@@ -122,7 +140,9 @@
 <footer>Latine Lege · Leitura contextual, offline e sem rastreamento.</footer>
 <script id="bootstrap" type="application/json">{{BOOTSTRAP}}</script>
 <script src="assets/app.js" defer></script>
+<script src="assets/vocabulary.js" defer></script>
 <script src="assets/indices.js" defer></script>
 <script src="assets/ranking.js" defer></script>
+<script src="assets/distribution.js" defer></script>
 </body>
 </html>

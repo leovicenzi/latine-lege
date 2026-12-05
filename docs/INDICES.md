@@ -1,163 +1,149 @@
-# Dois índices de primeira aparição e concordância integral
+# Três índices de primeira aparição e concordância integral
 
-## O que está pronto e o que permanece em construção
+## Unidades diferentes, contagens diferentes
 
-O **índice 1 está completo para os 73 livros** do corpus: cada grafia exata tem um número, todas as posições e a possibilidade de encontrar a próxima ocorrência.
+Os três índices cobrem as mesmas **612.431 ocorrências** dos 73 livros, mas não contam a mesma unidade:
 
-O **índice 2 cobre todas as posições, mas sua análise lexical é parcial**. Ele numera uma partição provisória: famílias de flexões explicitamente propostas e, no restante, grupos de variantes gráficas normalizadas. Não é um léxico lematizado completo, uma contagem certificada de raízes ou uma análise contextual de todos os homógrafos. A interface distingue essas situações; não há stemming automático.
+| Índice | Igualdade da entrada | Entradas | Ocorrência única | Níveis do ranking denso |
+|---|---|---:|---:|---:|
+| 1 · Grafias exatas | Mesmos caracteres, caixa e sequência Unicode | 51.272 | 24.942 | 461 |
+| 2 · Grafias sem distinção de caixa | Igualdade após **somente** `str.lower()` | 46.570 | 21.741 | 465 |
+| 3 · Agrupamentos lexicais provisórios | Regras editoriais propostas e normalização gráfica de fallback | 46.259 | 21.556 | 461 |
 
-Nesta revisão:
+**Migração de nomenclatura:** o antigo índice 2 passou a ser o **índice 3**, sem mudar seus IDs, membros ou posições. A camada de minúsculas é nova e independente. Documentos de pesquisa na branch separada podem usar a numeração histórica; ela não implica que o novo índice 2 seja semântico.
 
-| Medida | Resultado |
-|---|---:|
-| Livros | 73 |
-| Capítulos presentes no corpus | 1.334 |
-| Linhas de versículo | 35.809 |
-| Ocorrências de palavras | 612.431 |
-| Grafias exatas distintas — índice 1 | 51.272 |
-| Formas normalizadas distintas — comparação com Explorar | 46.316 |
-| Grupos provisórios — índice 2 | 46.259 |
-| Famílias editoriais propostas | 13 |
-| Grafias exatas nessas famílias | 107 |
-| Ocorrências nessas famílias | 14.113 (aproximadamente 2,3%) |
-| Grupos apenas gráficos, pendentes de análise lexical | 46.246 |
-| Grafias exatas que ocorrem uma vez | 24.942 |
-| Grupos provisórios que ocorrem uma vez | 21.556 |
+Os índices 1 e 2 estão completos **para seus critérios gráficos**. O índice 3 tem análise lexical parcial, não é uma lematização completa nem um inventário certificado de raízes, sentidos ou conceitos. Seus 46.259 grupos não devem ser publicados como “46.259 lemas”.
 
-Os totais do índice 2 **não devem ser apresentados como “46.259 lemas” ou “46.259 raízes”**. A redução de 51.272 a 46.259 combina normalização gráfica com poucos agrupamentos flexionais propostos. A maior parte do trabalho lexical permanece pendente. Os números não medem conhecimento do leitor.
+Outros totais preservados: **1.334 capítulos**, **35.809 versículos** e **46.316 formas normalizadas** no recorte global de Explorar. Neste último número a normalização remove acentos e expande ligaturas; não equivale ao índice 2.
 
-## Ordem e numeração
+O índice 3 conserva **13 famílias editoriais propostas**, com **107 grafias exatas** e **14.113 ocorrências**, aproximadamente 2,3% do corpus. Os **46.246 grupos restantes** são apenas gráficos e estão pendentes de análise lexical. Integridade de software não certifica filologia.
 
-1. Ordem dos livros: `ORDER` em `scripts/construir.py`, o mesmo catálogo usado pelo leitor; Gênesis primeiro, Apocalipse por último.
-2. Dentro de cada livro, ordem das linhas do arquivo original, depois ordem das palavras de cada versículo. Capítulo e versículo numéricos não entram como palavras.
-3. Um contador global de ocorrências começa em 1. Cada índice tem, separadamente, seu contador de **tipos**: uma nova grafia/grupo recebe o próximo ID disponível; uma repetição reutiliza o ID original.
-4. Números dos índices não são posições no ranking de frequência nem números globais de ocorrência. Alterar a ordenação da tabela não renumera entradas.
+## Ordem, IDs e estabilidade
 
-O começo do índice 1 é:
+1. A ordem dos livros é `ORDER` em `scripts/construir.py`: Gênesis primeiro, Apocalipse por último.
+2. Dentro do livro, seguem-se as linhas do original e as palavras de cada versículo. Números de capítulo e versículo não são palavras.
+3. O contador global de ocorrências começa em 1. Cada índice tem seu próprio contador de tipos: uma entrada nova recebe o próximo ID; repetições reutilizam o ID original.
+4. Ordenar ou filtrar uma tabela não renumera entradas. Um ID de primeira aparição não é frequência, posição no ranking ou posição global no corpus.
 
-| Número | Grafia exata do corpus | Grupo no índice 2 |
-|---:|---|---:|
-| 1 | In | 1 |
-| 2 | princípio | 2 |
-| 3 | creávit | 3 |
-| 4 | Deus | 4 |
-| 5 | cælum | 5 |
-| 6 | et | 6 |
-| 7 | terram | 7 |
-| 8 | Terra | 7 |
+| Grafia exata | ID no índice 1 | ID no índice 2 | Grupo no índice 3 |
+|---|---:|---:|---:|
+| In | 1 | 1 | 1 |
+| princípio | 2 | 2 | 2 |
+| creávit | 3 | 3 | 3 |
+| Deus | 4 | 4 | 4 |
+| cælum | 5 | 5 | 5 |
+| et | 6 | 6 | 6 |
+| terram | 7 | 7 | 7 |
+| Terra | 8 | 8 | 7 |
 
-`Deus:` em Gn 1,3 reutiliza o número 4; os dois pontos não fazem parte da palavra. A edição escreve `Terra` com inicial maiúscula, por isso essa grafia é conservada, embora a busca da tabela aceite digitação sem acentos ou distinção de caixa.
+Os IDs gráficos permanecem estáveis enquanto texto, ordem e critério de igualdade não mudarem. Alterar regras de famílias pode renumerar grupos posteriores do índice 3. O hash da revisão acompanha os dados; um número isolado desse índice não é identidade lexical permanente.
 
-## Índice 1: igualdade estrita da palavra
+## Índice 1: grafia exata
 
-`exact_word` retira delimitadores e exige uma única sequência de letras e marcas combinantes em cada token separado por espaço. A construção verifica essa condição em todo o corpus e falha se um novo tipo de segmentação exigir decisão editorial.
+`exact_word` retira delimitadores e exige uma única sequência de letras e marcas combinantes por token separado por espaço. A construção rejeita segmentações ambíguas para decisão editorial, em vez de inventar palavras.
 
-Dentro da palavra, preservamos **todos os caracteres**: caixa, acentos, ligaturas, i/j, u/v e sequência Unicode. Não aplicamos nem mesmo NFC para comparar grafias. Assim:
+Preservamos caixa, acentos, ligaturas, i/j, u/v e sequência Unicode. Não aplicamos sequer NFC. `Deus:` e `Deus` têm o mesmo ID; `In` e `in` têm IDs distintos. Uma vogal pré-composta e uma sequência vogal + marca combinante seriam distintas se ambas ocorressem.
 
-- `Deus` e `Deus:` recebem o mesmo ID;
-- `In` e `in` recebem IDs distintos;
-- `principio` e `princípio`, `cælum` e `caelum` recebem IDs distintos;
-- uma vogal acentuada pré-composta e a sequência vogal + marca combinante recebem IDs distintos, caso ambas estejam no corpus.
+Não se devem confundir exemplos hipotéticos de igualdade com grafias realmente atestadas: o corpus atual tem `princípio` **45** vezes e `principio` **zero**; `cælum` **172**, `Cælum` **8** e `caelum` **zero**.
 
-Nenhuma dessas regras modifica o texto exibido. O total de ocorrências coincide com a tokenização normalizada existente, mas o número de grafias distintas é maior.
+## Índice 2: só minúsculas
 
-## Índice 2: famílias propostas, não raízes deduzidas
+O gerador compara `grafia_exata.lower()`, usando a conversão Unicode para minúsculas do Python. **Não** usa `casefold`, NFC, NFD, remoção de acentos, expansão de æ/œ, regras morfológicas ou equivalência semântica.
 
-A lista `data/familias.json` declara explicitamente formas normalizadas que podem entrar numa família. A primeira versão contempla terra, principium, creo, deus, caelum, aqua, lux, tenebrae, firmamentum, dies, nox, abyssus e spiritus. Os paradigmas ampliados são **propostas editoriais, não análise externamente certificada**; a referência local é o apoio de Gn 1,1–6. Homógrafos e formas ausentes ainda podem exigir correções.
+Assim, o exemplo real `cælum + Cælum` soma **180 ocorrências** em uma entrada. Essa fusão gráfica não afirma que todas as ocorrências tenham o mesmo sentido. Grafias como `terra` e `terram` continuam distintas; homógrafos também não são desambiguados.
 
-O exemplo principal é `terra, terram, terrae, terrarum, terras, terris`. Grafias como `Terra` e variantes acentuadas entram na mesma regra depois da normalização. Não inferimos por isso que qualquer palavra começada por `terr-` pertença ao grupo. Derivados não são acrescentados automaticamente. Lema, flexão, família derivacional e raiz histórica não são equivalentes.
+Os rótulos minúsculos pertencem à camada analítica: o texto latino exibido e as grafias de origem permanecem intactos. As decisões são geradas no Python, não recalculadas pelo navegador com uma normalização diferente. Testes sintéticos verificam separadamente acentos, ligaturas, Unicode composto/decomposto e a distinção entre lowercase e casefold (`ß`/`ss`, `ſ`/`s`).
 
-Quando nenhuma regra cobre a forma, reunimos **apenas variantes gráficas**, usando a normalização já documentada em `FREQUENCIA.md`: minúsculas, remoção das marcas combinantes e expansão de æ/œ. Flexões diferentes continuam em grupos separados, explicitamente marcados como pendentes. Nem mesmo `est` recebe globalmente `sum` por suposição; homógrafos não devem ser resolvidos fora de contexto.
+## Índice 3: famílias propostas, não raízes deduzidas
 
-Toda entrada tem um estado:
+`data/familias.json` declara formas normalizadas que podem entrar em cada família. A versão atual contempla terra, principium, creo, deus, caelum, aqua, lux, tenebrae, firmamentum, dies, nox, abyssus e spiritus. São propostas editoriais apoiadas no material de Gn 1,1–6, não paradigmas globalmente certificados.
 
-- `proposed`: família flexional editorial proposta; revisão contextual pendente;
-- `orthographic`: agrupamento apenas gráfico; flexões não analisadas.
+O exemplo `terra, terram, terrae, terrarum, terras, terris` não autoriza incluir automaticamente derivados começados por `terr-`. Lema, flexão, família derivacional e raiz histórica não são equivalentes.
 
-Não alteramos os lemas e as bases didáticas das seis lições. Esses dados continuam sendo anotações por ocorrência, com escopo e grau de revisão próprios. Os grupos do novo índice não são glosas ou traduções e não substituem essa camada.
+Sem regra editorial, o fallback reúne **somente variantes gráficas**, usando a normalização de `FREQUENCIA.md`: minúsculas, remoção de marcas combinantes e expansão de æ/œ. Flexões diferentes ficam separadas e pendentes; nem mesmo `est` recebe globalmente `sum` por suposição.
 
-## Posição no ranking de frequência
+- `proposed`: família flexional proposta, com revisão contextual pendente;
+- `orthographic`: agrupamento apenas gráfico, flexões não analisadas.
 
-A caixa e o painel mostram também **posição / total de posições** para cada índice. Esse ranking é **denso**: frequências iguais recebem a mesma posição e a próxima frequência ocupa a posição seguinte, sem saltos. Exemplo: contagens 10, 8, 8, 1 produzem posições 1/3, 2/3, 2/3, 3/3.
+Regras globais conflitantes são rejeitadas pelo gerador. Homógrafos exigem decisões por ocorrência, não a inclusão indiscriminada da grafia em duas famílias. Os lemas e bases das seis lições continuam anotações contextuais independentes; grupos não são traduções nem substituem glosas.
 
-O denominador é a quantidade de frequências distintas, não a quantidade de grafias ou grupos. Nesta revisão há **461 posições** no ranking exato e, coincidentemente, **461 no ranking dos grupos provisórios**. Os dois são calculados independentemente sobre a Bíblia inteira, não sobre resultados filtrados.
+## Camadas futuras: lexema, sentido e conceito
 
-- `et` ocupa **1/461** nos dois rankings: 44.453 ocorrências da grafia exata e 51.038 no grupo gráfico normalizado.
-- Todas as 24.942 grafias que aparecem uma vez ficam empatadas em **461/461** no ranking exato.
-- O ID de primeira aparição não muda: `et` continua sendo #6 no índice 1; esse ID não é sua posição por frequência.
+Não implementamos ainda uma atribuição global certificada de lexemas, sentidos ou conceitos. A arquitetura desejada preserva os índices gráficos e acrescenta decisões por ocorrência, com identificador da unidade, evidência, grau de revisão e possibilidade de abstenção.
 
-Esse critério vale para os rankings exibidos na caixa e no gráfico da aba **Estatísticas**. O ranking anterior de **Explorar** conserva seu critério de competição (1, 2, 2, 4), descrito em `FREQUENCIA.md`.
+- Um lexema agrupa flexões, mas separa homógrafos lexicalmente distintos.
+- Um sentido é uma leitura contextual de uma unidade lexical.
+- Um conceito pode relacionar sentidos pertinentes de lexemas diferentes; não reúne automaticamente todos os sentidos de sinônimos aproximados.
+- Tema, referente e raiz histórica são outras relações, não nomes alternativos de conceito.
 
-### Média de ocorrências por grafia em Estatísticas
+A grafia `os`, por exemplo, aparece como “osso” em Gn 2,23 e “boca” em Sl 50,17. Igualdade gráfica não basta para decidir uma classe semântica. Embeddings e agrupamentos automáticos podem propor candidatos, mas não certificam a decisão. A pesquisa separada registra evidências e experiências ainda não realizadas.
 
-A seção **Quantas ocorrências tem uma palavra, em média?** mostra a divisão global **612.431 ÷ 51.272 ≈ 11,94475**, cerca de 12 ocorrências por grafia exata distinta. É a média aritmética das frequências do índice 1, não a frequência de cada palavra, de um lema ou de um conceito. Se as ocorrências fossem distribuídas igualmente entre as grafias, cada uma receberia essa quantidade; na distribuição real, grafias muito frequentes puxam a média para cima.
+## Ranking denso, ordinal e média
 
-- **5.217 grafias (10,18%)** estão acima da média: **12 ou mais ocorrências**.
-- **46.055 grafias (89,82%)** estão abaixo: **11 ou menos ocorrências**.
-- Nenhuma tem frequência exatamente igual à média, que não é inteira.
+A caixa da palavra e o painel de empates usam **ranking denso**: contagens 10, 8, 8, 1 dão posições 1/3, 2/3, 2/3, 3/3. O denominador conta frequências distintas, não entradas. Cada índice é calculado independentemente sobre a Bíblia inteira.
 
-As comparações usam contagens inteiras por multiplicação, sem arredondar a média: `frequência × total de grafias > total de ocorrências` (ou `<`). Buscas, filtros e seleção de índice em outros painéis não alteram esses totais globais.
+`et` é #6 nos três índices, mas ocupa a primeira posição por frequência: **44.453** ocorrências exatas, **51.038** sem distinção de caixa e **51.038** no agrupamento gráfico. Os denominadores são, respectivamente, **461, 465 e 461**. Todos os hapax de cada índice empatam na sua última posição.
 
-Como 5.217 entradas não formam uma lista curta, um painel expansível oferece a lista completa acima da média, ordenada por frequência decrescente e ID de primeira aparição nos empates. A lista tem busca, páginas de 40 entradas e links para a primeira ocorrência. O texto latino preserva a grafia original; a busca aceita normalização de caixa, acentos e ligaturas, sem fundir entradas ou mudar o limiar.
+O gráfico de Zipf usa outra ordenação: posições **ordinais 1…N**, com posições consecutivas na mesma altura para os empates. Não usa IDs de primeira aparição nem o denominador do ranking denso. O ranking anterior de Explorar continua de competição (1, 2, 2, 4).
 
-### Visualização dos empates em Estatísticas
+A média exata permanece **612.431 ÷ 51.272 ≈ 11,94475**: **5.217** grafias acima (12 ou mais), **46.055** abaixo (1–11), nenhuma igual. É média aritmética, não a frequência de cada palavra ou uma medida de aprendizado. Comparações usam inteiros: `frequência × tipos > ocorrências` ou `<`, sem arredondar o limiar.
 
-A seção **Quantas palavras dividem cada posição?** mostra uma barra para cada posição do ranking denso, com seleção independente para grafias exatas e grupos provisórios. A altura é a quantidade de entradas empatadas, **não** sua frequência no texto. Cada posição informa também quantas ocorrências cada entrada tem. Os totais são sempre globais: buscas e filtros da tabela de palavras não recalculam o ranking.
+O painel original da média continua restrito ao índice 1, com busca, links e páginas de 40. O novo painel de diagnósticos pode analisar qualquer um dos três índices, cada qual com sua própria média, faixas e cobertura. Veja as regras e fontes em [FREQUENCIA.md](FREQUENCIA.md).
 
-A escala padrão é logarítmica, `log(1 + quantidade)`, para que empates pequenos sejam visíveis junto das milhares de palavras de ocorrência única. A transformação e os valores reais dos eixos são explícitos; nesta escala as alturas não são proporcionais às quantidades. A opção linear permite ver as proporções diretas.
+## Faixas, cobertura e presença em livros
 
-Clique numa barra, use o controle deslizante (teclas Home/End e setas), digite a posição ou use os atalhos para a primeira e a última posição. A seleção exibe número de entradas empatadas, frequência individual, ocorrências somadas e duas barras proporcionais que comparam **parcela dos tipos** com **parcela do texto**. Por exemplo, as 24.942 grafias de ocorrência única são **48,65% das grafias distintas**, mas apenas **4,07% das ocorrências do texto**.
+A hierarquia exploratória por médias sucessivas substitui os antigos intervalos expositivos fixos. Não recebe rótulos universais de “raro/comum” e não altera as frequências, os IDs ou as posições globais. Os núcleos de cobertura acumulada são uma análise complementar, não faixas disjuntas.
 
-Os painéis expansíveis mostram a lista paginada de entradas empatadas, com links para sua primeira aparição, e uma tabela acessível com todas as posições (20 por página). A tabela e os controles nativos são alternativas completas à interação com o SVG. No celular, o gráfico tem rolagem horizontal e acompanha a posição selecionada, sem causar rolagem horizontal na página inteira.
+Em cada tabela, **selecionar uma faixa ou meta na primeira coluna** aplica o índice e o intervalo à lista abaixo, limpa a busca anterior, volta à primeira página e move o foco ao título. A consulta preserva empates. A lista permite buscar, ordenar, filtrar hapax ou entradas acima/abaixo da média daquele índice. Trocar manualmente o índice limpa um intervalo específico da camada anterior, evitando transplantar cortes sem recalcular seu significado.
 
-A implementação em `assets/ranking.js` usa somente SVG e APIs nativas, sem bibliotecas, rede externa ou persistência. Ela consulta os dados integrais já carregados pelos índices. Os testes de navegador confrontam todas as barras com as contagens independentes de grafias e grupos; verificam que a soma dos tipos corresponde a cada índice e a soma das ocorrências corresponde às 612.431 palavras do corpus.
+A coluna **Livros com ocorrências** conta em quantos dos 73 livros a entrada está presente. É informação de presença, **não** DP, entropia ou dispersão ajustada: tamanhos e gêneros dos livros são diferentes. Os tipos distintos por livro não são somáveis, pois a mesma entrada pode ocorrer em vários livros.
 
-## Próxima ocorrência
+## Visualização dos empates
 
-Cada grafia e cada grupo guardam uma lista crescente das posições globais. A próxima ocorrência é a primeira posição **estritamente maior** que a posição consultada, encontrada por busca binária:
+Uma barra representa uma posição densa; a altura conta entradas empatadas, não ocorrências por entrada. A escala padrão `log(1 + quantidade)` torna empates pequenos visíveis, mas não mantém proporções diretas entre alturas. A opção linear oferece essa comparação.
 
-- pode estar no mesmo versículo;
-- pode ser outra grafia do grupo, no índice 2;
-- não volta circularmente ao começo ao chegar ao fim;
-- quando não existe, a caixa informa isso, em vez de apontar a primeira aparição.
+Clique numa barra, use o slider (Home/End/setas), digite uma posição ou consulte a tabela nativa. A seleção informa frequência individual, tipos, ocorrências somadas e parcelas de vocabulário/texto. Os **24.942 hapax exatos** são **48,65% dos tipos**, mas apenas **4,07% das ocorrências**.
 
-Cada posição é convertida em livro, capítulo, versículo e **número da palavra no versículo**, também a partir de 1. Links como `#Genesis/1/2/7` levam precisamente à palavra 7, não apenas ao versículo. O quarto componente do endereço é opcional.
+Listas empatadas têm páginas de 40; a tabela acessível do ranking tem páginas de 20 posições. No celular, a rolagem horizontal fica dentro do gráfico, não na página inteira. Todos os cálculos são globais, independentes dos filtros da lista.
 
-Por exemplo, a próxima grafia `Deus`, depois de Gn 1,1, está em Gn 1,3; já o grupo proposto de deus reaparece antes, como `Dei` em Gn 1,2.
+## Concordância e próxima ocorrência
 
-## Interface, acessibilidade e privacidade
+A próxima ocorrência é a primeira posição **estritamente maior** que a consultada, encontrada por busca binária. Pode estar no mesmo versículo; nos índices 2 e 3 pode ser outra grafia de origem. Não há retorno circular ao começo: no fim, a interface informa que não existe ocorrência posterior.
 
-- Passe o ponteiro sobre uma palavra latina no leitor para abrir a caixa. O foco por teclado também a abre; **F2** entra na caixa e permite seguir seus links; **Esc** fecha e mantém/devolve o foco à palavra.
-- A caixa permanece aberta enquanto o ponteiro ou o foco estão nela. Ela é um diálogo não modal, não uma tooltip com links inacessíveis.
-- Em telas de toque, tocar na palavra abre os mesmos dados no painel de apoio, inclusive onde ainda não há glosa preparada.
-- A aba **Estatísticas** mostra os totais, palavras que ocorrem uma vez, tipos/ocorrências, concentração nas dez grafias mais frequentes, médias e comparação por livro. Busca, filtros de situação, ordenação e paginação consultam os dois índices.
-- Tipos distintos por livro não são somáveis: o mesmo tipo pode aparecer em vários livros.
-- `assets/indices-data.js` é carregado sob demanda, na primeira consulta ou ao abrir Estatísticas. O arquivo local tem aproximadamente 14 MB e contém a concordância integral; não depende de internet, modelos, conta ou servidor. Um projeto baixado deve incluir todos os assets.
-- Não há gravação de consultas, estado pessoal ou revisão. Continua sendo persistido somente o tema. Sem JavaScript, o leitor inicial e as lições estáticas permanecem disponíveis; a consulta interativa dos índices precisa de JavaScript.
+Por exemplo, depois de `Deus` em Gn 1,1, a grafia exata reaparece em Gn 1,3, enquanto a família proposta reaparece antes como `Dei`, em Gn 1,2. As duas consultas não são intercambiáveis.
 
-## Fontes e construção
+Links incluem livro, capítulo, versículo e número da palavra (todos os números a partir de 1), como `#Genesis/1/2/7`. O quarto componente é opcional. Espaços no nome do livro são codificados, por exemplo `#Paralipomenon%201/10/4/8`.
 
-- `corpus/vulgate/`: texto original imutável, com manifest de integridade.
-- `data/familias.json`: regras editoriais e estado de evidência; **editar aqui** para melhorar os agrupamentos.
-- `scripts/indices.py`: tokenização exata, numeração, concordância, estatísticas e validação das regras.
-- `scripts/construir.py`: integra os índices à construção do leitor.
-- `assets/indices-data.js`: dados integrais gerados; não editar à mão. IDs são os índices dos arrays + 1. `forms` guarda `[grafia, ID do grupo, posições]`; `groups` guarda situação, membros e posições. `locations` guarda `[posição inicial, índice do livro, capítulo, versículo, quantidade de palavras]`.
-- `data/estatisticas-indices.json`: resumo gerado, incluindo SHA-256 da revisão das regras.
-- `assets/books/*.js`: cada versículo recebe `word_start`, a posição global da primeira palavra.
-- `assets/indices.js`: consulta e apresentação no navegador.
+## Interface, offline e privacidade
+
+Passe o ponteiro ou dê foco à palavra para abrir a caixa não modal. **F2** entra na caixa; **Esc** fecha e devolve o foco. Ela permanece aberta enquanto contém ponteiro ou foco. No toque, os mesmos dados aparecem no painel de apoio, inclusive sem glosa preparada.
+
+O pacote `assets/indices-data.js`, aproximadamente **16,9 MB**, carrega sob demanda na primeira consulta ou ao abrir Estatísticas. A camada de minúsculas guarda membros, sem duplicar suas posições no arquivo. O projeto baixado precisa incluir todos os assets; não exige rede, servidor, modelos ou conta. Na hospedagem, não há garantia de cache offline integral.
+
+Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema pode persistir. Sem JavaScript, o leitor inicial e `licoes.html` continuam disponíveis; diagnósticos e concordância interativa exigem JS.
+
+## Fontes de verdade e construção
+
+- `corpus/vulgate/`: originais imutáveis, conferidos pelo manifest.
+- `data/familias.json`: regras propostas e seus limites; editar aqui, não no resultado gerado.
+- `scripts/indices.py`: extração, numeração, partições e estatísticas.
+- `scripts/construir.py`: integração à construção do leitor.
+- `assets/indices-data.js`, schema **2**: `forms` = `[grafia, ID do grupo provisório, posições]`; `groups` conserva o índice 3 legado. `lowercase_groups` guarda `{label, forms}` do índice 2; `lowercase_ids[fid-1]` aponta para seu ID. IDs são índice do array + 1. `locations` = `[posição inicial, índice do livro, capítulo, versículo, número de palavras]`.
+- `data/estatisticas-indices.json`: resumo gerado dos três índices, contagens por livro e SHA-256 das regras.
+- `assets/books/*.js`: livros com `word_start`, posição global inicial do versículo.
+- `assets/vocabulary.js`: modelo compartilhado, posições reunidas, faixas, cobertura, referência e presença em livros, com cache apenas em memória.
+- `assets/indices.js`, `assets/ranking.js`, `assets/distribution.js`: apresentação sem bibliotecas externas.
 
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
 python3 scripts/frequencia.py --check
 python3 -m unittest discover -s tests -v
-# Opcional, com Playwright disponível:
+node tests/vocabulary-model.cjs # Node nativo; sem pacotes
+# Opcionais, com Playwright disponível:
 PLAYWRIGHT_CHANNEL=chrome node tests/indices-browser.cjs
 PLAYWRIGHT_CHANNEL=chrome node tests/ranking-browser.cjs
+PLAYWRIGHT_CHANNEL=chrome node tests/distribution-browser.cjs
 ```
 
-Ao revisar uma família, registre a evidência, verifique ambiguidades no corpus e acrescente apenas formas sustentadas. Uma forma não pode aparecer em duas regras globais; a construção rejeita conflitos em vez de escolher silenciosamente. Para homógrafos reais, o passo futuro é uma camada de decisões **por ocorrência**, não a inclusão indiscriminada em duas famílias.
-
-O índice 1 permanece estável enquanto texto e ordem do corpus não mudarem. Uma fusão de grupos pode renumerar grupos posteriores do índice 2. Por isso, a revisão das regras acompanha os dados e não se deve usar somente esse número como identidade lexical permanente.
-
-Os testes reconstruem todas as 612.431 posições a partir dos índices, conferem as partições e os totais, verificam a reutilização dos IDs e testam navegação para ocorrências no mesmo versículo e para o fim da Bíblia. Isso demonstra integridade de software, não certificação filológica do segundo índice.
+Os testes reconstroem todas as posições, conferem partições, igualdade gráfica, IDs, faixas, cobertura, empates e presença em livros contra cálculos independentes. Conferem também navegação precisa, teclado, toque, filtros, ausência de rede obrigatória, armazenamento bloqueado e preservação da leitura sem JS. Isso não substitui revisão filológica ou avaliação com leitor de tela e aparelhos físicos.
