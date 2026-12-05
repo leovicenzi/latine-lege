@@ -84,6 +84,24 @@
         {"surface": "dies", "lemma": "dies", "base": "die-"},
         {"surface": "unus.", "lemma": "unus", "base": "un-"}
       ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 6, "reference": "Gn 1,6", "token_container": "tokens-6",
+      "tokens": [
+        {"surface": "Dixit", "lemma": "dico", "base": "dix-"},
+        {"surface": "quoque", "lemma": "quoque", "base": null},
+        {"surface": "Deus:", "lemma": "deus", "base": "de-"},
+        {"surface": "Fiat", "lemma": "fio", "base": "fi-"},
+        {"surface": "firmaméntum", "lemma": "firmamentum", "base": "firmament-"},
+        {"surface": "in", "lemma": "in", "base": null},
+        {"surface": "médio", "lemma": "medius", "base": "medi-"},
+        {"surface": "aquárum:", "lemma": "aqua", "base": "aqu-"},
+        {"surface": "et", "lemma": "et", "base": null},
+        {"surface": "dívidat", "lemma": "divido", "base": "divid-"},
+        {"surface": "aquas", "lemma": "aqua", "base": "aqu-"},
+        {"surface": "ab", "lemma": "a", "base": null},
+        {"surface": "aquis.", "lemma": "aqua", "base": "aqu-"}
+      ]
     }
   ]
 }

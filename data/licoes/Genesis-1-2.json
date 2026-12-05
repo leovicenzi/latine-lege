@@ -1,0 +1,127 @@
+{
+  "id": "Genesis:1:2",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 2,
+  "reference": "Gn 1,2",
+  "title": "Terra / terram",
+  "novelty": "A terra recebe a ação em Gn 1,1; agora é sujeito de uma descrição de estado.",
+  "scene_html": "<div class=\"roles\">\n      <div class=\"role\"><strong>Gn 1,1 · O que Deus criou?</strong><span lang=\"la\">Deus creávit terram.</span><br>Deus criou a terra.<br><small>Exemplo reorganizado para comparação, não citação integral.</small></div>\n      <div class=\"role\"><strong>Gn 1,2 · Como estava a terra?</strong><span lang=\"la\">Terra autem erat inánis et vácua.</span><br>A terra, porém, estava sem forma e vazia.</div>\n    </div>",
+  "intro": "O versículo anterior termina com terram; este começa com Terra. Não apareceu uma coisa nova: mudou a maneira de falar dela.",
+  "translation": "A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.",
+  "reading": "A terra, porém, estava sem forma e vazia, e as trevas estavam sobre a face do abismo; e o Espírito de Deus movia-se sobre as águas.",
+  "words": [
+    {
+      "surface": "Terra",
+      "gloss": "(a) terra",
+      "hint": "Agora é dela que se descreve o estado."
+    },
+    {
+      "surface": "autem",
+      "gloss": "porém",
+      "hint": "Retoma e faz a transição do relato."
+    },
+    {
+      "surface": "erat",
+      "gloss": "estava",
+      "hint": "Uma coisa: a terra."
+    },
+    {
+      "surface": "inánis",
+      "gloss": "sem forma",
+      "hint": "Vazia, sem conteúdo; aqui descreve a terra ainda não ordenada."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "A palavra já vista em Gn 1,1."
+    },
+    {
+      "surface": "vácua,",
+      "gloss": "vazia,",
+      "hint": "Qualifica a terra, junto com inánis."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Acrescenta outra descrição."
+    },
+    {
+      "surface": "ténebræ",
+      "gloss": "(as) trevas",
+      "hint": "Palavra plural."
+    },
+    {
+      "surface": "erant",
+      "gloss": "estavam",
+      "hint": "Várias: as trevas."
+    },
+    {
+      "surface": "super",
+      "gloss": "sobre",
+      "hint": "Indica posição nesta passagem."
+    },
+    {
+      "surface": "fáciem",
+      "gloss": "(a) face",
+      "hint": "A superfície."
+    },
+    {
+      "surface": "abýssi:",
+      "gloss": "(do) abismo:",
+      "hint": "De que é essa face?"
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Une a terceira parte do versículo."
+    },
+    {
+      "surface": "Spíritus",
+      "gloss": "(o) Espírito",
+      "hint": "Quem se movia."
+    },
+    {
+      "surface": "Dei",
+      "gloss": "de Deus",
+      "hint": "Relaciona o Espírito a Deus."
+    },
+    {
+      "surface": "ferebátur",
+      "gloss": "movia-se",
+      "hint": "Forma de ferre: levar, carregar; o contexto orienta a tradução."
+    },
+    {
+      "surface": "super",
+      "gloss": "sobre",
+      "hint": "Reaparece no mesmo versículo."
+    },
+    {
+      "surface": "aquas.",
+      "gloss": "(as) águas.",
+      "hint": "Reconheça aqua, água."
+    }
+  ],
+  "notes_html": [
+    "<details><summary>Gramática opcional · acusativo e nominativo</summary>\n      <p><span lang=\"la\">Terram</span> é acusativo singular de <span lang=\"la\">terra</span>, objeto de <span lang=\"la\">creávit</span>. <span lang=\"la\">Terra</span> é nominativo singular, sujeito de <span lang=\"la\">erat</span>. São duas formas do mesmo substantivo, não duas palavras de famílias diferentes.</p>\n      <p>A grafia <span lang=\"la\">terra</span> também pode representar outras funções em outras frases; não conclua que toda palavra terminada em <span lang=\"la\">-a</span> é sujeito, nem que todo <span lang=\"la\">-m</span> marca um objeto. Aqui, formas, verbo e contexto trabalham juntos.</p>\n    </details>",
+    "<details><summary>Outras repetições por trás de formas diferentes</summary>\n      <p><span lang=\"la\">Deus</span> e <span lang=\"la\">Dei</span> pertencem ao mesmo lema: em Gn 1,1, Deus é quem cria; em <span lang=\"la\">Spíritus Dei</span>, temos “Espírito de Deus”.</p>\n      <p><span lang=\"la\">Erat</span>, “estava”, e <span lang=\"la\">erant</span>, “estavam”, pertencem ao verbo cujo lema de dicionário é <span lang=\"la\">sum</span> (infinitivo <span lang=\"la\">esse</span>). A terra estava; as trevas estavam. Neste par, a base visível é <span lang=\"la\">era-</span>; o lema do verbo não precisa coincidir com essa base.</p>\n      <p><span lang=\"la\">Et</span> aparece três vezes neste versículo; <span lang=\"la\">super</span>, duas. Reencontrar uma palavra na mesma leitura também conta como repetição.</p>\n    </details>",
+    "<p class=\"muted\"><span lang=\"la\">Inánis</span> pode significar “vazio, sem conteúdo”; “sem forma” explicita a leitura contextual, não uma decomposição etimológica. Em <span lang=\"la\">ténebræ erant</span>, as glosas preservam “as trevas estavam”; Matos Soares escolhe “as trevas cobriam”.</p>"
+  ],
+  "reviews": [
+    {
+      "id": "gn-1-2-q5",
+      "question_html": "Por que <span lang=\"la\">terram</span> em Gn 1,1 e <span lang=\"la\">Terra</span> em Gn 1,2?",
+      "answer_html": "<strong>É a mesma terra, com outra função.</strong> Em Gn 1,1 ela recebe a ação de criar; em Gn 1,2 é o sujeito cujo estado se descreve. A base terr- permanece."
+    },
+    {
+      "id": "gn-1-2-q6",
+      "question_html": "A terra pratica uma ação em <span lang=\"la\">Terra erat inánis et vácua</span>?",
+      "answer_html": "<strong>Não.</strong> É sujeito, mas o verbo descreve como ela estava. Sujeito não é sinônimo de agente."
+    },
+    {
+      "id": "gn-1-2-q7",
+      "question_html": "Que par corresponde a “estava / estavam”?",
+      "answer_html": "<strong lang=\"la\">Erat / erant.</strong> A terra estava; as trevas estavam. Ambas as formas pertencem ao lema sum."
+    }
+  ]
+}

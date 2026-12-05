@@ -1,0 +1,99 @@
+{
+  "id": "Genesis:1:4",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 4,
+  "reference": "Gn 1,4",
+  "title": "Lux / lucem",
+  "novelty": "A mesma luz que veio a existir é agora aquilo que Deus vê e separa.",
+  "scene_html": "<div class=\"roles\">\n      <div class=\"role\"><strong>Quem age?</strong><span lang=\"la\">Deus</span><br>O mesmo sujeito para viu e separou.</div>\n      <div class=\"role\"><strong>O que Deus vê?</strong><span lang=\"la\">Lucem</span><br>A luz; vê que ela era boa.</div>\n      <div class=\"role\"><strong>O que separa, de quê?</strong><span lang=\"la\">Lucem a ténebris</span><br>A luz das trevas.</div>\n    </div>",
+  "intro": "",
+  "translation": "E Deus viu que a luz era boa, e separou a luz das trevas.",
+  "reading": "E Deus viu que a luz era boa; e separou a luz das trevas.",
+  "words": [
+    {
+      "surface": "Et",
+      "gloss": "e",
+      "hint": "A conjunção já conhecida."
+    },
+    {
+      "surface": "vidit",
+      "gloss": "viu",
+      "hint": "Uma nova ação de Deus."
+    },
+    {
+      "surface": "Deus",
+      "gloss": "Deus",
+      "hint": "Quem vê e separa."
+    },
+    {
+      "surface": "lucem",
+      "gloss": "(a) luz",
+      "hint": "A luz é aquilo que Deus vê."
+    },
+    {
+      "surface": "quod",
+      "gloss": "que",
+      "hint": "Introduz o conteúdo: era boa."
+    },
+    {
+      "surface": "esset",
+      "gloss": "era",
+      "hint": "Uma nova forma do verbo sum."
+    },
+    {
+      "surface": "bona:",
+      "gloss": "boa:",
+      "hint": "Qualifica a luz, feminina em latim."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Une as duas ações."
+    },
+    {
+      "surface": "divísit",
+      "gloss": "separou",
+      "hint": "Também “dividiu”; aqui, distinguiu a luz das trevas."
+    },
+    {
+      "surface": "lucem",
+      "gloss": "(a) luz",
+      "hint": "Agora é aquilo que Deus separa."
+    },
+    {
+      "surface": "a",
+      "gloss": "de",
+      "hint": "Marca aquilo de que a luz é separada."
+    },
+    {
+      "surface": "ténebris.",
+      "gloss": "(as) trevas.",
+      "hint": "Com a: das trevas."
+    }
+  ],
+  "notes_html": [
+    "<details><summary><span lang=\"la\">Lux / lucem</span> · a mesma luz, outra função</summary>\n      <p>Em <span lang=\"la\">facta est lux</span>, Gn 1,3, a luz é o sujeito: ela veio a existir. Em Gn 1,4, <span lang=\"la\">lucem</span> é o que Deus vê e o que ele separa. A mudança lembra <span lang=\"la\">terra / terram</span>: o referente continua, mas muda a função na frase.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">lux</span> é nominativo singular; <span lang=\"la\">lucem</span> é acusativo singular, objeto de <span lang=\"la\">vidit</span> e <span lang=\"la\">divísit</span>. As bases visíveis anotadas são <span lang=\"la\">lux-</span> e <span lang=\"la\">luc-</span>, mas o lema é o mesmo, <span lang=\"la\">lux</span>. Não se trata apenas de acrescentar -em à grafia lux.</small></p>\n      <p>O log registra duas ocorrências da forma nova <span lang=\"la\">lucem</span>, que reencontra um lema já visto duas vezes como <span lang=\"la\">lux</span>. Ao fim deste versículo, o lema soma quatro encontros.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Ténebræ / ténebris</span> · as trevas e das trevas</summary>\n      <p>Em Gn 1,2, <span lang=\"la\">ténebræ erant</span> descrevia onde as trevas estavam. Agora <span lang=\"la\">a ténebris</span> indica aquilo de que Deus separou a luz. São formas plurais da mesma palavra, não dois tipos diferentes de escuridão.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">ténebræ</span> era nominativo plural, sujeito de <span lang=\"la\">erant</span>; <span lang=\"la\">ténebris</span> é ablativo plural, construído com a preposição <span lang=\"la\">a</span> para indicar separação. A base didática <span lang=\"la\">tenebr-</span> permanece.</small></p>\n      <p>A preposição latina <span lang=\"la\">a</span> não corresponde automaticamente ao “a” português. Nesta construção traduzimos “de”: separou a luz <strong>das</strong> trevas.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Quod esset bona</span> · que era boa</summary>\n      <p><span lang=\"la\">Quod</span> introduz aqui o conteúdo da percepção, “que era boa”; não é contado como uma flexão do pronome <span lang=\"la\">qui</span>. <span lang=\"la\">Bona</span> descreve a luz, não Deus: o adjetivo concorda com <span lang=\"la\">lux</span> no feminino singular.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">esset</span> é terceira pessoa do singular do imperfeito do subjuntivo de <span lang=\"la\">sum</span>, em uma oração subordinada ao relato passado. Nesta passagem, o subjuntivo não exige uma tradução de dúvida como “talvez fosse boa”; a leitura portuguesa é “era boa”. <span lang=\"la\">Bona</span> é nominativo feminino singular do adjetivo <span lang=\"la\">bonus</span>.</small></p>\n      <p><span lang=\"la\">Est</span>, <span lang=\"la\">erat</span>, <span lang=\"la\">erant</span> e <span lang=\"la\">esset</span> pertencem ao mesmo lema <span lang=\"la\">sum</span>. No log, <span lang=\"la\">esset</span> reencontra a base didática <span lang=\"la\">es-</span> já anotada em <span lang=\"la\">est</span>, sem que as duas formas tenham a mesma função no texto.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Vidit / divísit</span> · viu e separou</summary>\n      <p><span lang=\"la\">Vidit</span> pertence a <span lang=\"la\">video</span>, ver; <span lang=\"la\">divísit</span>, a <span lang=\"la\">divido</span>, dividir ou separar. São ações passadas concluídas nesta narrativa. A semelhança gráfica entre elas não as torna formas de um mesmo verbo.</p>\n      <p>Para <span lang=\"la\">divísit</span>, “dividiu” é uma pista reconhecível em português, mas “separou” deixa mais clara a ação com seus dois termos: a luz e as trevas. Não precisamos forçar uma tradução apenas para conservar a aparência das palavras.</p>\n    </details>",
+    "<p class=\"muted\">As glosas preservam a ordem “viu Deus a luz que era boa”; a leitura corrida reorganiza o conteúdo em português. Na expressão <span lang=\"la\">a ténebris</span>, “de” + “as trevas” torna-se “das trevas”.</p>"
+  ],
+  "reviews": [
+    {
+      "id": "gn-1-4-q11",
+      "question_html": "Por que <span lang=\"la\">lux</span> em Gn 1,3 e <span lang=\"la\">lucem</span> em Gn 1,4?",
+      "answer_html": "<strong>É a mesma luz, em outra função.</strong> Lux é sujeito de “foi feita”; lucem é objeto de “viu” e “separou”. O ranking reúne as formas no lema lux, mas mantém as bases visíveis lux- e luc- separadas."
+    },
+    {
+      "id": "gn-1-4-q12",
+      "question_html": "O que significa <span lang=\"la\">a ténebris</span> em <span lang=\"la\">divísit lucem a ténebris</span>?",
+      "answer_html": "<strong>Das trevas.</strong> Deus separou a luz das trevas; a preposição a indica aqui separação e corresponde a “de”."
+    },
+    {
+      "id": "gn-1-4-q13",
+      "question_html": "Em <span lang=\"la\">quod esset bona</span>, o que era bom e qual palavra reencontra o verbo sum?",
+      "answer_html": "<strong>A luz era boa; esset pertence a sum.</strong> Bona qualifica a luz, feminina, não Deus. Nesta passagem, “era boa” comunica o sentido sem acrescentar dúvida."
+    }
+  ]
+}

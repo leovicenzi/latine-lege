@@ -1,8 +1,8 @@
 # Latine Lege
 
-Aprender a ler latim em contexto, combinando tradução alinhada, famílias de palavras e recuperação ativa.
+Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 
-Primeiro protótipo: **Gênesis 1,1–5**, em uma única página HTML, sem instalação, backend, fontes remotas ou dependências. A leitura, os rankings e a revelação de respostas funcionam sem JavaScript; o seletor manual de tema e o botão de ocultar todas as respostas usam JavaScript.
+**Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–6.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
 ## Abrir
 
@@ -12,85 +12,100 @@ Abra `index.html` diretamente no navegador. Ou, na raiz do projeto:
 python3 -m http.server 8080
 ```
 
-Visite `http://localhost:8080`. Os links externos são opcionais; toda a lição está disponível offline.
+Visite `http://localhost:8080`. Os arquivos necessários estão no repositório: tanto a abertura direta quanto o servidor local funcionam sem internet. Em hospedagem web, não há service worker ou garantia de cache offline; para uso offline, baixe o projeto completo. Links externos são opcionais.
 
-## O que está incluído
+## Três áreas
 
-- Citação latina exata e tradução de Matos Soares separada das explicações próprias.
-- Alinhamento por palavra com glosas portuguesas.
+- **Ler:** capítulo latino contínuo; navegação por livro, capítulo e versículo; anterior/próximo atravessam capítulos e livros. Selecione um versículo para abrir o apoio ou uma palavra para consultar seu sentido **naquela ocorrência**. No computador, a ajuda fica ao lado; no celular, em um painel inferior recolhível.
+- **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **19 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
+- **Explorar:** busca e rankings separados por **conteúdo preparado**, **marcado como lido nesta sessão** e **Vulgata inteira**. A contagem global cobre somente formas, sem lematização automática. Lemas e bases exigem anotação editorial e mostram sua cobertura.
+
+A navegação não marca leitura automaticamente. Marcações e respostas ficam **somente na memória da página**, desaparecendo ao recarregar; não há histórico pessoal persistido. Só o tema é salvo. A referência atual fica no endereço, por exemplo `index.html#Genesis/1/6`, e pode ser guardada como favorito.
+
+O texto latino completo pode ser lido independentemente das lições. Onde o apoio ainda não foi preparado, isso é indicado explicitamente: uma glosa de outro contexto não é transplantada automaticamente. Não há tradução portuguesa integral.
+
+## Camadas de apoio
+
+- Citação latina exata, com acentos, ligaturas e pontuação do corpus.
+- Glosa contextual curta por palavra e pista de função.
+- Leitura corrida própria e modo opcional de latim com glosas.
 - Explicação da cena, gramática e etimologia opcionais.
-- Dezesseis perguntas com respostas inicialmente ocultas; sem nota, cronômetro ou histórico pessoal.
-- Tema claro/escuro seguindo o sistema por padrão; seletor Sistema / Claro / Escuro no cabeçalho.
-- Gn 1,3: Dixítque, a ordem Fiat lux e sua realização facta est lux.
-- Gn 1,4: lux/lucem, ténebræ/ténebris, quod esset bona e a separação da luz das trevas.
-- Gn 1,5: nomeação com dois acusativos, ténebras, factúmque est e Diem/dies unus.
-- Contraste contextual entre terram (objeto de criou) e Terra (sujeito de estava).
-- Log por ocorrência e rankings progressivos por forma, lema e base didática anotada.
-- 73 livros da Vulgata, copiados sem alterações. O corpus completo de Matos Soares não faz parte da publicação; a página mantém apenas breves citações de Gn 1,1–5.
-- Skills de tradução isotópica, pesquisa etimológica e preparação de lições.
-- Contexto selecionado do Missale e de `jgabc/estudo-latim`, sem estados pessoais de revisão.
+- Breves citações de Matos Soares separadas das explicações próprias.
+- Encontros do mesmo lema nas lições, sem equiparar repetição a aprendizado.
+
+Gn 1,6 acrescenta `Fiat firmaméntum`, `aquárum / aquas / aquis`, o contraste `divísit / dívidat`, `a / ab` e `Dixit quoque`. As explicações e as 16 perguntas anteriores foram preservadas.
+
+**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as seis lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as três áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
 
 ## Estrutura
 
 ```text
-index.html                  leituras de Gn 1,1–5 e ranking offline
-data/leituras.json          referências e anotações manuais por ocorrência
-data/repeticoes.json        log e rankings gerados
-scripts/frequencia.py       gerador reproduzível, sem dependências
-docs/FREQUENCIA.md          método e contexto da análise anterior
-docs/LOG-LEITURAS.md         log gerado, legível por ocorrência
-corpus/vulgate/             livros latinos: capítulo TAB versículo TAB texto
+index.html                  leitor gerado; não editar diretamente
+licoes.html                 seis lições completas, geradas, utilizáveis sem JS
+templates/index.html        estrutura do leitor
+assets/style.css            estilos responsivos, temas e impressão
+assets/app.js               interface offline e estado transitório
+assets/books/*.js           73 livros locais gerados, carregados sob demanda
+assets/corpus-frequency.js  contagem global de formas, gerada
+data/licoes/*.json          apoio editorial, glosas e perguntas por versículo
+data/leituras.json          referências ordenadas e anotações por ocorrência
+data/repeticoes.json        log e rankings do conteúdo preparado, gerados
+data/catalogo.json          catálogo de livros/capítulos, gerado
+scripts/construir.py        construção reproduzível de todo o leitor
+scripts/frequencia.py       contagem do percurso editorial
+docs/FREQUENCIA.md          critérios dos três recortes
+docs/LOG-LEITURAS.md         log editorial gerado por ocorrência
+corpus/vulgate/             originais: capítulo TAB versículo TAB texto
 docs/METODO.md              princípios pedagógicos
 docs/PROVENIENCIA.md        origens, limitações e direitos
-docs/corpus-manifest.json   SHA-256 dos arquivos copiados
-docs/contexto/              referências históricas, não dependências executáveis
-.pi/skills/                 instruções portáteis para preparar conteúdo
-AGENTS.md                   orientações para trabalhar no projeto
-tests/test_content.py       verificações automatizadas
+docs/corpus-manifest.json   integridade dos originais copiados
+docs/contexto/              referências históricas, não dependências
+.pi/skills/                 instruções para preparar conteúdo
+tests/                      testes de geração, conteúdo e navegador
 ```
+
+## Tema
+
+Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o sistema mudar enquanto ela está aberta. O seletor Sistema / Claro / Escuro salva **somente o tema** em `localStorage`. Sistema apaga essa preferência. Sem armazenamento, a seleção vale só enquanto a página estiver aberta; sem JavaScript, o CSS segue o sistema. A impressão usa fundo branco.
+
+## Preparar conteúdo, gerar e testar
+
+As lições são editadas em `data/licoes/`; as anotações, em `data/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings.
+
+```sh
+python3 scripts/construir.py          # leitor, livros, versão estática e contagens
+python3 scripts/construir.py --check  # confere tudo, sem escrever
+python3 scripts/frequencia.py --check # confere JSON e log editorial
+python3 -m unittest discover -s tests -v
+```
+
+O recorte preparado tem **6 versículos, 71 ocorrências, 51 formas, 36 lemas e 31 bases didáticas**, cobrindo 51 ocorrências com base anotada. Cada versículo entra uma vez, independentemente de visitas, marcações ou revisão. A Vulgata inteira tem **612.431 ocorrências e 46.316 formas normalizadas** nesta tokenização. Veja `docs/FREQUENCIA.md` para critérios e limites.
+
+Testes de navegador opcionais, com Playwright já disponível no ambiente de desenvolvimento:
+
+```sh
+node tests/theme-browser.cjs
+node tests/reader-browser.cjs
+# Ou, para cada teste, use o Google Chrome instalado:
+PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs
+```
+
+Eles verificam temas, contraste, impressão, armazenamento bloqueado, alternativa sem JavaScript, navegação entre livros, painel móvel, consulta contextual, revisão, rankings separados e ausência de persistência de estudo. Playwright não é dependência da aplicação.
+
+Integridade automatizada não certifica a análise linguística nem substitui revisão de acessibilidade com leitor de tela.
 
 ## Skills no Pi
 
-Inicie o Pi na raiz deste repositório. As skills de projeto ficam em `.pi/skills/`:
+Inicie o Pi na raiz do repositório. As skills de projeto são:
 
 - `/skill:traducao-isotopica` — alinhamento e tradução contextual;
 - `/skill:etimologia-latim-contextual` — pesquisa histórica e evidências;
 - `/skill:licao-contextual` — lições e recuperação ativa.
 
-Se já houver uma skill global com o mesmo nome, confira qual foi carregada; a skill de etimologia foi copiada da versão global existente. Não há chamada automática a modelos nem pipeline de tradução implementado.
-
-## Tema
-
-Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o sistema mudar enquanto ela está aberta. O seletor permite fixar Claro ou Escuro e salva somente essa preferência em `localStorage`. Selecionar Sistema apaga a preferência e volta a acompanhar o sistema. Sem acesso ao armazenamento, a seleção funciona apenas durante a página atual; sem JavaScript, o CSS continua seguindo o sistema. A impressão sempre usa fundo branco.
-
-## Atualizar contagens e testar
-
-O ranking conta apenas os versículos anotados em `data/leituras.json`, uma vez cada — não a Vulgata inteira ou o número de visitas à página. No recorte atual há **58 ocorrências, 43 formas distintas e 33 lemas**. terra/terram são formas diferentes do mesmo lema, com a base didática terr-.
-
-```sh
-python3 scripts/frequencia.py        # gera JSON, log e região marcada do HTML
-python3 scripts/frequencia.py --check # verifica sem escrever
-python3 -m unittest discover -s tests -v
-```
-
-Veja `docs/FREQUENCIA.md` para os critérios e para acrescentar leituras sem duplicar contagens. Lemas e bases são anotações manuais em contexto, não resultados de stemming automático.
-
-Teste de navegador opcional (requer Playwright e Chromium já instalados no ambiente de desenvolvimento):
-
-```sh
-node tests/theme-browser.cjs
-# Ou usando o Google Chrome instalado:
-PLAYWRIGHT_CHANNEL=chrome node tests/theme-browser.cjs
-```
-
-Ele verifica temas do sistema e manuais, persistência, mudança ao vivo, impressão, contraste, tela de celular, armazenamento bloqueado e funcionamento sem JavaScript. Playwright não é dependência da página.
-
-Os testes conferem integridade dos corpora, citações, alinhamento, links locais, perguntas e recursos offline. Não certificam a verdade linguística nem substituem revisão visual e de acessibilidade no navegador.
+Se houver uma skill global com o mesmo nome, confira qual foi carregada. Não há pipeline automático de tradução ou integração com modelos na aplicação.
 
 ## Publicação
 
-O corpus completo de Matos Soares foi excluído dos arquivos e do histórico preparado para publicação. A página conserva apenas breves citações atribuídas de Gn 1,1–5, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
+Os 73 livros latinos foram copiados sem alterações. O corpus completo de Matos Soares permanece fora dos arquivos e do histórico público. Há somente breves citações atribuídas de Gn 1,1–6, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
 
-Nenhuma licença geral foi escolhida para o código e as notas novas. Repositório público não significa licença irrestrita; consulte `docs/PROVENIENCIA.md`.
-
-A lição é um rascunho editorial: as explicações linguísticas ainda precisam de revisão externa. Referências sugeridas estão em `docs/PROVENIENCIA.md`.
+Nenhuma licença geral foi escolhida para código e notas novas. Repositório público não significa licença irrestrita; consulte `docs/PROVENIENCIA.md`. O apoio é um rascunho editorial, ainda sujeito a revisão linguística externa.

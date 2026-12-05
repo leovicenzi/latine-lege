@@ -1,0 +1,40 @@
+{
+  "id": "Genesis:1:6",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 6,
+  "reference": "Gn 1,6",
+  "title": "Uma ordem e três formas de água",
+  "novelty": "Fiat firmaméntum: seja feito um firmamento. Dívidat continua a ordem: que ele separe águas de águas.",
+  "intro": "Deus volta a falar. O versículo apresenta a ordem; a execução será narrada no seguinte.",
+  "scene_html": "<p><strong>Quem fala?</strong> Deus. <strong>O que deve existir?</strong> Um firmamento no meio das águas. <strong>Para quê nesta ordem?</strong> Para que separe águas de águas.</p>",
+  "translation": "Disse também Deus: Faça-se o firmamento no meio das águas, e separe umas águas das outras águas.",
+  "reading": "Disse também Deus: Seja feito um firmamento no meio das águas; e que ele separe águas de águas.",
+  "words": [
+    {"surface": "Dixit", "gloss": "disse", "hint": "O verbo de Dixítque, agora sem -que."},
+    {"surface": "quoque", "gloss": "também", "hint": "Palavra independente; não a confunda com a enclítica -que."},
+    {"surface": "Deus:", "gloss": "Deus:", "hint": "Quem dá a ordem."},
+    {"surface": "Fiat", "gloss": "seja feito", "hint": "A ordem já encontrada em Fiat lux."},
+    {"surface": "firmaméntum", "gloss": "(um) firmamento", "hint": "O que deve existir e separar as águas."},
+    {"surface": "in", "gloss": "em", "hint": "Indica posição nesta expressão."},
+    {"surface": "médio", "gloss": "(o) meio", "hint": "Com in: no meio."},
+    {"surface": "aquárum:", "gloss": "(das) águas:", "hint": "No meio de quê? Das águas."},
+    {"surface": "et", "gloss": "e", "hint": "Liga a existência do firmamento à separação."},
+    {"surface": "dívidat", "gloss": "(que ele) separe", "hint": "Continua a ordem; ainda não é o relato de uma ação concluída."},
+    {"surface": "aquas", "gloss": "águas", "hint": "Aquilo que o firmamento deve separar."},
+    {"surface": "ab", "gloss": "de", "hint": "A mesma preposição de a ténebris, agora na forma ab."},
+    {"surface": "aquis.", "gloss": "águas.", "hint": "Aquilo de que as outras águas são separadas."}
+  ],
+  "notes_html": [
+    "<details><summary>Fiat lux / Fiat firmaméntum · a ordem reaparece</summary><p>Em Gn 1,3, Fiat lux expressava a ordem para que a luz existisse. Aqui, Fiat firmaméntum pede a existência do firmamento. Firmaméntum é neutro singular; ao explicitar a construção em português, dizemos ‘seja feito um firmamento’, não ‘seja feita’.</p><p>O termo descreve a estrutura que separa as águas no relato antigo. A glosa conserva ‘firmamento’, sem identificá-lo automaticamente com um objeto da astronomia moderna. Gramática opcional: firmamentum é nominativo singular, sujeito de fiat, não acusativo só porque termina em -um.</p></details>",
+    "<details><summary>Aquárum / aquas / aquis · três funções no mesmo versículo</summary><p>In médio aquárum: no meio das águas. Aquas é aquilo que se deve separar; ab aquis indica aquilo de que se separa. As três formas pertencem ao lema aqua, água, com base didática aqu-.</p><p>Gramática opcional: aquarum é genitivo plural; aquas, acusativo plural; aquis, ablativo plural depois de ab. Medio é uma forma de medius, empregado como substantivo neutro: ‘o meio’. In medio está no ablativo, indicando posição; o nome da água não tem o mesmo caso só por estar próximo de in.</p></details>",
+    "<details><summary>Divísit / dívidat · separou e que separe</summary><p>Gn 1,4 narrava divísit, ‘separou’. Agora dívidat continua a ordem: ‘que ele separe’. O sujeito subentendido de dividat é o firmamento. A ação de executar esta ordem será descrita em Gn 1,7.</p><p>Gramática opcional: divisit é perfeito do indicativo; dividat é presente do subjuntivo, ambos na terceira pessoa do singular de divido. O lema reaparece, mas as bases didáticas divis- e divid- ficam separadas. Não traduza ambos como passado apenas por reconhecer o verbo.</p></details>",
+    "<details><summary>A ténebris / ab aquis · separar de</summary><p>A e ab são variantes da mesma preposição. Aqui o ranking preserva ab como forma diferente de a, mas as reúne sob o lema a. Em ab aquis, como em a tenebris, a preposição indica separação e corresponde a ‘de’.</p><p>‘Umas águas das outras águas’ é a explicitação de Matos Soares. Não há neste versículo palavras latinas independentes para ‘umas’ e ‘outras’; nossa leitura ‘águas de águas’ evidencia a construção sem atribuir os acréscimos ao texto latino.</p></details>",
+    "<details><summary>Dixit quoque · disse também</summary><p>Dixit reencontra dico, visto em Dixítque. Quoque é uma palavra independente, ‘também’; não é simplesmente -que separado. O log registra uma forma nova dixit, um lema já encontrado dico e uma palavra nova quoque.</p></details>"
+  ],
+  "reviews": [
+    {"id": "gn-1-6-q17", "question_html": "Em <span lang=\"la\">aquárum, aquas, ab aquis</span>, o que muda e o que permanece?", "answer_html": "<strong>É a mesma palavra em três funções.</strong> Das águas: aquárum; as águas a separar: aquas como objeto; de águas: ab aquis. O lema é aqua e a base didática, aqu-."},
+    {"id": "gn-1-6-q18", "question_html": "<span lang=\"la\">Divísit</span> e <span lang=\"la\">dívidat</span> narram ambos uma ação passada?", "answer_html": "<strong>Não.</strong> Divísit é ‘separou’; dívidat, ‘que ele separe’, continua a ordem. Pertencem ao mesmo lema divido."},
+    {"id": "gn-1-6-q19", "question_html": "O que significa <span lang=\"la\">ab aquis</span>, e onde encontramos uma construção parecida?", "answer_html": "<strong>De águas.</strong> Compare a ténebris, ‘das trevas’, em Gn 1,4. A e ab são formas da mesma preposição de separação."}
+  ]
+}

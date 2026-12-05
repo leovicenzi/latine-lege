@@ -1,0 +1,104 @@
+{
+  "id": "Genesis:1:5",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 5,
+  "reference": "Gn 1,5",
+  "title": "Chamar algo de…",
+  "novelty": "Lucem Diem: aquilo que recebe o nome e o nome atribuído.",
+  "scene_html": "<div class=\"roles\">\n      <div class=\"role\"><strong>Quem nomeia?</strong>Deus, retomado do versículo anterior.<br><span lang=\"la\">Appellavítque</span>: e chamou.</div>\n      <div class=\"role\"><strong>Que nome dá à luz?</strong><span lang=\"la\">Lucem Diem</span><br>Chamou a luz de Dia.</div>\n      <div class=\"role\"><strong>E às trevas?</strong><span lang=\"la\">Ténebras Noctem</span><br>Chamou as trevas de Noite.</div>\n    </div>",
+  "intro": "",
+  "translation": "Chamou à luz dia. e às trevas noite. E fez-se tarde e manhã, (e foi) o primeiro dia.",
+  "reading": "E chamou a luz de Dia e as trevas de Noite; e houve tarde e manhã: um dia.",
+  "words": [
+    {
+      "surface": "Appellavítque",
+      "gloss": "e chamou",
+      "hint": "O sujeito continua sendo Deus, sem ser repetido."
+    },
+    {
+      "surface": "lucem",
+      "gloss": "(a) luz",
+      "hint": "Aquilo a que dá nome."
+    },
+    {
+      "surface": "Diem,",
+      "gloss": "(de) Dia,",
+      "hint": "O nome atribuído à luz."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Liga as duas nomeações."
+    },
+    {
+      "surface": "ténebras",
+      "gloss": "(as) trevas",
+      "hint": "Aquilo a que dá o outro nome."
+    },
+    {
+      "surface": "Noctem:",
+      "gloss": "(de) Noite:",
+      "hint": "O nome atribuído às trevas."
+    },
+    {
+      "surface": "factúmque",
+      "gloss": "e feito",
+      "hint": "Factum + -que; leia junto de est."
+    },
+    {
+      "surface": "est",
+      "gloss": "foi",
+      "hint": "O conjunto narra o que aconteceu."
+    },
+    {
+      "surface": "véspere",
+      "gloss": "tarde",
+      "hint": "O entardecer, não “atrasado”."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Liga tarde e manhã."
+    },
+    {
+      "surface": "mane,",
+      "gloss": "manhã,",
+      "hint": "O amanhecer."
+    },
+    {
+      "surface": "dies",
+      "gloss": "dia",
+      "hint": "Retoma o intervalo narrado."
+    },
+    {
+      "surface": "unus.",
+      "gloss": "um.",
+      "hint": "Conta um dia; leia a expressão como unidade."
+    }
+  ],
+  "notes_html": [
+    "<details><summary><span lang=\"la\">Lucem Diem / ténebras Noctem</span> · aquilo que recebe o nome e o nome dado</summary>\n      <p><span lang=\"la\">Lucem</span> e <span lang=\"la\">Diem</span> não são duas coisas chamadas separadamente: Deus dá à luz o nome de Dia. A mesma construção reaparece em <span lang=\"la\">ténebras Noctem</span>, com o verbo subentendido.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">appellare</span> pode construir-se com dois acusativos: o objeto nomeado e o predicativo que lhe atribui um nome. <span lang=\"la\">Lucem</span> e <span lang=\"la\">Diem</span> são acusativos singulares; <span lang=\"la\">ténebras</span> é acusativo plural e <span lang=\"la\">Noctem</span>, singular. Um nome não precisa ter o mesmo número do que nomeia.</small></p>\n      <p>Matos Soares escreve “chamou à luz dia”; nossa leitura usa “chamou a luz de Dia”. A preposição escolhida em português não determina o caso latino. Tampouco as maiúsculas de <span lang=\"la\">Diem</span> e <span lang=\"la\">Noctem</span> são marcas de caso: pertencem à grafia desta edição.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Ténebræ / ténebris / ténebras</span> · três formas, um reencontro</summary>\n      <p>As trevas já eram sujeito em <span lang=\"la\">ténebræ erant</span>, Gn 1,2, e termo da separação em <span lang=\"la\">a ténebris</span>, Gn 1,4. Agora são o objeto que recebe o nome de Noite: <span lang=\"la\">ténebras</span>.</p>\n      <p>A base didática <span lang=\"la\">tenebr-</span> continua reconhecível nas três formas, reunidas no lema <span lang=\"la\">tenebrae</span>. A forma <span lang=\"la\">lucem</span> também volta: a luz que Deus viu e separou é agora nomeada.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Factúmque est</span> · parecido com facta est, mas não idêntico</summary>\n      <p><span lang=\"la\">-Que</span> acrescenta “e”, como em <span lang=\"la\">Dixítque</span> e <span lang=\"la\">Appellavítque</span>. <span lang=\"la\">Factum</span> reencontra o lema <span lang=\"la\">facio</span> e a base didática <span lang=\"la\">fact-</span> de <span lang=\"la\">facta</span>, no versículo 3.</p>\n      <p>Em <span lang=\"la\">facta est lux</span>, o feminino <span lang=\"la\">facta</span> concordava com a luz. Aqui, <span lang=\"la\">factum est</span> tem forma neutra singular e funciona como fórmula narrativa: “aconteceu”, “houve”, “fez-se”. Não se deve trocar automaticamente por <span lang=\"la\">facta</span> por causa da palavra portuguesa “tarde”.</p>\n      <p><span lang=\"la\">Véspere</span> liga-se a <span lang=\"la\">vesper</span>, o entardecer; <span lang=\"la\">mane</span> indica a manhã. Nesta fórmula, “houve tarde e manhã” comunica o conjunto melhor que a soma mecânica das glosas.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Diem / dies unus</span> · o mesmo lema e duas leituras de dia</summary>\n      <p><span lang=\"la\">Diem</span> é o nome dado à luz; <span lang=\"la\">dies unus</span> conclui a sequência de tarde e manhã. As duas formas pertencem ao lema <span lang=\"la\">dies</span>, com base didática <span lang=\"la\">die-</span>: <span lang=\"la\">die-m</span> e <span lang=\"la\">die-s</span>.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">Diem</span> é acusativo singular; <span lang=\"la\">dies</span>, nominativo singular nesta expressão. <span lang=\"la\">Unus</span> é o numeral cardinal “um” e concorda com <span lang=\"la\">dies</span>. Não é a palavra <span lang=\"la\">primus</span>, “primeiro”.</small></p>\n      <p>Matos Soares traduz “(e foi) o primeiro dia”, explicitando a posição na sequência. Nossa leitura “um dia” preserva a formulação do numeral latino; isso não impede que seja o primeiro dia narrado.</p>\n    </details>",
+    "<p class=\"muted\">“De” em “chamou de Dia” é uma adaptação à construção portuguesa, não uma preposição presente no latim. Na segunda nomeação, entende-se novamente “chamou”. As glosas de <span lang=\"la\">factúmque est</span> mostram a composição, mas o conjunto aqui se lê naturalmente como “e houve” ou “e fez-se”. Em <span lang=\"la\">dies unus</span>, a leitura corrida é “um dia”, sem duplicar o numeral.</p>"
+  ],
+  "reviews": [
+    {
+      "id": "gn-1-5-q14",
+      "question_html": "Em <span lang=\"la\">appellavítque lucem Diem</span>, o que é nomeado e qual nome recebe?",
+      "answer_html": "<strong>A luz recebe o nome de Dia.</strong> Lucem é aquilo que se nomeia; Diem é o nome atribuído. Deus continua sendo o sujeito, embora não seja repetido."
+    },
+    {
+      "id": "gn-1-5-q15",
+      "question_html": "O que une <span lang=\"la\">ténebræ</span>, <span lang=\"la\">ténebris</span> e <span lang=\"la\">ténebras</span>?",
+      "answer_html": "<strong>São formas do mesmo lema, tenebrae.</strong> As trevas eram sujeito, foram termo da separação e agora recebem o nome de Noite. A base tenebr- permanece."
+    },
+    {
+      "id": "gn-1-5-q16",
+      "question_html": "<span lang=\"la\">Dies unus</span> contém a palavra “primeiro”?",
+      "answer_html": "<strong>Não: unus é “um”; “primeiro” seria primus.</strong> O versículo encerra o primeiro dia narrado, mas a formulação latina é “um dia”. Diem e dies pertencem ao mesmo lema."
+    }
+  ]
+}

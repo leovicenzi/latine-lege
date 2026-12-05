@@ -1,0 +1,81 @@
+{
+  "id": "Genesis:1:1",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 1,
+  "reference": "Gn 1,1",
+  "title": "Quem faz o quê?",
+  "novelty": "Deus cria; o céu e a terra são aquilo que ele cria.",
+  "scene_html": "<div class=\"roles\">\n      <div class=\"role\"><strong>Quando?</strong><span lang=\"la\">In princípio</span><br>No princípio.</div>\n      <div class=\"role\"><strong>Quem?</strong><span lang=\"la\">Deus</span><br>Deus é quem cria.</div>\n      <div class=\"role\"><strong>Faz o quê?</strong><span lang=\"la\">creávit</span><br>Criou.</div>\n      <div class=\"role\"><strong>Cria o quê?</strong><span lang=\"la\">cælum et terram</span><br>O céu e a terra.</div>\n    </div>",
+  "intro": "",
+  "translation": "No principio criou Deus o céu e a terra.",
+  "reading": "No princípio criou Deus o céu e a terra.",
+  "words": [
+    {
+      "surface": "In",
+      "gloss": "em",
+      "hint": "Situa o acontecimento."
+    },
+    {
+      "surface": "princípio",
+      "gloss": "(o) princípio",
+      "hint": "O começo."
+    },
+    {
+      "surface": "creávit",
+      "gloss": "criou",
+      "hint": "A ação realizada."
+    },
+    {
+      "surface": "Deus",
+      "gloss": "Deus",
+      "hint": "Quem cria."
+    },
+    {
+      "surface": "cælum,",
+      "gloss": "(o) céu,",
+      "hint": "O primeiro objeto da ação."
+    },
+    {
+      "surface": "et",
+      "gloss": "e",
+      "hint": "Une os dois objetos."
+    },
+    {
+      "surface": "terram.",
+      "gloss": "(a) terra.",
+      "hint": "O segundo objeto da ação."
+    }
+  ],
+  "notes_html": [
+    "<details><summary><span lang=\"la\">In princípio</span> · uma expressão, não duas traduções isoladas</summary>\n      <p><span lang=\"la\">In</span> situa a ação; <span lang=\"la\">princípio</span> é uma forma de <span lang=\"la\">principium</span>, “começo, princípio”. O português <em>princípio</em> conserva essa família. Aqui não significa “regra moral”, como em “uma pessoa de princípios”.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">in</span> está construído com o ablativo singular <span lang=\"la\">principio</span>, com valor temporal.</small></p>\n    </details>",
+    "<details><summary><span lang=\"la\">Creávit</span> · criou, não “criava”</summary>\n      <p>Pertence ao verbo <span lang=\"la\">creare</span>, “criar”. A ligação com <em>criar</em>, <em>criação</em> e <em>criatura</em> ajuda a reconhecer a ação. A forma da frase apresenta a criação como acontecimento passado, não como uma ordem “cria!” nem como o processo “criava”.</p>\n      <p><small>Gramática opcional: terceira pessoa do singular do perfeito do indicativo ativo de <span lang=\"la\">creo</span>.</small></p>\n    </details>",
+    "<details><summary><span lang=\"la\">Deus</span> · a palavra familiar é quem age</summary>\n      <p>O português <em>Deus</em> continua o latim <span lang=\"la\">Deus</span>. Nesta frase, não é alguém a quem outra pessoa cria: é quem realiza a ação de <span lang=\"la\">creávit</span>.</p>\n      <p><small>Gramática opcional: nominativo singular, sujeito do verbo.</small></p>\n    </details>",
+    "<details><summary><span lang=\"la\">Cælum</span> · céu e celeste</summary>\n      <p>A ligatura <strong>æ</strong> reúne as letras <strong>ae</strong>: <span lang=\"la\">cælum</span> também pode ser escrito <span lang=\"la\">caelum</span>. O português <em>céu</em> descende dessa palavra; <em>celeste</em> pertence à mesma família, por meio de outro termo latino, <span lang=\"la\">caelestis</span>.</p>\n      <p><small>Gramática opcional: acusativo singular neutro; é um dos objetos de “criou”. Sua forma coincide com a do nominativo, por isso a terminação isolada não basta para interpretar a frase.</small></p>\n    </details>",
+    "<details><summary><span lang=\"la\">Et terram</span> · e a terra</summary>\n      <p><span lang=\"la\">Et</span> liga céu e terra. O português <em>e</em> descende de <span lang=\"la\">et</span>. <span lang=\"la\">Terram</span> é uma forma de <span lang=\"la\">terra</span>, da família de <em>terra</em>, <em>terrestre</em> e <em>terreno</em>. O <strong>-m</strong> final pertence à forma latina: não se lê como parte da palavra portuguesa.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">terram</span> está no acusativo singular feminino, como objeto de “criou”. Não generalize “-m = objeto” para todas as palavras e construções.</small></p>\n    </details>",
+    "<details><summary>Acentos do texto · não são marcas de vogais longas</summary>\n      <p>O corpus marca a sílaba tônica: prin-<strong>cí</strong>-pi-o e cre-<strong>á</strong>-vit. Esses acentos são um auxílio de leitura desta edição. Um mácron, como em <span lang=\"la\">Latīnē</span>, indica quantidade vocálica e tem outra função. Não transformamos um sistema no outro automaticamente.</p>\n    </details>",
+    "<p class=\"muted\">Os parênteses das glosas indicam artigos acrescentados em português. <span lang=\"la\">In princípio</span> corresponde à expressão “no princípio”: em + o = no. Não há uma tradução mecânica de cada terminação.</p>"
+  ],
+  "reviews": [
+    {
+      "id": "gn-1-1-q1",
+      "question_html": "Em <span lang=\"la\">creávit Deus</span>, quem cria?",
+      "answer_html": "<strong>Deus.</strong> O verbo vir primeiro não transforma Deus em objeto."
+    },
+    {
+      "id": "gn-1-1-q2",
+      "question_html": "O que significa <span lang=\"la\">creávit</span> nesta frase?",
+      "answer_html": "<strong>Criou.</strong> Reconheça a família de criar, criação e criatura."
+    },
+    {
+      "id": "gn-1-1-q3",
+      "question_html": "O que Deus criou, segundo este versículo?",
+      "answer_html": "<strong><span lang=\"la\">Cælum et terram</span> — o céu e a terra.</strong> <span lang=\"la\">Et</span> une os dois objetos da ação."
+    },
+    {
+      "id": "gn-1-1-q4",
+      "question_html": "Como dizer “no princípio” com as palavras da frase?",
+      "answer_html": "<strong lang=\"la\">In princípio.</strong> Reconheça a expressão inteira."
+    }
+  ]
+}

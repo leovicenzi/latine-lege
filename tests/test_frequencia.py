@@ -26,27 +26,27 @@ class FrequencyTests(unittest.TestCase):
 
     def test_totals_and_counts(self):
         self.assertEqual(self.report['totals'], {
-            'verses': 5, 'tokens': 58, 'distinct_forms': 43, 'distinct_lemmas': 33,
-            'distinct_bases': 28, 'tokens_with_base': 42,
+            'verses': 6, 'tokens': 71, 'distinct_forms': 51, 'distinct_lemmas': 36,
+            'distinct_bases': 31, 'tokens_with_base': 51,
         })
         forms = {r['key']: r['count'] for r in self.report['forms']}
         lemmas = {r['key']: r['count'] for r in self.report['lemmas']}
         bases = {r['key']: r['count'] for r in self.report['bases']}
-        self.assertEqual((forms['et'], forms['super'], forms['terra'], forms['terram']), (9, 2, 1, 1))
-        self.assertEqual((lemmas['terra'], lemmas['deus'], lemmas['sum']), (2, 4, 5))
-        self.assertEqual((bases['terr-'], bases['de-'], bases['era-']), (2, 4, 2))
-        self.assertEqual(sum(forms.values()), 58)
-        self.assertEqual(sum(lemmas.values()), 58)
-        self.assertEqual(sum(bases.values()), 42)
+        self.assertEqual((forms['et'], forms['super'], forms['terra'], forms['terram']), (10, 2, 1, 1))
+        self.assertEqual((lemmas['terra'], lemmas['deus'], lemmas['sum']), (2, 5, 5))
+        self.assertEqual((bases['terr-'], bases['de-'], bases['era-']), (2, 5, 2))
+        self.assertEqual(sum(forms.values()), 71)
+        self.assertEqual(sum(lemmas.values()), 71)
+        self.assertEqual(sum(bases.values()), 51)
         self.assertEqual((forms['lux'], lemmas['lux'], bases['lux-']), (2, 5, 2))
         self.assertEqual((forms['lucem'], bases['luc-'], lemmas['tenebrae']), (3, 3, 3))
         self.assertEqual((lemmas['quod'], bases['es-']), (1, 3))
         self.assertNotIn('qui', lemmas)
-        self.assertEqual((lemmas['fio'], lemmas['facio']), (1, 2))
+        self.assertEqual((lemmas['fio'], lemmas['facio']), (2, 2))
         self.assertNotIn('que', forms)
         for ranking in ('forms', 'lemmas', 'bases'):
             self.assertEqual(self.report[ranking], sorted(self.report[ranking], key=lambda r: (-r['count'], r['key'])))
-        self.assertEqual({r['rank'] for r in self.report['lemmas'] if r['count'] == 2}, {6})
+        self.assertEqual({r['rank'] for r in self.report['lemmas'] if r['count'] == 2}, {7})
 
     def test_reencounters_and_internal_repetition(self):
         occurrences = self.report['occurrences']
@@ -62,7 +62,7 @@ class FrequencyTests(unittest.TestCase):
         self.assertEqual(supers[1]['previous_in_prior_verses']['form'], 0)
         self.assertIsNone(supers[1]['base'])
         progression = self.report['progression']
-        self.assertEqual([p['cumulative_tokens'] for p in progression], [7, 25, 33, 45, 58])
+        self.assertEqual([p['cumulative_tokens'] for p in progression], [7, 25, 33, 45, 58, 71])
         self.assertEqual(progression[1]['repeated_forms_from_prior_verses'], ['et'])
         self.assertEqual(progression[1]['repeated_lemmas_from_prior_verses'], ['deus', 'et', 'terra'])
         self.assertEqual(progression[2]['repeated_forms_from_prior_verses'], ['deus', 'et'])
@@ -139,11 +139,16 @@ class FrequencyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'não corresponde'):
                 freq.build_report(root)
 
-    def test_html_rankings_match_report(self):
-        html = (ROOT / 'index.html').read_text()
-        for category in ('forms', 'lemmas', 'bases'):
-            for row in self.report[category]:
-                self.assertIn(f'data-ranking="{category}" data-key="{row["key"]}" data-count="{row["count"]}"', html)
+    def test_verse_six_reencounters(self):
+        occurrences = [o for o in self.report['occurrences'] if o['reference'] == 'Gn 1,6']
+        water = [o for o in occurrences if o['lemma'] == 'aqua']
+        self.assertEqual([o['surface'] for o in water], ['aquárum:', 'aquas', 'aquis.'])
+        self.assertEqual([o['previous_in_reading']['lemma'] for o in water], [1, 2, 3])
+        self.assertTrue(all(o['previous_in_prior_verses']['lemma'] == 1 for o in water))
+        divider = next(o for o in occurrences if o['surface'] == 'dívidat')
+        self.assertEqual(divider['previous_in_prior_verses'], {'form': 0, 'lemma': 1, 'base': 0})
+        self.assertEqual(next(o for o in occurrences if o['surface'] == 'ab')['lemma'], 'a')
+        self.assertEqual(next(o for o in occurrences if o['surface'] == 'Dixit')['lemma'], 'dico')
 
 
 if __name__ == '__main__':

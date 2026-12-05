@@ -8,7 +8,7 @@ Cada linha tem capítulo, versículo e texto separados por tabulação. Os nomes
 
 ## Matos Soares: somente citações breves
 
-A página inicial conserva apenas breves citações de Gn 1,1–5, explicitamente atribuídas a Matos Soares. As citações de Gn 1,2–5 foram conferidas na cópia local antes de incorporadas à lição; o corpus português integral continua fora do projeto público. A ortografia “No principio” é a do arquivo consultado; as glosas próprias usam a ortografia atual. O corpus completo foi retirado dos arquivos e do histórico preparado para a primeira publicação. Uma cópia de referência foi preservada fora do repositório na instalação local; o projeto público não depende dela.
+A página inicial conserva apenas breves citações de Gn 1,1–6, explicitamente atribuídas a Matos Soares. As citações de Gn 1,2–6 foram conferidas na cópia local antes de incorporadas à lição; o corpus português integral continua fora do projeto público. A ortografia “No principio” é a do arquivo consultado; as glosas próprias usam a ortografia atual. O corpus completo foi retirado dos arquivos e do histórico preparado para a primeira publicação. Uma cópia de referência foi preservada fora do repositório na instalação local; o projeto público não depende dela.
 
 O scraper do projeto de origem aponta para https://www.liriocatolico.com.br/biblia_online/biblia_matos_soares/. A página consultada disponibiliza leitura, mas não foi encontrada nela uma autorização explícita de redistribuição integral. O endereço é pista de procedência, não identificação definitiva da edição de cada arquivo.
 
@@ -30,9 +30,9 @@ Não foram copiados históricos de sessão, estado pessoal de revisão, credenci
 
 ## Conteúdo novo e revisão
 
-O alinhamento, as explicações e as perguntas da página são material didático próprio. As explicações etimológicas são editoriais preliminares. Os seguintes links são sugestões para revisão, não fontes externas já consultadas para validar cada afirmação:
+O alinhamento, as explicações e as perguntas são material didático próprio, mantido em `data/licoes/*.json` e usado pelo leitor e pela versão estática. A migração preservou os cinco apoios anteriores; Gn 1,6 foi conferido nos corpora latino e português locais. Os arquivos derivados de navegação em `assets/books/` preservam o texto latino original, sem alterar os 73 arquivos de referência. As explicações etimológicas são editoriais preliminares. Os seguintes links são sugestões para revisão, não fontes externas já consultadas para validar cada afirmação:
 
 - Logeion: https://logeion.uchicago.edu/principium, https://logeion.uchicago.edu/creo, https://logeion.uchicago.edu/caelum, https://logeion.uchicago.edu/terra.
 - Priberam: https://dicionario.priberam.org/princípio, https://dicionario.priberam.org/criar, https://dicionario.priberam.org/céu, https://dicionario.priberam.org/terra.
 
-Os testes demonstram correspondência com o corpus latino e a citação portuguesa previamente conferida, não certificação filológica. Permanecem pendentes revisão linguística externa, escolha de licença, identificação mais precisa das edições e testes visuais com celular e leitor de tela.
+Os testes demonstram correspondência com o corpus latino e a citação portuguesa previamente conferida, não certificação filológica. Foram feitos testes de navegador com viewport móvel, mas não uma avaliação em aparelho físico ou com leitor de tela. Permanecem pendentes revisão linguística externa, escolha de licença, identificação mais precisa das edições e avaliação de acessibilidade por leitores reais.

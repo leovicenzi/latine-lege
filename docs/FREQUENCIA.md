@@ -2,9 +2,13 @@
 
 ## Escopo
 
-Esta primeira contagem acompanha **somente Gn 1,1–5**, os versículos incorporados às lições. Cada versículo entra uma única vez. A contagem não muda quando alguém recarrega a página: não há rastreamento, progresso pessoal ou frequência de revisões.
+O leitor separa três recortes, sem misturar preparação editorial com aprendizado:
 
-O corpus integral continua disponível, mas não entra automaticamente neste ranking. O objetivo é construir aos poucos um registro verificável dos reencontros na leitura.
+1. **Conteúdo preparado:** Gn 1,1–6, com 71 ocorrências, 51 formas, 36 lemas e 31 bases didáticas (51 ocorrências com base). Cada versículo entra uma vez em `data/repeticoes.json`, independentemente de visitas ou revisões. É um registro editorial verificável, não um histórico pessoal.
+2. **Marcado como lido nesta sessão:** somente versículos explicitamente marcados pelo leitor. Navegar ou consultar uma palavra não marca leitura. As formas são contadas a partir do texto; lemas/bases cobrem apenas as passagens que também têm anotação editorial. Desmarcar remove o versículo; marcar novamente não duplica. Tudo fica na memória da página e desaparece ao recarregar.
+3. **Vulgata inteira:** contagem reproduzível de **formas**, sem lematização global ou inferência de bases. Os 73 livros atuais têm 35.809 linhas de versículo, 612.431 ocorrências e 46.316 formas. `et` aparece 51.038 vezes com esta normalização.
+
+Os rankings exibem recorte e cobertura. Ocorrência não significa compreensão, memorização ou domínio. Não há perfil pessoal persistido, rastreamento, agenda de revisão ou mistura das respostas com as contagens.
 
 ## Contexto recuperado da análise anterior
 
@@ -13,7 +17,7 @@ Foram localizadas duas conversas anteriores no projeto jgabc, de 18 de outubro d
 - A análise por formas dos 73 livros ignorava números de referência, removia pontuação, normalizava minúsculas e acentos, expandia æ/œ e mantinha separadas as flexões. Informava 612.431 ocorrências, 46.316 formas e 51.038 ocorrências de et.
 - Outra análise experimentava lematização com Stanza sobre formas isoladas e bigramas. Seu total era diferente (614.930), e identificou fragmentações artificiais em ligaturas com marcas combinantes. Não há equivalência automática entre esses resultados.
 
-Esses números são **resultados históricos relatados, não recalculados nem certificados pelo novo projeto**. Não os misturamos ao ranking da lição. Também não herdamos a interpretação “lema = conceito” nem a suposição de que lematização sem contexto seja infalível. Caso e número diferentes podem pertencer ao mesmo lema; ambiguidades lexicais reais exigem contexto. Não copiamos os históricos privados para o repositório.
+Esses relatos históricos não são fonte de verdade do projeto. A construção atual recalculou independentemente a contagem de formas, reproduzindo os 612.431 tokens, 46.316 formas e 51.038 encontros de et; não reproduziu nem certificou a lematização experimental. Não misturamos nenhum desses recortes ao ranking das lições. Também não herdamos a interpretação “lema = conceito” nem a suposição de que lematização sem contexto seja infalível. Caso e número diferentes podem pertencer ao mesmo lema; ambiguidades lexicais reais exigem contexto. Não copiamos os históricos privados para o repositório.
 
 Da análise de cithara em outra conversa aproveitamos a distinção entre flexões de uma palavra e derivados de sua família: cithara e citharam podem ser agrupados por lema; uma palavra para o tocador de cítara não deve entrar automaticamente como flexão desse substantivo.
 
@@ -31,6 +35,8 @@ Em Gn 1,4, lucem reencontra o lema lux, mas introduz a base didática luc-, dist
 
 Em Gn 1,5, Diem e dies recebem o lema dies e a base die-, contando como duas formas e um reencontro de lema dentro do versículo. ténebras reencontra tenebrae/tenebr-. factumque permanece uma forma escrita única, com lema facio e base fact-, como facta; não gera um token que separado. Appellavitque também permanece indiviso na contagem e recebe appello. unus é anotado como unus, não primus, apesar de “primeiro” na tradução de referência. vespere é vinculado ao lema vesper; mane é anotado como mane, sem base didática nesta etapa. Noctem recebe nox/noct-, sem ainda haver uma ocorrência da forma nox no percurso.
 
+Em Gn 1,6, aquárum, aquas e aquis reencontram aqua/aqu-. Dívidat reencontra o lema divido de divísit, mas usa a base divid-, não divis-. Dixit reencontra dico/dix-, sem ser a mesma forma escrita de Dixítque. Quoque é uma palavra independente. Ab e a são formas diferentes do mesmo lema a. Médio recebe medius/medi-, anotado conforme o uso substantivado no contexto; firmaméntum recebe firmamentum/firmament-.
+
 As bases são escolhas de segmentação pedagógica, não uma análise morfológica completa: spirit- não descreve sozinho todo o tema flexional de spiritus. de- só anota o segmento de Deus/Dei; não agrupa a preposição de nem outras palavras que comecem com essas letras. Partículas como et, in, autem e super recebem base `null` e continuam contadas por forma e lema. O ranking de bases é, portanto, parcial e explicita sua cobertura.
 
 ## Normalização
@@ -47,18 +53,23 @@ A citação original nunca é normalizada na página. A anotação mantém grafi
 ## Fonte de verdade e geração
 
 - `data/leituras.json`: referências ordenadas e anotações manuais por ocorrência (grafia, lema, base opcional).
-- `corpus/vulgate/`: texto de referência. O gerador verifica que os tokens correspondem exatamente a ele e rejeita referências duplicadas.
-- `data/repeticoes.json`: log completo e rankings gerados.
-- `docs/LOG-LEITURAS.md`: log legível por versículo e por ocorrência.
-- `index.html`, entre os marcadores `FREQUENCY`: resumo estático gerado, sem fetch ou dependência de JavaScript.
+- `data/licoes/*.json`: glosas, cenas, traduções e perguntas editoriais; as palavras e os metadados devem corresponder às anotações.
+- `corpus/vulgate/`: texto de referência imutável. Os geradores conferem os tokens e rejeitam referências duplicadas.
+- `data/repeticoes.json`: log completo e rankings do conteúdo preparado.
+- `docs/LOG-LEITURAS.md`: log editorial legível por versículo e ocorrência.
+- `assets/corpus-frequency.js`: ranking global de formas, gerado diretamente do corpus com a mesma função de normalização, carregado só ao pedir esse recorte.
+- `assets/books/*.js` e `data/catalogo.json`: livros e catálogo gerados para navegação local, inclusive com `file://`; não exigem fetch, rede externa ou servidor.
+- `index.html`: gerado de `templates/index.html`; incorpora as lições e o relatório editorial para a interface. `licoes.html` conserva todo o apoio em uma alternativa sem JavaScript.
 
 ```sh
-python3 scripts/frequencia.py
+python3 scripts/construir.py          # gera todo o leitor, inclusive contagens
+python3 scripts/construir.py --check  # confere todos os derivados sem escrever
+python3 scripts/frequencia.py         # gera apenas JSON e log editorial
 python3 scripts/frequencia.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-O gerador só substitui sua região marcada do HTML. As traduções e explicações continuam editoriais. Reexecutar o gerador não duplica ocorrências e não depende de relógio, rede ou estado de sessão.
+Não existe mais região `FREQUENCY` editável no HTML. Traduções, glosas e explicações permanecem editoriais em JSON. Reexecutar a construção não duplica ocorrências nem depende de relógio, rede ou estado de sessão. O ranking de leitura da sessão é calculado em memória pela interface, nunca escrito nos arquivos gerados.
 
 ## Como ler o log
 
@@ -73,8 +84,8 @@ Rankings usam contagem decrescente; empates têm a mesma posição e ordem alfab
 
 ## Ao acrescentar um versículo
 
-1. Conferir a citação no corpus e inserir a lição no HTML com IDs únicos.
+1. Conferir o corpus e criar `data/licoes/Livro-capitulo-versiculo.json`, seguindo as lições existentes. Preservar IDs de perguntas e usar IDs novos únicos.
 2. Acrescentar exatamente uma entrada ordenada em `data/leituras.json` e anotar cada token em contexto.
-3. Revisar ambiguidades de lema e base; não usar apenas semelhança gráfica. Bases desconhecidas ficam `null`.
-4. Executar o gerador e os testes, conferir totais e os reencontros no diff.
+3. Revisar ambiguidades de lema e base; não usar apenas semelhança gráfica. Bases desconhecidas ficam `null`. Não transferir glosas automaticamente de outra ocorrência.
+4. Executar `python3 scripts/construir.py` e os testes; conferir texto, totais e reencontros no diff. A construção inclui o gerador de frequência.
 5. Não confundir o número de ocorrências no recorte com frequência no corpus integral ou desempenho do estudante.

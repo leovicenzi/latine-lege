@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leitor da Vulgata com apoio contextual, vocabulário e gramática progressivos. Leia, revise e explore.">
+  <title>Latine Lege · Ler a Vulgata</title>
+  <script>
+    try { const t = localStorage.getItem('latine-lege-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#reader-text">Ir ao texto</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Latine Lege</a><span class="tagline">O texto primeiro. A ajuda quando precisar.</span>
+  <div id="theme-controls" hidden><label for="theme-select">Tema</label> <select id="theme-select"><option value="system" selected>Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+</header>
+<nav class="tabs" id="main-tabs" role="tablist" aria-label="Atividades" hidden>
+  <button id="tab-reader" role="tab" aria-selected="true" aria-controls="view-reader" data-view="reader">Ler</button>
+  <button id="tab-review" role="tab" aria-selected="false" aria-controls="view-review" data-view="review" tabindex="-1">Revisar</button>
+  <button id="tab-explore" role="tab" aria-selected="false" aria-controls="view-explore" data-view="explore" tabindex="-1">Explorar</button>
+</nav>
+<main>
+  <p id="app-status" role="status" class="status"></p>
+  <noscript><style>.support-panel { display:none; }</style><p>O texto de Gênesis 1 e o tema do sistema funcionam sem JavaScript. Para consultar as seis lições completas, traduções e perguntas, abra a <a href="licoes.html">versão estática das lições</a>. A navegação pelos demais livros e as três áreas interativas usam JavaScript, sem servidor ou rede externa.</p></noscript>
+  <section id="view-reader" role="tabpanel" aria-labelledby="tab-reader">
+    <div class="reader-toolbar" id="reader-controls" hidden>
+      <label>Livro <select id="book-select">{{BOOK_OPTIONS}}</select></label>
+      <label>Capítulo <select id="chapter-select"><option value="1">1</option></select></label>
+      <label>Versículo <select id="verse-select"><option value="1">1</option></select></label>
+      <label>Texto <select id="reading-mode"><option value="latin">Latim</option><option value="glosses">Latim com glosas</option><option value="translation">Tradução do foco</option></select></label>
+    </div>
+    <div class="reader-layout">
+      <div class="chapter-column">
+        <div class="chapter-heading"><h1 id="chapter-title">Gênesis · 1</h1><span id="read-count" class="muted">Sem marcação automática de leitura.</span></div>
+        <div class="verse-navigation" id="verse-navigation" hidden><button id="previous-verse">‹ Anterior</button><span id="focus-reference">Gn 1,1</span><button id="next-verse">Próximo ›</button><button id="mark-read" aria-pressed="false">Marcar como lido</button></div>
+        <div id="reader-text" class="chapter-text" lang="la" tabindex="-1">{{INITIAL_CHAPTER}}</div>
+      </div>
+      <aside id="support-panel" class="support-panel" data-open="false" aria-label="Apoio à leitura">
+        <div class="panel-heading"><h2 id="support-reference">Apoio · Gn 1,1</h2><button id="toggle-support" aria-controls="panel-body" aria-expanded="false">Abrir ajuda</button></div>
+        <div id="panel-body" class="panel-body">
+          <section id="word-panel" hidden aria-labelledby="word-heading"><button id="close-word" class="secondary">Voltar ao apoio do versículo</button><h3 id="word-heading" tabindex="-1"></h3><div id="word-content"></div></section>
+          <div id="verse-support">{{INITIAL_SUPPORT}}</div>
+        </div>
+      </aside>
+    </div>
+    <p class="static-link"><a href="licoes.html">Consultar as lições em formato estático</a> · Texto preservado do corpus; acentos editoriais indicam tonicidade, não quantidade vocálica.</p>
+  </section>
+  <section id="view-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+    <h1>Recuperar, não reler tudo.</h1>
+    <p>Uma pergunta por vez. Reconhecer uma palavra e entender uma construção são atividades diferentes. Não há agendador, nota global nem encerramento por cota. Marcações e respostas valem somente enquanto esta página estiver aberta.</p>
+    <div class="filters"><label>Perguntas <select id="review-filter"><option value="marked">Minhas marcações</option><option value="all">Todas as perguntas preparadas</option></select></label><span id="review-count" class="muted"></span></div>
+    <div id="review-card" class="card"></div>
+    <div id="review-navigation" class="actions" hidden><button id="previous-card">‹ Anterior</button><button id="next-card">Próxima pergunta ›</button></div>
+    <p id="review-status" role="status" class="muted"></p>
+  </section>
+  <section id="view-explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h1>Encontros com as palavras.</h1>
+    <p>Ocorrência não é domínio. Marcar como lido registra uma escolha nesta sessão; consultar uma palavra não significa que você a aprendeu. As marcações não sobrevivem ao recarregamento.</p>
+    <div class="filters">
+      <label>Recorte <select id="frequency-scope"><option value="prepared">Conteúdo preparado</option><option value="read">Marcado como lido · sessão</option><option value="corpus">Vulgata inteira · formas</option></select></label>
+      <label>Unidade <select id="frequency-unit"><option value="form">Forma escrita</option><option value="lemma">Lema contextual</option><option value="base">Base didática</option></select></label>
+      <label>Buscar <input id="frequency-search" type="search" placeholder="terra, terram, terr-…"></label>
+    </div>
+    <p id="frequency-summary" role="status"></p>
+    <p id="frequency-limit" class="muted"></p>
+    <div class="table-scroll"><table><caption id="frequency-caption">Ranking</caption><thead><tr><th scope="col">Posição</th><th scope="col">Entrada</th><th scope="col">Ocorrências</th><th scope="col">Formas no recorte</th></tr></thead><tbody id="frequency-rows"></tbody></table></div>
+    <div class="actions"><button id="previous-ranking">‹ Anteriores</button><span id="ranking-page"></span><button id="next-ranking">Próximas ›</button></div>
+    <details><summary>Log editorial e critérios</summary><div id="editorial-log">{{EDITORIAL_LOG}}</div><p><a href="data/repeticoes.json">Log por ocorrência (JSON)</a> · <a href="docs/LOG-LEITURAS.md">Log legível</a> · <a href="docs/FREQUENCIA.md">Método</a></p></details>
+    <details><summary>Sessão de estudo</summary><p>Marcações de leitura, seleções de revisão e respostas ficam apenas na memória desta página. Recarregar limpa tudo isso. Só a preferência de tema é salva no navegador; não há conta nem envio de dados. A referência atual aparece no endereço e pode ser guardada como favorito.</p><button id="clear-study" class="secondary">Limpar marcações desta sessão</button></details>
+  </section>
+</main>
+<footer>Latine Lege · Leitura contextual, offline e sem rastreamento.</footer>
+<script id="bootstrap" type="application/json">{{BOOTSTRAP}}</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

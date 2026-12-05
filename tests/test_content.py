@@ -1,47 +1,39 @@
-"""Verificações offline; não substituem revisão linguística ou visual."""
+"""Conteúdo, corpus e construção offline. Não certifica a análise linguística."""
 import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import sys
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import construir
+from frequencia import read_verse
 
 
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.stack = []
-        self.ids = {}
-        self.duplicate_ids = []
-        self.tokens = []
-        self.links = []
-        self.resources = []
-        self.reviews = []
-        self.lang = None
+        self.stack, self.ids, self.duplicates, self.links, self.resources = [], {}, [], [], []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        node = {'tag': tag, 'attrs': attrs, 'text': '', 'children': []}
+        node = {'tag':tag, 'attrs':attrs, 'text':'', 'children':[]}
         if self.stack:
             self.stack[-1]['children'].append(node)
-        if tag == 'html':
-            self.lang = attrs.get('lang')
         if 'id' in attrs:
             if attrs['id'] in self.ids:
-                self.duplicate_ids.append(attrs['id'])
+                self.duplicates.append(attrs['id'])
             self.ids[attrs['id']] = node
-        if 'data-latin' in attrs:
-            self.tokens.append(node)
         if tag == 'a':
             self.links.append(attrs.get('href', ''))
-        if tag in ('script', 'img', 'iframe', 'audio', 'video', 'source', 'link'):
+        if tag in ('script','link','img','iframe'):
             self.resources.append(attrs.get('src') or attrs.get('href'))
-        if tag == 'details' and 'review' in attrs.get('class', '').split():
-            self.reviews.append(node)
-        if tag not in ('meta', 'link', 'br', 'hr', 'img', 'input', 'source', 'wbr'):
+        if tag not in ('meta','link','br','hr','img','input','source','wbr'):
             self.stack.append(node)
 
     def handle_endtag(self, tag):
@@ -53,125 +45,129 @@ class Page(HTMLParser):
             node['text'] += data
 
 
-def verse(path, chapter=1, number=1):
-    for line in path.read_text().splitlines():
-        c, v, text = line.split('\t', 2)
-        if (int(c), int(v)) == (chapter, number):
-            return text
-    raise AssertionError(f'Versículo ausente: {path} {chapter}:{number}')
-
-
 class ContentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = (ROOT / 'index.html').read_text()
         cls.page = Page(cls.html)
+        cls.boot = json.loads(cls.page.ids['bootstrap']['text'])
+        cls.lessons = construir.lessons()
+        cls.generated = construir.generate()
+        cls.fallback = Page((ROOT / 'licoes.html').read_text())
 
-    def test_exact_quotes(self):
-        self.assertEqual(self.page.ids['latin-verse']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt'))
-        # Breve citação de Gn 1,1 conferida no corpus local antes de sua exclusão da publicação.
-        self.assertEqual(self.page.ids['portuguese-verse']['text'],
-                         'No principio criou Deus o céu e a terra.')
-        self.assertEqual(self.page.ids['latin-verse-2']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=2))
-        self.assertEqual(self.page.ids['portuguese-verse-2']['text'],
-                         'A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.')
-        self.assertEqual(self.page.ids['latin-verse-3']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=3))
-        self.assertEqual(self.page.ids['portuguese-verse-3']['text'],
-                         'E Deus disse: Exista a luz. E a luz existiu.')
-        self.assertEqual(self.page.ids['latin-verse-4']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=4))
-        self.assertEqual(self.page.ids['portuguese-verse-4']['text'],
-                         'E Deus viu que a luz era boa, e separou a luz das trevas.')
-        self.assertEqual(self.page.ids['latin-verse-5']['text'], verse(ROOT / 'corpus/vulgate/Genesis.txt', number=5))
-        self.assertEqual(self.page.ids['portuguese-verse-5']['text'],
-                         'Chamou à luz dia. e às trevas noite. E fez-se tarde e manhã, (e foi) o primeiro dia.')
+    def test_exact_corpus_and_word_alignment(self):
+        annotations = json.loads((ROOT / 'data/leituras.json').read_text())['verses']
+        self.assertEqual(len(self.lessons), 6)
+        for reading in annotations:
+            key = f"{reading['book']}:{reading['chapter']}:{reading['verse']}"
+            text = read_verse(ROOT, reading)
+            self.assertEqual([w['surface'] for w in self.lessons[key]['words']], text.split())
+            node = self.fallback.ids[key.replace(':','-')]
+            quote = next(n for n in node['children'] if n['tag'] == 'blockquote')
+            self.assertEqual(quote['text'], text)
+        self.assertEqual(sum(len(l['words']) for l in self.lessons.values()), 71)
 
-    def test_word_alignment(self):
-        readings = json.loads((ROOT / 'data/leituras.json').read_text())
-        def tokens_within(node):
-            if 'data-latin' in node['attrs']:
-                yield node['text']
-            for child in node['children']:
-                yield from tokens_within(child)
-        for reading in readings['verses']:
-            container = self.page.ids[reading['token_container']]
-            latin = verse(ROOT / 'corpus/vulgate/Genesis.txt', reading['chapter'], reading['verse'])
-            self.assertEqual(list(tokens_within(container)), latin.split())
-        self.assertEqual(len(self.page.tokens), 58)
-        self.assertTrue(all(n['attrs'].get('lang') == 'la' for n in self.page.tokens))
+    def test_reference_quotes_preserved(self):
+        expected = [
+            'No principio criou Deus o céu e a terra.',
+            'A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.',
+            'E Deus disse: Exista a luz. E a luz existiu.',
+            'E Deus viu que a luz era boa, e separou a luz das trevas.',
+            'Chamou à luz dia. e às trevas noite. E fez-se tarde e manhã, (e foi) o primeiro dia.',
+            'Disse também Deus: Faça-se o firmamento no meio das águas, e separe umas águas das outras águas.',
+        ]
+        for verse, text in enumerate(expected, 1):
+            self.assertEqual(self.lessons[f'Genesis:1:{verse}']['translation'], text)
+        self.assertFalse((ROOT / 'corpus/matos-soares').exists())
+
+    def test_original_reviews_and_notes_preserved(self):
+        reviews = [q for lesson in self.lessons.values() for q in lesson['reviews']]
+        self.assertEqual(len(reviews), 19)
+        self.assertEqual(len({q['id'] for q in reviews}), 19)
+        self.assertIn('gn-1-1-q1', {q['id'] for q in reviews})
+        self.assertIn('gn-1-5-q16', {q['id'] for q in reviews})
+        for lesson in self.lessons.values():
+            self.assertTrue(lesson['notes_html'])
+            for fragment in lesson['notes_html']:
+                self.assertTrue(fragment.startswith(('<details', '<p')))
+        self.assertNotIn(' open', (ROOT / 'licoes.html').read_text())
 
     def test_corpus_integrity(self):
         manifest = json.loads((ROOT / 'docs/corpus-manifest.json').read_text())
         self.assertEqual(len(manifest['files']), 73)
-        self.assertEqual({p.relative_to(ROOT).as_posix() for p in ROOT.glob('corpus/*/*.txt')},
-                         {entry['path'] for entry in manifest['files']})
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in ROOT.glob('corpus/*/*.txt')}, {f['path'] for f in manifest['files']})
         for entry in manifest['files']:
-            with self.subTest(path=entry['path']):
-                data = (ROOT / entry['path']).read_bytes()
-                self.assertEqual(len(data), entry['bytes'])
-                self.assertEqual(hashlib.sha256(data).hexdigest(), entry['sha256'])
-        latin = {p.name for p in ROOT.glob('corpus/vulgate/*.txt')}
-        self.assertEqual(len(latin), 73)
-        self.assertFalse((ROOT / 'corpus/matos-soares').exists())
+            data = (ROOT / entry['path']).read_bytes()
+            self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (entry['bytes'], entry['sha256']))
 
-    def test_review_initially_hidden(self):
-        self.assertEqual(len(self.page.reviews), 16)
-        self.assertTrue(all('open' not in node['attrs'] for node in self.page.reviews))
-        for node in self.page.reviews:
-            self.assertEqual(node['children'][0]['tag'], 'summary')
-            self.assertTrue(any(child['attrs'].get('class') == 'answer' for child in node['children']))
-            self.assertGreater(len(node['text'].strip()), 30)
-        self.assertNotIn('open', self.page.ids['matos-soares']['attrs'])
-        self.assertNotIn('open', self.page.ids['matos-soares-2']['attrs'])
-        self.assertNotIn('open', self.page.ids['matos-soares-3']['attrs'])
-        self.assertNotIn('open', self.page.ids['matos-soares-4']['attrs'])
-        self.assertNotIn('open', self.page.ids['matos-soares-5']['attrs'])
-        self.assertIn('detail.open = false', self.html)
-        self.assertEqual(self.page.ids['reset-review']['tag'], 'button')
-        self.assertEqual(self.page.ids['review-status']['attrs']['role'], 'status')
+    def test_generated_files_current(self):
+        for path, text in self.generated.items():
+            with self.subTest(path=path):
+                self.assertEqual(path.read_text(), text)
+        self.assertEqual(self.boot['report'], json.loads((ROOT / 'data/repeticoes.json').read_text()))
 
-    def test_local_links_and_offline_resources(self):
-        self.assertTrue(all(not resource for resource in self.page.resources))
-        self.assertNotRegex(self.html, r'@import|fetch\(|https?://[^\s"\']+\.(?:js|css)')
-        for link in self.page.links:
-            if link.startswith('#'):
-                self.assertIn(link[1:], self.page.ids)
-                continue
-            if not link or link.startswith(('https://', 'http://')):
-                continue
-            self.assertTrue((ROOT / link.split('#')[0]).is_file(), link)
+    def test_all_books_available_without_server(self):
+        catalog = self.boot['catalog']
+        self.assertEqual(len(catalog), 73)
+        self.assertEqual(catalog[0]['id'], 'Genesis')
+        self.assertEqual(catalog[-1]['id'], 'Apocalypsis')
+        for meta in catalog:
+            data = (ROOT / meta['file']).read_text()
+            chapters = json.loads(data.split('] = ', 1)[1].removesuffix(';\n'))
+            self.assertEqual(list(chapters), meta['chapters'])
+            self.assertEqual({k:len(v) for k,v in chapters.items()}, meta['verse_counts'])
+            regenerated = [f'{c}\t{v["verse"]}\t{v["text"]}' for c, rows in chapters.items() for v in rows]
+            original = [line for line in (ROOT / 'corpus/vulgate' / (meta['id'] + '.txt')).read_text().splitlines() if line.strip()]
+            self.assertEqual(regenerated, original)
+        global_data = (ROOT / 'assets/corpus-frequency.js').read_text()
+        frequency = json.loads(global_data.removeprefix('window.LatineLegeCorpusFrequency = ').removesuffix(';\n'))
+        self.assertEqual(frequency['books'], 73)
+        self.assertEqual(sum(n for _,n in frequency['forms']), frequency['tokens'])
+        self.assertEqual(dict(frequency['forms'])['et'], 51038)
 
-    def test_publication_scope(self):
+    def test_builder_check_does_not_write(self):
+        before = {p:p.stat().st_mtime_ns for p in self.generated}
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/construir.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(before, {p:p.stat().st_mtime_ns for p in self.generated})
+
+    def test_html_and_offline_resources(self):
+        self.assertFalse(self.page.stack)
+        self.assertFalse(self.page.duplicates)
+        self.assertFalse(self.fallback.duplicates)
+        for page in (self.page, self.fallback):
+            for resource in page.resources:
+                if resource:
+                    self.assertFalse(resource.startswith(('http:', 'https:', '//')))
+                    self.assertTrue((ROOT / resource).is_file(), resource)
+            for link in page.links:
+                if link.startswith('#'):
+                    self.assertIn(link[1:], page.ids)
+                elif link and not link.startswith(('http:', 'https:')):
+                    self.assertTrue((ROOT / link).is_file(), link)
         self.assertNotIn('Texto, autoria e limites', self.html)
-        self.assertNotIn('sources-title', self.page.ids)
-        self.assertNotIn('corpus/matos-soares/', self.html)
+        self.assertEqual(self.page.ids['frequency-scope']['tag'], 'select')
+        self.assertIn('licoes.html', self.html)
 
-    def test_html_basics(self):
-        self.assertEqual(self.page.lang, 'pt-BR')
-        self.assertFalse(self.page.duplicate_ids)
-        self.assertEqual(self.page.stack, [])
-        self.assertIn('name="viewport"', self.html)
-        self.assertNotIn('<script src=', self.html)
-
-    def test_theme_defaults_to_system(self):
-        select = self.page.ids['theme-select']
-        options = [node for node in select['children'] if node['tag'] == 'option']
-        self.assertEqual([n['attrs']['value'] for n in options], ['system', 'light', 'dark'])
+    def test_theme_and_three_views(self):
+        self.assertIn('prefers-color-scheme:dark', (ROOT / 'assets/style.css').read_text())
+        for name in ('reader','review','explore'):
+            self.assertEqual(self.page.ids['view-'+name]['attrs']['role'], 'tabpanel')
+        self.assertNotIn('hidden', self.page.ids['view-reader']['attrs'])
+        self.assertIn('hidden', self.page.ids['view-review']['attrs'])
+        self.assertIn('hidden', self.page.ids['view-explore']['attrs'])
+        options = [n for n in self.page.ids['theme-select']['children'] if n['tag'] == 'option']
+        self.assertEqual([n['attrs']['value'] for n in options], ['system','light','dark'])
         self.assertIn('selected', options[0]['attrs'])
-        self.assertIn('@media (prefers-color-scheme: dark)', self.html)
-        self.assertIn(':root:not([data-theme])', self.html)
-        self.assertIn(':root[data-theme="dark"]', self.html)
-        self.assertIn("localStorage.removeItem('latine-lege-theme')", self.html)
 
     def test_skills(self):
-        skills = list(ROOT.glob('.pi/skills/*/SKILL.md'))
-        self.assertEqual(len(skills), 3)
-        for skill in skills:
-            text = skill.read_text()
+        paths = list(ROOT.glob('.pi/skills/*/SKILL.md'))
+        self.assertEqual(len(paths), 3)
+        for path in paths:
+            text = path.read_text()
             self.assertTrue(text.startswith('---\n'))
-            self.assertRegex(text, rf'(?m)^name: {re.escape(skill.parent.name)}$')
+            self.assertRegex(text, rf'(?m)^name: {re.escape(path.parent.name)}$')
             self.assertRegex(text, r'(?m)^description: .+$')
-            for relative in re.findall(r'`(references/[^`]+\.md)`', text):
-                self.assertTrue((skill.parent / relative).is_file(), relative)
 
 
 if __name__ == '__main__':

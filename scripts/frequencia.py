@@ -5,7 +5,6 @@ Sem NLP, stemming ou rede. Use --check para verificar arquivos sem alterá-los.
 """
 import argparse
 from collections import Counter
-from html import escape
 import json
 from pathlib import Path
 import re
@@ -13,8 +12,6 @@ import sys
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-START = '  <!-- FREQUENCY:START -->'
-END = '  <!-- FREQUENCY:END -->'
 
 
 def normalize(text):
@@ -125,47 +122,6 @@ def build_report(root=ROOT):
     }
 
 
-def table(title, rows, category):
-    heading = {'forms': 'Forma normalizada', 'lemmas': 'Lema', 'bases': 'Base didática'}[category]
-    lines = ['<div class="table-scroll">', '<table>', f'<caption>{title}</caption>',
-             f'<thead><tr><th scope="col">Posição</th><th scope="col">{heading}</th><th scope="col">Ocorrências</th><th scope="col">Grafias encontradas</th></tr></thead>', '<tbody>']
-    for row in rows:
-        surfaces = ' · '.join(row['surfaces'])
-        lines.append(f'<tr data-ranking="{category}" data-key="{escape(row["key"], quote=True)}" data-count="{row["count"]}"><td>{row["rank"]}</td><td lang="la">{escape(row["key"])}</td><td>{row["count"]}</td><td lang="la">{escape(surfaces)}</td></tr>')
-    lines += ['</tbody></table></div>']
-    return '\n'.join(lines)
-
-
-def render_html(report):
-    total = report['totals']
-    lines = [START, '  <section aria-labelledby="frequency-title">',
-             '    <span class="label">Registro do percurso · contagem acumulada</span>',
-             '    <h2 id="frequency-title">Palavras que voltam</h2>',
-             f'    <p><strong>{total["verses"]} versículos · {total["tokens"]} ocorrências · {total["distinct_forms"]} formas · {total["distinct_lemmas"]} lemas.</strong> Contamos apenas os versículos incorporados às lições, uma vez cada. Não é um ranking da Vulgata inteira nem um registro de quantas vezes você abriu a página.</p>',
-             '    <p>Uma <strong>forma</strong> é a palavra escrita normalizada, sem pontuação ou acentos: Terra → terra. Um <strong>lema</strong> reúne flexões da mesma palavra: terra e terram → terra. Uma <strong>base didática</strong> destaca a parte reconhecível anotada: terr-. Ela não é necessariamente uma raiz etimológica.</p>',
-             '    <h3>Log: o que voltou ao avançar?</h3>',
-             '    <ol>']
-    for entry in report['progression']:
-        forms = ', '.join(entry['repeated_forms_from_prior_verses']) or 'nenhuma'
-        lemmas = ', '.join(entry['repeated_lemmas_from_prior_verses']) or 'nenhum'
-        bases = ', '.join(entry['repeated_bases_from_prior_verses']) or 'nenhuma'
-        lines.append(f'      <li><strong>{escape(entry["reference"])}</strong>: +{entry["added_tokens"]} ocorrências; {entry["cumulative_tokens"]} acumuladas. Formas de versículos anteriores: {escape(forms)}. Lemas reencontrados: {escape(lemmas)}. Bases reencontradas: {escape(bases)}.</li>')
-    lines += ['    </ol>',
-              '    <p>Dentro de Gn 1,2, et volta três vezes e super aparece duas vezes. Ao fim de Gn 1,2, et chega a quatro ocorrências no percurso. Terra é uma forma nova, mas seu lema terra e sua base terr- já estavam em terram. O mesmo acontece com Deus / Dei; erat / erant repetem o lema sum dentro do segundo versículo.</p>',
-              table('Formas que se repetiram (duas ou mais ocorrências)', [r for r in report['forms'] if r['count'] > 1], 'forms'),
-              table('Lemas que se repetiram (duas ou mais ocorrências)', [r for r in report['lemmas'] if r['count'] > 1], 'lemmas'),
-              table('Bases anotadas que se repetiram', [r for r in report['bases'] if r['count'] > 1], 'bases'),
-              '    <details><summary>Ver o ranking completo deste recorte</summary>',
-              table('Todas as formas do percurso', report['forms'], 'forms'),
-              table('Todos os lemas anotados', report['lemmas'], 'lemmas'),
-              table('Todas as bases anotadas', report['bases'], 'bases'),
-              '    </details>',
-              f'    <p class="muted">As {total["distinct_bases"]} bases cobrem {total["tokens_with_base"]} das {total["tokens"]} ocorrências; preposições e conjunções ficam sem base anotada. de- é somente o recorte de Deus / Dei, não inclui a preposição de. era- reúne erat / erant, mas não representa todas as bases do verbo sum. Não há agrupamento automático por prefixo, nem retirada automática de terminações. Empates compartilham posição, com ordem alfabética para exibição.</p>',
-              '    <p><a href="data/repeticoes.json">Log completo por ocorrência (JSON)</a> · <a href="docs/FREQUENCIA.md">Método e contexto da análise anterior</a></p>',
-              '  </section>', END]
-    return '\n'.join(lines)
-
-
 def render_log(report):
     lines = ['# Log acumulado das leituras', '', '> Gerado por `python3 scripts/frequencia.py`. Não editar contagens à mão.', '', report['scope'], '']
     for entry in report['progression']:
@@ -188,15 +144,9 @@ def render_log(report):
 
 def outputs(root=ROOT):
     report = build_report(root)
-    html = (root / 'index.html').read_text()
-    if html.count(START) != 1 or html.count(END) != 1:
-        raise ValueError('Marcadores de frequência ausentes ou duplicados no HTML')
-    left, rest = html.split(START)
-    _, right = rest.split(END)
     return {
         root / 'data/repeticoes.json': json.dumps(report, ensure_ascii=False, indent=2) + '\n',
         root / 'docs/LOG-LEITURAS.md': render_log(report),
-        root / 'index.html': left + render_html(report) + right,
     }
 
 

@@ -1,0 +1,78 @@
+{
+  "id": "Genesis:1:3",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 3,
+  "reference": "Gn 1,3",
+  "title": "Ordem e realização",
+  "novelty": "Fiat lux dá a ordem; facta est lux narra o resultado.",
+  "scene_html": "<div class=\"roles\">\n      <div class=\"role\"><strong>Quem fala?</strong><span lang=\"la\">Deus</span><br>Deus disse.</div>\n      <div class=\"role\"><strong>O que diz?</strong><span lang=\"la\">Fiat lux.</span><br>Seja feita a luz.</div>\n      <div class=\"role\"><strong>O que acontece?</strong><span lang=\"la\">Facta est lux.</span><br>A luz foi feita, veio a existir.</div>\n    </div>",
+  "intro": "",
+  "translation": "E Deus disse: Exista a luz. E a luz existiu.",
+  "reading": "E disse Deus: Seja feita a luz. E a luz foi feita.",
+  "words": [
+    {
+      "surface": "Dixítque",
+      "gloss": "e disse",
+      "hint": "Dixit + -que: o “e” está ligado ao verbo."
+    },
+    {
+      "surface": "Deus:",
+      "gloss": "Deus:",
+      "hint": "Quem fala."
+    },
+    {
+      "surface": "Fiat",
+      "gloss": "seja feita",
+      "hint": "Uma ordem para que a luz venha a existir."
+    },
+    {
+      "surface": "lux.",
+      "gloss": "(a) luz.",
+      "hint": "O que deve existir."
+    },
+    {
+      "surface": "Et",
+      "gloss": "e",
+      "hint": "A conjunção reaparece."
+    },
+    {
+      "surface": "facta",
+      "gloss": "feita",
+      "hint": "Junto de est: foi feita, veio a existir."
+    },
+    {
+      "surface": "est",
+      "gloss": "foi",
+      "hint": "Aqui integra facta est; não traduzimos o conjunto como “é feita”."
+    },
+    {
+      "surface": "lux.",
+      "gloss": "(a) luz.",
+      "hint": "A mesma palavra, agora no acontecimento narrado."
+    }
+  ],
+  "notes_html": [
+    "<details><summary><span lang=\"la\">Dixítque</span> · duas partes, uma palavra escrita</summary>\n      <p><span lang=\"la\">Dixit</span> significa “disse”; <span lang=\"la\">-que</span> é uma conjunção ligada ao fim da palavra, com o sentido de “e”. Assim, <span lang=\"la\">Dixítque Deus</span> é “e disse Deus”. O verbo pertence ao lema <span lang=\"la\">dico</span>, cujo infinitivo é <span lang=\"la\">dicere</span>, dizer.</p>\n      <p>No ranking, <span lang=\"la\">dixitque</span> conta como uma única forma e recebe o lema <span lang=\"la\">dico</span>. Não somamos esse <span lang=\"la\">-que</span> à contagem de <span lang=\"la\">et</span>, apesar do sentido próximo. A base anotada <span lang=\"la\">dix-</span> não representa todas as bases de <span lang=\"la\">dico</span>.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Fiat</span> e <span lang=\"la\">facta est</span> · ordem e realização</summary>\n      <p><span lang=\"la\">Fiat lux</span> expressa a ordem: “seja feita a luz”. <span lang=\"la\">Facta est lux</span> narra o acontecimento: “a luz foi feita”. Não são duas ordens seguidas.</p>\n      <p><small>Gramática opcional: <span lang=\"la\">fiat</span> é terceira pessoa do singular do presente do subjuntivo de <span lang=\"la\">fio</span>, com valor de ordem. <span lang=\"la\">Fio</span> funciona aqui como passivo de <span lang=\"la\">facio</span>, fazer. <span lang=\"la\">Facta est</span> é o perfeito passivo de <span lang=\"la\">facio</span>: o particípio <span lang=\"la\">facta</span> concorda com <span lang=\"la\">lux</span>, feminino singular, e se combina com <span lang=\"la\">est</span>, forma de <span lang=\"la\">sum</span>.</small></p>\n      <p>No ranking, adotamos as entradas de dicionário separadas <span lang=\"la\">fio</span> para <span lang=\"la\">fiat</span> e <span lang=\"la\">facio</span> para <span lang=\"la\">facta</span>, sem apagar sua relação gramatical. As bases didáticas <span lang=\"la\">fi-</span> e <span lang=\"la\">fact-</span> ficam separadas; não inventamos uma transformação regular entre elas.</p>\n      <p><span lang=\"la\">Est</span> reencontra o lema <span lang=\"la\">sum</span>, de <span lang=\"la\">erat / erant</span>, mas agora como auxiliar. Sua base anotada <span lang=\"la\">es-</span> é diferente de <span lang=\"la\">era-</span>. Um lema pode, portanto, reunir mais de uma base didática.</p>\n    </details>",
+    "<details><summary><span lang=\"la\">Lux</span> · luz, duas vezes</summary>\n      <p><span lang=\"la\">Lux</span> significa “luz” e é feminino em latim, assim como em português. É sujeito tanto na ordem quanto no acontecimento. A grafia não muda entre essas duas ocorrências.</p>\n      <p>O lema é <span lang=\"la\">lux</span>. Nem toda forma dessa palavra terá a mesma aparência: o dicionário também apresenta <span lang=\"la\">lucis</span>. Nesta leitura anotamos apenas a base visível <span lang=\"la\">lux-</span>, sem antecipar que todas as formas devam conservá-la.</p>\n    </details>",
+    "<p class=\"muted\">No alinhamento, <span lang=\"la\">facta est</span> segue a ordem latina, “feita foi”; a leitura corrida reorganiza para “foi feita”. O sentido do conjunto orienta a tradução de suas partes.</p>"
+  ],
+  "reviews": [
+    {
+      "id": "gn-1-3-q8",
+      "question_html": "Onde está o “e” em <span lang=\"la\">Dixítque Deus</span>?",
+      "answer_html": "<strong>Em -que.</strong> É a conjunção ligada a dixit: “e disse Deus”. A contagem conserva dixitque como uma forma escrita."
+    },
+    {
+      "id": "gn-1-3-q9",
+      "question_html": "Qual trecho dá a ordem e qual narra o resultado?",
+      "answer_html": "<strong lang=\"la\">Fiat lux</strong> dá a ordem; <strong lang=\"la\">facta est lux</strong> narra que a luz veio a existir."
+    },
+    {
+      "id": "gn-1-3-q10",
+      "question_html": "Por que não traduzir <span lang=\"la\">facta est</span> como “é feita”?",
+      "answer_html": "<strong>Porque o conjunto narra um acontecimento passado:</strong> “foi feita”. Est integra a forma verbal composta; não deve ser interpretado isoladamente aqui."
+    }
+  ]
+}

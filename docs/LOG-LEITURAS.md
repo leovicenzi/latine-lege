@@ -54,6 +54,16 @@ Reencontros de versículos anteriores:
 - Lemas: et, facio, lux, sum, tenebrae.
 - Bases: es-, fact-, luc-, tenebr-.
 
+## Gn 1,6
+
++13 ocorrências; acumulado: 71.
+Formas distintas: 51; lemas: 36; bases anotadas: 31.
+
+Reencontros de versículos anteriores:
+- Formas: aquas, deus, et, fiat, in.
+- Lemas: a, aqua, deus, dico, divido, et, fio, in.
+- Bases: aqu-, de-, dix-, fi-.
+
 ## Cada ocorrência e seus encontros anteriores
 
 “Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
@@ -118,3 +128,16 @@ Reencontros de versículos anteriores:
 | Gn 1,5 | 11 | mane, | mane | mane | — | 0 / 0 / — | 0 / 0 / — |
 | Gn 1,5 | 12 | dies | dies | dies | die- | 0 / 1 / 1 | 0 / 0 / 0 |
 | Gn 1,5 | 13 | unus. | unus | unus | un- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,6 | 1 | Dixit | dixit | dico | dix- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,6 | 2 | quoque | quoque | quoque | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,6 | 3 | Deus: | deus | deus | de- | 3 / 4 / 4 | 3 / 4 / 4 |
+| Gn 1,6 | 4 | Fiat | fiat | fio | fi- | 1 / 1 / 1 | 1 / 1 / 1 |
+| Gn 1,6 | 5 | firmaméntum | firmamentum | firmamentum | firmament- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,6 | 6 | in | in | in | — | 1 / 1 / — | 1 / 1 / — |
+| Gn 1,6 | 7 | médio | medio | medius | medi- | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gn 1,6 | 8 | aquárum: | aquarum | aqua | aqu- | 0 / 1 / 1 | 0 / 1 / 1 |
+| Gn 1,6 | 9 | et | et | et | — | 9 / 9 / — | 9 / 9 / — |
+| Gn 1,6 | 10 | dívidat | dividat | divido | divid- | 0 / 1 / 0 | 0 / 1 / 0 |
+| Gn 1,6 | 11 | aquas | aquas | aqua | aqu- | 1 / 2 / 2 | 1 / 1 / 1 |
+| Gn 1,6 | 12 | ab | ab | a | — | 0 / 1 / — | 0 / 1 / — |
+| Gn 1,6 | 13 | aquis. | aquis | aqua | aqu- | 0 / 3 / 3 | 0 / 1 / 1 |
