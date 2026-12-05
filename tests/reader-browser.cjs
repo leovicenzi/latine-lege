@@ -45,6 +45,18 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#mark-read').getAttribute('aria-pressed'),'true');
     await view('explore');
     assert.match(await page.locator('#frequency-summary').textContent(),/71 ocorrências/);
+    // Cabeçalhos, células e estado vazio acompanham a unidade selecionada.
+    for (const [unit, heading, columns] of [['form','Forma',3],['lemma','Lema',4],['base','Base',4]]) {
+      await page.selectOption('#frequency-unit',unit);
+      assert.equal(await page.locator('#frequency-entry-heading').textContent(),heading);
+      assert.equal(await page.locator('#frequency-forms-heading').isVisible(),columns===4);
+      assert.equal(await page.locator('table th:visible').count(),columns);
+      assert.equal(await page.locator('#frequency-rows tr').first().locator('td').count(),columns);
+      await page.fill('#frequency-search','zzzzsemmatch');
+      assert.equal(await page.locator('#frequency-rows td').getAttribute('colspan'),String(columns));
+      await page.fill('#frequency-search','');
+    }
+    await page.selectOption('#frequency-unit','form');
     await page.selectOption('#frequency-scope','read');
     assert.match(await page.locator('#frequency-summary').textContent(),/13 ocorrências/);
     await page.selectOption('#frequency-unit','lemma');
@@ -69,6 +81,9 @@ const { chromium } = require('playwright');
     await page.selectOption('#frequency-scope','corpus');
     await page.waitForFunction(()=>document.querySelector('#frequency-summary').textContent.includes('73 livros'));
     assert.equal(await page.locator('#frequency-unit').isDisabled(),true);
+    assert.equal(await page.locator('#frequency-entry-heading').textContent(),'Forma');
+    assert.equal(await page.locator('#frequency-forms-heading').isVisible(),false);
+    assert.equal(await page.locator('#frequency-rows tr').first().locator('td').count(),3);
     await page.fill('#frequency-search','et');
     assert.match((await page.locator('#frequency-rows tr').first().textContent()),/51038/);
     await page.selectOption('#frequency-scope','prepared');

@@ -298,6 +298,9 @@
     $('frequency-unit').disabled = global;
     if (global) $('frequency-unit').value = 'form';
     const unit = $('frequency-unit').value;
+    const showForms = unit !== 'form';
+    $('frequency-entry-heading').textContent = {form: 'Forma', lemma: 'Lema', base: 'Base'}[unit];
+    $('frequency-forms-heading').hidden = !showForms;
     let rows, tokens, coverage, title;
     try {
       if (global) {
@@ -332,7 +335,7 @@
       $('frequency-limit').textContent = global ? 'Somente formas normalizadas; não há lematização global. Números e pontuação excluídos; i/j, u/v e enclíticas preservados.' : scope === 'read' ? 'Formas incluem todas as passagens marcadas. Lemas e bases cobrem somente ocorrências com anotação editorial. Nenhuma marcação implica memorização.' : 'Este recorte é o conteúdo preparado, não um histórico de leitura. Bases são segmentos didáticos anotados, não raízes históricas ou conceitos.';
       $('frequency-caption').textContent = `${unit === 'form' ? 'Formas' : unit === 'lemma' ? 'Lemas' : 'Bases didáticas'} · ${title}`;
       const shown = rows.slice(rankingPage * 30, (rankingPage + 1) * 30);
-      $('frequency-rows').innerHTML = shown.map(row => `<tr><td>${row.rank}</td><td lang="la">${esc(row.key)}</td><td>${row.count}</td><td lang="la">${esc(row.forms.join(', '))}</td></tr>`).join('') || '<tr><td colspan="4">Nenhuma ocorrência neste recorte ou busca.</td></tr>';
+      $('frequency-rows').innerHTML = shown.map(row => `<tr><td>${row.rank}</td><td lang="la">${esc(row.key)}</td><td>${row.count}</td>${showForms ? `<td lang="la">${esc(row.forms.join(', '))}</td>` : ''}</tr>`).join('') || `<tr><td colspan="${showForms ? 4 : 3}">Nenhuma ocorrência neste recorte ou busca.</td></tr>`;
       $('ranking-page').textContent = rows.length ? `${rankingPage * 30 + 1}–${Math.min((rankingPage + 1) * 30, rows.length)} de ${rows.length}` : '0 entradas';
       $('previous-ranking').disabled = rankingPage === 0; $('next-ranking').disabled = (rankingPage + 1) * 30 >= rows.length;
     } catch (error) { $('frequency-summary').textContent = error.message; $('frequency-rows').innerHTML = ''; }
