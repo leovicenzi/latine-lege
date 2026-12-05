@@ -1041,6 +1041,135 @@
       "lote": "fetch-last-papers-log.json",
       "consultado_em": "2026-12-05",
       "uso": "citado"
+    },
+    {
+      "key": "zipf_newman",
+      "url": "https://arxiv.org/abs/cond-mat/0412004",
+      "final_url": "https://arxiv.org/abs/cond-mat/0412004",
+      "status": 200,
+      "title": "[cond-mat/0412004] Power laws, Pareto distributions and Zipf's law",
+      "bytes": 41942,
+      "sha256": "dd11c7c17fdf939060009efcf8113c654fc6413dd0dfa73e2482fb2765778565",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_csn",
+      "url": "https://arxiv.org/abs/0706.1062",
+      "final_url": "https://arxiv.org/abs/0706.1062",
+      "status": 200,
+      "title": "[0706.1062] Power-law distributions in empirical data",
+      "bytes": 45284,
+      "sha256": "3421d53cf8de3a63461ae6bffb615bf7f0b8e2fb99c38181333899465d571485",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_piantadosi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176592/",
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176592/",
+      "status": 200,
+      "title": "Zipf’s word frequency law in natural language: A critical review and future directions - PMC",
+      "bytes": 276326,
+      "sha256": "47291a86af852df43cc1cdfb4590bd41d608b4b343ca2ac59fe6c9fce01359fb",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_headtail",
+      "url": "https://arxiv.org/abs/1209.2801",
+      "final_url": "https://arxiv.org/abs/1209.2801",
+      "status": 200,
+      "title": "[1209.2801] Head/tail Breaks: A New Classification Scheme for Data with a Heavy-tailed Distribution",
+      "bytes": 42724,
+      "sha256": "da661e25cbe93b9cabbbf2cbdedb1f60b07a85e9b1a10e8369176397683ebbba",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_wordfreq",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md",
+      "final_url": "https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md",
+      "status": 200,
+      "title": "zipf_wordfreq",
+      "bytes": 27642,
+      "sha256": "0f1db058e1df2e6bda2db5d0ea851a7111d2390ec16a9939d971ef53ea24f684",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_gries",
+      "url": "https://stgries.info/research/2008_STG_Dispersion_IJCL.pdf",
+      "final_url": "https://stgries.info/research/2008_STG_Dispersion_IJCL.pdf",
+      "status": 200,
+      "title": "zipf_gries",
+      "bytes": 1059776,
+      "sha256": "bedf6afbe0f0b81c96e1aa0539adc6b8fb5d1fd410da5658b32eb448bc39c86d",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_mandelbrot_review",
+      "url": "https://arxiv.org/abs/1908.01334",
+      "final_url": "https://arxiv.org/abs/1908.01334",
+      "status": 200,
+      "title": "[1908.01334] Scheduling to Minimize Age of Information in Multi-State Time-Varying Networks with Power Constraints",
+      "bytes": 43462,
+      "sha256": "1666e9c0cad179b412879b910706a8dae9f2e19e1246effa24980d8ac62cc2e8",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "descartado: título sobre escalonamento em redes; não sustenta pesquisa sobre Mandelbrot."
+    },
+    {
+      "key": "zipf_subtlex",
+      "url": "https://crr.ugent.be/papers/van_Heuven_et_al_SUBTLEX-UK.pdf",
+      "error": "HTTP Error 404: Not Found",
+      "lote": "fetch-zipf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "indisponível; não sustenta afirmações"
+    },
+    {
+      "key": "zipf_newman_pdf",
+      "url": "https://arxiv.org/pdf/cond-mat/0412004",
+      "final_url": "https://arxiv.org/pdf/cond-mat/0412004",
+      "status": 200,
+      "pages": 28,
+      "bytes": 1520298,
+      "sha256": "37378cd88d2d59dbfd02791f92363918f49146ccfdcacc04d14d7a18e33d239a",
+      "lote": "fetch-zipf-pdf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_csn_pdf",
+      "url": "https://arxiv.org/pdf/0706.1062",
+      "final_url": "https://arxiv.org/pdf/0706.1062",
+      "status": 200,
+      "pages": 43,
+      "bytes": 2285458,
+      "sha256": "b73aede05194f26b2446bd7003129f4d2caeaa5d9a0c47e5a652d3387ec2ac9f",
+      "lote": "fetch-zipf-pdf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
+    },
+    {
+      "key": "zipf_headtail_pdf",
+      "url": "https://arxiv.org/pdf/1209.2801",
+      "final_url": "https://arxiv.org/pdf/1209.2801",
+      "status": 200,
+      "pages": 13,
+      "bytes": 2967865,
+      "sha256": "94b203f3c570e6e68c86ad6bd58c106a4406e330bef5d4be1c308dfce297628c",
+      "lote": "fetch-zipf-pdf-log.json",
+      "consultado_em": "2026-12-05",
+      "uso": "citado"
     }
-  ]
+  ],
+  "atualizacao_frequencias_em": "2026-12-05"
 }

@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from construir import generate
+from frequencias import analyze, head_tail
 
 
 def load(name):
@@ -76,10 +77,10 @@ class ResearchTests(unittest.TestCase):
                 self.assertTrue(path.is_relative_to(ROOT), href)
 
     def test_bibliography_and_consultations(self):
-        self.assertEqual(len(self.sources), 39)
-        self.assertEqual(len(self.consultations), 90)
+        self.assertEqual(len(self.sources), 45)
+        self.assertEqual(len(self.consultations), 101)
         ids = {s['id'] for s in self.sources}
-        self.assertEqual(ids, {f'S{i:02}' for i in range(1, 40)})
+        self.assertEqual(ids, {f'S{i:02}' for i in range(1, 46)})
         self.assertEqual(ids, set(re.findall(r'href="#(S\d+)"', self.text)))
         allowed_urls = set()
         for source in self.sources:
@@ -93,7 +94,7 @@ class ResearchTests(unittest.TestCase):
             if urlsplit(href).scheme:
                 self.assertIn(href, allowed_urls)
         discarded = [d for d in self.consultations if d['uso'].startswith('descartado:')]
-        self.assertEqual({d['key'] for d in discarded}, {'antonyms', 'align_bible', 'biblealignment'})
+        self.assertEqual({d['key'] for d in discarded}, {'antonyms', 'align_bible', 'biblealignment', 'zipf_mandelbrot_review'})
         cited_keys = {d['key'] for s in self.sources for d in s['documentos']}
         self.assertFalse(cited_keys & {d['key'] for d in discarded})
 
@@ -145,6 +146,46 @@ class ResearchTests(unittest.TestCase):
         self.assertAlmostEqual(n * 768 * 4 / 2**30, 1.75, places=2)
         self.assertAlmostEqual(n * n * 4 / 2**40, 1.36, places=2)
         self.assertAlmostEqual(n * 32 * 8 / 2**20, 149.52, places=2)
+
+    def test_frequency_diagnostic_is_current_and_complete(self):
+        report = load('frequencias.json')
+        self.assertEqual(report, analyze())
+        self.assertEqual(sum(size for count, size in report['distribution']), 51272)
+        self.assertEqual(sum(count*size for count, size in report['distribution']), 612431)
+        self.assertEqual(report['index_sha256'], self.audit['index_data_sha256'])
+        self.assertFalse(report['fitted_models'])
+        self.assertEqual(report['lowercase_simulation']['types'], 46570)
+        self.assertEqual((report['above_mean_types'], report['below_mean_types']), (5217, 46055))
+
+    def test_coverage_preserves_complete_ties(self):
+        report = load('frequencias.json')
+        counts = sorted([len(f[2]) for f in self.index['forms']], reverse=True)
+        for row in report['coverage']:
+            k, target = row['minimum_types'], row['target_percent']
+            self.assertGreaterEqual(sum(counts[:k])*100, target*sum(counts))
+            self.assertLess(sum(counts[:k-1])*100, target*sum(counts))
+            selected = [c for c in counts if c >= row['boundary_frequency']]
+            self.assertEqual(len(selected), row['all_ties_types'])
+            self.assertEqual(sum(selected), row['all_ties_tokens'])
+        self.assertEqual(report['coverage'][1]['minimum_types'], 4166)
+        self.assertEqual(report['coverage'][1]['all_ties_types'], 4226)
+        self.assertEqual(report['coverage'][-1]['all_ties_types'], 51272)
+        self.assertEqual(report['top20']['types'], 10255)
+
+    def test_head_tail_partition_and_stopping(self):
+        report = load('frequencias.json')
+        classes = report['head_tail']['classes']
+        self.assertEqual([(c['low'], c['high']) for c in classes], [(1,11),(12,96),(97,536),(537,1914),(1915,6078),(6079,15927),(15928,44453)])
+        self.assertEqual(sum(c['types'] for c in classes), 51272)
+        self.assertEqual(sum(c['tokens'] for c in classes), 612431)
+        for item in classes:
+            members = [len(f[2]) for f in self.index['forms'] if item['low'] <= len(f[2]) <= item['high']]
+            self.assertEqual((len(members), sum(members)), (item['types'], item['tokens']))
+        self.assertEqual(report['head_tail']['steps'][-1]['head_fraction'], 0.5)
+        self.assertFalse(report['head_tail']['steps'][-1]['accepted'])
+        self.assertEqual([s['classes'] for s in report['sensitivity']], [6,7,7])
+        self.assertEqual(len(head_tail([1,1,1])['classes']), 1)
+        self.assertEqual(len(head_tail([1,100])['classes']), 1)
 
     def test_standard_project_is_unchanged_from_research_base(self):
         diff = subprocess.run(['git', 'diff', '--name-only', self.audit['base_commit'], '--', '.'], cwd=ROOT, check=True, capture_output=True, text=True)

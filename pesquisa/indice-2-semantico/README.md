@@ -32,7 +32,12 @@ A impressão inclui os aprofundamentos quando JavaScript está habilitado.
   Nomic v2, Jina v3 e ajustes de intertextualidade latina, incluindo Loci Similes.
 - Comparação de métodos de clusterização, pipeline híbrido, protocolo de avaliação,
   custos de armazenamento e contrato de dados proposto.
-- 39 entradas de fontes selecionadas e registro de 90 consultas/tentativas.
+- 45 entradas de fontes selecionadas e registro de 101 consultas/tentativas.
+- Nova seção **Zipf, Pareto e Mandelbrot** (`index.html#zipf-pareto`): fórmulas,
+  distinção entre ranking ordinal e denso, diagnóstico log–log, concentração, cobertura
+  acumulada e uma variante exploratória de head/tail breaks, com parada e sensibilidade
+  explícitas. Compara estratégias de categorias sem apresentar escolhas editoriais como
+  cortes naturais.
 
 **Conclusão:** preservar o índice exato e a camada morfológica; propor uma camada semântica
 por ocorrência, com inventário explícito de sentidos, candidatos lexicais/vetoriais, abstenção
@@ -41,14 +46,17 @@ e revisão humana. Agrupamentos temáticos ficam separados de equivalência conc
 ## O que esta branch não faz
 
 Não altera a página padrão, o corpus, as lições, as regras de famílias ou os índices atuais.
-Não baixa pesos, extrai embeddings, treina ou executa clustering.
-Não apresenta resultados de avaliação de modelos na Vulgata.
+Não baixa pesos, extrai embeddings, treina ou executa clustering semântico.
+Não apresenta resultados de avaliação de modelos semânticos na Vulgata.
+O diagnóstico de frequências é descritivo e calcula uma classificação exploratória;
+não ajusta Zipf/Zipf–Mandelbrot/Pareto, não testa formalmente leis de potência e não
+muda as categorias da página padrão.
 Números de amostragem, parâmetros e gates são **propostas**, não experimentos realizados.
 Não inclui o corpus português de Matos Soares nem conteúdo integral das fontes externas.
 
 A revisão é exploratória e prioriza fontes primárias, sem pretensão de exaustividade.
 Alguns artigos foram consultados só pelo resumo oficial; o escopo consta em cada referência.
-Cinco PDFs foram extraídos para consulta de métodos. Os PDFs e textos integrais não são publicados.
+Nove PDFs foram extraídos para consulta de trechos de métodos. Os PDFs e textos integrais não são publicados.
 Falhas de acesso e links com título incompatível estão registrados e não sustentam afirmações.
 
 ## Arquivos e reprodução
@@ -59,12 +67,21 @@ Falhas de acesso e links com título incompatível estão registrados e não sus
 | `fontes.json` | Entradas bibliográficas, escopo consultado, limites, URLs e hashes |
 | `consultas.json` | Registro das tentativas, falhas e descartes |
 | `auditoria-corpus.json` | Snapshot de contagens, citações exatas, IDs, posições e hashes locais |
-| `construir.py` | Incorpora a bibliografia ao HTML, sem rede, usando só a biblioteca padrão |
+| `construir.py` | Incorpora bibliografia e diagnóstico ao HTML e gera `frequencias.json`, sem rede |
+| `frequencias.py` | Calcula cobertura, rank ordinal, médias recursivas e simulação só em minúsculas |
+| `frequencias.json` | Diagnóstico reproduzível por grafias exatas, empates completos e regra de parada |
 | `index.html` | Artefato final gerado e autossuficiente; não editar diretamente |
 | `validar.py` | Testes locais de conteúdo, referências, isolamento e auditoria |
 | `testar-navegador.cjs` | Testes opcionais de navegador; Playwright só no desenvolvimento |
 
-As contagens/citações do snapshot correspondem à base `a65d615`. O validador as confronta
+As contagens/citações do snapshot correspondem à base `a65d615`.
+O diagnóstico novo usa a mesma versão dos dados integrais, conferida por SHA-256.
+A recursão utiliza média não arredondada e preserva empates. Aceita uma divisão apenas
+quando o subconjunto estritamente acima da média é uma minoria (<50%); a comparação
+com limites de 30% e 40% explicita a dependência dessa regra operacional.
+A curva utiliza todas as posições ordinais, não os 461 níveis do ranking denso.
+As metas de cobertura de 50/80/90/95/99% são cenários editoriais, não cortes deduzidos
+pela lei de Zipf. O validador as confronta
 com os dados locais existentes. Se corpus/regras forem alterados no futuro, reauditar o
 snapshot e revisar as afirmações, não apenas atualizar hashes.
 

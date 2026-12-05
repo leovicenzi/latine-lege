@@ -1112,6 +1112,160 @@
           "consultado_em": "2026-12-05"
         }
       ]
+    },
+    {
+      "id": "S40",
+      "titulo": "Power laws, Pareto distributions and Zipf's law — M. E. J. Newman (2005)",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "Resumo e trechos do PDF: leis de potência, distribuições de frequência, cumulativas e rank plots.",
+      "limite": "Relações entre representações não impõem 80/20 nem limites universais de classes. Nenhum expoente local estimado.",
+      "documentos": [
+        {
+          "key": "zipf_newman",
+          "url": "https://arxiv.org/abs/cond-mat/0412004",
+          "final_url": "https://arxiv.org/abs/cond-mat/0412004",
+          "status": 200,
+          "title": "[cond-mat/0412004] Power laws, Pareto distributions and Zipf's law",
+          "bytes": 41942,
+          "sha256": "dd11c7c17fdf939060009efcf8113c654fc6413dd0dfa73e2482fb2765778565",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        },
+        {
+          "key": "zipf_newman_pdf",
+          "url": "https://arxiv.org/pdf/cond-mat/0412004",
+          "final_url": "https://arxiv.org/pdf/cond-mat/0412004",
+          "status": 200,
+          "pages": 28,
+          "bytes": 1520298,
+          "sha256": "37378cd88d2d59dbfd02791f92363918f49146ccfdcacc04d14d7a18e33d239a",
+          "lote": "fetch-zipf-pdf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "S41",
+      "titulo": "Power-law distributions in empirical data — Clauset, Shalizi e Newman (2009)",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "Resumo e seções do PDF sobre ajuste, casos discretos, seleção do limite inferior, goodness-of-fit e modelos alternativos.",
+      "limite": "O protocolo exige hipóteses e validação; não aplicar automaticamente testes iid a palavras dependentes, gêneros e fórmulas bíblicas.",
+      "documentos": [
+        {
+          "key": "zipf_csn",
+          "url": "https://arxiv.org/abs/0706.1062",
+          "final_url": "https://arxiv.org/abs/0706.1062",
+          "status": 200,
+          "title": "[0706.1062] Power-law distributions in empirical data",
+          "bytes": 45284,
+          "sha256": "3421d53cf8de3a63461ae6bffb615bf7f0b8e2fb99c38181333899465d571485",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        },
+        {
+          "key": "zipf_csn_pdf",
+          "url": "https://arxiv.org/pdf/0706.1062",
+          "final_url": "https://arxiv.org/pdf/0706.1062",
+          "status": 200,
+          "pages": 43,
+          "bytes": 2285458,
+          "sha256": "b73aede05194f26b2446bd7003129f4d2caeaa5d9a0c47e5a652d3387ec2ac9f",
+          "lote": "fetch-zipf-pdf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "S42",
+      "titulo": "Zipf’s word frequency law in natural language: A critical review and future directions — Steven T. Piantadosi (2014)",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "Texto da revisão no PMC: equações de Zipf e Zipf–Mandelbrot, complexidade da distribuição, erros correlacionados de rank/frequência e mecanismos explicativos.",
+      "limite": "Zipf e Mandelbrot clássicos são apresentados via esta revisão; seus livros/artigos originais não foram consultados diretamente. Curva descritiva não identifica mecanismo cognitivo.",
+      "documentos": [
+        {
+          "key": "zipf_piantadosi",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176592/",
+          "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176592/",
+          "status": 200,
+          "title": "Zipf’s word frequency law in natural language: A critical review and future directions - PMC",
+          "bytes": 276326,
+          "sha256": "47291a86af852df43cc1cdfb4590bd41d608b4b343ca2ac59fe6c9fce01359fb",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "S43",
+      "titulo": "Head/tail Breaks: A New Classification Scheme for Data with a Heavy-tailed Distribution — Bin Jiang (2013; preprint 2012)",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "Resumo e seções do PDF sobre médias recursivas na cabeça, classificação e comparação com Jenks.",
+      "limite": "Aplicação original geográfica. A parada por cabeça estritamente minoritária usada aqui é uma variante operacional explícita, não teste de potência nem comprovação de categorias naturais.",
+      "documentos": [
+        {
+          "key": "zipf_headtail",
+          "url": "https://arxiv.org/abs/1209.2801",
+          "final_url": "https://arxiv.org/abs/1209.2801",
+          "status": 200,
+          "title": "[1209.2801] Head/tail Breaks: A New Classification Scheme for Data with a Heavy-tailed Distribution",
+          "bytes": 42724,
+          "sha256": "da661e25cbe93b9cabbbf2cbdedb1f60b07a85e9b1a10e8369176397683ebbba",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        },
+        {
+          "key": "zipf_headtail_pdf",
+          "url": "https://arxiv.org/pdf/1209.2801",
+          "final_url": "https://arxiv.org/pdf/1209.2801",
+          "status": 200,
+          "pages": 13,
+          "bytes": 2967865,
+          "sha256": "94b203f3c570e6e68c86ad6bd58c106a4406e330bef5d4be1c308dfce297628c",
+          "lote": "fetch-zipf-pdf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "S44",
+      "titulo": "wordfreq — documentação de frequência e escala Zipf",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "README: escala logarítmica de ocorrências por bilhão e limites de interpretação.",
+      "limite": "A escala Zipf é uma transformação convencional, distinta da lei rank–frequência. Não foram usadas listas externas como estimativa de latim bíblico.",
+      "documentos": [
+        {
+          "key": "zipf_wordfreq",
+          "url": "https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md",
+          "final_url": "https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md",
+          "status": 200,
+          "title": "zipf_wordfreq",
+          "bytes": 27642,
+          "sha256": "0f1db058e1df2e6bda2db5d0ea851a7111d2390ec16a9939d971ef53ea24f684",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "S45",
+      "titulo": "Dispersions and adjusted frequencies in corpora — Stefan Th. Gries (2008)",
+      "consultado_em": "2026-12-05",
+      "escopo_consultado": "PDF disponibilizado pelo autor: introdução e exemplos sobre frequência, distribuição entre partes do corpus e dispersão.",
+      "limite": "Não foi calculada dispersão nesta extensão; diferenças de tamanho de livros precisam entrar em qualquer medida futura. Texto integral não redistribuído.",
+      "documentos": [
+        {
+          "key": "zipf_gries",
+          "url": "https://stgries.info/research/2008_STG_Dispersion_IJCL.pdf",
+          "final_url": "https://stgries.info/research/2008_STG_Dispersion_IJCL.pdf",
+          "status": 200,
+          "title": "zipf_gries",
+          "bytes": 1059776,
+          "sha256": "bedf6afbe0f0b81c96e1aa0539adc6b8fb5d1fd410da5658b32eb448bc39c86d",
+          "lote": "fetch-zipf-log.json",
+          "consultado_em": "2026-12-05"
+        }
+      ]
     }
-  ]
+  ],
+  "atualizacao_frequencias_em": "2026-12-05"
 }

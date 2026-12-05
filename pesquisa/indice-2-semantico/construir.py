@@ -4,6 +4,7 @@ import argparse
 import html
 import json
 from pathlib import Path
+from frequencias import analyze, render
 
 HERE = Path(__file__).resolve().parent
 MARKER = '<!-- BIBLIOGRAFIA -->'
@@ -41,27 +42,32 @@ def bibliography(sources):
     return '\n'.join(output)
 
 
-def generate():
+def generate(report=None):
     template = (HERE / 'relatorio.template.html').read_text(encoding='utf-8')
     sources = json.loads((HERE / 'fontes.json').read_text(encoding='utf-8'))['fontes']
     if template.count(MARKER) != 1:
         raise ValueError('Marcador de bibliografia ausente ou duplicado')
-    return template.replace(MARKER, bibliography(sources))
+    if template.count('<!-- ZIPF_DIAGNOSTICO -->') != 1:
+        raise ValueError('Marcador do diagnóstico de frequências ausente ou duplicado')
+    return template.replace(MARKER, bibliography(sources)).replace('<!-- ZIPF_DIAGNOSTICO -->', render(report if report is not None else analyze()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Confere sem escrever arquivos')
     args = parser.parse_args()
-    result = generate()
-    path = HERE / 'index.html'
+    report = analyze()
+    outputs = {'index.html': generate(report), 'frequencias.json': json.dumps(report, ensure_ascii=False, indent=2)+'\n'}
+    for name, result in outputs.items():
+        path = HERE / name
+        if args.check:
+            if not path.exists() or path.read_text(encoding='utf-8') != result:
+                parser.exit(1, f'{name} desatualizado. Execute construir.py nesta pasta.\n')
+        else:
+            path.write_text(result, encoding='utf-8')
+            print(f'Gerado: {path}')
     if args.check:
-        if not path.exists() or path.read_text(encoding='utf-8') != result:
-            parser.exit(1, 'HTML da pesquisa desatualizado. Execute construir.py nesta pasta.\n')
-        print('HTML da pesquisa atualizado; nenhum arquivo escrito.')
-    else:
-        path.write_text(result, encoding='utf-8')
-        print(f'Gerado: {path}')
+        print('HTML e diagnóstico de frequências atualizados; nenhum arquivo escrito.')
 
 
 if __name__ == '__main__':

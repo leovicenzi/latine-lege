@@ -22,7 +22,13 @@ function bytes(n) {
     page.on('request', request => { if (/^https?:/.test(request.url())) external.push(request.url()); });
     await page.goto(url);
     assert.match(await page.title(), /Do texto ao conceito/);
-    assert.equal(await page.locator('#bibliografia .source').count(), 39);
+    assert.equal(await page.locator('#bibliografia .source').count(), 45);
+    assert.equal(await page.locator('#zipf-headtail tbody tr').count(), 7);
+    assert.equal(await page.locator('#zipf-coverage tbody tr').count(), 5);
+    assert.match(await page.locator('#zipf-headtail').textContent(), /46\.055/);
+    assert.match(await page.locator('#zipf-coverage').textContent(), /4\.226/);
+    assert.match(await page.locator('#zipf-chart path').nth(1).getAttribute('d'), /^M70\.00,40\.00/);
+    assert.match(await page.locator('#zipf-chart path').nth(1).getAttribute('d'), /840\.00,290\.00$/);
     assert.equal(await page.locator('#method-table tbody tr:visible').count(), 13);
     assert.equal(await page.locator('#method-count').textContent(), '13 de 13 métodos');
     await page.keyboard.press('Tab');
@@ -89,7 +95,7 @@ function bytes(n) {
     await page.screenshot({ path: '/tmp/latine-lege-pesquisa-desktop.png' });
 
     await page.setViewportSize({ width: 375, height: 812 });
-    for (const selector of ['#conteudo', '#modelos', '#clusterizacao', '#custos', '#fontes']) {
+    for (const selector of ['#conteudo', '#modelos', '#clusterizacao', '#custos', '#zipf-pareto', '#fontes']) {
       await page.locator(selector).scrollIntoViewIfNeeded();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, selector);
     }
@@ -104,7 +110,9 @@ function bytes(n) {
     const noJS = await browser.newContext({ javaScriptEnabled: false, offline: true, viewport: { width: 375, height: 812 } });
     const fallback = await noJS.newPage();
     await fallback.goto(url);
-    assert.equal(await fallback.locator('#bibliografia .source').count(), 39);
+    assert.equal(await fallback.locator('#bibliografia .source').count(), 45);
+    assert.equal(await fallback.locator('#zipf-headtail tbody tr').count(), 7);
+    assert.equal(await fallback.locator('#zipf-chart').isVisible(), true);
     assert.equal(await fallback.locator('#method-table tbody tr:visible').count(), 13);
     assert.equal(await fallback.locator('.toolbar:visible').count(), 0);
     assert.equal(await fallback.locator('#vector-memory').textContent(), '1,75 GiB');
@@ -113,7 +121,7 @@ function bytes(n) {
     assert.equal(await fallback.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     await noJS.close();
     await context.close();
-    console.log('Pesquisa: navegador OK — offline, 39 fontes, filtros, 30 cálculos, teclado, mobile, temas, impressão e ausência de JS/persistência.');
+    console.log('Pesquisa: navegador OK — offline, 45 fontes, diagnóstico de frequências, filtros, 30 cálculos, teclado, mobile, temas, impressão e ausência de JS/persistência.');
   } finally {
     await browser.close();
   }
