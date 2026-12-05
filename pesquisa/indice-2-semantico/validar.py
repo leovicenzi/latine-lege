@@ -66,6 +66,13 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(self.text, generate())
         self.assertNotIn('<!-- BIBLIOGRAFIA -->', self.text)
 
+    def test_historical_numbering_is_explicit(self):
+        self.assertIn('compatibilidade-leitor', self.doc.ids)
+        self.assertIn('Numeração histórica e leitor atual', self.text)
+        self.assertIn('novo <strong>índice 2</strong> compara apenas minúsculas', self.text)
+        self.assertIn('preservando seus IDs e membros', self.text)
+        self.assertIn('não é um snapshot recalculado da interface atual', self.text)
+
     def test_ids_and_internal_links(self):
         self.assertEqual(len(self.doc.ids), len(set(self.doc.ids)))
         for href in self.doc.links:

@@ -3,6 +3,8 @@
 Branch de pesquisa: `pesquisa/indice-2-semantico`. Base: `a65d615`.
 Consulta bibliográfica registrada em 5 de dezembro de 2026.
 
+**Compatibilidade com o leitor atual:** a numeração deste caderno é histórica. Na evolução posterior da `main`, o índice 2 passou a comparar somente minúsculas e o antigo agrupamento provisório foi preservado como índice 3, com os mesmos IDs e membros. Faixas por médias sucessivas e núcleos de cobertura chegaram ao leitor como diagnósticos exploratórios. A pesquisa mantém o snapshot auditado da base `a65d615`; não implementa nem certifica lexemas, sentidos ou conceitos globais. O HTML explicita essa distinção antes das recomendações.
+
 ## Abrir o artefato
 
 Abra **`pesquisa/indice-2-semantico/index.html`** diretamente no navegador.
