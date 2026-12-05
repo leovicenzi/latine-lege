@@ -149,13 +149,14 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(self.page.ids['frequency-scope']['tag'], 'select')
         self.assertIn('licoes.html', self.html)
 
-    def test_theme_and_three_views(self):
+    def test_theme_and_four_views(self):
         self.assertIn('prefers-color-scheme:dark', (ROOT / 'assets/style.css').read_text())
-        for name in ('reader','review','explore'):
+        for name in ('reader','review','explore','statistics'):
             self.assertEqual(self.page.ids['view-'+name]['attrs']['role'], 'tabpanel')
         self.assertNotIn('hidden', self.page.ids['view-reader']['attrs'])
         self.assertIn('hidden', self.page.ids['view-review']['attrs'])
         self.assertIn('hidden', self.page.ids['view-explore']['attrs'])
+        self.assertIn('hidden', self.page.ids['view-statistics']['attrs'])
         options = [n for n in self.page.ids['theme-select']['children'] if n['tag'] == 'option']
         self.assertEqual([n['attrs']['value'] for n in options], ['system','light','dark'])
         self.assertIn('selected', options[0]['attrs'])

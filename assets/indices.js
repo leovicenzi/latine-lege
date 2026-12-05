@@ -1,0 +1,174 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const boot = JSON.parse($('bootstrap').textContent);
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const integerFormat = new Intl.NumberFormat('pt-BR');
+  const number = value => integerFormat.format(value);
+  const decimal = (value, digits = 1) => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: digits, maximumFractionDigits: digits}).format(value);
+  const normalized = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/æ/g, 'ae').replace(/œ/g, 'oe');
+  const exact = text => text.match(/[\p{L}\p{M}]+/u)?.[0];
+  const status = group => group.status === 'proposed' ? 'Família editorial proposta · revisão contextual pendente' : 'Apenas variantes gráficas · flexões ainda não agrupadas';
+  let loading, data, ids, exactRows, groupRows;
+  function load() {
+    if (!loading) loading = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'assets/indices-data.js';
+      script.onload = () => {
+        data = window.LatineLegeIndexes;
+        if (!data || data.schema_version !== 1) { loading = null; reject(new Error('Índices locais incompatíveis. Gere novamente o projeto.')); return; }
+        ids = new Map(data.forms.map((row, i) => [row[0], i + 1]));
+        exactRows = data.forms.map(([label, gid, positions], i) => ({id:i+1, label, gid, positions, status:data.groups[gid-1].status}));
+        groupRows = data.groups.map((group, i) => ({...group, id:i+1}));
+        resolve(data);
+      };
+      script.onerror = () => { script.remove(); loading = null; reject(new Error('Não foi possível carregar os índices locais. Confira se a pasta assets foi copiada junto com a página e tente novamente.')); };
+      document.head.append(script);
+    });
+    return loading;
+  }
+  // Todas as buscas usam limites superiores: a próxima ocorrência é estritamente posterior.
+  function upperBound(array, value, key = v => v) {
+    let left = 0, right = array.length;
+    while (left < right) { const middle = (left + right) >>> 1; if (key(array[middle]) <= value) left = middle + 1; else right = middle; }
+    return left;
+  }
+  function location(position) {
+    const row = data.locations[upperBound(data.locations, position, row => row[0]) - 1];
+    if (!row || position >= row[0] + row[4]) throw new Error('Posição fora do corpus.');
+    const [start, bi, chapter, verse] = row;
+    const book = boot.catalog[bi];
+    return {href:`#${encodeURIComponent(book.id)}/${chapter}/${verse}/${position-start+1}`, label:`${book.title} ${chapter},${verse} · palavra ${position-start+1}`};
+  }
+  function link(position, label) {
+    if (position === undefined) return '<span>Nenhuma ocorrência posterior na Bíblia.</span>';
+    const ref = location(position);
+    return `<a href="${esc(ref.href)}">${esc(label || ref.label)}</a>`;
+  }
+  function nextLink(positions, position) { return link(positions[upperBound(positions, position)]); }
+  function info(position, text) {
+    const id = ids.get(exact(text));
+    if (!id || !data.forms[id-1][2].includes(position)) return '<p>Palavra não encontrada nesta posição. Recarregue os arquivos do leitor e dos índices juntos.</p>';
+    const [word, gid, positions] = data.forms[id-1];
+    const group = data.groups[gid-1];
+    return `<h3 lang="la">${esc(word)}</h3><dl class="index-facts"><dt>Índice 1 · grafia exata</dt><dd><strong>#${id}</strong> · ${number(positions.length)} ocorrências</dd><dt>Próxima grafia igual</dt><dd>${nextLink(positions, position)}</dd><dt>Índice 2 · ${esc(group.label)}</dt><dd><strong>#${gid}</strong> · ${number(group.positions.length)} ocorrências no grupo · ${number(group.forms.length)} grafias</dd><dt>Próxima ocorrência do grupo</dt><dd>${nextLink(group.positions, position)}</dd></dl><p class="muted">${esc(status(group))}. Não é uma raiz histórica certificada.</p><details><summary>Primeiras aparições e grafias do grupo</summary><p>Esta grafia: ${link(positions[0])}. Grupo: ${link(group.positions[0])}.</p><p lang="la">${group.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p></details>`;
+  }
+
+  const popup = $('word-index-popup');
+  let anchor = null, popupTicket = 0, closeTimer, suppressed = null;
+  function closePopup() {
+    popupTicket++;
+    popup.hidden = true;
+    if (anchor) { anchor.removeAttribute('aria-describedby'); anchor.removeAttribute('aria-keyshortcuts'); }
+    anchor = null;
+  }
+  function placePopup() {
+    if (!anchor?.isConnected) { closePopup(); return; }
+    const rect = anchor.getBoundingClientRect();
+    const height = popup.offsetHeight, width = popup.offsetWidth;
+    const top = rect.bottom + 8 + height <= innerHeight - 12 ? rect.bottom + 8 : Math.max(12, rect.top - height - 8);
+    popup.style.top = `${top}px`;
+    popup.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
+  }
+  async function showPopup(button) {
+    if (button === suppressed) return;
+    clearTimeout(closeTimer);
+    if (anchor === button && !popup.hidden) return;
+    closePopup(); anchor = button;
+    const ticket = ++popupTicket;
+    popup.innerHTML = '<p>Carregando índices locais…</p>';
+    popup.hidden = false; placePopup();
+    try {
+      await load();
+      if (ticket !== popupTicket) return;
+      if (!button.isConnected) { closePopup(); return; }
+      popup.innerHTML = '<button class="secondary popup-close" aria-label="Fechar informações da palavra">Fechar</button>' + info(Number(button.dataset.position), button.textContent) + '<small>F2 entra na caixa · Esc fecha. Em telas de toque, toque na palavra para consultar no painel.</small>';
+      button.setAttribute('aria-describedby','word-index-popup');
+      button.setAttribute('aria-keyshortcuts','F2');
+      placePopup();
+    } catch (error) { if (ticket === popupTicket) { popup.textContent = error.message; placePopup(); } }
+  }
+  function scheduleClose() { clearTimeout(closeTimer); closeTimer = setTimeout(() => { if (!popup.matches(':hover') && !popup.contains(document.activeElement) && !anchor?.matches(':hover') && document.activeElement !== anchor) closePopup(); }, 180); }
+  document.addEventListener('pointerover', event => {
+    const word = event.target.closest('.word[data-position]');
+    if (word && event.pointerType !== 'touch' && !word.contains(event.relatedTarget)) { suppressed = null; showPopup(word); }
+  });
+  document.addEventListener('pointerout', event => { if (event.target.closest('.word[data-position]')) scheduleClose(); });
+  document.addEventListener('focusin', event => { const word = event.target.closest('.word[data-position]'); if (word) showPopup(word); });
+  document.addEventListener('focusout', event => { if (event.target.closest('.word[data-position]') || popup.contains(event.target)) { if (event.target === suppressed) suppressed = null; scheduleClose(); } });
+  popup.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  popup.addEventListener('pointerleave', scheduleClose);
+  popup.addEventListener('toggle', placePopup, true);
+  popup.addEventListener('click', event => { if (event.target.closest('.popup-close')) { const previous = anchor; suppressed = previous; closePopup(); previous?.focus(); } else if (event.target.closest('a')) closePopup(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !popup.hidden) { const previous = anchor; suppressed = previous; closePopup(); previous?.focus(); }
+    if (event.key === 'F2' && !popup.hidden && anchor === document.activeElement) { event.preventDefault(); popup.focus(); }
+  });
+  document.addEventListener('latinelege:render', closePopup);
+  window.addEventListener('resize', closePopup);
+  document.addEventListener('scroll', event => {
+    if (popup.contains(event.target)) return;
+    if (anchor?.isConnected && document.activeElement === anchor) placePopup();
+    else closePopup();
+  }, true);
+  let panelTicket = 0;
+  document.addEventListener('latinelege:word', async event => {
+    closePopup();
+    const ticket = ++panelTicket, panel = $('word-index-info'), text = $('word-heading').textContent;
+    try { await load(); if (ticket === panelTicket && panel.isConnected) panel.innerHTML = info(event.detail, text); }
+    catch (error) { if (ticket === panelTicket && panel.isConnected) panel.textContent = error.message; }
+  });
+
+  let page = 0, statsTicket = 0;
+  function renderSummary() {
+    const s = data.summary;
+    const cards = [
+      ['Palavras no corpus', number(s.tokens)], ['Grafias exatas · índice 1', number(s.exact_types)],
+      ['Grupos provisórios · índice 2', number(s.group_types)], ['Formas normalizadas (comparação)', number(s.normalized_types)],
+      ['Livros / capítulos / versículos', `${s.books} / ${number(s.chapters)} / ${number(s.verses)}`],
+      ['Grafias que aparecem uma só vez', `${number(s.exact_hapax)} (${decimal(100*s.exact_hapax/s.exact_types)}% das grafias)`],
+      ['Grupos que aparecem uma só vez', number(s.group_hapax)],
+      ['Média de palavras por versículo', decimal(s.tokens/s.verses, 2)],
+      ['Riqueza gráfica · tipos / ocorrências', `${decimal(100*s.exact_types/s.tokens, 2)}%`],
+      ['Participação das 10 grafias mais frequentes', `${decimal(100*s.top10_exact_tokens/s.tokens, 2)}% das ocorrências`],
+      ['Famílias editoriais propostas', `${s.proposed_families} · ${number(s.proposed_tokens)} ocorrências (${decimal(100*s.proposed_tokens/s.tokens)}%)`],
+      ['Grupos apenas gráficos · análise lexical pendente', number(s.pending_groups)],
+    ];
+    $('statistics-summary').innerHTML = cards.map(([label,value])=>`<div class="statistic"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
+    const buckets = [['1 vez',1,1],['2 vezes',2,2],['3–5 vezes',3,5],['6–10 vezes',6,10],['11–100 vezes',11,100],['Mais de 100 vezes',101,Infinity]];
+    $('statistics-distribution').innerHTML = buckets.map(([label,low,high]) => {
+      const values = s.frequency_distribution.filter(([frequency]) => frequency >= low && frequency <= high);
+      const types = values.reduce((sum,[,count])=>sum+count,0);
+      const tokens = values.reduce((sum,[frequency,count])=>sum+frequency*count,0);
+      return `<tr><th scope="row">${label}</th><td>${number(types)}</td><td>${number(tokens)}</td><td>${decimal(100*tokens/s.tokens)}%</td></tr>`;
+    }).join('');
+    $('statistics-books').innerHTML = data.books.map((book,i)=>`<tr><th scope="row">${esc(boot.catalog[i].title)}</th><td>${number(book.tokens)}</td><td>${number(book.exact_types)}</td><td>${number(book.group_types)}</td></tr>`).join('');
+  }
+  async function renderStats() {
+    const ticket = ++statsTicket;
+    $('statistics-status').textContent = 'Carregando índices locais…'; $('statistics-retry').hidden = true;
+    try {
+      await load(); if (ticket !== statsTicket) return;
+      if (!$('statistics-summary').children.length) renderSummary();
+      $('statistics-status').textContent = 'Cobertura: toda a Bíblia. Índice 1 completo; índice 2 numerado integralmente, mas com agrupamento lexical parcial e provisório. As demais entradas reúnem somente variantes gráficas, não todas as flexões da palavra.';
+      const grouped = $('index-kind').value === 'group';
+      const query = normalized($('index-search').value.trim());
+      const numeric = /^#\d+$/.test(query) ? Number(query.slice(1)) : null;
+      const filter = $('index-status').value;
+      let rows = (grouped ? groupRows : exactRows).filter(row => (filter === 'all' || row.status === filter) && (numeric !== null ? row.id === numeric : normalized(row.label).includes(query) || (grouped && row.forms.some(fid=>normalized(data.forms[fid-1][0]).includes(query)))));
+      if ($('index-sort').value === 'count') rows = [...rows].sort((a,b)=>b.positions.length-a.positions.length || a.id-b.id);
+      page = Math.max(0, Math.min(page, Math.max(0, Math.ceil(rows.length/40)-1)));
+      $('index-caption').textContent = grouped ? 'Índice 2 · grupos provisórios' : 'Índice 1 · grafia exata';
+      $('index-word-heading').textContent = grouped ? 'Grupo' : 'Grafia exata';
+      $('index-rows').innerHTML = rows.slice(page*40,(page+1)*40).map(row=>`<tr><td>#${row.id}</td><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td><td>${grouped ? `${number(row.forms.length)} grafias · ${esc(status(row))}` : `#${row.gid} · ${esc(status(data.groups[row.gid-1]))}`}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma entrada nesta busca.</td></tr>';
+      $('index-results').textContent = rows.length ? `${number(page*40+1)}–${number(Math.min((page+1)*40,rows.length))} de ${number(rows.length)} entradas. Números dos índices não são posições no ranking de frequência.` : 'Nenhuma entrada.';
+      $('index-previous').disabled = page === 0; $('index-next').disabled = (page+1)*40 >= rows.length;
+    } catch (error) { $('statistics-status').textContent = error.message; $('statistics-retry').hidden = false; }
+  }
+  for (const id of ['index-kind','index-sort','index-status']) $(id).addEventListener('change',()=>{page=0;renderStats();});
+  $('index-search').addEventListener('input',()=>{page=0;renderStats();});
+  $('index-previous').addEventListener('click',()=>{page--;renderStats();});
+  $('index-next').addEventListener('click',()=>{page++;renderStats();});
+  $('statistics-retry').addEventListener('click',renderStats);
+  document.addEventListener('latinelege:view', event=>{closePopup(); if(event.detail==='statistics') renderStats();});
+})();

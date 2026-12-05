@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Agrupamentos editoriais propostos de flexões, não um léxico completo nem raízes históricas certificadas. Variantes gráficas são normalizadas; homógrafos ainda exigem revisão por ocorrência.",
+  "sources": [{"source": "data/leituras.json e data/licoes/Genesis-1-*.json", "status": "Análise editorial local; paradigmas ampliados propostos, sem validação lexicográfica externa."}],
+  "families": [
+    {"key": "terra", "label": "terra", "forms": ["terra", "terram", "terrae", "terrarum", "terras", "terris"]},
+    {"key": "principium", "label": "principium", "forms": ["principium", "principii", "principio", "principia", "principiorum", "principiis"]},
+    {"key": "creo", "label": "creo", "forms": ["creo", "creare", "creat", "creant", "creavit", "creaverunt", "creabat", "creabant", "creaverat", "creaverant", "creasti", "creavisti", "creavi"]},
+    {"key": "deus", "label": "deus", "forms": ["deus", "dei", "deo", "deum", "deorum", "deos", "deis", "dii", "diis"]},
+    {"key": "caelum", "label": "caelum", "forms": ["caelum", "caeli", "caelo", "caelos", "caelorum", "caelis"]},
+    {"key": "aqua", "label": "aqua", "forms": ["aqua", "aquam", "aquae", "aquarum", "aquas", "aquis"]},
+    {"key": "lux", "label": "lux", "forms": ["lux", "lucis", "lucem", "luce", "luces", "lucibus"]},
+    {"key": "tenebrae", "label": "tenebrae", "forms": ["tenebrae", "tenebras", "tenebris", "tenebrarum"]},
+    {"key": "firmamentum", "label": "firmamentum", "forms": ["firmamentum", "firmamenti", "firmamento", "firmamenta", "firmamentorum", "firmamentis"]},
+    {"key": "dies", "label": "dies", "forms": ["dies", "diei", "diem", "die", "dierum", "diebus"]},
+    {"key": "nox", "label": "nox", "forms": ["nox", "noctis", "nocti", "noctem", "nocte", "noctes", "noctium", "noctibus"]},
+    {"key": "abyssus", "label": "abyssus", "forms": ["abyssus", "abyssi", "abyssum", "abysso", "abyssos", "abyssorum", "abyssis"]},
+    {"key": "spiritus", "label": "spiritus", "forms": ["spiritus", "spiritui", "spiritum", "spiritu", "spirituum", "spiritibus"]}
+  ]
+}

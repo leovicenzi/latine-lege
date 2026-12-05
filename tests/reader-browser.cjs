@@ -110,11 +110,11 @@ const { chromium } = require('playwright');
     await page.waitForFunction(()=>document.querySelector('#focus-reference').textContent==='Gn 1,6');
     await page.selectOption('#reading-mode','translation');
     assert.match(await page.locator('#verse-6 .translation').textContent(),/firmamento/);
-    // Teclado entre as três atividades.
+    // Teclado entre as quatro atividades.
     await page.focus('#tab-reader'); await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#tab-review').getAttribute('aria-selected'),'true');
     await page.keyboard.press('End');
-    assert.equal(await page.locator('#tab-explore').getAttribute('aria-selected'),'true');
+    assert.equal(await page.locator('#tab-statistics').getAttribute('aria-selected'),'true');
     // Marcações transitórias e tema são separados; nada do estudo é persistido.
     await view('reader');
     await page.locator('[data-mark-construction]').click();

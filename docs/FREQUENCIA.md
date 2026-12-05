@@ -8,6 +8,8 @@ O leitor separa três recortes, sem misturar preparação editorial com aprendiz
 2. **Marcado como lido nesta sessão:** somente versículos explicitamente marcados pelo leitor. Navegar ou consultar uma palavra não marca leitura. As formas são contadas a partir do texto; lemas/bases cobrem apenas as passagens que também têm anotação editorial. Desmarcar remove o versículo; marcar novamente não duplica. Tudo fica na memória da página e desaparece ao recarregar.
 3. **Vulgata inteira:** contagem reproduzível de **formas**, sem lematização global ou inferência de bases. Os 73 livros atuais têm 35.809 linhas de versículo, 612.431 ocorrências e 46.316 formas. `et` aparece 51.038 vezes com esta normalização.
 
+A aba **Estatísticas** mantém, separadamente, os novos índices de primeira aparição: 51.272 grafias exatas e 46.259 grupos provisórios. Esses IDs não são posições nos rankings. O primeiro preserva caixa/acentos/ligaturas; o segundo tem análise lexical parcial, não lematização integral. Veja `INDICES.md` para os critérios, a cobertura das famílias propostas e a concordância completa.
+
 Os rankings exibem recorte e cobertura. Ocorrência não significa compreensão, memorização ou domínio. Não há perfil pessoal persistido, rastreamento, agenda de revisão ou mistura das respostas com as contagens.
 
 ## Contexto recuperado da análise anterior

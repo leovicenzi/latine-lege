@@ -78,6 +78,7 @@
     document.body.classList.toggle('support-open', name === 'reader' && $('support-panel').dataset.open === 'true');
     if (name === 'review') renderReview();
     if (name === 'explore') renderFrequency();
+    document.dispatchEvent(new CustomEvent('latinelege:view', { detail: name }));
   }
   $('main-tabs').hidden = false;
   $('main-tabs').addEventListener('click', event => { if (event.target.dataset.view) setView(event.target.dataset.view); });
@@ -97,13 +98,14 @@
       const lesson = boot.lessons[key];
       const active = v.verse === current.verse;
       const tokens = v.text.split(/\s+/).map((token, index) => {
-        const word = `<button class="word" data-token="${index}" type="button">${esc(token)}</button>`;
+        const word = `<button class="word" data-token="${index}" data-position="${v.word_start + index}" type="button">${esc(token)}</button>`;
         return active && mode === 'glosses' && lesson ? `<span class="interlinear">${word}<small lang="pt-BR">${esc(lesson.words[index].gloss)}</small></span>` : word;
       }).join(' ');
       const translation = active && mode === 'translation' && lesson ? `<p class="translation" lang="pt-BR">${esc(lesson.reading)} <small>Leitura própria.</small></p>` : '';
       return `<div class="verse-line" id="verse-${v.verse}" data-verse="${v.verse}" data-active="${active}" data-read="${Object.hasOwn(state.read, key)}"><button class="verse-number" data-select-verse="${v.verse}" aria-label="Selecionar versículo ${v.verse}" ${active ? 'aria-current="true"' : ''}>${v.verse}</button> <span class="verse-words">${tokens}</span>${translation}</div>`;
     }).join('');
     updateReadButton();
+    document.dispatchEvent(new Event('latinelege:render'));
   }
   function updateReadButton() {
     const read = Object.hasOwn(state.read, currentKey());
@@ -124,7 +126,7 @@
       $('verse-support').innerHTML = '<p>Apoio contextual ainda não preparado para este versículo.</p><p>Você pode continuar lendo ou selecionar uma palavra para procurar encontros em outras passagens. Nenhuma glosa de outro contexto será aplicada automaticamente aqui.</p>';
       return;
     }
-    const tokens = lesson.words.map((word, index) => `<span class="interlinear"><button class="word" data-support-word="${index}" lang="la">${esc(word.surface)}</button><small>${esc(word.gloss)}</small></span>`).join(' ');
+    const tokens = lesson.words.map((word, index) => `<span class="interlinear"><button class="word" data-support-word="${index}" data-position="${currentVerse().word_start + index}" lang="la">${esc(word.surface)}</button><small>${esc(word.gloss)}</small></span>`).join(' ');
     const encountered = lesson.words.filter(w => boot.report.occurrences.some(o => o.lemma === w.lemma && o.reference !== lesson.reference));
     const lemmas = [...new Set(encountered.map(w => w.lemma))];
     const firstCard = lesson.primary_review || lesson.reviews[0]?.id;
@@ -158,9 +160,15 @@
       const bookIndex = boot.catalog.indexOf(meta), chapterIndex = meta.chapters.indexOf(String(chapter)), verseIndex = rows.findIndex(v => v.verse === target);
       $('previous-verse').disabled = bookIndex === 0 && chapterIndex === 0 && verseIndex === 0;
       $('next-verse').disabled = bookIndex === boot.catalog.length - 1 && chapterIndex === meta.chapters.length - 1 && verseIndex === rows.length - 1;
-      try { history.replaceState(null, '', hashFor(book, chapter, target)); } catch (_) {}
+      const focusToken = Number.isInteger(options.word) && options.word >= 1 && options.word <= currentVerse().text.split(/\s+/).length ? options.word : null;
+      try { history.replaceState(null, '', hashFor(book, chapter, target) + (focusToken ? `/${focusToken}` : '')); } catch (_) {}
       if (options.help) openSupport();
       if (options.scroll) $(`verse-${target}`).scrollIntoView({ block: 'nearest' });
+      if (focusToken) {
+        const button = $(`verse-${target}`).querySelector(`[data-token="${focusToken - 1}"]`);
+        button?.focus({ preventScroll: true });
+        button?.scrollIntoView({ block: 'center' });
+      }
       say('');
     } catch (error) {
       if (token === request) {
@@ -231,6 +239,16 @@
       html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>' + (matches.length ? '<p>Explicações em outros contextos:</p><ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>' : '<p>Nenhum apoio para esta grafia foi preparado ainda.</p>');
     }
     $('word-content').innerHTML = html;
+    const indexPanel = document.createElement('section');
+    indexPanel.id = 'word-index-info';
+    indexPanel.setAttribute('aria-label', 'Índices na Bíblia');
+    indexPanel.setAttribute('aria-live', 'polite');
+    indexPanel.textContent = 'Carregando índices…';
+    const gloss = $('word-content').querySelector('.word-gloss');
+    const introduction = gloss ? gloss.nextElementSibling : $('word-content').querySelector('p');
+    if (introduction) introduction.after(indexPanel);
+    else $('word-content').append(indexPanel);
+    document.dispatchEvent(new CustomEvent('latinelege:word', {detail: currentVerse().word_start + index}));
     $('panel-body').scrollTop = 0;
     for (const button of $('reader-text').querySelectorAll('.word')) button.setAttribute('aria-pressed', String(Number(button.closest('[data-verse]').dataset.verse) === current.verse && Number(button.dataset.token) === index));
     openSupport(); $('word-heading').focus({ preventScroll: true });
@@ -353,13 +371,13 @@
 
   function hashPosition() {
     try {
-      const [book, chapter, verse] = location.hash.slice(1).split('/');
+      const [book, chapter, verse, word] = location.hash.slice(1).split('/');
       if (!book) return null;
-      return {book: decodeURIComponent(book), chapter: Number(chapter), verse: Number(verse)};
+      return {book: decodeURIComponent(book), chapter: Number(chapter), verse: Number(verse), word: word === undefined ? null : Number(word)};
     } catch (_) { return null; }
   }
-  window.addEventListener('hashchange', () => { const target = hashPosition(); if (target) { setView('reader'); navigate(target.book, target.chapter, target.verse, {scroll:true}); } });
+  window.addEventListener('hashchange', () => { const target = hashPosition(); if (target) { setView('reader'); navigate(target.book, target.chapter, target.verse, {scroll:true, word:target.word}); } });
   const target = hashPosition() || boot.initial;
-  if (boot.catalog.some(b => b.id === target.book && b.chapters.includes(String(target.chapter)))) navigate(target.book, target.chapter, target.verse);
+  if (boot.catalog.some(b => b.id === target.book && b.chapters.includes(String(target.chapter)))) navigate(target.book, target.chapter, target.verse, {word:target.word});
   else { say('A posição informada não existe; abrindo Gênesis 1.'); navigate('Genesis', 1, 1); }
 })();

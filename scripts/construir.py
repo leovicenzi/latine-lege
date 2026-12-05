@@ -13,6 +13,7 @@ import re
 import sys
 
 from frequencia import ROOT, build_report, outputs as frequency_outputs, words
+from indices import build_indexes
 
 ORDER = ['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Josue','Judicum','Ruth','Regum 1','Regum 2','Regum 3','Regum 4','Paralipomenon 1','Paralipomenon 2','Esdræ','Nehemiæ','Tobiæ','Judith','Esther','Job','Psalmi','Proverbia','Ecclesiastes','Canticum Canticorum','Sapientia','Ecclesiasticus','Isaias','Jeremias','Lamentationes','Baruch','Ezechiel','Daniel','Osee','Joel','Amos','Abdias','Jonas','Michæa','Nahum','Habacuc','Sophonias','Aggæus','Zacharias','Malachias','Machabæorum 1','Machabæorum 2','Matthæus','Marcus','Lucas','Joannes','Actus Apostolorum','Ad Romanos','Ad Corinthios 1','Ad Corinthios 2','Ad Galatas','Ad Ephesios','Ad Philippenses','Ad Colossenses','Ad Thessalonicenses 1','Ad Thessalonicenses 2','Ad Timotheum 1','Ad Timotheum 2','Ad Titum','Ad Philemonem','Ad Hebræos','Jacobi','Petri 1','Petri 2','Joannis 1','Joannis 2','Joannis 3','Judæ','Apocalypsis']
 TITLES = {
@@ -88,7 +89,7 @@ def chapter_html(verses):
     lines = []
     for row in verses:
         tokens = row['text'].split()
-        buttons = ' '.join(f'<button class="word" data-token="{i}" type="button">{escape(token)}</button>' for i, token in enumerate(tokens))
+        buttons = ' '.join(f'<button class="word" data-token="{i}" data-position="{row["word_start"] + i}" type="button">{escape(token)}</button>' for i, token in enumerate(tokens))
         lines.append(f'<p class="verse-line" id="verse-{row["verse"]}" data-verse="{row["verse"]}"><button class="verse-number" data-select-verse="{row["verse"]}" aria-label="Selecionar versículo {row["verse"]}">{row["verse"]}</button> <span class="verse-words">{buttons}</span></p>')
     return '\n'.join(lines)
 
@@ -111,6 +112,9 @@ def generate(root=ROOT):
     report = build_report(root)
     library, catalog, global_frequency = corpus(root)
     prepared = lessons(root)
+    indexes = build_indexes(library, catalog, root)
+    if indexes['summary']['tokens'] != global_frequency['tokens']:
+        raise ValueError('As duas tokenizações discordam sobre o total de palavras')
     boot = {'version': 1, 'catalog': catalog, 'lessons': prepared, 'report': report, 'initial': {'book': 'Genesis', 'chapter': 1, 'verse': 1, 'verses': library['Genesis']['1']}}
     options = ''.join(f'<option value="{escape(b["id"], quote=True)}">{escape(b["title"])}</option>' for b in catalog)
     log = '<ol>' + ''.join(f'<li>{escape(p["reference"])}: +{p["added_tokens"]} ocorrências; {p["cumulative_tokens"]} acumuladas no conteúdo preparado.</li>' for p in report['progression']) + '</ol>'
@@ -125,6 +129,8 @@ def generate(root=ROOT):
     output[root / 'data/catalogo.json'] = json.dumps(catalog, ensure_ascii=False, indent=2) + '\n'
     for meta in catalog:
         output[root / meta['file']] = f'window.LatineLegeBooks = window.LatineLegeBooks || {{}}; window.LatineLegeBooks[{js_json(meta["id"])}] = {js_json(library[meta["id"]])};\n'
+    output[root / 'assets/indices-data.js'] = 'window.LatineLegeIndexes = ' + js_json(indexes) + ';\n'
+    output[root / 'data/estatisticas-indices.json'] = json.dumps({key: indexes[key] for key in ('schema_version', 'family_revision', 'summary', 'books')}, ensure_ascii=False, indent=2) + '\n'
     output[root / 'assets/corpus-frequency.js'] = 'window.LatineLegeCorpusFrequency = ' + js_json(global_frequency) + ';\n'
     parts = []
     for key, lesson in prepared.items():

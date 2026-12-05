@@ -14,11 +14,17 @@ python3 -m http.server 8080
 
 Visite `http://localhost:8080`. Os arquivos necessários estão no repositório: tanto a abertura direta quanto o servidor local funcionam sem internet. Em hospedagem web, não há service worker ou garantia de cache offline; para uso offline, baixe o projeto completo. Links externos são opcionais.
 
-## Três áreas
+## Quatro áreas
 
 - **Ler:** capítulo latino contínuo; navegação por livro, capítulo e versículo; anterior/próximo atravessam capítulos e livros. Selecione um versículo para abrir o apoio ou uma palavra para consultar seu sentido **naquela ocorrência**. No computador, a ajuda fica ao lado; no celular, em um painel inferior recolhível.
 - **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **19 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
 - **Explorar:** busca e rankings separados por **conteúdo preparado**, **marcado como lido nesta sessão** e **Vulgata inteira**. A contagem global cobre somente formas, sem lematização automática. Lemas e bases exigem anotação editorial e mostram sua cobertura.
+
+- **Estatísticas:** dois índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, ordenação por frequência, totais, palavras que aparecem uma vez e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 é provisório e separa famílias propostas de agrupamentos apenas gráficos, ainda pendentes de análise lexical.
+
+Passe o ponteiro sobre uma palavra para ver seu número nos dois índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
+
+**Índices integrais:** 612.431 ocorrências, **51.272 grafias exatas** e **46.259 grupos provisórios**. O segundo total **não é um número certificado de lemas ou raízes**: há 13 famílias editoriais propostas, cobrindo 14.113 ocorrências; o restante agrupa apenas variantes gráficas e precisa de análise lexical. Veja [o método e os limites](docs/INDICES.md).
 
 A navegação não marca leitura automaticamente. Marcações e respostas ficam **somente na memória da página**, desaparecendo ao recarregar; não há histórico pessoal persistido. Só o tema é salvo. A referência atual fica no endereço, por exemplo `index.html#Genesis/1/6`, e pode ser guardada como favorito.
 
@@ -35,7 +41,7 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 
 Gn 1,6 acrescenta `Fiat firmaméntum`, `aquárum / aquas / aquis`, o contraste `divísit / dívidat`, `a / ab` e `Dixit quoque`. As explicações e as 16 perguntas anteriores foram preservadas.
 
-**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as seis lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as três áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
+**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as seis lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
 
 ## Estrutura
 
@@ -46,7 +52,13 @@ templates/index.html        estrutura do leitor
 assets/style.css            estilos responsivos, temas e impressão
 assets/app.js               interface offline e estado transitório
 assets/books/*.js           73 livros locais gerados, carregados sob demanda
-assets/corpus-frequency.js  contagem global de formas, gerada
+assets/corpus-frequency.js  contagem global de formas normalizadas, gerada
+assets/indices.js           caixas por palavra e aba Estatísticas
+assets/indices-data.js      dois índices e concordância gerados; carga sob demanda
+data/familias.json          regras editoriais propostas, editáveis
+data/estatisticas-indices.json resumo gerado dos dois índices
+scripts/indices.py          construção dos índices, sem stemming automático
+docs/INDICES.md             numeração, identidade, concordância e limites
 data/licoes/*.json          apoio editorial, glosas e perguntas por versículo
 data/leituras.json          referências ordenadas e anotações por ocorrência
 data/repeticoes.json        log e rankings do conteúdo preparado, gerados
@@ -86,11 +98,12 @@ Testes de navegador opcionais, com Playwright já disponível no ambiente de des
 ```sh
 node tests/theme-browser.cjs
 node tests/reader-browser.cjs
+node tests/indices-browser.cjs
 # Ou, para cada teste, use o Google Chrome instalado:
 PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs
 ```
 
-Eles verificam temas, contraste, impressão, armazenamento bloqueado, alternativa sem JavaScript, navegação entre livros, painel móvel, consulta contextual, revisão, rankings separados e ausência de persistência de estudo. Playwright não é dependência da aplicação.
+Eles verificam temas, contraste, impressão, armazenamento bloqueado, alternativa sem JavaScript, navegação entre livros, painel móvel, consulta contextual, revisão, rankings separados, índices exatos/provisórios, próximas ocorrências, estatísticas e ausência de persistência de estudo. Playwright não é dependência da aplicação.
 
 Integridade automatizada não certifica a análise linguística nem substitui revisão de acessibilidade com leitor de tela.
 
