@@ -76,6 +76,18 @@ Toda entrada tem um estado:
 
 Não alteramos os lemas e as bases didáticas das seis lições. Esses dados continuam sendo anotações por ocorrência, com escopo e grau de revisão próprios. Os grupos do novo índice não são glosas ou traduções e não substituem essa camada.
 
+## Posição no ranking de frequência
+
+A caixa e o painel mostram também **posição / total de posições** para cada índice. Esse ranking é **denso**: frequências iguais recebem a mesma posição e a próxima frequência ocupa a posição seguinte, sem saltos. Exemplo: contagens 10, 8, 8, 1 produzem posições 1/3, 2/3, 2/3, 3/3.
+
+O denominador é a quantidade de frequências distintas, não a quantidade de grafias ou grupos. Nesta revisão há **461 posições** no ranking exato e, coincidentemente, **461 no ranking dos grupos provisórios**. Os dois são calculados independentemente sobre a Bíblia inteira, não sobre resultados filtrados.
+
+- `et` ocupa **1/461** nos dois rankings: 44.453 ocorrências da grafia exata e 51.038 no grupo gráfico normalizado.
+- Todas as 24.942 grafias que aparecem uma vez ficam empatadas em **461/461** no ranking exato.
+- O ID de primeira aparição não muda: `et` continua sendo #6 no índice 1; esse ID não é sua posição por frequência.
+
+Esse critério vale para os rankings exibidos na caixa. O ranking anterior de **Explorar** conserva seu critério de competição (1, 2, 2, 4), descrito em `FREQUENCIA.md`.
+
 ## Próxima ocorrência
 
 Cada grafia e cada grupo guardam uma lista crescente das posições globais. A próxima ocorrência é a primeira posição **estritamente maior** que a posição consultada, encontrada por busca binária:

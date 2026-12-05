@@ -5,11 +5,19 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const integerFormat = new Intl.NumberFormat('pt-BR');
   const number = value => integerFormat.format(value);
+  const quantity = (count, singular, plural) => `${number(count)} ${count === 1 ? singular : plural}`;
   const decimal = (value, digits = 1) => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: digits, maximumFractionDigits: digits}).format(value);
   const normalized = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/æ/g, 'ae').replace(/œ/g, 'oe');
   const exact = text => text.match(/[\p{L}\p{M}]+/u)?.[0];
   const status = group => group.status === 'proposed' ? 'Família editorial proposta · revisão contextual pendente' : 'Apenas variantes gráficas · flexões ainda não agrupadas';
-  let loading, data, ids, exactRows, groupRows;
+  let loading, data, ids, exactRows, groupRows, exactRanks, groupRanks;
+  // Ranking denso: cada frequência distinta ocupa uma posição, sem saltos.
+  function denseRanks(rows) {
+    return new Map([...new Set(rows.map(row => row.positions.length))].sort((a,b) => b-a).map((count,index) => [count,index+1]));
+  }
+  function frequencyRank(count, ranks, kind) {
+    return `<br><span class="frequency-rank" data-ranking="${kind}">Ranking de frequência: <strong>${number(ranks.get(count))}/${number(ranks.size)}</strong></span>`;
+  }
   function load() {
     if (!loading) loading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -20,6 +28,8 @@
         ids = new Map(data.forms.map((row, i) => [row[0], i + 1]));
         exactRows = data.forms.map(([label, gid, positions], i) => ({id:i+1, label, gid, positions, status:data.groups[gid-1].status}));
         groupRows = data.groups.map((group, i) => ({...group, id:i+1}));
+        exactRanks = denseRanks(exactRows);
+        groupRanks = denseRanks(groupRows);
         resolve(data);
       };
       script.onerror = () => { script.remove(); loading = null; reject(new Error('Não foi possível carregar os índices locais. Confira se a pasta assets foi copiada junto com a página e tente novamente.')); };
@@ -51,7 +61,7 @@
     if (!id || !data.forms[id-1][2].includes(position)) return '<p>Palavra não encontrada nesta posição. Recarregue os arquivos do leitor e dos índices juntos.</p>';
     const [word, gid, positions] = data.forms[id-1];
     const group = data.groups[gid-1];
-    return `<h3 lang="la">${esc(word)}</h3><dl class="index-facts"><dt>Índice 1 · grafia exata</dt><dd><strong>#${id}</strong> · ${number(positions.length)} ocorrências</dd><dt>Próxima grafia igual</dt><dd>${nextLink(positions, position)}</dd><dt>Índice 2 · ${esc(group.label)}</dt><dd><strong>#${gid}</strong> · ${number(group.positions.length)} ocorrências no grupo · ${number(group.forms.length)} grafias</dd><dt>Próxima ocorrência do grupo</dt><dd>${nextLink(group.positions, position)}</dd></dl><p class="muted">${esc(status(group))}. Não é uma raiz histórica certificada.</p><details><summary>Primeiras aparições e grafias do grupo</summary><p>Esta grafia: ${link(positions[0])}. Grupo: ${link(group.positions[0])}.</p><p lang="la">${group.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p></details>`;
+    return `<h3 lang="la">${esc(word)}</h3><dl class="index-facts"><dt>Índice 1 · grafia exata</dt><dd><strong>#${id}</strong> · ${quantity(positions.length, 'ocorrência', 'ocorrências')}${frequencyRank(positions.length, exactRanks, 'exact')}</dd><dt>Próxima grafia igual</dt><dd>${nextLink(positions, position)}</dd><dt>Índice 2 · ${esc(group.label)}</dt><dd><strong>#${gid}</strong> · ${quantity(group.positions.length, 'ocorrência', 'ocorrências')} no grupo · ${quantity(group.forms.length, 'grafia', 'grafias')}${frequencyRank(group.positions.length, groupRanks, 'group')}</dd><dt>Próxima ocorrência do grupo</dt><dd>${nextLink(group.positions, position)}</dd></dl><small>Ranking denso: empates compartilham posição; o total conta frequências distintas, não palavras.</small><p class="muted">${esc(status(group))}. Não é uma raiz histórica certificada.</p><details><summary>Primeiras aparições e grafias do grupo</summary><p>Esta grafia: ${link(positions[0])}. Grupo: ${link(group.positions[0])}.</p><p lang="la">${group.forms.map(fid=>esc(data.forms[fid-1][0])).join(' · ')}</p></details>`;
   }
 
   const popup = $('word-index-popup');
@@ -65,8 +75,11 @@
   function placePopup() {
     if (!anchor?.isConnected) { closePopup(); return; }
     const rect = anchor.getBoundingClientRect();
+    const below = innerHeight - rect.bottom - 20, above = rect.top - 20;
+    const showBelow = below >= above;
+    popup.style.maxHeight = `${Math.max(100, Math.min(innerHeight - 24, showBelow ? below : above))}px`;
     const height = popup.offsetHeight, width = popup.offsetWidth;
-    const top = rect.bottom + 8 + height <= innerHeight - 12 ? rect.bottom + 8 : Math.max(12, rect.top - height - 8);
+    const top = showBelow ? rect.bottom + 8 : Math.max(12, rect.top - height - 8);
     popup.style.top = `${top}px`;
     popup.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
   }
@@ -160,7 +173,7 @@
       page = Math.max(0, Math.min(page, Math.max(0, Math.ceil(rows.length/40)-1)));
       $('index-caption').textContent = grouped ? 'Índice 2 · grupos provisórios' : 'Índice 1 · grafia exata';
       $('index-word-heading').textContent = grouped ? 'Grupo' : 'Grafia exata';
-      $('index-rows').innerHTML = rows.slice(page*40,(page+1)*40).map(row=>`<tr><td>#${row.id}</td><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td><td>${grouped ? `${number(row.forms.length)} grafias · ${esc(status(row))}` : `#${row.gid} · ${esc(status(data.groups[row.gid-1]))}`}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma entrada nesta busca.</td></tr>';
+      $('index-rows').innerHTML = rows.slice(page*40,(page+1)*40).map(row=>`<tr><td>#${row.id}</td><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td><td>${grouped ? `${quantity(row.forms.length, 'grafia', 'grafias')} · ${esc(status(row))}` : `#${row.gid} · ${esc(status(data.groups[row.gid-1]))}`}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma entrada nesta busca.</td></tr>';
       $('index-results').textContent = rows.length ? `${number(page*40+1)}–${number(Math.min((page+1)*40,rows.length))} de ${number(rows.length)} entradas. Números dos índices não são posições no ranking de frequência.` : 'Nenhuma entrada.';
       $('index-previous').disabled = page === 0; $('index-next').disabled = (page+1)*40 >= rows.length;
     } catch (error) { $('statistics-status').textContent = error.message; $('statistics-retry').hidden = false; }
