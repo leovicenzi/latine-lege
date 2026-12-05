@@ -86,7 +86,19 @@ O denominador é a quantidade de frequências distintas, não a quantidade de gr
 - Todas as 24.942 grafias que aparecem uma vez ficam empatadas em **461/461** no ranking exato.
 - O ID de primeira aparição não muda: `et` continua sendo #6 no índice 1; esse ID não é sua posição por frequência.
 
-Esse critério vale para os rankings exibidos na caixa. O ranking anterior de **Explorar** conserva seu critério de competição (1, 2, 2, 4), descrito em `FREQUENCIA.md`.
+Esse critério vale para os rankings exibidos na caixa e no gráfico da aba **Estatísticas**. O ranking anterior de **Explorar** conserva seu critério de competição (1, 2, 2, 4), descrito em `FREQUENCIA.md`.
+
+### Visualização dos empates em Estatísticas
+
+A seção **Quantas palavras dividem cada posição?** mostra uma barra para cada posição do ranking denso, com seleção independente para grafias exatas e grupos provisórios. A altura é a quantidade de entradas empatadas, **não** sua frequência no texto. Cada posição informa também quantas ocorrências cada entrada tem. Os totais são sempre globais: buscas e filtros da tabela de palavras não recalculam o ranking.
+
+A escala padrão é logarítmica, `log(1 + quantidade)`, para que empates pequenos sejam visíveis junto das milhares de palavras de ocorrência única. A transformação e os valores reais dos eixos são explícitos; nesta escala as alturas não são proporcionais às quantidades. A opção linear permite ver as proporções diretas.
+
+Clique numa barra, use o controle deslizante (teclas Home/End e setas), digite a posição ou use os atalhos para a primeira e a última posição. A seleção exibe número de entradas empatadas, frequência individual, ocorrências somadas e duas barras proporcionais que comparam **parcela dos tipos** com **parcela do texto**. Por exemplo, as 24.942 grafias de ocorrência única são **48,65% das grafias distintas**, mas apenas **4,07% das ocorrências do texto**.
+
+Os painéis expansíveis mostram a lista paginada de entradas empatadas, com links para sua primeira aparição, e uma tabela acessível com todas as posições (20 por página). A tabela e os controles nativos são alternativas completas à interação com o SVG. No celular, o gráfico tem rolagem horizontal e acompanha a posição selecionada, sem causar rolagem horizontal na página inteira.
+
+A implementação em `assets/ranking.js` usa somente SVG e APIs nativas, sem bibliotecas, rede externa ou persistência. Ela consulta os dados integrais já carregados pelos índices. Os testes de navegador confrontam todas as barras com as contagens independentes de grafias e grupos; verificam que a soma dos tipos corresponde a cada índice e a soma das ocorrências corresponde às 612.431 palavras do corpus.
 
 ## Próxima ocorrência
 
@@ -129,6 +141,7 @@ python3 scripts/frequencia.py --check
 python3 -m unittest discover -s tests -v
 # Opcional, com Playwright disponível:
 PLAYWRIGHT_CHANNEL=chrome node tests/indices-browser.cjs
+PLAYWRIGHT_CHANNEL=chrome node tests/ranking-browser.cjs
 ```
 
 Ao revisar uma família, registre a evidência, verifique ambiguidades no corpus e acrescente apenas formas sustentadas. Uma forma não pode aparecer em duas regras globais; a construção rejeita conflitos em vez de escolher silenciosamente. Para homógrafos reais, o passo futuro é uma camada de decisões **por ocorrência**, não a inclusão indiscriminada em duas famílias.

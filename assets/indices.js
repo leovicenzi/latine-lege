@@ -30,6 +30,7 @@
         groupRows = data.groups.map((group, i) => ({...group, id:i+1}));
         exactRanks = denseRanks(exactRows);
         groupRanks = denseRanks(groupRows);
+        document.dispatchEvent(new CustomEvent('latinelege:indexes-ready', {detail:data}));
         resolve(data);
       };
       script.onerror = () => { script.remove(); loading = null; reject(new Error('Não foi possível carregar os índices locais. Confira se a pasta assets foi copiada junto com a página e tente novamente.')); };

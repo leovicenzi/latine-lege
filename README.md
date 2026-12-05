@@ -22,6 +22,8 @@ Visite `http://localhost:8080`. Os arquivos necessários estão no repositório:
 
 - **Estatísticas:** dois índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, ordenação por frequência, totais, palavras que aparecem uma vez e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 é provisório e separa famílias propostas de agrupamentos apenas gráficos, ainda pendentes de análise lexical.
 
+Em **Estatísticas**, a seção **Quantas palavras dividem cada posição?** apresenta as 461 posições do ranking denso em um gráfico de barras interativo. A altura indica quantas grafias ou grupos estão empatados. Alterne entre escala logarítmica e linear, selecione uma posição e consulte a lista de palavras ou a tabela acessível. A comparação entre parcela do vocabulário e parcela do texto destaca, por exemplo, que as 24.942 grafias de ocorrência única representam 48,65% das grafias, mas apenas 4,07% das ocorrências.
+
 Passe o ponteiro sobre uma palavra para ver seu número nos dois índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
 
 **Índices integrais:** 612.431 ocorrências, **51.272 grafias exatas** e **46.259 grupos provisórios**. O segundo total **não é um número certificado de lemas ou raízes**: há 13 famílias editoriais propostas, cobrindo 14.113 ocorrências; o restante agrupa apenas variantes gráficas e precisa de análise lexical. Veja [o método e os limites](docs/INDICES.md).
@@ -54,6 +56,7 @@ assets/app.js               interface offline e estado transitório
 assets/books/*.js           73 livros locais gerados, carregados sob demanda
 assets/corpus-frequency.js  contagem global de formas normalizadas, gerada
 assets/indices.js           caixas por palavra e aba Estatísticas
+assets/ranking.js           gráfico de empates e consulta das posições do ranking
 assets/indices-data.js      dois índices e concordância gerados; carga sob demanda
 data/familias.json          regras editoriais propostas, editáveis
 data/estatisticas-indices.json resumo gerado dos dois índices
@@ -99,6 +102,7 @@ Testes de navegador opcionais, com Playwright já disponível no ambiente de des
 node tests/theme-browser.cjs
 node tests/reader-browser.cjs
 node tests/indices-browser.cjs
+node tests/ranking-browser.cjs
 # Ou, para cada teste, use o Google Chrome instalado:
 PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs
 ```

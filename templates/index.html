@@ -77,6 +77,21 @@
     <details><summary>O que distingue os dois índices?</summary><p><strong>Índice 1 · grafia exata:</strong> preserva maiúsculas, acentos, ligaturas e sequência Unicode. Retira só os delimitadores: <span lang="la">Deus:</span> e <span lang="la">Deus</span> são a mesma palavra; <span lang="la">In</span> e <span lang="la">in</span> são diferentes. O corpus escreve <span lang="la">princípio</span> e <span lang="la">creávit</span>.</p><p><strong>Índice 2 · agrupamento em construção:</strong> reúne variantes gráficas normalizadas e famílias de flexões explicitamente propostas, como <span lang="la">terra / terram</span>. Toda palavra recebe um número, mas <strong>isso não é uma lematização completa da Bíblia</strong>. Sem regra editorial, não inferimos raiz por terminação: o grupo permanece apenas gráfico e pendente de análise lexical. Famílias propostas também podem conter homógrafos e precisam de revisão contextual. Não contamos estes grupos como “raízes certificadas”.</p><p><a href="docs/INDICES.md">Método, ordem e limites</a> · <a href="data/estatisticas-indices.json">Resumo reproduzível (JSON)</a> · <a href="data/familias.json">Regras editoriais</a></p></details>
     <p id="statistics-status" role="status">Abra esta aba para carregar os índices locais.</p><button id="statistics-retry" hidden>Tentar carregar novamente</button>
     <div id="statistics-summary" class="statistics-grid"></div>
+    <section id="ranking-dashboard" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Quantas palavras dividem cada posição?</h2>
+      <p>Uma barra por posição do <strong>ranking denso</strong>. A altura mostra quantas entradas estão empatadas — não quantas vezes elas aparecem no texto. Clique nas barras ou use os controles abaixo.</p>
+      <p id="ranking-loading" class="muted">O gráfico será exibido quando os índices locais forem carregados.</p>
+      <div id="ranking-content" hidden>
+        <div class="filters"><label>Índice <select id="ranking-kind"><option value="exact">1 · Grafias exatas</option><option value="group">2 · Grupos provisórios</option></select></label><label>Escala vertical <select id="ranking-scale"><option value="log">Logarítmica · realça empates menores</option><option value="linear">Linear · proporções diretas</option></select></label></div>
+        <p id="ranking-definition" class="muted"></p>
+        <div class="ranking-chart-wrap"><svg id="ranking-chart" viewBox="0 0 1000 340" role="img" aria-labelledby="ranking-chart-title ranking-chart-description"></svg></div>
+        <p id="ranking-scale-note" class="muted"></p>
+        <div class="ranking-controls"><label for="ranking-slider">Selecionar posição</label><input id="ranking-slider" type="range" min="1" max="1" value="1" step="1"><label>Posição <input id="ranking-position" type="number" min="1" max="1" value="1" step="1"></label><button id="ranking-first" class="secondary">Mais frequentes</button><button id="ranking-last" class="secondary">Ocorrência única</button></div>
+        <div class="ranking-selection"><p id="ranking-selection-summary" role="status"></p><p id="ranking-examples" class="muted"></p><div id="ranking-shares"></div></div>
+        <details id="ranking-members-details"><summary id="ranking-members-title">Ver palavras empatadas nesta posição</summary><p id="ranking-members-count"></p><div id="ranking-members" class="ranking-members"></div><div class="actions"><button id="ranking-members-previous">‹ Anteriores</button><button id="ranking-members-next">Próximas ›</button></div></details>
+        <details id="ranking-table-details"><summary>Ranking posição por posição · tabela acessível</summary><div class="table-scroll"><table><caption id="ranking-table-caption">Ranking denso · grafias exatas</caption><thead><tr><th scope="col">Posição</th><th scope="col">Ocorrências por entrada</th><th id="ranking-ties-heading" scope="col">Grafias empatadas</th><th scope="col">Parcela do texto</th></tr></thead><tbody id="ranking-rows"></tbody></table></div><div class="actions"><button id="ranking-previous">‹ Posições anteriores</button><span id="ranking-tier-page"></span><button id="ranking-next">Próximas posições ›</button></div></details>
+      </div>
+    </section>
     <details><summary>Comparação por livro</summary><div class="table-scroll"><table><thead><tr><th scope="col">Livro</th><th scope="col">Palavras</th><th scope="col">Grafias exatas distintas</th><th scope="col">Grupos provisórios distintos</th></tr></thead><tbody id="statistics-books"></tbody></table></div><p class="muted">Tipos distintos por livro não são somáveis: uma mesma palavra pode aparecer em vários livros.</p></details>
     <details><summary>Distribuição da frequência · grafias exatas</summary><div class="table-scroll"><table><thead><tr><th scope="col">Frequência de cada grafia</th><th scope="col">Grafias distintas</th><th scope="col">Ocorrências somadas</th><th scope="col">Parcela do texto</th></tr></thead><tbody id="statistics-distribution"></tbody></table></div><p class="muted">A distribuição conta grafias exatas, não lemas, raízes ou palavras aprendidas.</p></details>
     <h2>Consultar os índices</h2>
@@ -91,5 +106,6 @@
 <script id="bootstrap" type="application/json">{{BOOTSTRAP}}</script>
 <script src="assets/app.js" defer></script>
 <script src="assets/indices.js" defer></script>
+<script src="assets/ranking.js" defer></script>
 </body>
 </html>
