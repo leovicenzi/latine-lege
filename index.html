@@ -136,6 +136,23 @@
     <details><summary>O que distingue os dois índices?</summary><p><strong>Índice 1 · grafia exata:</strong> preserva maiúsculas, acentos, ligaturas e sequência Unicode. Retira só os delimitadores: <span lang="la">Deus:</span> e <span lang="la">Deus</span> são a mesma palavra; <span lang="la">In</span> e <span lang="la">in</span> são diferentes. O corpus escreve <span lang="la">princípio</span> e <span lang="la">creávit</span>.</p><p><strong>Índice 2 · agrupamento em construção:</strong> reúne variantes gráficas normalizadas e famílias de flexões explicitamente propostas, como <span lang="la">terra / terram</span>. Toda palavra recebe um número, mas <strong>isso não é uma lematização completa da Bíblia</strong>. Sem regra editorial, não inferimos raiz por terminação: o grupo permanece apenas gráfico e pendente de análise lexical. Famílias propostas também podem conter homógrafos e precisam de revisão contextual. Não contamos estes grupos como “raízes certificadas”.</p><p><a href="docs/INDICES.md">Método, ordem e limites</a> · <a href="data/estatisticas-indices.json">Resumo reproduzível (JSON)</a> · <a href="data/familias.json">Regras editoriais</a></p></details>
     <p id="statistics-status" role="status">Abra esta aba para carregar os índices locais.</p><button id="statistics-retry" hidden>Tentar carregar novamente</button>
     <div id="statistics-summary" class="statistics-grid"></div>
+    <section id="statistics-mean" aria-labelledby="mean-title">
+      <h2 id="mean-title">Quantas ocorrências tem uma palavra, em média?</h2>
+      <p>Dividimos todas as ocorrências do texto pelas grafias exatas distintas do <strong>índice 1</strong>. Aqui, “palavra” significa uma grafia: maiúsculas, acentos e ligaturas continuam distintos; não estamos contando lemas ou conceitos.</p>
+      <div id="mean-content" hidden>
+        <p id="mean-equation"></p>
+        <p>Essa é a <strong>média de ocorrências por grafia distinta</strong>: se as ocorrências fossem repartidas igualmente entre as grafias, cada uma receberia cerca de 12. Isso <strong>não significa que cada palavra apareça 12 vezes</strong>. Poucas grafias muito frequentes puxam a média para cima, enquanto muitas aparecem poucas vezes.</p>
+        <div id="mean-comparison" class="statistics-grid"></div>
+        <p id="mean-boundary" class="muted"></p>
+        <details id="mean-members-details"><summary id="mean-members-title">Consultar palavras acima da média</summary>
+          <p id="mean-list-note"></p>
+          <div class="filters"><label>Buscar nas grafias acima da média <input id="mean-search" type="search" placeholder="Palavra…"></label></div>
+          <p id="mean-results" role="status"></p>
+          <div class="table-scroll"><table><caption>Grafias exatas acima da média · mais frequentes primeiro</caption><thead><tr><th scope="col">Grafia exata</th><th scope="col">Ocorrências</th><th scope="col">Primeira aparição</th></tr></thead><tbody id="mean-rows"></tbody></table></div>
+          <div class="actions"><button id="mean-previous">‹ Anteriores</button><button id="mean-next">Próximas ›</button></div>
+        </details>
+      </div>
+    </section>
     <section id="ranking-dashboard" aria-labelledby="ranking-title">
       <h2 id="ranking-title">Quantas palavras dividem cada posição?</h2>
       <p>Uma barra por posição do <strong>ranking denso</strong>. A altura mostra quantas entradas estão empatadas — não quantas vezes elas aparecem no texto. Clique nas barras ou use os controles abaixo.</p>

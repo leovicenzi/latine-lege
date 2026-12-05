@@ -86,6 +86,18 @@ class IndexTests(unittest.TestCase):
         self.assertLess(s['proposed_tokens'],s['tokens'])
         self.assertGreater(s['pending_groups'],0)
 
+    def test_mean_occurrences_per_exact_spelling(self):
+        counts = [len(form[2]) for form in self.data['forms']]
+        tokens, types = sum(counts), len(counts)
+        above = [count for count in counts if count*types > tokens]
+        below = [count for count in counts if count*types < tokens]
+        equal = [count for count in counts if count*types == tokens]
+        self.assertAlmostEqual(tokens/types, 11.944745670151349)
+        self.assertEqual((len(above), len(below), len(equal)), (5217, 46055, 0))
+        self.assertEqual(min(above), 12)
+        self.assertEqual(max(below), 11)
+        self.assertEqual(len(above)+len(below), types)
+
     def test_family_rules_reject_conflicts_and_revision_matches_source(self):
         self.assertEqual(self.data['family_revision'], hashlib.sha256((ROOT / 'data/familias.json').read_bytes()).hexdigest())
         with tempfile.TemporaryDirectory() as directory:

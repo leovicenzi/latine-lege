@@ -133,7 +133,34 @@
     catch (error) { if (ticket === panelTicket && panel.isConnected) panel.textContent = error.message; }
   });
 
-  let page = 0, statsTicket = 0;
+  let page = 0, statsTicket = 0, meanPage = 0, meanRows;
+  function renderMeanMembers() {
+    if (!meanRows) return;
+    const query = normalized($('mean-search').value.trim());
+    const rows = meanRows.filter(row => normalized(row.label).includes(query));
+    meanPage = Math.max(0, Math.min(meanPage, Math.max(0, Math.ceil(rows.length/40)-1)));
+    $('mean-rows').innerHTML = rows.slice(meanPage*40,(meanPage+1)*40).map(row => `<tr><td lang="la">${esc(row.label)}</td><td>${number(row.positions.length)}</td><td>${link(row.positions[0])}</td></tr>`).join('') || '<tr><td colspan="3">Nenhuma grafia acima da média nesta busca.</td></tr>';
+    $('mean-results').textContent = rows.length ? `${number(meanPage*40+1)}–${number(Math.min((meanPage+1)*40,rows.length))} de ${number(rows.length)} grafias acima da média${query ? ' nesta busca' : ''}.` : 'Nenhuma grafia acima da média nesta busca.';
+    $('mean-previous').disabled = meanPage === 0;
+    $('mean-next').disabled = (meanPage+1)*40 >= rows.length;
+  }
+  function renderMean() {
+    const s = data.summary, average = s.tokens/s.exact_types;
+    // Compara inteiros por multiplicação: nunca usa a média arredondada da interface.
+    meanRows = exactRows.filter(row => row.positions.length*s.exact_types > s.tokens).sort((a,b) => b.positions.length-a.positions.length || a.id-b.id);
+    const below = exactRows.filter(row => row.positions.length*s.exact_types < s.tokens).length;
+    const equal = s.exact_types-meanRows.length-below;
+    $('mean-equation').innerHTML = `<strong>${number(s.tokens)} ÷ ${number(s.exact_types)} ≈ ${decimal(average,5)}</strong> ocorrências por grafia distinta (cerca de ${number(Math.round(average))}).`;
+    const comparisons = [['Acima da média',meanRows.length],['Abaixo da média',below]];
+    if (equal) comparisons.push(['Exatamente na média',equal]);
+    $('mean-comparison').innerHTML = comparisons.map(([label,count]) => `<div class="statistic"><span>${esc(label)}</span><strong>${number(count)} grafias</strong><span>${decimal(100*count/s.exact_types,2)}% das grafias distintas</span></div>`).join('');
+    $('mean-boundary').textContent = `Como as contagens são inteiras, acima da média significa ${number(Math.floor(average)+1)} ou mais ocorrências; abaixo, ${number(Math.ceil(average)-1)} ou menos.${equal ? '' : ' Nenhuma grafia tem contagem exatamente igual à média.'} A comparação usa a média não arredondada de toda a Bíblia e não muda com buscas ou filtros.`;
+    $('mean-members-title').textContent = `Consultar as ${number(meanRows.length)} grafias acima da média`;
+    $('mean-list-note').textContent = meanRows.length > 40 ? `São ${number(meanRows.length)} grafias: não é uma lista curta. Para não sobrecarregar a página, a lista completa fica disponível em páginas de 40, com busca e links para a primeira aparição.` : 'A lista abaixo mostra todas as grafias acima da média, com suas contagens e links para a primeira aparição.';
+    $('mean-members-details').open = meanRows.length <= 40;
+    renderMeanMembers();
+    $('mean-content').hidden = false;
+  }
   function renderSummary() {
     const s = data.summary;
     const cards = [
@@ -149,6 +176,7 @@
       ['Grupos apenas gráficos · análise lexical pendente', number(s.pending_groups)],
     ];
     $('statistics-summary').innerHTML = cards.map(([label,value])=>`<div class="statistic"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
+    renderMean();
     const buckets = [['1 vez',1,1],['2 vezes',2,2],['3–5 vezes',3,5],['6–10 vezes',6,10],['11–100 vezes',11,100],['Mais de 100 vezes',101,Infinity]];
     $('statistics-distribution').innerHTML = buckets.map(([label,low,high]) => {
       const values = s.frequency_distribution.filter(([frequency]) => frequency >= low && frequency <= high);
@@ -183,6 +211,9 @@
   $('index-search').addEventListener('input',()=>{page=0;renderStats();});
   $('index-previous').addEventListener('click',()=>{page--;renderStats();});
   $('index-next').addEventListener('click',()=>{page++;renderStats();});
+  $('mean-search').addEventListener('input',()=>{meanPage=0;renderMeanMembers();});
+  $('mean-previous').addEventListener('click',()=>{meanPage--;renderMeanMembers();});
+  $('mean-next').addEventListener('click',()=>{meanPage++;renderMeanMembers();});
   $('statistics-retry').addEventListener('click',renderStats);
   document.addEventListener('latinelege:view', event=>{closePopup(); if(event.detail==='statistics') renderStats();});
 })();

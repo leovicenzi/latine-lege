@@ -88,6 +88,18 @@ O denominador é a quantidade de frequências distintas, não a quantidade de gr
 
 Esse critério vale para os rankings exibidos na caixa e no gráfico da aba **Estatísticas**. O ranking anterior de **Explorar** conserva seu critério de competição (1, 2, 2, 4), descrito em `FREQUENCIA.md`.
 
+### Média de ocorrências por grafia em Estatísticas
+
+A seção **Quantas ocorrências tem uma palavra, em média?** mostra a divisão global **612.431 ÷ 51.272 ≈ 11,94475**, cerca de 12 ocorrências por grafia exata distinta. É a média aritmética das frequências do índice 1, não a frequência de cada palavra, de um lema ou de um conceito. Se as ocorrências fossem distribuídas igualmente entre as grafias, cada uma receberia essa quantidade; na distribuição real, grafias muito frequentes puxam a média para cima.
+
+- **5.217 grafias (10,18%)** estão acima da média: **12 ou mais ocorrências**.
+- **46.055 grafias (89,82%)** estão abaixo: **11 ou menos ocorrências**.
+- Nenhuma tem frequência exatamente igual à média, que não é inteira.
+
+As comparações usam contagens inteiras por multiplicação, sem arredondar a média: `frequência × total de grafias > total de ocorrências` (ou `<`). Buscas, filtros e seleção de índice em outros painéis não alteram esses totais globais.
+
+Como 5.217 entradas não formam uma lista curta, um painel expansível oferece a lista completa acima da média, ordenada por frequência decrescente e ID de primeira aparição nos empates. A lista tem busca, páginas de 40 entradas e links para a primeira ocorrência. O texto latino preserva a grafia original; a busca aceita normalização de caixa, acentos e ligaturas, sem fundir entradas ou mudar o limiar.
+
 ### Visualização dos empates em Estatísticas
 
 A seção **Quantas palavras dividem cada posição?** mostra uma barra para cada posição do ranking denso, com seleção independente para grafias exatas e grupos provisórios. A altura é a quantidade de entradas empatadas, **não** sua frequência no texto. Cada posição informa também quantas ocorrências cada entrada tem. Os totais são sempre globais: buscas e filtros da tabela de palavras não recalculam o ranking.
