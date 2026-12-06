@@ -32,6 +32,14 @@ A ampliação medieval inclui Beda pela imagem da PL 91, col. 13; Isidoro, Alcu�
 
 As versões modernas continuam restritas a citações breves de Gn 1,1 e paráfrases para estudo, com atribuição. A citação já existente de Matos Soares foi reutilizada sem ampliar o corpus público nem certificar a edição local como impresso de 1932. Não há parecer jurídico nem autorização inferida para redistribuir traduções integrais. As fontes bibliográficas específicas do adendo não validam retroativamente todas as etimologias preliminares das lições anteriores.
 
+## Biblioteca de Gn 1,2
+
+`data/adendos/genesis-1-2.json` contém 22 citações de tradução, 18 fichas contextuais, 13 comentários, três fichas de transmissão/comparação e dez exercícios. `genesis-1-2-consultas.json` registra 42 obtenções: 36 consultadas/utilizadas, cinco obtidas sem uso como evidência e uma resposta inadequada, todas com HTTP200. A bibliografia tem essas 36 fontes externas e a proveniência local. Os hashes foram conferidos com os corpos recebidos; não certificam qualidade filológica.
+
+Figueiredo1885 foi conferido visualmente em Gn I,2, reunindo apenas `tré-vas` em `trévas`, sem retirar o acento; Beda foi lido em imagem da PL91 cols.15–16. Basílio e Agostinho foram consultados em traduções inglesas identificadas, Tomás na tradução dominicana e outros autores em latim digital. As sínteses portuguesas são próprias. A página distingue `erant` / ausência de verbo expresso, `ferebátur` / `superferebatur`, a escolha de vento poderoso na NABRE e no galego, e a exegese judaica de Rashi da leitura trinitária cristã. Nenhuma redação portuguesa medieval ou alusão específica das Cantigas a Gn1,2 foi inventada.
+
+As versões modernas são citadas apenas neste versículo e com atribuição; a breve citação de Matos Soares é a da lição já existente. Não se publicou seu corpus integral nem se certificaram edições locais ainda não identificadas. A implementação não altera o corpus, as anotações das lições ou o jogo experimental. Veja [relatório de consulta e limites](BIBLIOTECA-GN-1-2.md).
+
 ## Material de contexto
 
 De `jgabc/estudo-latim`, foram selecionados README, levantamento etimológico, baralho, etimologias e origens. Estão em `contexto/estudo-latim/`; são um retrato de referência, não módulos executados nesta página. A raiz do projeto de origem contém Unlicense. Isso não foi tratado como liberação de direitos de terceiros sobre traduções citadas. As notas não constituem uma edição integral da Bíblia portuguesa.

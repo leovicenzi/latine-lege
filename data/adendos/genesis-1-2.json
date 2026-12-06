@@ -1,0 +1,1879 @@
+{
+  "schema_version": 1,
+  "id": "genesis-1-2",
+  "reference": "Gênesis 1,2",
+  "verse": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+  "title": "A terra, as trevas e o Espírito sobre as águas",
+  "scope": "Biblioteca opcional de Gn 1,2. Leia só o que ajudar a compreender o versículo: traduções, palavras em contexto e comentários com fontes e limites. Não é um inventário exaustivo nem uma etapa obrigatória.",
+  "method": [
+    "A Vulgata é nosso ponto de partida para aprender a ler latim, não a origem de toda Bíblia posterior. Hebraico, grego, latim e traduções modernas são camadas distintas.",
+    "Preservamos o texto do corpus. Diferenças como erant / ausência de erant, ferebatur / superferebatur e Espírito / vento não foram apagadas para produzir concordância artificial.",
+    "Composição, tradução, revisão, exemplar e consulta têm datas diferentes. A redação Noble de 2001 não é grafia medieval; a BCI, o galego e o romeno digitais não foram retrodatados a suas antigas tradições.",
+    "Citações breves conservam grafias e pontuação; números de versículo, chamadas de notas e quebras de linha de exibição não fazem parte da citação. Em Figueiredo, tré-vas foi reunido como trévas, preservando o acento; não se alterou a grafia das palavras. Os colchetes de Wycliffe fazem parte do texto apresentado pelo provedor e foram mantidos.",
+    "Os comentários em português são sínteses próprias, não traduções atribuídas aos santos. Basílio e Agostinho foram consultados em traduções inglesas identificadas; Ambrósio, Jerônimo, Isidoro, Alcuíno, Comestor e a Glossa em latim; Beda também em imagem.",
+    "Equivalência contextual não certifica etimologia. As comparações de palavras abaixo não propõem uma árvore de raízes. A polissemia de ruach e a escolha exegética exigem contexto, não votação entre traduções.",
+    "HTTP 200 não é prova de adequação: o registro distingue utilização, material obtido mas não usado e resposta inadequada. Não houve colação direta de manuscritos nem revisão filológica externa."
+  ],
+  "milestones": [
+    {
+      "date": "Antes da Vulgata",
+      "title": "Hebraico e tradição grega",
+      "note": "O grego consultado traz terra invisível e não preparada. A transcrição digital atual não é um manuscrito antigo nem uma edição crítica identificada.",
+      "sources": [
+        "hebrew",
+        "greek-wiki"
+      ]
+    },
+    {
+      "date": "Século IV",
+      "title": "Basílio e Ambrósio",
+      "note": "Invisible/unfinished e invisibilis/incomposita pertencem às tradições comentadas, não são erros a corrigir para inánis/vácua.",
+      "sources": [
+        "basil2",
+        "ambrose1"
+      ]
+    },
+    {
+      "date": "Fim do séc. IV",
+      "title": "Jerônimo e a ave que aquece os ovos",
+      "note": "A imagem amplia a explicação do movimento sobre as águas; não torna incubar a única tradução possível em qualquer contexto.",
+      "sources": [
+        "jerome"
+      ]
+    },
+    {
+      "date": "Fim do séc. IV – início do V",
+      "title": "Agostinho",
+      "note": "Matéria informe e leitura espiritual aparecem em livros distintos das Confissões. A tradução inglesa consultada é moderna.",
+      "sources": [
+        "augustine12",
+        "augustine13"
+      ]
+    },
+    {
+      "date": "Séculos VII–VIII",
+      "title": "Isidoro e Beda",
+      "note": "Aplicação à carne e à ignorância em Isidoro; em Beda, a superioridade criadora não é posição corporal.",
+      "sources": [
+        "isidore",
+        "bede16"
+      ]
+    },
+    {
+      "date": "Fim do séc. VIII – início do IX",
+      "title": "Alcuíno",
+      "note": "A forma de perguntas e respostas distingue poder vivificador de deslocamento local.",
+      "sources": [
+        "alcuin"
+      ]
+    },
+    {
+      "date": "Séculos XI–XII",
+      "title": "Rashi e a Glossa",
+      "note": "Tradições judaica e cristã distintas; a semelhança da imagem da ave não demonstra identidade doutrinal.",
+      "sources": [
+        "rashi",
+        "gloss"
+      ]
+    },
+    {
+      "date": "Séculos XII–XIV",
+      "title": "Comestor, Tomás e Nicolau de Lira",
+      "note": "História bíblica, questão escolástica e postila não são uma única tradução do versículo.",
+      "sources": [
+        "comestor",
+        "aquinas66",
+        "lyra"
+      ]
+    },
+    {
+      "date": "1471 / 1882–1887",
+      "title": "Bibbia in Volgare",
+      "note": "O provedor identifica edição de Jenson e reimpressão oitocentista; a citação é da transcrição digital dessa tradição.",
+      "sources": [
+        "italian-info",
+        "italian"
+      ]
+    },
+    {
+      "date": "Séculos XVII–XVIII; impressos posteriores",
+      "title": "Diodati, KJV, Martini e Sacy",
+      "note": "Família de tradução não equivale à data da redação consultada: fichas distinguem revisão, impressão e acesso.",
+      "sources": [
+        "italian-info",
+        "italian",
+        "kjv-version",
+        "sacy"
+      ]
+    },
+    {
+      "date": "1885",
+      "title": "Figueiredo em exemplar real",
+      "note": "Página de Gn 1,2 e folha de rosto conferidas visualmente; sem modernizar Deos ou agoas.",
+      "sources": [
+        "figueiredo",
+        "fig-title"
+      ]
+    },
+    {
+      "date": "1899–2009 e textos digitais atuais",
+      "title": "Revisões e línguas modernas",
+      "note": "Douay 1899, Segond 1910, RVR1960, NVI ©1993/2000, Noble 2001, CEI2008 e ARC2009 têm controles próprios; os portais BCI/galego/romeno têm revisão impressa pendente.",
+      "sources": [
+        "douay",
+        "segond",
+        "rvr60",
+        "nvi",
+        "wycliffe",
+        "cei",
+        "arc",
+        "bci",
+        "galego",
+        "romeno"
+      ]
+    }
+  ],
+  "editions": [
+    {
+      "id": "jogo",
+      "language": "la",
+      "name": "Vulgata do corpus",
+      "date": "Transcrição atual; edição exata pendente",
+      "origin": "Tradição latina dos sécs. IV–V; Clementina 1592",
+      "base": "Tradição da Vulgata",
+      "quote": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+      "note": "Grafia, acentos, ligatura, erant e pontuação preservados integralmente. Não é uma transcrição diplomática do autógrafo de Jerônimo.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "matos",
+      "language": "pt",
+      "name": "Padre Matos Soares",
+      "date": "Tradição de 1932; edição da cópia local não identificada",
+      "origin": "Distinguir da versão dos originais de 1956",
+      "base": "Vulgata latina",
+      "quote": "A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo, e o Espírito de Deus movia-Se sobre as águas.",
+      "note": "Breve citação de Gn 1,2. Informe, cobriam e movia-Se pertencem a esta tradução; o alinhamento próprio é separado.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "figueiredo",
+      "language": "pt",
+      "name": "António Pereira de Figueiredo",
+      "date": "1885 • Lisboa, exemplar conferido",
+      "origin": "AT publicado em 1782–1790",
+      "base": "Vulgata latina",
+      "quote": "A Terra porém era vãa e vazia: e as trévas cobrião a face do abysmo: e o Espirito de Deos era levado sobre as agoas.",
+      "note": "Exemplar de Lisboa 1885 conferido em imagem. Reunida apenas a palavra dividida tré-vas; preservados vãa, cobrião, abysmo, Deos e agoas.",
+      "sources": [
+        "figueiredo",
+        "fig-title"
+      ]
+    },
+    {
+      "id": "nova",
+      "language": "la",
+      "name": "Nova Vulgata",
+      "date": "1979 • promulgação; texto institucional atual",
+      "origin": "Revisão latina moderna",
+      "base": "Revisão latina com consulta das línguas bíblicas",
+      "quote": "Terra autem erat inanis et vacua, et tenebrae super faciem abyssi, et spiritus Dei ferebatur super aquas.",
+      "note": "Ao contrário do corpus, esta redação não tem erant depois de tenebrae e escreve spiritus em minúscula. Não se completou silenciosamente a frase.",
+      "sources": [
+        "nova"
+      ]
+    },
+    {
+      "id": "volgare",
+      "language": "it",
+      "name": "Bibbia in Volgare",
+      "date": "1471 • reimpressão de 1882–1887",
+      "origin": "Edição de Nicolas Jenson de 1471, conforme o provedor",
+      "base": "Tradição vernácula latina; edição detalhada requer cotejo",
+      "quote": "Ma la terra era vana e vota, e le tenebre erano sopra la faccia dell'abisso, e lo spirito di Dio era portato sopra l'acque.",
+      "note": "Vana/vota e era portato são da transcrição atribuída à edição 1471/reimpressão 1882–1887, não de um manuscrito diretamente colacionado.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "martini",
+      "language": "it",
+      "name": "Antonio Martini",
+      "date": "Concluída em 1781; transcrição digital s.d.",
+      "origin": "Tradução setecentista de Martini",
+      "base": "Vulgata latina",
+      "quote": "E la terra era informe e vota, e le tenebre erano sopra la faccia dell'abisso: e lo spirito di Dio si movea sopra le acque.",
+      "note": "Si movea não foi modernizado para si muoveva; conclusão da tradução e data da transcrição digital não são a mesma coisa.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "diodati",
+      "language": "it",
+      "name": "Giovanni Diodati",
+      "date": "1877 • revisão de 1821",
+      "origin": "Primeira tradução em 1607",
+      "base": "Tradução/revisão sobre as línguas bíblicas; não simples versão da Vulgata",
+      "quote": "E la terra era una cosa deserta e vacua; e tenebre erano sopra la faccia dell'abisso. E lo Spirito di Dio si moveva sopra la faccia delle acque.",
+      "note": "Deserta/vacua e face das águas; 1607 é a origem da família, não a data de toda a redação consultada.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "sacy",
+      "language": "fr",
+      "name": "Lemaistre de Sacy",
+      "date": "1855 • revisão de 1759",
+      "origin": "Tradição de Sacy, não datada aqui pela primeira publicação",
+      "base": "Vulgata latina",
+      "quote": "La terre était informe et toute nue ; les ténèbres couvraient la face de l’abîme ; et l’Esprit de Dieu était porté sur les eaux.",
+      "note": "Exemplar/transcrição identificado como 1855. Toute nue e était porté são preservados; espaços tipográficos em torno dos pontos e vírgulas foram apresentados como espaços comuns.",
+      "sources": [
+        "sacy"
+      ]
+    },
+    {
+      "id": "segond",
+      "language": "fr",
+      "name": "Louis Segond",
+      "date": "1910 • edição consultada",
+      "origin": "Revisão da tradição Segond",
+      "base": "Tradição de tradução do hebraico",
+      "quote": "La terre était informe et vide : il y avait des ténèbres à la surface de l’abîme, et l’esprit de Dieu se mouvait au-dessus des eaux.",
+      "note": "Texto de 1910; espírito em minúscula preservado. Surface corresponde contextualmente a face, não prova parentesco etimológico.",
+      "sources": [
+        "segond"
+      ]
+    },
+    {
+      "id": "douay",
+      "language": "en",
+      "name": "Douay-Rheims, American Edition",
+      "date": "1899 • edição consultada",
+      "origin": "AT de 1609–1610; revisões de Challoner 1749–1752",
+      "base": "Vulgata latina, com história de revisões",
+      "quote": "And the earth was void and empty, and darkness was upon the face of the deep; and the spirit of God moved over the waters.",
+      "note": "Edição americana 1899, não texto original de 1609. Spirit em minúscula e moved over preservados.",
+      "sources": [
+        "douay"
+      ]
+    },
+    {
+      "id": "rvant",
+      "language": "es",
+      "name": "Reina-Valera Antigua",
+      "date": "Edição digital s.d.; não certificada como impresso de 1909",
+      "origin": "Reina 1569; Valera 1602",
+      "base": "Tradição reformada dos textos bíblicos; não derivação exclusiva da Vulgata",
+      "quote": "Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la haz del abismo, y el Espíritu de Dios se movía sobre la haz de las aguas.",
+      "note": "Haz aparece duas vezes. O exemplar digital não foi certificado como um impresso de 1909; não foi harmonizado para faz.",
+      "sources": [
+        "rva"
+      ]
+    },
+    {
+      "id": "rv60",
+      "language": "es",
+      "name": "Reina-Valera 1960",
+      "date": "1960 • créditos da edição",
+      "origin": "Revisão da tradição Reina-Valera",
+      "base": "Revisão da tradição de tradução dos textos bíblicos",
+      "quote": "Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la faz del abismo, y el Espíritu de Dios se movía sobre la faz de las aguas.",
+      "note": "Faz aparece duas vezes; comparar com haz da RVA. Esta é diferença de redação, não troca de quem se move.",
+      "sources": [
+        "rvr60"
+      ]
+    },
+    {
+      "id": "kjv",
+      "language": "en",
+      "name": "King James Version",
+      "date": "Impressão de 1987, segundo o provedor",
+      "origin": "Primeira publicação em 1611",
+      "base": "Tradução das línguas bíblicas, no contexto de revisões inglesas",
+      "quote": "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      "note": "O provedor identifica impressão de 1987. Was without form e moved não foram atribuídos automaticamente ao impresso de 1611.",
+      "sources": [
+        "kjv",
+        "kjv-version"
+      ]
+    },
+    {
+      "id": "nvi",
+      "language": "pt",
+      "name": "Nova Versão Internacional",
+      "date": "Créditos ©1993, 2000",
+      "origin": "Tradução contemporânea em português",
+      "base": "Tradução dos textos bíblicos, não simples atualização da Vulgata",
+      "quote": "Era a terra sem forma e vazia; trevas cobriam a face do abismo, e o Espírito de Deus se movia sobre a face das águas.",
+      "note": "Citação breve da redação ©1993,2000. Era a terra muda a ordem; a terra continua sendo aquilo de que se descreve o estado.",
+      "sources": [
+        "nvi"
+      ]
+    },
+    {
+      "id": "wycliffe",
+      "language": "en",
+      "name": "Tradição Wycliffe, edição Noble",
+      "date": "2001 • redação digital modernizada",
+      "origin": "Círculo Wycliffe, fim do séc. XIV; Early Version c.1382",
+      "base": "Tradição medieval traduzida do latim",
+      "quote": "Forsooth the earth was idle and void, and darknesses were on the face of (the) depth; and the Spirit of the Lord was borne on the waters [and the Spirit of God was borne upon the waters].",
+      "note": "Redação modernizada de Terence P. Noble, 2001, não transcrição diplomática medieval. A alternativa entre colchetes pertence ao provedor e foi preservada.",
+      "sources": [
+        "wycliffe"
+      ]
+    },
+    {
+      "id": "arc",
+      "language": "pt",
+      "name": "Almeida Revista e Corrigida",
+      "date": "2009 • créditos da edição",
+      "origin": "AT de Almeida publicado em 1748/1753, com continuação e revisões",
+      "base": "Tradição de tradução do hebraico, com revisão portuguesa",
+      "quote": "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
+      "note": "Citação breve da ARC2009; havia trevas é construção portuguesa, não um erant latino literalmente idêntico.",
+      "sources": [
+        "arc"
+      ]
+    },
+    {
+      "id": "net",
+      "language": "en",
+      "name": "NET Bible",
+      "date": "Edição digital contemporânea; impressão não identificada",
+      "origin": "Tradução nova, não revisão de outra versão inglesa",
+      "base": "Hebraico, aramaico e grego",
+      "quote": "Now the earth was without shape and empty, and darkness was over the surface of the watery deep, but the Spirit of God was moving over the surface of the water.",
+      "note": "As chamadas de notas foram retiradas, não o but. A versão escolhe Spirit of God, mas suas notas discutem wind/breath e limites de incubar.",
+      "sources": [
+        "net"
+      ]
+    },
+    {
+      "id": "cei",
+      "language": "it",
+      "name": "Conferenza Episcopale Italiana",
+      "date": "2008 • edição institucional",
+      "origin": "Revisão italiana contemporânea",
+      "base": "Tradução/revisão a partir dos textos bíblicos",
+      "quote": "La terra era informe e deserta e le tenebre ricoprivano l'abisso e lo spirito di Dio aleggiava sulle acque.",
+      "note": "Citação breve CEI2008. A nota explica soffio e a possível leitura como vento, preferindo a antecipação da ação vivificadora.",
+      "sources": [
+        "cei"
+      ]
+    },
+    {
+      "id": "nabre",
+      "language": "en",
+      "name": "New American Bible Revised Edition",
+      "date": "Texto institucional contemporâneo",
+      "origin": "Edição da USCCB",
+      "base": "Tradução do hebraico com notas exegéticas",
+      "quote": "and the earth was without form or shape, with darkness over the abyss and a mighty wind sweeping over the waters—",
+      "note": "Citação breve: segmento numerado como v.2, não frase autônoma. Começa com and em minúscula e termina com travessão; a construção vem de 1,1 e prossegue em 1,3. Mighty wind não foi trocado por Spirit.",
+      "sources": [
+        "nabre"
+      ]
+    },
+    {
+      "id": "ca-bci",
+      "language": "ca",
+      "name": "Bíblia Catalana Interconfessional",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "La terra era caòtica i desolada, les tenebres cobrien la superfície de l’oceà, i l’Esperit de Déu planava sobre les aigües.",
+      "note": "Caòtica/desolada, oceà e planava são escolhas da redação atual. Removidas apenas chamadas de notas; não atribuído ao catalão medieval.",
+      "sources": [
+        "bci"
+      ]
+    },
+    {
+      "id": "gl-digital",
+      "language": "gl",
+      "name": "A Biblia Galega · redação digital",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "A terra era unha masa informe e baldeira, as tebras cubrían o abismo e un vento poderoso axitaba as augas.",
+      "note": "Aqui aparece vento poderoso, não Espírito. A formulação moderna não foi atribuída à General Estoria nem às Cantigas.",
+      "sources": [
+        "galego"
+      ]
+    },
+    {
+      "id": "ro-ortodoxa",
+      "language": "ro",
+      "name": "BibliaOrtodoxa.ro · redação digital",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "Şi pământul era netocmit şi gol. Întuneric era deasupra adâncului şi Duhul lui Dumnezeu Se purta pe deasupra apelor.",
+      "note": "Duhul é a palavra usada para Espírito; não se traduziu por semelhança com spiritus. Ş/ş, Se e as duas frases preservados; não atribuído a 1582/1688.",
+      "sources": [
+        "romeno"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": 1,
+      "title": "Terra · daquilo que foi criado àquilo que é descrito",
+      "role": "De que se fala?",
+      "summary": "Em Gn 1,1, terram recebe a ação de criar; aqui Terra é o sujeito de erat. Ser sujeito não significa ser agente de uma ação.",
+      "changes": "Compare a ordem Era a terra da NVI e A terra ... estava de Matos: o referente descrito é o mesmo.",
+      "warning": "Não transforme posição na frase nem terminação isolada em regra universal.",
+      "examples": [
+        [
+          "matos",
+          "A terra"
+        ],
+        [
+          "nvi",
+          "Era a terra"
+        ],
+        [
+          "ro-ortodoxa",
+          "pământul"
+        ]
+      ],
+      "comments": [
+        "ambrosio",
+        "isidoro"
+      ],
+      "sources": [
+        "local",
+        "nvi",
+        "romeno",
+        "ambrose1"
+      ]
+    },
+    {
+      "word": 2,
+      "title": "autem · uma retomada na segunda posição",
+      "role": "Como o relato se liga?",
+      "summary": "Autem retoma o que acaba de ser dito e faz a transição: a terra, porém, estava... Não é uma segunda terra.",
+      "changes": "Matos e Figueiredo usam porém; outras redações usam e, but, forsooth ou não explicitam a mesma partícula.",
+      "warning": "Autem não precisa abrir a frase latina, e porém aqui não obriga a imaginar contradição entre os versículos.",
+      "examples": [
+        [
+          "matos",
+          "porém"
+        ],
+        [
+          "figueiredo",
+          "porém"
+        ],
+        [
+          "net",
+          "but"
+        ]
+      ],
+      "comments": [
+        "jeronimo"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "net"
+      ]
+    },
+    {
+      "word": 3,
+      "title": "erat · uma coisa estava",
+      "role": "Que estado se descreve?",
+      "summary": "Erat está no singular e tem Terra como sujeito. A descrição apresenta um estado no passado, não uma ação de criar.",
+      "changes": "Compare estava de Matos, era de Figueiredo e was da KJV. O português pode escolher era/estava conforme o sentido.",
+      "warning": "Erat por si só não prova que a matéria seja eterna; Ambrósio critica exatamente esse salto.",
+      "examples": [
+        [
+          "matos",
+          "estava"
+        ],
+        [
+          "figueiredo",
+          "era"
+        ],
+        [
+          "kjv",
+          "was"
+        ]
+      ],
+      "comments": [
+        "ambrosio",
+        "tomas"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "kjv",
+        "ambrose1",
+        "aquinas66"
+      ]
+    },
+    {
+      "word": 4,
+      "title": "inánis · ainda sem forma ou ordenação",
+      "role": "Como estava a terra?",
+      "summary": "Inánis qualifica Terra junto de vácua. A leitura contextual da lição usa sem forma; Matos traz informe.",
+      "changes": "As versões dizem informe, deserta, without form, caòtica e outros termos. São escolhas relacionadas, não sinônimos perfeitos em qualquer frase.",
+      "warning": "Não imponha a todos os autores uma única teoria de matéria nem confunda informe com mal absoluto.",
+      "examples": [
+        [
+          "matos",
+          "informe"
+        ],
+        [
+          "diodati",
+          "deserta"
+        ],
+        [
+          "ca-bci",
+          "caòtica"
+        ]
+      ],
+      "comments": [
+        "basilio",
+        "agostinho-materia",
+        "tomas"
+      ],
+      "sources": [
+        "local",
+        "italian",
+        "bci",
+        "basil2",
+        "augustine12",
+        "aquinas66"
+      ]
+    },
+    {
+      "word": 5,
+      "title": "et · reúne duas características",
+      "role": "O que se soma?",
+      "summary": "O primeiro et une inánis e vácua: as duas características pertencem à mesma Terra.",
+      "changes": "O português e, o italiano e e o francês et cumprem essa ligação nas citações; esta é uma comparação de função.",
+      "warning": "A mesma conjunção volta em outros pontos ligando unidades diferentes; não a trate como um caso gramatical.",
+      "examples": [
+        [
+          "matos",
+          "informe e vazia"
+        ],
+        [
+          "martini",
+          "informe e vota"
+        ],
+        [
+          "segond",
+          "informe et vide"
+        ]
+      ],
+      "comments": [
+        "alcuino"
+      ],
+      "sources": [
+        "local",
+        "italian",
+        "segond",
+        "alcuin"
+      ]
+    },
+    {
+      "word": 6,
+      "title": "vácua · vazia de quê?",
+      "role": "Outra característica da terra",
+      "summary": "Vácua continua a descrição da Terra. A pergunta vazia de quê? ajuda a acompanhar os comentários sobre falta de ornamento, plantas ou formas.",
+      "changes": "Figueiredo conserva vazia; Martini e Volgare trazem vota; a redação galega tem baldeira. Não foi deduzida uma árvore etimológica só daí.",
+      "warning": "O comentário pode explicar a falta de ornamento; isso não significa que a tradução de vácua seja sempre sem plantas.",
+      "examples": [
+        [
+          "figueiredo",
+          "vazia"
+        ],
+        [
+          "martini",
+          "vota"
+        ],
+        [
+          "gl-digital",
+          "baldeira"
+        ]
+      ],
+      "comments": [
+        "basilio",
+        "comestor",
+        "lira"
+      ],
+      "sources": [
+        "figueiredo",
+        "italian",
+        "galego",
+        "basil2",
+        "comestor",
+        "lyra"
+      ]
+    },
+    {
+      "word": 7,
+      "title": "et · acrescenta a descrição das trevas",
+      "role": "Uma nova oração",
+      "summary": "O segundo et liga a primeira descrição à seguinte: a terra estava assim, e as trevas estavam sobre o abismo.",
+      "changes": "Algumas versões mudam a pontuação ou usam uma construção com havia; isso não elimina as trevas da cena.",
+      "warning": "Não junte ténebræ como se fosse mais um adjetivo singular da Terra.",
+      "examples": [
+        [
+          "matos",
+          "e as trevas"
+        ],
+        [
+          "arc",
+          "e havia trevas"
+        ],
+        [
+          "segond",
+          "il y avait des ténèbres"
+        ]
+      ],
+      "comments": [
+        "glossa"
+      ],
+      "sources": [
+        "local",
+        "arc",
+        "segond",
+        "gloss"
+      ]
+    },
+    {
+      "word": 8,
+      "title": "ténebræ · as trevas, no plural",
+      "role": "De que se fala agora?",
+      "summary": "Ténebræ é o sujeito plural de erant no nosso corpus. A terra não é o sujeito desse segundo verbo.",
+      "changes": "Matos e as versões portuguesas usam trevas; o inglês normalmente tem darkness, singular. O número não se transfere mecanicamente entre línguas.",
+      "warning": "Trevas podem receber uma aplicação à ignorância em um comentário; essa alegoria não é a tradução obrigatória do nome.",
+      "examples": [
+        [
+          "matos",
+          "as trevas"
+        ],
+        [
+          "kjv",
+          "darkness"
+        ],
+        [
+          "wycliffe",
+          "darknesses"
+        ]
+      ],
+      "comments": [
+        "basilio",
+        "agostinho-materia",
+        "isidoro"
+      ],
+      "sources": [
+        "local",
+        "kjv",
+        "wycliffe",
+        "basil2",
+        "augustine12",
+        "isidore"
+      ]
+    },
+    {
+      "word": 9,
+      "title": "erant · várias estavam",
+      "role": "Qual é o sujeito deste verbo?",
+      "summary": "Erant está no plural, concordando com ténebræ. Compare erat com Terra: mudou o sujeito, por isso a forma verbal também muda.",
+      "changes": "Nosso corpus traz erant; a Nova Vulgata não o exprime neste ponto. Matos prefere cobriam, e a ARC usa havia trevas.",
+      "warning": "Não retire erant do corpus nem o acrescente à citação de outra edição para uniformizar as frases.",
+      "examples": [
+        [
+          "matos",
+          "cobriam"
+        ],
+        [
+          "arc",
+          "havia trevas"
+        ],
+        [
+          "nova",
+          "et tenebrae super faciem abyssi"
+        ]
+      ],
+      "comments": [
+        "glossa"
+      ],
+      "sources": [
+        "local",
+        "arc",
+        "nova",
+        "gloss"
+      ]
+    },
+    {
+      "word": 10,
+      "title": "super · sobre a face do abismo",
+      "role": "Onde estavam as trevas?",
+      "summary": "Aqui super introduz super fáciem abýssi, a expressão que situa as trevas.",
+      "changes": "Sobre, à la surface e over expressam relações comparáveis nas frases, sem dividir seus elementos do mesmo modo.",
+      "warning": "Super com acusativo aqui não exige deslocamento para cima; a construção e o verbo descrevem posição.",
+      "examples": [
+        [
+          "matos",
+          "a face do abismo"
+        ],
+        [
+          "segond",
+          "à la surface de l’abîme"
+        ],
+        [
+          "kjv",
+          "upon the face of the deep"
+        ]
+      ],
+      "comments": [
+        "agostinho-materia",
+        "glossa"
+      ],
+      "sources": [
+        "local",
+        "segond",
+        "kjv",
+        "augustine12",
+        "gloss"
+      ]
+    },
+    {
+      "word": 11,
+      "title": "fáciem · face, superfície",
+      "role": "Sobre o quê?",
+      "summary": "Fáciem é o termo introduzido por super. Na cena, face aponta para superfície; não se trata necessariamente de um rosto humano.",
+      "changes": "RVA traz haz; RVR1960, faz; NET, surface. Matos explicita o cobrir dessa face.",
+      "warning": "Equivalência contextual entre face e surface não demonstra que sejam parentes etimológicos.",
+      "examples": [
+        [
+          "rvant",
+          "haz"
+        ],
+        [
+          "rv60",
+          "faz"
+        ],
+        [
+          "net",
+          "surface"
+        ]
+      ],
+      "comments": [
+        "lira"
+      ],
+      "sources": [
+        "rva",
+        "rvr60",
+        "net",
+        "lyra"
+      ]
+    },
+    {
+      "word": 12,
+      "title": "abýssi · de que é a face?",
+      "role": "Face do abismo",
+      "summary": "Abýssi depende de fáciem: é a face do abismo. Não é um segundo sujeito nem algo que as trevas criam.",
+      "changes": "Deep, watery deep, abîme, abisso e abismo escolhem modos de apresentar profundidade e águas.",
+      "warning": "A tradução galega omite a palavra face e diz cubrían o abismo; a relação não exige o mesmo número de palavras em cada língua.",
+      "examples": [
+        [
+          "matos",
+          "do abismo"
+        ],
+        [
+          "net",
+          "of the watery deep"
+        ],
+        [
+          "sacy",
+          "de l’abîme"
+        ],
+        [
+          "gl-digital",
+          "cubrían o abismo"
+        ]
+      ],
+      "comments": [
+        "lira",
+        "comestor"
+      ],
+      "sources": [
+        "local",
+        "net",
+        "sacy",
+        "galego",
+        "lyra",
+        "comestor"
+      ]
+    },
+    {
+      "word": 13,
+      "title": "et · começa a terceira parte",
+      "role": "O que vem a seguir?",
+      "summary": "O terceiro et liga a cena das trevas ao grupo Spíritus Dei e ao que se diz dele.",
+      "changes": "Há versões que iniciam nova frase. A NET traz but antes de the Spirit, marcando de outra maneira a relação entre as descrições.",
+      "warning": "A conjunção não muda automaticamente o sujeito: é preciso identificar o grupo que vem depois.",
+      "examples": [
+        [
+          "matos",
+          "e o Espírito"
+        ],
+        [
+          "net",
+          "but the Spirit"
+        ],
+        [
+          "ro-ortodoxa",
+          "şi Duhul"
+        ]
+      ],
+      "comments": [
+        "agostinho-espirito"
+      ],
+      "sources": [
+        "local",
+        "net",
+        "romeno",
+        "augustine13"
+      ]
+    },
+    {
+      "word": 14,
+      "title": "Spíritus · Espírito, vento ou sopro?",
+      "role": "O que se movia, nesta leitura?",
+      "summary": "Na leitura latina do corpus, Spíritus é sujeito de ferebátur e se liga a Dei. Matos traduz o Espírito de Deus.",
+      "changes": "NABRE e o galego escolhem vento poderoso; NET e CEI discutem as alternativas nas notas. A polissemia do hebraico ruach não torna as opções intercambiáveis em toda passagem.",
+      "warning": "Uma escolha moderna não deve ser reescrita para coincidir com a interpretação patrística, nem a leitura trinitária tratada como um simples efeito da maiúscula.",
+      "examples": [
+        [
+          "matos",
+          "Espírito de Deus"
+        ],
+        [
+          "nabre",
+          "a mighty wind"
+        ],
+        [
+          "gl-digital",
+          "un vento poderoso"
+        ],
+        [
+          "ro-ortodoxa",
+          "Duhul"
+        ]
+      ],
+      "comments": [
+        "jeronimo",
+        "basilio",
+        "ambrosio",
+        "rashi"
+      ],
+      "sources": [
+        "local",
+        "hebrew",
+        "net",
+        "cei",
+        "nabre",
+        "galego",
+        "romeno",
+        "jerome",
+        "basil2",
+        "ambrose1",
+        "rashi"
+      ]
+    },
+    {
+      "word": 15,
+      "title": "Dei · de Deus, não outro sujeito",
+      "role": "De quem?",
+      "summary": "Dei está ligado a Spíritus: o Espírito de Deus. Compare Deus como sujeito em Gn 1,1 e Dei nesta expressão.",
+      "changes": "De Dieu, di Dio e of God constroem a relação em outras línguas. A escolha mighty wind inclui outra interpretação da expressão hebraica, não apenas outra ordem das mesmas palavras.",
+      "warning": "Não separe Spíritus e Dei em dois agentes e não conclua uma teologia completa apenas pela terminação.",
+      "examples": [
+        [
+          "sacy",
+          "de Dieu"
+        ],
+        [
+          "diodati",
+          "di Dio"
+        ],
+        [
+          "kjv",
+          "of God"
+        ],
+        [
+          "nabre",
+          "mighty wind"
+        ]
+      ],
+      "comments": [
+        "agostinho-espirito",
+        "tomas",
+        "rashi"
+      ],
+      "sources": [
+        "sacy",
+        "italian",
+        "kjv",
+        "nabre",
+        "augustine13",
+        "aquinas66",
+        "rashi"
+      ]
+    },
+    {
+      "word": 16,
+      "title": "ferebátur · movia-se, era levado, pairava",
+      "role": "O que se diz do Espírito?",
+      "summary": "Ferebátur é forma de ferre, levar/carregar; nesta cena a lição usa movia-se. A forma e o contexto devem ser lidos juntos.",
+      "changes": "Figueiredo tem era levado, Sacy était porté, BCI planava e CEI aleggiava. Jerônimo comenta incubabat/confovebat; Beda e Ambrósio citam superferebatur.",
+      "warning": "A forma passiva não nomeia automaticamente um agente que carregue o Espírito. A ave e o artífice são explicações dos autores, não palavras adicionais do corpus.",
+      "examples": [
+        [
+          "matos",
+          "movia-Se"
+        ],
+        [
+          "figueiredo",
+          "era levado"
+        ],
+        [
+          "sacy",
+          "était porté"
+        ],
+        [
+          "ca-bci",
+          "planava"
+        ],
+        [
+          "cei",
+          "aleggiava"
+        ]
+      ],
+      "comments": [
+        "jeronimo",
+        "basilio",
+        "ambrosio",
+        "beda",
+        "alcuino",
+        "tomas"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "sacy",
+        "bci",
+        "cei",
+        "jerome",
+        "basil2",
+        "ambrose1",
+        "bede16",
+        "alcuin",
+        "aquinas66"
+      ]
+    },
+    {
+      "word": 17,
+      "title": "super · agora sobre as águas",
+      "role": "Onde se apresenta a ação?",
+      "summary": "O segundo super pertence a super aquas e situa ferebátur. Antes a expressão era super fáciem abýssi.",
+      "changes": "A mesma preposição reaparece, mas os grupos que introduz são diferentes. Em Beda, o comentário recusa reduzir a superioridade divina a posição corporal.",
+      "warning": "Não use um símbolo fixo para super nem tome todo sujeito como agente físico em deslocamento.",
+      "examples": [
+        [
+          "matos",
+          "sobre as águas"
+        ],
+        [
+          "volgare",
+          "sopra l'acque"
+        ],
+        [
+          "ca-bci",
+          "sobre les aigües"
+        ]
+      ],
+      "comments": [
+        "beda",
+        "alcuino",
+        "agostinho-espirito"
+      ],
+      "sources": [
+        "local",
+        "italian",
+        "bci",
+        "bede16",
+        "alcuin",
+        "augustine13"
+      ]
+    },
+    {
+      "word": 18,
+      "title": "aquas · as águas da cena",
+      "role": "Sobre o quê?",
+      "summary": "Aquas completa super. As águas não são o sujeito de ferebátur na construção latina; o sujeito é Spíritus Dei.",
+      "changes": "Compare agoas, acque, aigües e augas como traduções contextuais. O galego reorganiza a frase: um vento agita as águas; não apenas substitui um nome por outro.",
+      "warning": "Nem toda tradução tem a mesma estrutura verbal. A equivalência de sentido destas palavras não certifica sozinha sua história lexical.",
+      "examples": [
+        [
+          "figueiredo",
+          "agoas"
+        ],
+        [
+          "diodati",
+          "acque"
+        ],
+        [
+          "ca-bci",
+          "aigües"
+        ],
+        [
+          "gl-digital",
+          "axitaba as augas"
+        ]
+      ],
+      "comments": [
+        "jeronimo",
+        "comestor",
+        "rashi"
+      ],
+      "sources": [
+        "figueiredo",
+        "italian",
+        "bci",
+        "galego",
+        "jerome",
+        "comestor",
+        "rashi"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "jeronimo",
+      "author": "São Jerônimo",
+      "work": "Quaestiones Hebraicae in Genesim",
+      "date": "Fim do séc. IV",
+      "kind": "Filologia e interpretação cristã",
+      "title": "Ferebatur, incubabat, confovebat",
+      "locus": "Gn 1,2",
+      "paragraphs": [
+        "Jerônimo registra MEREFETH e explica o verbo por incubabat, sive confovebat. Compara a ação à ave que aquece os ovos, sugerindo uma ação que comunica vida, não uma simples mudança de lugar.",
+        "Ele rejeita identificar aqui um espírito do mundo e lê o Espírito Santo vivificador. É necessário distinguir o cotejo linguístico, a imagem usada para explicar e a interpretação teológica."
+      ],
+      "limit": "Síntese própria do latim consultado, não tradução literal única do hebraico. A grafia hebraica/transliteração da edição de Jerônimo não é substituto de um léxico crítico.",
+      "return_to": "Leia Spíritus Dei como grupo e procure qual ação se lhe atribui.",
+      "sources": [
+        "jerome"
+      ],
+      "quote": "incubabat, sive confovebat",
+      "quote_language": "la"
+    },
+    {
+      "id": "basilio",
+      "author": "São Basílio de Cesareia",
+      "work": "Hexaemeron II",
+      "date": "Século IV; tradução inglesa 1895",
+      "kind": "Exposição do texto grego e leitura trinitária",
+      "title": "A terra por ordenar; a ave que aquece",
+      "locus": "II, §§1–6, especialmente §6",
+      "paragraphs": [
+        "Basílio explica a terra invisível e inacabada por sua condição ainda sem luz e sem ornamento, inclusive vegetação, e coberta pelas águas. Não trata as trevas como uma substância eterna do mal.",
+        "No §6 menciona a leitura como ar, mas prefere o Espírito Santo. Recebe de um sírio não nomeado a comparação com a ave que aquece os ovos e a aplica ao preparo das águas para a vida."
+      ],
+      "limit": "Consultado em tradução inglesa de Blomfield Jackson, não no grego original. O sírio não foi automaticamente identificado como Efrém. Sua cosmologia não é apresentada como descrição científica atual.",
+      "return_to": "Não transforme inánis e vácua em dois objetos: ambas descrevem Terra.",
+      "sources": [
+        "basil2"
+      ]
+    },
+    {
+      "id": "ambrosio",
+      "author": "Santo Ambrósio",
+      "work": "Hexaemeron I",
+      "date": "Século IV; transcrição da PL 14",
+      "kind": "Exposição literal e leitura trinitária",
+      "title": "Erat não prova que a matéria seja eterna",
+      "locus": "I, 7.25–8.30",
+      "paragraphs": [
+        "Ambrósio cita Terra autem erat invisibilis et incomposita e adverte que erat, isoladamente, não demonstra ausência de começo. O relato já disse que Deus fez a terra; estar descreve uma condição, não certifica eternidade.",
+        "No §29 cita superferebatur, registra alternativas ligadas ao ar e prefere o Espírito Santo. A formulação síria fovebat aquas é explicada como vivificava. Sua citação não foi harmonizada com ferebátur do corpus."
+      ],
+      "limit": "Síntese própria do latim digital; a leitura trinitária não é uma equivalência lexical mecânica. A terra invisível não significa invisível para Deus.",
+      "return_to": "Distinga o que erat afirma no relato daquilo que um leitor acrescenta filosoficamente.",
+      "sources": [
+        "ambrose1"
+      ],
+      "quote": "Terra autem erat invisibilis et incomposita",
+      "quote_language": "la"
+    },
+    {
+      "id": "agostinho-materia",
+      "author": "Santo Agostinho",
+      "work": "Confissões XII",
+      "date": "Fim do séc. IV – início do V; tradução inglesa 1887",
+      "kind": "Investigação filosófica e hermenêutica",
+      "title": "Informe não é simplesmente um monstro disforme",
+      "locus": "XII, caps. 3–8 e 24–25",
+      "paragraphs": [
+        "Agostinho tenta pensar uma matéria sem forma: não é o nada absoluto nem um corpo já desenhado com uma aparência feia. No cap.6 descreve como suas imagens anteriores ainda continham formas e por isso falhavam.",
+        "No cap.3 compara as trevas à ausência de luz, como silêncio é ausência de som. Nos caps.24–25 distingue reconhecer uma verdade no texto de afirmar com segurança a intenção histórica de Moisés."
+      ],
+      "limit": "Consultado em tradução inglesa de J. G. Pilkington. A investigação não autoriza dizer que toda interpretação é igualmente correta ou que a sintaxe latina prova uma teoria física.",
+      "return_to": "Pergunte primeiro que estado da terra o versículo descreve; deixe a investigação filosófica como aprofundamento.",
+      "sources": [
+        "augustine12"
+      ]
+    },
+    {
+      "id": "agostinho-espirito",
+      "author": "Santo Agostinho",
+      "work": "Confissões XIII",
+      "date": "Fim do séc. IV – início do V; tradução inglesa 1887",
+      "kind": "Leitura trinitária e aplicação espiritual",
+      "title": "O Espírito não é sustentado pelas águas",
+      "locus": "XIII, caps. 4–9, §§5–10",
+      "paragraphs": [
+        "No cap.4 Agostinho distingue estar sobre as águas de ser sustentado por elas: a vontade divina não precisa da criatura para completar sua felicidade. No cap.5 reconhece a Trindade na leitura dos primeiros versículos.",
+        "Nos caps.7–9 passa à caridade que eleva, aos afetos e ao repouso em Deus. O peso do amor pertence a essa meditação, não é uma tradução de aquas nem uma descrição de voo corporal."
+      ],
+      "limit": "Síntese própria da tradução de Pilkington; a aplicação espiritual é identificada como tal, não inserida nas palavras de Matos Soares.",
+      "return_to": "Super aquas localiza a cena da frase; a relação teológica exige uma camada interpretativa distinta.",
+      "sources": [
+        "augustine13"
+      ]
+    },
+    {
+      "id": "beda",
+      "author": "São Beda",
+      "work": "In Genesim I",
+      "date": "Séculos VII–VIII; imagem da PL 91",
+      "kind": "Exposição e leitura trinitária",
+      "title": "Não por posição de lugar, mas por poder criador",
+      "locus": "Gn 1,2; PL 91, cols. 15D–16A e 16C",
+      "paragraphs": [
+        "Beda comenta Et spiritus Dei superferebatur super aquas. Adverte contra imaginar o Espírito acima da criação por uma posição local: sua superioridade é a potência divina sobre o que será formado.",
+        "Compara a vontade criadora à do artífice diante do que pretende fabricar. Ao final vincula a menção do Espírito à obra de toda a Trindade. As colunas 15–16 foram examinadas em imagem."
+      ],
+      "limit": "A imagem da edição da PL não é autógrafo nem edição crítica. Superferebatur é o testemunho citado por Beda; não foi alterado para o verbo do corpus.",
+      "return_to": "Não confunda uma frase com sujeito e verbo com uma prova de deslocamento físico de seu sujeito.",
+      "sources": [
+        "bede16"
+      ],
+      "quote": "Et spiritus Dei superferebatur super aquas.",
+      "quote_language": "la"
+    },
+    {
+      "id": "isidoro",
+      "author": "Santo Isidoro de Sevilha",
+      "work": "Quaestiones in Vetus Testamentum",
+      "date": "Século VII; transcrição da PL 83",
+      "kind": "Aplicação espiritual",
+      "title": "Terra da carne e trevas da ignorância",
+      "locus": "In Genesin I, §2, col. 209",
+      "paragraphs": [
+        "Isidoro lê a terra vazia como nossa carne antes de receber a forma do ensinamento; as trevas sobre o abismo tornam-se a cegueira dos pecados e a ignorância que cobrem o coração.",
+        "Essa passagem é uma aplicação espiritual do relato. Ela não afirma que a palavra Terra se traduza lexicalmente por carne em toda frase."
+      ],
+      "limit": "Síntese do latim consultado. Não substituir o sentido da cena por uma alegoria nem universalizar essa equivalência.",
+      "return_to": "Na primeira leitura, Terra continua sendo o sujeito descrito; a aplicação vem depois.",
+      "sources": [
+        "isidore"
+      ]
+    },
+    {
+      "id": "alcuino",
+      "author": "Alcuíno",
+      "work": "Interrogationes et responsiones in Genesin",
+      "date": "Fim do séc. VIII – início do IX; PL 100",
+      "kind": "Perguntas de exposição",
+      "title": "Poder vivificador, não passeio sobre a água",
+      "locus": "Perguntas 29–30, cols. 519D–520A",
+      "paragraphs": [
+        "À pergunta sobre Spiritus Domini ferebatur super aquas, Alcuíno responde que não se trata de deslocamento, mas de poder e governo que forma e vivifica a matéria informe.",
+        "Na pergunta seguinte, terra invisível é explicada pela obscuridade; incomposita, pela falta de composição. São explicações da tradição que cita, não correções silenciosas do nosso corpus."
+      ],
+      "limit": "A transcrição registra variantes editoriais e de manuscritos. A formulação breve abaixo não elimina essas variantes; é um recorte do texto exibido.",
+      "return_to": "Mantenha Dei junto de Spíritus, não o trate como outro sujeito independente.",
+      "sources": [
+        "alcuin"
+      ],
+      "quote": "Non pervagatione",
+      "quote_language": "la"
+    },
+    {
+      "id": "glossa",
+      "author": "Glossa ordinaria",
+      "work": "Glosas a Gênesis 1",
+      "date": "Formação medieval; testemunhos/edição digital posteriores",
+      "kind": "Exposição literal e espiritual em camadas",
+      "title": "Uma página, várias vozes",
+      "locus": "Gn 1,2; glosas interlineares e marginais",
+      "paragraphs": [
+        "A Glossa registra junto da terra tanto informis imperfecta como a aplicação à nossa carne antes da doutrina. Para as trevas aparecem ignorância e privação de luz, em camadas explicitamente distintas.",
+        "As marginais remetem a Beda e Agostinho; a discussão do Espírito distingue poder criador de posição no espaço. O aparato ainda registra diferenças como presença/ausência de erant e Dei/Domini."
+      ],
+      "limit": "Glossa não é obra uniforme de um único autor. Atribuições do texto e variantes do aparato não foram transformadas em uma citação composta, supostamente idêntica em todos os testemunhos.",
+      "return_to": "A nossa edição tem erant: leia-o. Compare outras redações sem corrigir o corpus com base nelas.",
+      "sources": [
+        "gloss"
+      ]
+    },
+    {
+      "id": "comestor",
+      "author": "Pedro Comestor",
+      "work": "Historia scholastica, Genesis",
+      "date": "Século XII",
+      "kind": "História bíblica e exposição",
+      "title": "O artífice e o ornamento ainda ausente",
+      "locus": "Cap. II, De primaria mundi confusione",
+      "paragraphs": [
+        "Comestor explica inanis/vacua como inutilidade, falta de fruto e de ornamento. As trevas não demonstram uma substância eterna: ele as explica como ausência de luz.",
+        "Para o Espírito reúne a vontade do artífice diante da matéria a trabalhar e a imagem da ave sobre os ovos. A combinação pertence à exposição, não é uma tradução portuguesa atribuída ao autor."
+      ],
+      "limit": "História bíblica medieval não deve ser confundida com uma tradução integral de Gn 1,2; sua física não é certificada como ciência atual.",
+      "return_to": "Separe a citação do versículo da explicação que o autor acrescenta a ela.",
+      "sources": [
+        "comestor"
+      ]
+    },
+    {
+      "id": "tomas",
+      "author": "São Tomás de Aquino",
+      "work": "Suma Teológica I q.66",
+      "date": "Século XIII; tradução inglesa posterior",
+      "kind": "Discussão escolástica de leituras",
+      "title": "Informe não recebe uma única explicação entre os santos",
+      "locus": "I q.66 a.1, corpo e respostas finais aos argumentos em contrário",
+      "paragraphs": [
+        "Tomás distingue a leitura de Agostinho, em que a precedência do informe é de natureza, da de outros santos, que admitem uma precedência temporal e distinguem diferentes faltas de ordenação.",
+        "Na discussão final menciona outras interpretações de Spirit of God, mas prefere o Espírito Santo; o movimento não é corporal e pode ser explicado pela vontade do artífice sobre a matéria que formará."
+      ],
+      "limit": "Consultado na tradução inglesa dos dominicanos. O locus não se resume a uma resposta numerada isolada; as diferentes posições não foram fundidas numa opinião unânime.",
+      "return_to": "Erat descreve o estado; a discussão sobre sua duração não pode ser resolvida apenas por esse verbo.",
+      "sources": [
+        "aquinas66"
+      ]
+    },
+    {
+      "id": "rashi",
+      "author": "Rashi",
+      "work": "Comentário a Gênesis",
+      "date": "Séculos XI–XII; tradução inglesa 1929–1934",
+      "kind": "Exegese judaica e glosas lexicais",
+      "title": "O vazio e a imagem da pomba",
+      "locus": "Gn 1,2, cinco comentários da API",
+      "paragraphs": [
+        "Rashi explica o vazio e identifica as águas na face do abismo. No comentário ao movimento, apresenta o trono da Glória pairando pela palavra e pelo sopro divinos, como a pomba sobre o ninho.",
+        "A resposta da API conserva glosas em francês antigo, estordison e acoveter, na apresentação inglesa. São testemunhos mediados pelo comentário e pela edição, não traduções francesas completas de Gn 1,2."
+      ],
+      "limit": "Tradição judaica distinta da interpretação cristã trinitária. Consultados o hebraico exibido e a tradução inglesa de Rosenbaum e Silbermann; não foi feita colação dos manuscritos das glosas francesas.",
+      "return_to": "A imagem da ave aparece em mais de uma tradição, mas não torna iguais suas interpretações.",
+      "sources": [
+        "rashi"
+      ]
+    },
+    {
+      "id": "lira",
+      "author": "Nicolau de Lira",
+      "work": "Postilla super Genesim",
+      "date": "Século XIV; edição digital com testemunhos posteriores",
+      "kind": "Postila literal, distinta de outras camadas",
+      "title": "Terra coberta de águas, ainda sem ornamento",
+      "locus": "Gn 1,2, seção postilla, §§1–4",
+      "paragraphs": [
+        "Na postilla, inanis é explicada como invisível por estar coberta pelas águas; vacua, como terra ainda não ornada de plantas e ervas. O abismo envolve a profundidade e a condição dos elementos.",
+        "O comentário ao Espírito recorre à vontade do artífice sobre a matéria que pretende formar e ornar. A página também contém moraliter, differentia e additiones: não são um único bloco indiferenciado."
+      ],
+      "limit": "A descrição usa uma cosmologia histórica; não é ciência atual nem etimologia certificada. A ficha se limita à seção postilla identificada, sem atribuir a Lira todas as adições da página.",
+      "return_to": "Leia fáciem abýssi como grupo antes de entrar na exposição sobre o abismo.",
+      "sources": [
+        "lyra"
+      ]
+    }
+  ],
+  "receptions": [
+    {
+      "id": "grego-latim",
+      "title": "Invisível, inacabada, informe: tradições que não devem ser fundidas",
+      "language": "la",
+      "kind": "Comparação textual e recepção patrística",
+      "date": "Tradições antigas; transcrições e edições posteriores",
+      "locus": "Gn 1,2; Basílio II; Ambrósio I; Nova Vulgata",
+      "paragraphs": [
+        "O grego consultado traz ἀόρατος καὶ ἀκατασκεύαστος; Ambrósio cita invisibilis et incomposita. Nosso corpus e a Nova Vulgata têm inanis et vacua, com diferenças gráficas e ainda a diferença de erant.",
+        "A comparação ajuda a entender por que um santo explica invisibilidade onde a tradução portuguesa diz informe. Não é necessário corrigir uma tradição para torná-la igual à outra."
+      ],
+      "limit": "Não houve colação de manuscritos gregos ou latinos; trata-se dos testemunhos identificados, não da reconstrução de um texto original.",
+      "sources": [
+        "greek-wiki",
+        "ambrose1",
+        "basil2",
+        "nova",
+        "local"
+      ],
+      "quote": null
+    },
+    {
+      "id": "espirito-vento",
+      "title": "Espírito, vento e sopro: comparar sem decidir por contagem",
+      "language": "pt",
+      "kind": "Escolhas de tradução e notas exegéticas",
+      "date": "Redações digitais contemporâneas",
+      "locus": "Gn 1,2 e notas NET, CEI e NABRE",
+      "paragraphs": [
+        "NET conserva Spirit of God e discute wind/breath; CEI traz spirito e comenta soffio/vento; NABRE escolhe a mighty wind; o galego tem un vento poderoso. As notas não são idênticas e não foram apagadas.",
+        "A leitura cristã do Espírito Santo está documentada nos comentários, mas não transforma vento poderoso numa citação que diga Espírito. Tampouco a existência dessa alternativa refuta por si só toda leitura patrística."
+      ],
+      "limit": "As fichas registram escolhas e argumentos; não se elege uma tradução pelo número de versões ou pela familiaridade de uma palavra.",
+      "sources": [
+        "net",
+        "cei",
+        "nabre",
+        "galego",
+        "hebrew"
+      ],
+      "quote": null
+    },
+    {
+      "id": "frances-rashi",
+      "title": "Francês antigo nas glosas de Rashi, não uma Bíblia francesa completa",
+      "language": "fr",
+      "kind": "Glosas lexicais mediadas por edição e tradução",
+      "date": "Comentário medieval; apresentação inglesa 1929–1934",
+      "locus": "Rashi a Gn 1,2, glosas estordison e acoveter",
+      "paragraphs": [
+        "A tradução inglesa consultada registra estordison para explicar o espanto diante do vazio e acoveter no comentário à pomba que paira sobre o ninho.",
+        "Isso documenta a presença de glosas francesas no testemunho editorial, mas não fornece uma tradução francesa corrida de Gn 1,2 nem comprova a grafia de cada manuscrito."
+      ],
+      "limit": "Não se propõe uma etimologia por semelhança com palavras modernas; falta cotejo filológico direto das glosas.",
+      "sources": [
+        "rashi"
+      ],
+      "quote": null
+    }
+  ],
+  "exercises": [
+    {
+      "id": "comparar-1",
+      "question": "Terra é agente de uma ação em Terra autem erat inánis et vácua?",
+      "answer": "Não. É o sujeito de uma descrição de estado. Em Gn 1,1, terram recebia a ação de criar; aqui não é necessário inventar uma ação física para que Terra seja sujeito.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-2",
+      "question": "Por que o corpus traz erat e depois erant?",
+      "answer": "Erat tem Terra, singular, como sujeito; erant tem ténebræ, plural. A diferença não é um código para palavras vizinhas, mas uma relação na frase.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-3",
+      "question": "A Nova Vulgata também escreve erant depois de tenebrae?",
+      "answer": "Não nessa redação. Ela traz et tenebrae super faciem abyssi. O corpus traz erant, que deve continuar preservado. Ler duas edições não autoriza completar uma com a outra.",
+      "sources": [
+        "nova",
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-4",
+      "question": "RVA haz e RVR1960 faz são as duas grafias efetivamente citadas?",
+      "answer": "Sim: haz del abismo / haz de las aguas na RVA; faz del abismo / faz de las aguas na RVR1960. Não corrigimos uma para coincidir com a outra nem certificamos a RVA digital como impresso de 1909.",
+      "sources": [
+        "rva",
+        "rvr60"
+      ]
+    },
+    {
+      "id": "comparar-5",
+      "question": "A NABRE diz Spirit of God no próprio segmento citado do v.2?",
+      "answer": "Não: a citação diz a mighty wind. A nota discute alternativas, mas não substitui a redação principal. O galego também escolhe vento poderoso.",
+      "sources": [
+        "nabre",
+        "galego"
+      ]
+    },
+    {
+      "id": "comparar-6",
+      "question": "Quem chama o verbo de incubar ou aquecer: o corpus, Jerônimo ou Matos Soares?",
+      "answer": "O corpus tem ferebátur; Matos, movia-Se; Jerônimo explica incubabat, sive confovebat. São camadas distintas: texto latino, tradução atribuída e explicação de um comentador.",
+      "sources": [
+        "local",
+        "jerome"
+      ]
+    },
+    {
+      "id": "comparar-7",
+      "question": "A imagem da ave torna iguais a leitura de Rashi e a dos santos cristãos?",
+      "answer": "Não. Rashi apresenta a Glória divina e a pomba em uma tradição judaica; Basílio e Jerônimo fazem uma leitura cristã vivificadora. Comparar a imagem não prova identidade de doutrina ou de transmissão.",
+      "sources": [
+        "rashi",
+        "basil2",
+        "jerome"
+      ]
+    },
+    {
+      "id": "comparar-8",
+      "question": "Por que Beda e Alcuíno recusam imaginar apenas um movimento físico?",
+      "answer": "Explicam a superioridade ou ação do Espírito como poder e vontade criadora, não posição corporal ou passeio. Isso pertence ao comentário teológico, não muda a grafia do verbo em nosso corpus.",
+      "sources": [
+        "bede16",
+        "alcuin"
+      ]
+    },
+    {
+      "id": "comparar-9",
+      "question": "Vãa, cobrião e agoas foram inventados para parecer português antigo?",
+      "answer": "Não. Estão na página de Figueiredo, Lisboa 1885, examinada em imagem. A data do exemplar não torna sua frase medieval; apenas a palavra dividida tré-vas foi reunida.",
+      "sources": [
+        "figueiredo",
+        "fig-title"
+      ]
+    },
+    {
+      "id": "comparar-10",
+      "question": "Sem olhar a tradução, reconte as três partes do versículo.",
+      "answer": "A terra estava sem forma e vazia; as trevas estavam sobre a face do abismo; o Espírito de Deus movia-se sobre as águas. Esta é uma paráfrase própria da leitura latina, não outra citação atribuída a Matos.",
+      "sources": [
+        "local"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "basil2",
+      "title": "São Basílio · Hexaemeron II",
+      "kind": "Primária em tradução inglesa de Blomfield Jackson, NPNF, 1895, via New Advent",
+      "locus": "II, §§1–6, especialmente §6",
+      "supports": "Terra sem ornamento, trevas e leitura do Espírito vivificador; imagem da ave recebida de um sírio não nomeado.",
+      "url": "https://www.newadvent.org/fathers/32012.htm",
+      "accessed_at": "2026-12-06T18:55:36.850606+00:00",
+      "sha256": "a6d1ddee9e6107cada0273ceeb9cc85ef9509e0d04bb060b52b133c7819da80b",
+      "status": "consultada"
+    },
+    {
+      "id": "ambrose1",
+      "title": "Santo Ambrósio · Hexaemeron I",
+      "kind": "Primária latina em transcrição da PL 14",
+      "locus": "I, 7.25–8.30, especialmente §§25–26 e 29",
+      "supports": "Invisibilis et incomposita; erat não prova eternidade; superferebatur, fovebat e leitura trinitária.",
+      "url": "https://la.wikisource.org/wiki/Hexaemeron/I",
+      "accessed_at": "2026-12-06T18:55:36.850914+00:00",
+      "sha256": "6ac793d928f8e5a57043cd3f3a0974070fcc9dcc312bec308191402501c5f3af",
+      "status": "consultada"
+    },
+    {
+      "id": "jerome",
+      "title": "São Jerônimo · Questões hebraicas",
+      "kind": "Primária latina em transcrição digital",
+      "locus": "Comentário a Gn 1,2",
+      "supports": "MEREFETH, incubabat e confovebat; comparação com ave e interpretação vivificadora.",
+      "url": "https://la.wikisource.org/wiki/Quaestiones_Hebraicae_in_Genesim_(Hieronymus)",
+      "accessed_at": "2026-12-06T18:55:36.851050+00:00",
+      "sha256": "4be6a05677550c3b6fdea0963b13b563692814d83189b83a3a633aa8c489a6c0",
+      "status": "consultada"
+    },
+    {
+      "id": "augustine12",
+      "title": "Santo Agostinho · Confissões XII",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF, 1887",
+      "locus": "XII, caps. 3–8 e 24–25",
+      "supports": "Matéria informe, trevas como ausência de luz e cautela na atribuição da intenção de Moisés.",
+      "url": "https://www.newadvent.org/fathers/110112.htm",
+      "accessed_at": "2026-12-06T18:55:36.851170+00:00",
+      "sha256": "3070edb2b7193928d930803527b59d147040f7d4fdf78eea24dc2ae474a66752",
+      "status": "consultada"
+    },
+    {
+      "id": "augustine13",
+      "title": "Santo Agostinho · Confissões XIII",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF, 1887",
+      "locus": "XIII, caps. 4–9, §§5–10",
+      "supports": "Leitura trinitária; o Espírito não é sustentado pelas águas; caridade e repouso.",
+      "url": "https://www.newadvent.org/fathers/110113.htm",
+      "accessed_at": "2026-12-06T18:55:36.851287+00:00",
+      "sha256": "e887f0aa6d8b48e2eaf0aec4dc2a41c4c12840a08bca5f75cf8595fff17fd7f8",
+      "status": "consultada"
+    },
+    {
+      "id": "bede16",
+      "title": "São Beda · In Genesim, imagem das colunas 15–16",
+      "kind": "Primária latina; imagem de edição da PL 91, examinada visualmente",
+      "locus": "Livro I, Gn 1,2; PL 91, cols. 15D–16A e 16C",
+      "supports": "Superferebatur não é posição local; vontade do artífice e interpretação trinitária. A imagem foi lida, não apenas obtida.",
+      "url": "https://archive.org/download/patrologiaecur91mign/page/n11.jpg",
+      "accessed_at": "2026-12-06T18:55:37.821863+00:00",
+      "sha256": "2654216d6e080a9a788db5c2cfd8d8e258e3b9d8b3d865a0e0c8ef573a455789",
+      "status": "consultada"
+    },
+    {
+      "id": "isidore",
+      "title": "Santo Isidoro · Quaestiones",
+      "kind": "Primária latina em transcrição da PL 83",
+      "locus": "In Genesin I, §2, col. 209",
+      "supports": "Terra da nossa carne e trevas da ignorância: aplicação espiritual, não tradução literal.",
+      "url": "https://la.wikisource.org/wiki/Quaestiones_in_Veterum_Testamentum",
+      "accessed_at": "2026-12-06T18:55:37.039655+00:00",
+      "sha256": "99da3cda75ecdd4e8abc528c8bfdc9fca91f98f2a4e252bd7e1a32f7d938e78e",
+      "status": "consultada"
+    },
+    {
+      "id": "alcuin",
+      "title": "Alcuíno · Interrogationes",
+      "kind": "Primária latina em transcrição da PL 100",
+      "locus": "Perguntas 29–30, cols. 519D–520A",
+      "supports": "Non pervagatione, sed potestate; invisível por obscuridade e sem composição por falta de forma.",
+      "url": "https://la.wikisource.org/wiki/Interrogationes_et_responsiones_in_Genesin",
+      "accessed_at": "2026-12-06T18:55:37.083440+00:00",
+      "sha256": "604c601448d791eded6da7fbe2b0fdb5608e572ef9be4fbef8dd16eab2cd9ab7",
+      "status": "consultada"
+    },
+    {
+      "id": "gloss",
+      "title": "Glossa ordinaria · Gloss-e, Gn 1",
+      "kind": "Edição digital latina com glosas e aparato de testemunhos",
+      "locus": "Gn 1,2: interlinear e marginal; Beda, Agostinho e Jerônimo indicados nas glosas",
+      "supports": "Camadas literal e espiritual; carne, ignorância e força criadora. Atribuições e variantes não devem ser fundidas.",
+      "url": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?id=liber&numLivre=03&chapitre=03_1",
+      "accessed_at": "2026-12-06T18:55:37.385241+00:00",
+      "sha256": "603234b4f359dc706ecc708732775218ff983f6166c51beb5680b73a3eff5795",
+      "status": "consultada"
+    },
+    {
+      "id": "lyra",
+      "title": "Nicolau de Lira · Postilla, Gloss-e",
+      "kind": "Edição digital latina com camadas identificadas",
+      "locus": "Gn 1,2: postilla §§1–4; distincta de moraliter, differentia e additiones",
+      "supports": "Terra coberta de água e não ornada; abismo e vontade do artífice. Não atribuir toda a página a uma única obra/autor.",
+      "url": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?id=lyr&numLivre=03&chapitre=03_1",
+      "accessed_at": "2026-12-06T18:55:37.385331+00:00",
+      "sha256": "e3e7270cee281855ef93fedbe75b8438d559e93134d5a146b3d33f14233f8c8c",
+      "status": "consultada"
+    },
+    {
+      "id": "comestor",
+      "title": "Pedro Comestor · Historia scholastica",
+      "kind": "Primária latina em transcrição digital",
+      "locus": "Genesis, cap. II, De primaria mundi confusione",
+      "supports": "Terra sem ornamento, trevas como ausência de luz, artífice e ave que aquece ovos.",
+      "url": "https://la.wikisource.org/wiki/Historia_Scholastica/Genesis",
+      "accessed_at": "2026-12-06T18:55:37.338813+00:00",
+      "sha256": "14b1849e9ada937b45a39ad090d347c1c5318df6852dbe2e71d8bc33239e63cb",
+      "status": "consultada"
+    },
+    {
+      "id": "aquinas66",
+      "title": "São Tomás de Aquino · Suma I q.66",
+      "kind": "Primária em tradução inglesa dos Fathers of the English Dominican Province",
+      "locus": "I q.66 a.1, corpo e respostas finais aos argumentos em contrário",
+      "supports": "Leituras dos santos sobre informe; Espírito Santo e vontade do artífice, sem movimento corporal.",
+      "url": "https://www.newadvent.org/summa/1066.htm",
+      "accessed_at": "2026-12-06T18:55:36.851389+00:00",
+      "sha256": "ba873b6bdbb8e6db3cc5c97e3951692122057b691c695f476ea6850260c63856",
+      "status": "consultada"
+    },
+    {
+      "id": "rashi",
+      "title": "Rashi sobre Gn 1,2 · Sefaria",
+      "kind": "Primária hebraica acompanhada de tradução inglesa de Rosenbaum e Silbermann, 1929–1934",
+      "locus": "Gn 1,2, cinco comentários na resposta da API",
+      "supports": "Vazio, águas e imagem da pomba; antigas glosas francesas transmitidas com o comentário. Tradição judaica, não trinitária.",
+      "url": "https://www.sefaria.org/api/texts/Rashi_on_Genesis.1.2?context=0",
+      "accessed_at": "2026-12-06T18:55:42.267918+00:00",
+      "sha256": "dc9a1f1b59cf671611ee61ac0f0b7959e9b4dfcbc13572388f9c8ebc61fcefd0",
+      "status": "consultada"
+    },
+    {
+      "id": "hebrew",
+      "title": "Gn 1,2 em hebraico · Sefaria",
+      "kind": "Texto hebraico da edição Miqra according to the Masorah, resposta da API",
+      "locus": "Gn 1,2",
+      "supports": "Controle das expressões tohu wa-bohu e ruach elohim; não determina sozinho a tradução portuguesa.",
+      "url": "https://www.sefaria.org/api/texts/Genesis.1.2?context=0",
+      "accessed_at": "2026-12-06T18:55:42.376022+00:00",
+      "sha256": "cd299b910a13d3af77a2f0ed44f0c6f478c2e54f54daac89c1b559714a0d0e42",
+      "status": "consultada"
+    },
+    {
+      "id": "greek-wiki",
+      "title": "Gn 1 em grego · Wikisource",
+      "kind": "Transcrição grega digital; exemplar crítico não identificado",
+      "locus": "Gn 1,2",
+      "supports": "Controle de aoratos e akataskeuastos e do verbo; não é colação crítica de manuscritos.",
+      "url": "https://el.wikisource.org/wiki/%CE%93%CE%AD%CE%BD%CE%B5%CF%83%CE%B9%CF%82",
+      "accessed_at": "2026-12-06T18:57:30.118170+00:00",
+      "sha256": "c33046524aa8f636b09b46edd033d0e1849c0e55c044926ae9ba77bf99f26ddc",
+      "status": "consultada"
+    },
+    {
+      "id": "nova",
+      "title": "Nova Vulgata · Gênesis",
+      "kind": "Texto latino institucional do Vaticano",
+      "locus": "Gn 1,2",
+      "supports": "Inanis et vacua; sem erant depois de tenebrae; spiritus em minúscula.",
+      "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_genesis_lt.html",
+      "accessed_at": "2026-12-06T18:55:37.864047+00:00",
+      "sha256": "c7a864d143641f7cf530c3eed5d36c7ca7a233905a2113712a6e0025659a0221",
+      "status": "consultada"
+    },
+    {
+      "id": "sacy",
+      "title": "Sacy · edição 1855",
+      "kind": "Transcrição francesa da edição indicada pelo Wikisource",
+      "locus": "Gn 1,2",
+      "supports": "Informe et toute nue; était porté. Não confundir exemplar com primeira tradução.",
+      "url": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se",
+      "accessed_at": "2026-12-06T18:55:38.099899+00:00",
+      "sha256": "480859baf7333dba9d1d77a19de1aff012de8fa5cdf43279f407ce9de6c1e763",
+      "status": "consultada"
+    },
+    {
+      "id": "segond",
+      "title": "Segond · edição 1910",
+      "kind": "Transcrição francesa no Wikisource",
+      "locus": "Gn 1,2",
+      "supports": "Informe et vide; l’esprit de Dieu se mouvait.",
+      "url": "https://fr.wikisource.org/wiki/Bible_Segond_1910/Gen%C3%A8se",
+      "accessed_at": "2026-12-06T18:55:38.421648+00:00",
+      "sha256": "a2bdeb9635123a37f91306368cb37a145442c39184c214d6cf65dd9bd14e5911",
+      "status": "consultada"
+    },
+    {
+      "id": "italian",
+      "title": "LaParola · três versões italianas",
+      "kind": "Transcrições digitais identificadas por versão",
+      "locus": "Genesi 1:2, Diodati, Martini e Bibbia in Volgare",
+      "supports": "Deserta e vacua; informe e vota; vana e vota; si moveva, si movea e era portato.",
+      "url": "https://www.laparola.net/testo.php?riferimento=Genesi+1%3A2&versioni%5B%5D=Diodati&versioni%5B%5D=Martini&versioni%5B%5D=Volgare",
+      "accessed_at": "2026-12-06T18:55:38.769167+00:00",
+      "sha256": "f5b758245441c898170e53af8165a0ad01cfa6ce601d6b726c3f55177d24b01b",
+      "status": "consultada"
+    },
+    {
+      "id": "italian-info",
+      "title": "LaParola · informações das versões",
+      "kind": "Metadados editoriais do provedor, não um segundo testemunho textual",
+      "locus": "Seções Martini, Diodati e Bibbia in Volgare",
+      "supports": "Distingue 1781, revisão de 1821/edição 1877 e edição 1471/reimpressão 1882–1887.",
+      "url": "https://www.laparola.net/versioni.php",
+      "accessed_at": "2026-12-06T18:57:29.358928+00:00",
+      "sha256": "39a37202aab36f5377b873f5222757ea68e19eeea95e75fe6043e07fff0ad63f",
+      "status": "consultada"
+    },
+    {
+      "id": "cei",
+      "title": "CEI 2008 · Gênesis 1",
+      "kind": "Texto e nota da Conferenza Episcopale Italiana",
+      "locus": "Gn 1,2 e nota",
+      "supports": "Aleggiava; nota distingue soffio, vento e ação vivificadora.",
+      "url": "https://www.bibbiaedu.it/CEI2008/at/Gen/1/",
+      "accessed_at": "2026-12-06T18:55:38.988050+00:00",
+      "sha256": "91c84e8c507340695dff51f3eee62d0975442edee97a940074b3fb63fd18a66a",
+      "status": "consultada"
+    },
+    {
+      "id": "nabre",
+      "title": "NABRE · Gênesis 1",
+      "kind": "Texto e notas institucionais da USCCB",
+      "locus": "Gn 1,1–3 e nota 1,2",
+      "supports": "A mighty wind; frase começa no v.1 e termina no v.3; nota admite spirit or breath of God.",
+      "url": "https://bible.usccb.org/bible/genesis/1",
+      "accessed_at": "2026-12-06T18:55:40.401141+00:00",
+      "sha256": "97f3561cc617c493eb3368fa046855cf8f5f8212454c0bb0d0ff76bc1443cb80",
+      "status": "consultada"
+    },
+    {
+      "id": "net",
+      "title": "NET Bible · BibleGateway",
+      "kind": "Texto inglês e notas de tradução do provedor",
+      "locus": "Gn 1,2, notas de tradução e semântica",
+      "supports": "Spirit of God, mas discute wind/breath e cautela com a imagem de incubar.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A2&version=NET",
+      "accessed_at": "2026-12-06T18:55:40.501182+00:00",
+      "sha256": "aded3c0e7ff08b37c71123a2c319866a391f89ffc012b1bc67065bc71467dc3f",
+      "status": "consultada"
+    },
+    {
+      "id": "kjv",
+      "title": "King James Version · Gn 1,2",
+      "kind": "Texto inglês no BibleGateway",
+      "locus": "Gn 1,2",
+      "supports": "Without form and void; moved upon.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A2&version=KJV",
+      "accessed_at": "2026-12-06T18:55:40.798091+00:00",
+      "sha256": "2d49c1480258f905e5237cd8fc25ada9253a4593da9bb727deea380457439331",
+      "status": "consultada"
+    },
+    {
+      "id": "kjv-version",
+      "title": "KJV · informação de versão",
+      "kind": "Metadados do provedor",
+      "locus": "Version Information",
+      "supports": "Impressão de 1987 explicitamente distinta da origem de 1611.",
+      "url": "https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/",
+      "accessed_at": "2026-12-06T18:57:29.359160+00:00",
+      "sha256": "1e12c4a8ae65f0cc8b352068f8db880913c7abf21e53ba0517cea68d4fc5fd84",
+      "status": "consultada"
+    },
+    {
+      "id": "wycliffe",
+      "title": "Wycliffe · redação Noble",
+      "kind": "Texto inglês modernizado, BibleGateway; créditos ©2001 Terence P. Noble",
+      "locus": "Gn 1,2",
+      "supports": "Idle and void, darknesses e variante entre colchetes preservada.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A2&version=WYC",
+      "accessed_at": "2026-12-06T18:55:41.248233+00:00",
+      "sha256": "40b5c481d98eeaa52eef313b5e5f8495e18b2147d39953f5a55b1526802a8875",
+      "status": "consultada"
+    },
+    {
+      "id": "douay",
+      "title": "Douay-Rheims · edição americana 1899",
+      "kind": "Texto inglês no BibleGateway",
+      "locus": "Gn 1,2 e créditos",
+      "supports": "Void and empty; spirit em minúscula.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A2&version=DRA",
+      "accessed_at": "2026-12-06T18:55:41.248327+00:00",
+      "sha256": "45f54c854ec02711424e22593d560dd316e904d4c03dbf9ac879cfcb7d7e5c37",
+      "status": "consultada"
+    },
+    {
+      "id": "nvi",
+      "title": "Nova Versão Internacional · português",
+      "kind": "Citação breve; texto e créditos Biblica ©1993, 2000 no BibleGateway",
+      "locus": "Gn 1,2",
+      "supports": "Era a terra; se movia sobre a face das águas.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%AAnesis%201%3A2&version=NVI-PT",
+      "accessed_at": "2026-12-06T18:55:41.533664+00:00",
+      "sha256": "e8b798ef60acf5a0f98ff5da4b3336983b44951505f7dd820e985f92f1b9761b",
+      "status": "consultada"
+    },
+    {
+      "id": "arc",
+      "title": "Almeida Revista e Corrigida 2009",
+      "kind": "Citação breve; texto e créditos SBB ©2009 no BibleGateway",
+      "locus": "Gn 1,2",
+      "supports": "Sem forma e vazia; havia trevas.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%AAnesis%201%3A2&version=ARC",
+      "accessed_at": "2026-12-06T18:55:41.634236+00:00",
+      "sha256": "99ac38d78afcf4ada3a3f6ada2660053cff876b42b93fba010a79cd5aced2674",
+      "status": "consultada"
+    },
+    {
+      "id": "rva",
+      "title": "Reina-Valera Antigua · digital",
+      "kind": "Texto espanhol no BibleGateway; impresso exato não certificado",
+      "locus": "Gn 1,2",
+      "supports": "Haz del abismo e haz de las aguas, não faz.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%A9nesis%201%3A2&version=RVA",
+      "accessed_at": "2026-12-06T18:55:41.719221+00:00",
+      "sha256": "1589315798e0a94a5fec78863dcc73fc29974f1432ad42212d951924b1fa4a28",
+      "status": "consultada"
+    },
+    {
+      "id": "rvr60",
+      "title": "Reina-Valera 1960",
+      "kind": "Citação breve; créditos SBU 1960/1988, BibleGateway",
+      "locus": "Gn 1,2",
+      "supports": "Faz del abismo e faz de las aguas.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%A9nesis%201%3A2&version=RVR1960",
+      "accessed_at": "2026-12-06T18:55:41.855976+00:00",
+      "sha256": "1939a16618e42858931390c622cdaddf51e2057aa9c3109fba24e41fa67e5806",
+      "status": "consultada"
+    },
+    {
+      "id": "bci",
+      "title": "BCI · Gènesi 1",
+      "kind": "Citação breve do texto digital institucional catalão; revisão impressa não identificada",
+      "locus": "Gènesi 1,2; rota /capitol/2",
+      "supports": "Caòtica i desolada; l’Esperit de Déu planava.",
+      "url": "https://www.bci.cat/biblia/capitol/2",
+      "accessed_at": "2026-12-06T18:55:42.079770+00:00",
+      "sha256": "c70b7553d9b80f04844eb85a46d9c907b2243189f57e848486e1959e4e0594d9",
+      "status": "consultada"
+    },
+    {
+      "id": "galego",
+      "title": "A Biblia Galega · Xénese 1",
+      "kind": "Citação breve do texto digital; edição/revisão impressa não identificada",
+      "locus": "Capítulos 1–5, Xénese 1,2",
+      "supports": "Masa informe e baldeira; un vento poderoso axitaba as augas.",
+      "url": "https://www.abibliagalega.com/pentateuco/xenese/capitulos-1-5/",
+      "accessed_at": "2026-12-06T18:55:42.116426+00:00",
+      "sha256": "5453f7e3f5336091444535d5a109bcc6207bac08ec809070877d1514a4685d38",
+      "status": "consultada"
+    },
+    {
+      "id": "romeno",
+      "title": "BibliaOrtodoxa.ro · Facerea 1",
+      "kind": "Citação breve do texto digital; edição/revisão impressa não identificada",
+      "locus": "Facerea 1,2",
+      "supports": "Netocmit şi gol; Duhul lui Dumnezeu Se purta. Ş/ş preservados.",
+      "url": "https://www.bibliaortodoxa.ro/carte.php?id=25&cap=1",
+      "accessed_at": "2026-12-06T18:55:42.172903+00:00",
+      "sha256": "9307841baba0505cf8998f8a4308e81a2b2a39e8384f9e1bc1d80fb57bb89441",
+      "status": "consultada"
+    },
+    {
+      "id": "figueiredo",
+      "title": "Figueiredo · Lisboa 1885, p.1",
+      "kind": "Imagem de exemplar, examinada visualmente; quebras de linha e hifenização de tré-vas reunidas",
+      "locus": "Gênesis I,2; página digital n6",
+      "supports": "Vãa, vazia, cobrião, abysmo, Deos, agoas e era levado; não modernizados.",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n6.jpg",
+      "accessed_at": "2026-12-06T18:55:42.836471+00:00",
+      "sha256": "2ee5b19d7a261719f8cc756eacd0d1c9341949a7b19caa4923291c8fd7e89bbf",
+      "status": "consultada"
+    },
+    {
+      "id": "fig-title",
+      "title": "Figueiredo · folha de rosto",
+      "kind": "Imagem de exemplar; controle bibliográfico visual",
+      "locus": "Folha de rosto, página digital n2",
+      "supports": "Lisboa 1885; data do exemplar, não da primeira tradução.",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n2.jpg",
+      "accessed_at": "2026-12-06T18:57:29.359057+00:00",
+      "sha256": "a45208d0f60914cfa14738b235e2c8fa04eef8206a5ef795524879cb50592ae4",
+      "status": "consultada"
+    },
+    {
+      "id": "local",
+      "title": "Latine Lege · corpus e lição Gn 1,1",
+      "kind": "Fontes locais do projeto",
+      "locus": "corpus/vulgate/Genesis.txt; data/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
+      "supports": "Texto latino exato, breve citação de Matos Soares e proveniência local; as glosas e a leitura própria não são atribuídas ao tradutor.",
+      "url": "../../docs/PROVENIENCIA.md",
+      "status": "local"
+    }
+  ],
+  "pending": [
+    "Identificar a edição exata da Vulgata transcrita no corpus e da breve citação local de Matos Soares; não apresentá-las como autógrafo de Jerônimo ou como impressão já certificada.",
+    "Obter Gn 1,2 em português antigo, no manuscrito de Lamego e nas edições pertinentes; não transportar a documentação de Gn 1,1 para uma redação antiga que ainda não foi lida.",
+    "Cotejar o francês medieval em manuscritos/edições e as tradições catalã medieval, galega da General Estoria e romena antiga. Nenhuma abertura dessas tradições foi reconstruída aqui.",
+    "Identificar as revisões impressas exatas de BCI, galego e romeno digitais; a relação com tradições antigas não certifica a antiguidade de suas palavras atuais.",
+    "Colacionar a Septuaginta, Jerônimo, Ambrósio, Isidoro, Beda e Alcuíno em edições críticas; a transcrição digital e a imagem da PL não substituem essa tarefa.",
+    "Acrescentar Efrém e as homilias de João Crisóstomo sobre Gênesis somente após consulta efetiva dos trechos; não usar outro locus como se fosse uma homilia sobre este versículo.",
+    "Avaliação humana de compreensão, acessibilidade e revisão linguística permanecem por fazer; testes automatizados não certificam interpretação ou aprendizagem."
+  ]
+}

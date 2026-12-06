@@ -11,6 +11,7 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 - **Leitor e Estatísticas:** https://leovicenzi.github.io/latine-lege/
 - **Lições estáticas:** https://leovicenzi.github.io/latine-lege/licoes.html
 - **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
+- **Biblioteca de Gn 1,2 — terra, trevas e Espírito:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-2/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -66,6 +67,12 @@ A pesquisa separa data da tradição e data do exemplar. Figueiredo foi conferid
 Os comentários distinguem tradução literal, interpretação teológica, sentido espiritual e discussão do hebraico. As sínteses em português são próprias e os loci estão identificados; não são citações portuguesas atribuídas aos santos. Isso é uma **amostra ampliável**, não levantamento exaustivo de todos os comentários ou todas as traduções.
 
 Edite `data/adendos/genesis-1-1.json`, a camada adicional `genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `genesis-1-1-medieval-fontes.json`. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). `scripts/adendo_genesis.py`, integrado ao gerador principal, produz a página estática. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
+
+## Biblioteca: Gn 1,2 — terra, trevas e Espírito
+
+No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.html) reúne **22 testemunhos em nove línguas**, **18 fichas de palavras**, **13 comentários**, **três fichas de transmissão/comparação**, **dez exercícios com respostas ocultas**, **37 fontes utilizadas** e **42 tentativas de obtenção auditadas**. Inclui Beda em imagem da PL91 cols.15–16 e Figueiredo1885 em imagem, sem confundir Espírito/vento/sopro, `ferebátur/superferebatur`, presença/ausência de `erant`, tradução atribuída e comentário próprio.
+
+Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `python3 scripts/construir.py`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
 
 ## Camadas de apoio
 

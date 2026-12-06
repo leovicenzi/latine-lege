@@ -62,6 +62,7 @@ jobs:
           assert (site / 'index.html').is_file()
           assert (site / 'assets/indices-data.js').is_file()
           assert (site / 'adendos/genesis-1-1/index.html').is_file()
+          assert (site / 'adendos/genesis-1-2/index.html').is_file()
           assert (site / 'pesquisa/indice-2-semantico/index.html').is_file()
           PY
 

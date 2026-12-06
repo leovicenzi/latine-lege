@@ -121,6 +121,9 @@
     $('word-panel').hidden = true;
     $('verse-support').hidden = false;
     $('support-reference').textContent = `Apoio · ${ref()}`;
+    const libraryVerse = current.book === 'Genesis' && current.chapter === 1 && current.verse === 2 ? 2 : 1;
+    $('biblioteca-link').href = `adendos/genesis-1-${libraryVerse}/index.html`;
+    $('biblioteca-link').textContent = `Biblioteca de Gn 1,${libraryVerse} · traduções e comentários dos santos (nova aba)`;
     const lesson = currentLesson();
     if (!lesson) {
       $('verse-support').innerHTML = '<p>Apoio contextual ainda não preparado para este versículo.</p><p>Você pode continuar lendo ou selecionar uma palavra para procurar encontros em outras passagens. Nenhuma glosa de outro contexto será aplicada automaticamente aqui.</p>';

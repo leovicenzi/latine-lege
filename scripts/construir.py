@@ -100,7 +100,7 @@ def support_html(lesson, interactive=True):
     alignment = ''.join(f'<div class="token"><b lang="la">{escape(w["surface"])}</b><span>{escape(w["gloss"])}</span><small>{escape(w["hint"])}</small></div>' for w in lesson['words'])
     first_card = lesson.get('primary_review') or next((card['id'] for card in lesson['reviews']), None)
     review_button = f'<button data-mark-construction="{escape(first_card)}">Revisar esta construção</button>' if first_card and interactive else ''
-    addendum = '<p><a href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e santos (nova aba)</a></p>' if lesson['id']=='Genesis:1:1' else ''
+    addendum = f'<p><a href="adendos/genesis-1-{lesson["verse"]}/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,{lesson["verse"]} · traduções e santos (nova aba)</a></p>' if lesson['id'] in ('Genesis:1:1','Genesis:1:2') else ''
     return f'''{addendum}<p class="label">Apoio preparado · {escape(lesson['reference'])}</p>
 <h3>{escape(lesson['title'])}</h3><p class="novelty">{escape(lesson['novelty'])}</p>
 <p>{escape(lesson['intro'])}</p>
@@ -130,7 +130,8 @@ def generate(root=ROOT):
     if re.search(r'\{\{[A-Z_]+\}\}', template):
         raise ValueError('Marcador não substituído no template')
     output = frequency_outputs(root)
-    output.update(addendum_outputs(root, library['Genesis']['1'][0]['text'], prepared['Genesis:1:1']['translation']))
+    for number in (1,2):
+        output.update(addendum_outputs(root, library['Genesis']['1'][number-1]['text'], prepared[f'Genesis:1:{number}']['translation'], f'genesis-1-{number}'))
     output[root / 'index.html'] = template
     output[root / 'data/catalogo.json'] = json.dumps(catalog, ensure_ascii=False, indent=2) + '\n'
     for meta in catalog:
