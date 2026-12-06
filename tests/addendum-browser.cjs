@@ -11,7 +11,8 @@ const assert=require('node:assert/strict');const path=require('node:path');const
   await page.click('#mark-read');
   const popup=page.waitForEvent('popup');await page.click('#biblioteca-link');const appendix=await popup;
   await appendix.waitForSelector('#descobertas');
-  assert.equal(await appendix.locator('.ad-edition').count(),20);assert.equal(await appendix.locator('.ad-comment').count(),12);
+  assert.equal(await appendix.locator('.ad-edition').count(),25);assert.equal(await appendix.locator('.ad-comment').count(),18);
+  assert.equal(await appendix.locator('.ad-reception').count(),6);
   assert.equal(await appendix.locator('.ad-word').count(),7);
   assert.match(await appendix.locator('#edicao-figueiredo blockquote').textContent(),/^No principio criou Deos o Ceo, e a Terra\.$/);
   assert.equal(await appendix.locator('#comparar-3 details p').first().isVisible(),false);
@@ -21,6 +22,13 @@ const assert=require('node:assert/strict');const path=require('node:path');const
   assert.match(await appendix.locator('#comentario-jeronimo').innerText(),/segundo o sentido, não como tradução verbal/);
   await appendix.locator('#comentario-jeronimo .ad-refs a').click();
   assert.equal(await appendix.locator('#fonte-jerome-valid').isVisible(),true);
+  await appendix.goto(url+'#recepcao-cantigas307');await appendix.waitForFunction(()=>document.getElementById('recepcao-cantigas307').open);
+  assert.match(await appendix.locator('#recepcao-cantigas307 blockquote').innerText(),/pos os céos en redor/);
+  assert.match(await appendix.locator('#recepcao-cantigas307').innerText(),/não tradução/);
+  await appendix.goto(url+'#comentario-beda');await appendix.waitForFunction(()=>document.getElementById('comentario-beda').open);
+  assert.match(await appendix.locator('#comentario-beda blockquote').textContent(),/historiæ/);
+  await appendix.goto(url+'#edicao-ro-ortodoxa');await appendix.waitForFunction(()=>document.getElementById('edicao-ro-ortodoxa').open);
+  assert.equal(await appendix.locator('#edicao-ro-ortodoxa blockquote').getAttribute('lang'),'ro');
   await appendix.screenshot({path:'/tmp/latine-lege-adendo-desktop.png'});
   assert.equal(await page.locator('#mark-read').getAttribute('aria-pressed'),'true');
   await appendix.close();
@@ -29,6 +37,8 @@ const assert=require('node:assert/strict');const path=require('node:path');const
   assert.equal(await page.locator('#biblioteca-link').isVisible(),true);
   const phone=await context.newPage();await phone.setViewportSize({width:375,height:812});await phone.goto(url+'#palavra-5');
   await phone.locator('#palavra-5 summary').click();assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await phone.goto(url+'#recepcao-cantigas172');await phone.waitForFunction(()=>document.getElementById('recepcao-cantigas172').open);
+  for(const width of [375,320]){await phone.setViewportSize({width,height:812});assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
   await phone.screenshot({path:'/tmp/latine-lege-adendo-mobile.png'});
   await phone.emulateMedia({colorScheme:'dark'});assert.equal(await phone.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(24, 29, 26)');
   await phone.emulateMedia({media:'print'});assert.equal(await phone.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
@@ -36,6 +46,7 @@ const assert=require('node:assert/strict');const path=require('node:path');const
   assert.equal(await staticPage.locator('#descobertas').isVisible(),true);
   await staticPage.locator('#comentario-jeronimo summary').click();assert.equal(await staticPage.locator('#comentario-jeronimo .ad-caution').isVisible(),true);
   await staticPage.locator('#comparar-1 summary').click();assert.equal(await staticPage.locator('#comparar-1 details p').first().isVisible(),true);
+  await staticPage.locator('#recepcao-portugues-antigo summary').click();assert.equal(await staticPage.locator('#recepcao-portugues-antigo .ad-caution').isVisible(),true);
   const blocked=await browser.newContext({offline:true});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
   const denied=await blocked.newPage();denied.on('pageerror',e=>errors.push(e.message));await denied.goto(url+'#edicao-figueiredo');await denied.waitForFunction(()=>document.getElementById('edicao-figueiredo').open);
   assert.equal(await denied.locator('#edicao-figueiredo blockquote').isVisible(),true);

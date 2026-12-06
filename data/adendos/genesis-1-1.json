@@ -4,7 +4,7 @@
   "reference": "Gênesis 1,1",
   "verse": "In princípio creávit Deus cælum, et terram.",
   "title": "O primeiro versículo através das línguas e dos séculos",
-  "scope": "Adendo de pesquisa, não fase obrigatória. Amostra documentada e ampliável: não é história exaustiva de todas as traduções nem inventário de todos os comentários. As paráfrases e as comparações são próprias; citações são identificadas separadamente.",
+  "scope": "Adendo de pesquisa, não etapa obrigatória. Amostra documentada e ampliável: não é história exaustiva de todas as traduções nem inventário de todos os comentários. As paráfrases e as comparações são próprias; citações são identificadas separadamente.",
   "method": [
     "A Vulgata é o ponto de partida didático, não a origem de toda Bíblia posterior. Identificamos tradições latinas e traduções das línguas bíblicas em vez de desenhar uma descendência única.",
     "Data da primeira tradução, data da revisão, data do exemplar e data de consulta são coisas diferentes. A redação de uma versão recente não foi retrodatada para a primeira edição da família.",
@@ -1739,12 +1739,17 @@
     }
   ],
   "pending": [
+    "Português antigo: localizar a abertura na edição de Lamego de 1998 e nas Histórias d’abreviado Testamento Velho de 1829; cotejar o códice ML 951. As fichas museológica e bibliográfica comprovam a tradição, mas não certificam Gn 1,1 em português antigo.",
+    "Cantigas 172 e 307: cotejar os fólios e uma edição crítica para além da edição moderna para cantores; manter as alusões separadas das traduções bíblicas.",
+    "Catalão medieval: obter Gênesis em exemplar ou edição crítica; a notícia do Corpus Biblicum sobre Êxodo–Levítico não fornece Gn 1,1. A citação BCI é moderna e sua revisão impressa exata está por identificar.",
+    "Galego: verificar a General Estoria em edição filológica; a notícia secundária não certifica sua abertura. Identificar também o exemplar impresso por trás do portal bíblico moderno.",
+    "Romeno: cotejar Palia de 1582 e Bíblia de Bucareste de 1688 em testemunhos antigos acessíveis; identificar a edição sinodal do portal moderno. Não retrodatamos sua redação.",
     "Cotejar em fac-símile os manuscritos Wycliffe e os impressos inaugurais de cada tradição; não confundir suas edições modernas com a grafia original.",
     "Confirmar a edição impressa correspondente ao testemunho RVA e a divergência da transcrição rotulada 1909; localizar uma edição crítica ou fac-símile de Reina 1569 e Valera 1602.",
     "Identificar a edição exata das transcrições do latim do projeto, de Matos Soares e de Martini.",
-    "Ampliar comentários de São Beda e Santo Efrém, verificando texto e atribuição em fontes adequadas antes de incluir. Nenhum texto foi adotado aqui como obra certificada desses autores.",
+    "Beda já incluído: In Genesim I, PL 91, col. 13, conferida em imagem. Ampliar para edição crítica e manuscritos. Santo Efrém continua pendente: nenhum texto foi adotado como comentário certificado seu.",
     "Obter uma edição consultável das Homilias sobre Gênesis de Crisóstomo; a homilia sobre João consultada é identificada como tal.",
-    "Ampliar para traduções medievais francesas, catalão, galego e romeno, com exemplares concretos, em vez de preencher lacunas com frases reconstruídas.",
+    "Francês medieval já incluído pela transcrição de Berger 1884, pp. 101 e 121; cotejar os manuscritos Arsenal 5211 e 5056 e ampliar para a Bible historiale sem confundir essas tradições.",
     "Revisão filológica externa, das línguas bíblicas e das atribuições patrísticas. O teste automático não certifica a verdade histórica de cada nota."
   ]
 }

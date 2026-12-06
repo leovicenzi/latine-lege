@@ -6,7 +6,7 @@
 .ad-tag { display:inline-block; background:var(--verse); border-radius:5px; padding:.1rem .45rem; font-size:.9rem; }
 .ad-timeline { padding-left:1.4rem; }.ad-timeline>li { margin:1rem 0 2rem; padding-left:.6rem; border-left:3px solid var(--line); }.ad-timeline h3 { margin:.3rem 0; }
 .ad-refs { color:var(--muted); font-size:.9rem; }.ad-refs a { color:var(--green); }
-.ad-edition blockquote { font:1.25rem/1.7 Georgia,serif; margin:1rem 0; padding:.8rem; background:var(--verse); border-radius:5px; }
+.ad-edition blockquote,.ad-comment blockquote,.ad-reception blockquote { font:1.25rem/1.7 Georgia,serif; margin:1rem 0; padding:.8rem; background:var(--verse); border-radius:5px; white-space:pre-line; overflow-wrap:anywhere; }
 .ad-edition dl { margin:1rem 0; }.ad-edition dt { font-weight:700; }.ad-edition dd { margin:0 0 .5rem; }
 .ad-word { border-top:1px solid var(--line); padding-top:1.5rem; margin:1.5rem 0; }
 .ad-comparisons { list-style:none; padding:0; }.ad-comparisons li { display:grid; grid-template-columns:minmax(90px,1fr) 2fr; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--line); }.ad-comparisons strong { overflow-wrap:anywhere; }.ad-comparisons small { display:block; color:var(--muted); }
@@ -14,4 +14,4 @@
 .ad-exercise { margin:1.5rem 0; }.ad-sources { padding-left:1.5rem; }.ad-sources>li { padding-bottom:1.4rem; border-bottom:1px solid var(--line); }
 .ad-main :target { outline:2px solid var(--green); outline-offset:5px; }.ad-footer { color:var(--muted); border-top:1px solid var(--line); }
 @media(max-width:500px){.ad-header,.ad-main,.ad-footer { padding:1rem; }.ad-nav { padding:1rem; }.ad-header h1 { font-size:1.8rem; }.ad-main h2 { font-size:1.35rem; }.ad-collection { padding:.65rem; }}
-@media print { .ad-body,.ad-main { background:white!important; color:black!important; }.ad-header { display:block!important; }.ad-nav { display:none; }.ad-edition blockquote,.ad-tag { background:white!important; color:black!important; } }
+@media print { .ad-body,.ad-main { background:white!important; color:black!important; }.ad-header { display:block!important; }.ad-nav { display:none; }.ad-edition blockquote,.ad-comment blockquote,.ad-reception blockquote,.ad-tag { background:white!important; color:black!important; } }
