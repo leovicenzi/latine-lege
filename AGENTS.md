@@ -1,5 +1,11 @@
 # Latine Lege — instruções de trabalho
 
+## Branch experimental de jogo
+
+Nesta branch, leia `pesquisa/jogo-contextual/README.md` e `fontes.json` antes de alterar o experimento. Edite `data/jogo-contextual.json`, `templates/jogo-contextual.html` e `assets/jogo*`; gere **só** `jogo/index.html` com `python3 scripts/construir_jogo.py`. Não integre o jogo ao leitor ou à biblioteca. Confira `--check`, `tests/test_jogo.py`, `tests/jogo-model.cjs` e `tests/jogo-browser.cjs`; preserve também os testes existentes. Nenhum teste automatizado demonstra eficácia de aprendizagem. Não publique a branch no Pages, não introduza persistência de estudo e não converta as perguntas contextuais em regras de terminações. A pesquisa distingue texto integral, resumo/metadados, descrição de produto e orientação de UX.
+
+## Regras gerais
+
 Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; o apoio contextual atual cobre Gn 1,1–7. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
 
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.

@@ -1,5 +1,7 @@
 # Latine Lege
 
+> **Branch experimental `experimento/jogo-contextual`.** O novo jogo fica em **`jogo/index.html`**, separado do leitor. Abra esse arquivo localmente ou sirva esta pasta e visite `/jogo/index.html`. [Pesquisa, escolha da abordagem e limites](pesquisa/jogo-contextual/README.md) · [Cenas e conteúdo do protótipo](pesquisa/jogo-contextual/cenas.md). **O GitHub Pages continua publicando apenas o leitor da main e a biblioteca; não esta experiência.**
+
 Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 
 **Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–7.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
@@ -51,7 +53,9 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 
 ## Leitor principal e experimentação separada
 
-A Jornada anterior foi retirada da interface principal após avaliação de usabilidade: misturava leitura, perguntas, fases e aprofundamentos numa mesma tela. O leitor anterior foi restaurado; o próximo jogo será pesquisado e experimentado em branch separada, sem substituir o leitor publicado.
+A Jornada anterior foi retirada da interface principal após a crítica de usabilidade do usuário: misturava leitura, perguntas, fases e aprofundamentos numa mesma tela. O leitor anterior foi restaurado. Nesta branch, o novo experimento é um quebra-cabeça linear de reconstrução de cenas, sem substituir o leitor publicado.
+
+Gere apenas a página experimental com `python3 scripts/construir_jogo.py`; confira com `--check`. Testes próprios: `python3 -m unittest discover -s tests -p test_jogo.py`, `node tests/jogo-model.cjs` e, com Playwright instalado, `node tests/jogo-browser.cjs`. O protótipo cobre três cenas e onze peças de Gn 1,1–2. O percurso e a ajuda funcionam por teclado/toque, sem arrastar; somente o tema persiste. Há alternativa sem JS nas lições. Não há ensaio de eficácia com alunos.
 
 O material editorial da primeira tentativa permanece em `data/estudo-guiado.json` e `scripts/estudo_guiado.py`: **13 unidades e 42 ocorrências conferidas**, reutilizáveis sem obrigar uma interface específica. Esses dados não são carregados pelo leitor. As 23 perguntas de Revisar continuam disponíveis.
 

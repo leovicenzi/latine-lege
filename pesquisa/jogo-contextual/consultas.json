@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "scope": "Registro de tentativas externas desta pesquisa; sem páginas integrais redistribuídas. Avaliação humana registrada separadamente do status HTTP.",
+  "attempts": [
+    {
+      "id": "gamification-meta",
+      "url": "https://link.springer.com/article/10.1007/s10648-019-09498-w",
+      "consulted_at": "2026-12-06T17:14:25.694430+00:00",
+      "status": 200,
+      "final_url": "https://link.springer.com/article/10.1007/s10648-019-09498-w?error=cookies_not_supported&code=01c034cb-fa2c-409a-97a8-d6c2ed35fe67",
+      "sha256": "e1a24b8532f8a733edfec4c11067cc9c7fe2e3dfb7d7dcafc4cf95a83247621d",
+      "bytes": 511798,
+      "assessment": "used",
+      "source": "S01",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "digital-games-meta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544/",
+      "consulted_at": "2026-12-06T17:14:25.694780+00:00",
+      "status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544/",
+      "sha256": "aee74b19f85a89dbcea08a4709d89155de9ba1ab55470a60d3cafb56d25d21bf",
+      "bytes": 332624,
+      "assessment": "used",
+      "source": "S03",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "language-meta-crossref",
+      "url": "https://api.crossref.org/works?query.title=Digital%20game-based%20language%20learning%20A%20meta-analysis&rows=5",
+      "consulted_at": "2026-12-06T17:14:25.694890+00:00",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works?query.title=Digital%20game-based%20language%20learning%20A%20meta-analysis&rows=5",
+      "sha256": "2be05017aca9bc3a9b3f89a382fdc65e7393fdd7f85306715ad99a4caeba4b04",
+      "bytes": 33317,
+      "assessment": "used",
+      "source": "S02",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "language-gamification-crossref",
+      "url": "https://api.crossref.org/works?query.title=Gamification%20in%20EFL%20ESL%20instruction%20A%20systematic%20review%20of%20empirical%20research&rows=3",
+      "consulted_at": "2026-12-06T17:14:25.694993+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": 429,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 429: Too Many Requests"
+    },
+    {
+      "id": "duolingo-crossref",
+      "url": "https://api.crossref.org/works?query.title=Evaluating%20the%20reading%20and%20listening%20outcomes%20of%20beginning-level%20Duolingo%20courses&rows=2",
+      "consulted_at": "2026-12-06T17:14:25.695090+00:00",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works?query.title=Evaluating%20the%20reading%20and%20listening%20outcomes%20of%20beginning-level%20Duolingo%20courses&rows=2",
+      "sha256": "7426aa18dfa28e03897cac38bf9be4fd3cf132d7983324c5b612745dc9ec16c3",
+      "bytes": 17153,
+      "assessment": "used",
+      "source": "S04",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "intrinsic-crossref",
+      "url": "https://api.crossref.org/works/10.1080/10508406.2010.508029",
+      "consulted_at": "2026-12-06T17:14:25.695196+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": 429,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 429: Too Many Requests"
+    },
+    {
+      "id": "input-crossref",
+      "url": "https://api.crossref.org/works/10.1111/j.1467-1770.1993.tb00180.x",
+      "consulted_at": "2026-12-06T17:14:25.695290+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": 429,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 429: Too Many Requests"
+    },
+    {
+      "id": "tactical",
+      "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2240",
+      "consulted_at": "2026-12-06T17:14:25.695404+00:00",
+      "status": 200,
+      "final_url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2240",
+      "sha256": "600ef730607b82e4055ba503cb9e6810a1ec1fbe9057474d269e1e886c4e52ea",
+      "bytes": 28006,
+      "assessment": "used",
+      "source": "S06",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "duolingo-stories",
+      "url": "https://blog.duolingo.com/duolingo-stories/",
+      "consulted_at": "2026-12-06T17:14:26.269049+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "status": 404,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 404: Not Found"
+    },
+    {
+      "id": "duolingo-adventures",
+      "url": "https://blog.duolingo.com/adventures/",
+      "consulted_at": "2026-12-06T17:14:26.298020+00:00",
+      "status": 200,
+      "final_url": "https://blog.duolingo.com/adventures/",
+      "sha256": "27f4989de46b45f004fbf067982c0a284db93dd0f9c727e479f60224d0ab1e70",
+      "bytes": 119033,
+      "assessment": "used",
+      "source": "S05",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "ux",
+      "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "consulted_at": "2026-12-06T17:14:26.302773+00:00",
+      "status": 200,
+      "final_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "sha256": "b5a49ea452aa283e05f3e13c42cfa4ec59a0d08109446f52ec224e8a8d5c6842",
+      "bytes": 133286,
+      "assessment": "used",
+      "source": "S08",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "language-meta",
+      "url": "https://www.lltjournal.org/item/10125-73464/",
+      "consulted_at": "2026-12-06T17:15:40.370897+00:00",
+      "status": 200,
+      "final_url": "https://www.lltjournal.org/item/10125-73464/",
+      "sha256": "1547d91b2dafc40e199acc6dfaec431c396915f0554ea662675c45759eaad499",
+      "bytes": 12451,
+      "assessment": "used",
+      "source": "S02",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "language-meta-handle",
+      "url": "https://hdl.handle.net/10125/73464",
+      "consulted_at": "2026-12-06T17:15:40.371288+00:00",
+      "status": 200,
+      "final_url": "https://scholarspace.manoa.hawaii.edu/handle/10125/73464",
+      "sha256": "ff2caa2fafb8c826ada91dbcf7b702ede025b589b3edb6676bf4b54a3e50e852",
+      "bytes": 5898,
+      "assessment": "unused",
+      "reason": "Página de aplicação do repositório sem texto integral legível no HTML; a ficha editorial LLT foi usada em seu lugar."
+    },
+    {
+      "id": "duolingo-study",
+      "url": "https://research.duolingo.com/papers/jiang-et-al-2021.pdf",
+      "consulted_at": "2026-12-06T17:15:40.371417+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "status": 404,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 404: Not Found"
+    },
+    {
+      "id": "intrinsic-openalex",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1080/10508406.2010.508029",
+      "consulted_at": "2026-12-06T17:15:40.592562+00:00",
+      "status": 200,
+      "final_url": "https://api.openalex.org/works/https://doi.org/10.1080/10508406.2010.508029",
+      "sha256": "9d0114bf101185bcf9f332a5e858a82f3003de5d48bd4871195f4e1acfaa0138",
+      "bytes": 18079,
+      "assessment": "used",
+      "source": "S07",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "input-openalex",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1111/j.1467-1770.1993.tb00180.x",
+      "consulted_at": "2026-12-06T17:15:41.966063+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "status": 404,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 404: Not Found"
+    },
+    {
+      "id": "intrinsic-author",
+      "url": "https://eprints.nottingham.ac.uk/1755/1/Habgood&Ainsworth2011.pdf",
+      "consulted_at": "2026-12-06T17:15:42.159158+00:00",
+      "error": "HTTP Error 404: Not found",
+      "status": 404,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 404: Not found"
+    },
+    {
+      "id": "tactical-pdf",
+      "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/2240/2097",
+      "consulted_at": "2026-12-06T17:15:42.178539+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "status": 404,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 404: Not Found"
+    },
+    {
+      "id": "language-meta-pdf",
+      "url": "https://scholarspace.manoa.hawaii.edu/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/download",
+      "consulted_at": "2026-12-06T17:16:03.569921+00:00",
+      "status": 200,
+      "final_url": "https://scholarspace.manoa.hawaii.edu/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/download",
+      "sha256": "ff2caa2fafb8c826ada91dbcf7b702ede025b589b3edb6676bf4b54a3e50e852",
+      "bytes": 5898,
+      "assessment": "unsuitable",
+      "reason": "URL anunciada como PDF/conteúdo devolveu HTML de aplicação (5898 bytes), não um documento PDF. Não usado como texto integral."
+    },
+    {
+      "id": "intrinsic-repository",
+      "url": "https://shura.shu.ac.uk/3556/",
+      "consulted_at": "2026-12-06T17:16:03.570275+00:00",
+      "status": 200,
+      "final_url": "https://shura.shu.ac.uk/3556/",
+      "sha256": "9540b26efe5b1143946aee415d2399568357c718d3f369edce699d2fe834b6b3",
+      "bytes": 54151,
+      "assessment": "used",
+      "source": "S07",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "duolingo-research",
+      "url": "https://research.duolingo.com/",
+      "consulted_at": "2026-12-06T17:16:03.570419+00:00",
+      "status": 200,
+      "final_url": "https://research.duolingo.com/",
+      "sha256": "b4c391ed58311bef0da16f23f7cf4240b88e07336ca0c52c10daeb8ed13015f0",
+      "bytes": 71515,
+      "assessment": "unused",
+      "reason": "Índice institucional de publicações obtido, mas não contém o artigo Duolingo procurado; não utilizado para afirmações de eficácia."
+    },
+    {
+      "id": "tactical-view",
+      "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2240/2091",
+      "consulted_at": "2026-12-06T17:16:03.881632+00:00",
+      "status": 200,
+      "final_url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/2240/2091",
+      "sha256": "8d0af9202d73d10b395dba5e1bf83ebf5aa5b5a6c4ed34d6ca0a9a4cf1a37171",
+      "bytes": 4724521,
+      "assessment": "used",
+      "source": "S06",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    },
+    {
+      "id": "language-meta-content",
+      "url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/content",
+      "consulted_at": "2026-12-06T17:16:38.706388+00:00",
+      "status": 200,
+      "final_url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/content",
+      "sha256": "ff2caa2fafb8c826ada91dbcf7b702ede025b589b3edb6676bf4b54a3e50e852",
+      "bytes": 5898,
+      "assessment": "unsuitable",
+      "reason": "URL anunciada como PDF/conteúdo devolveu HTML de aplicação (5898 bytes), não um documento PDF. Não usado como texto integral."
+    },
+    {
+      "id": "intrinsic-pdf",
+      "url": "https://shura.shu.ac.uk/3556/1/Habgood_Ainsworth_final.pdf",
+      "consulted_at": "2026-12-06T17:16:38.706753+00:00",
+      "error": "The read operation timed out",
+      "status": null,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. The read operation timed out"
+    },
+    {
+      "id": "duolingo-study-page",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/flan.12600",
+      "consulted_at": "2026-12-06T17:16:39.894065+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "assessment": "failed",
+      "reason": "Falha de obtenção; não consultado. HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "duolingo-path",
+      "url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
+      "consulted_at": "2026-12-06T17:28:23.834968+00:00",
+      "status": 200,
+      "final_url": "https://blog.duolingo.com/new-duolingo-home-screen-design/",
+      "sha256": "75060b7f6a249dc3ec3a0a0fc56350632de8182ff56cdefdc8f437ceba3659e6",
+      "bytes": 125907,
+      "assessment": "used",
+      "source": "S09",
+      "reason": "Material consultado no alcance explicitado na ficha de fontes; resumo/metadados não são leitura integral."
+    }
+  ]
+}

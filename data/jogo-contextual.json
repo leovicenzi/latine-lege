@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "title": "Reconstrua a cena",
+  "rounds": [
+    {
+      "id": "criacao",
+      "lesson": "Genesis:1:1",
+      "span": [1, 7],
+      "reference": "Gn 1,1 · versículo completo",
+      "title": "Quem cria o céu e a terra?",
+      "goal": "Monte a cena que este versículo conta.",
+      "art": "creation",
+      "pieces": [
+        {"id": "quando", "span": [1, 2]},
+        {"id": "acao", "span": [3, 3]},
+        {"id": "agente", "span": [4, 4]},
+        {"id": "criado", "span": [5, 7]}
+      ],
+      "slots": [
+        {"id": "tempo", "label": "Quando?", "symbol": "◷", "answer": "quando", "error": "Procure a expressão que situa o acontecimento no começo."},
+        {"id": "origem", "label": "Quem age?", "symbol": "◆", "answer": "agente", "error": "A criação parte de alguém: quem realiza creávit?"},
+        {"id": "evento", "label": "O que fez?", "symbol": "→", "answer": "acao", "error": "Procure o acontecimento narrado, da família de criar."},
+        {"id": "destino", "label": "Criou o quê?", "symbol": "◇", "answer": "criado", "error": "O céu e a terra não são quem cria: são aquilo que é criado."}
+      ],
+      "hint": "creávit = criou. Deus é quem cria; In princípio situa quando. O céu e a terra recebem a ação.",
+      "reading": "No princípio criou Deus o céu e a terra.",
+      "discovery": "A ordem latina não precisa começar por quem age: creávit vem antes de Deus. Et liga céu e terra como aquilo que foi criado."
+    },
+    {
+      "id": "estado",
+      "lesson": "Genesis:1:2",
+      "span": [1, 6],
+      "reference": "Gn 1,2 · trecho inicial, não o versículo inteiro",
+      "title": "A mesma terra. Outra relação.",
+      "goal": "Agora o texto descreve um estado. Reconstrua essa descrição.",
+      "art": "state",
+      "fixed_words": [2],
+      "bridge": "autem faz a transição: porém. Já está no texto; não é uma peça desta cena.",
+      "pieces": [
+        {"id": "terra", "span": [1, 1]},
+        {"id": "ligacao", "span": [3, 3]},
+        {"id": "estado", "span": [4, 6]}
+      ],
+      "slots": [
+        {"id": "tema", "label": "De quem se fala?", "symbol": "◎", "answer": "terra", "error": "É da terra que se descreve o estado; ela não pratica uma ação aqui."},
+        {"id": "verbo", "label": "Que palavra liga ao estado?", "symbol": "↔", "answer": "ligacao", "error": "Procure a palavra que corresponde a estava, não uma ação de criar."},
+        {"id": "descricao", "label": "Como estava?", "symbol": "≈", "answer": "estado", "error": "Procure a descrição da terra, unida por et."}
+      ],
+      "hint": "erat = estava. Terra é aquilo de que se fala. inánis et vácua descreve como ela estava; inánis pode significar vazio, sem conteúdo.",
+      "reading": "A terra, porém, estava sem forma e vazia.",
+      "discovery": "terram, antes, era aquilo que Deus criou; Terra, agora, é aquilo cujo estado se descreve. É a mesma terra, não uma nova palavra. Ser sujeito não significa praticar uma ação. “Sem forma” é uma leitura contextual de inánis."
+    },
+    {
+      "id": "relacao",
+      "lesson": "Genesis:1:2",
+      "span": [14, 18],
+      "reference": "Gn 1,2 · trecho final, sem o et que o introduz",
+      "title": "Deus ou de Deus?",
+      "goal": "Experimente outro trecho. Leia a relação, não apenas a palavra familiar.",
+      "art": "movement",
+      "bridge": "Vocabulário de apoio: ferebátur, movia-se; super aquas, sobre as águas. A relação de Dei fica para você descobrir.",
+      "pieces": [
+        {"id": "espirito", "span": [14, 14]},
+        {"id": "dequem", "span": [15, 15]},
+        {"id": "movimento", "span": [16, 16]},
+        {"id": "lugar", "span": [17, 18]}
+      ],
+      "slots": [
+        {"id": "sujeito", "label": "Quem se movia?", "symbol": "◎", "answer": "espirito", "error": "Procure aquilo a que o movimento é atribuído. Não troque Espírito por Deus só por reconhecer a família."},
+        {"id": "relacao", "label": "Espírito de quem?", "symbol": "↔", "answer": "dequem", "error": "Nesta construção, a forma da família de Deus estabelece de quem: não é uma segunda pessoa se movendo."},
+        {"id": "movimento", "label": "O que ocorria?", "symbol": "→", "answer": "movimento", "error": "Procure a palavra que corresponde a movia-se."},
+        {"id": "lugar", "label": "Onde?", "symbol": "⌖", "answer": "lugar", "error": "Procure a expressão de posição: sobre as águas."}
+      ],
+      "hint": "Spíritus Dei forma a expressão Espírito de Deus. Dei responde de quem; Spíritus é quem se movia.",
+      "reading": "O Espírito de Deus movia-se sobre as águas.",
+      "discovery": "Deus, em Gn 1,1, é quem cria; Dei, aqui, relaciona o Espírito a Deus. A família continua reconhecível, mas a relação na frase mudou. Este encaixe não decide debates teológicos sobre o versículo."
+    }
+  ]
+}

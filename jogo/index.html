@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experimento separado do leitor: reconstrua as relações de sentido de três trechos da Vulgata.">
+  <title>Reconstrua a cena · Latine Lege experimental</title>
+  <script>try { const t=localStorage.getItem('latine-lege-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; } catch(_) {}</script>
+  <link rel="stylesheet" href="../assets/jogo.css?v=6d1f8ca841a25093bf9c3e909acff5a5324cf7a5f08caa27f05d2fbcbed12a51">
+</head>
+<body>
+  <a class="skip" href="#game">Ir ao jogo</a>
+  <header>
+    <a class="brand" href="../index.html">Latine Lege <small>laboratório</small></a>
+    <nav aria-label="Fora do jogo">
+      <a href="../index.html" target="_blank" rel="noopener">Leitor ↗</a>
+      <a href="../adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca ↗</a>
+      <label id="theme-controls" hidden>Tema <select id="theme-select"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+    </nav>
+  </header>
+  <main id="game" tabindex="-1">
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="emblem" aria-hidden="true">✧</div>
+      <p class="eyebrow">Experimento · 3 cenas · sem cronômetro</p>
+      <h1 id="welcome-title">Reconstrua a cena.</h1>
+      <p class="lead">O latim conta uma história.<br>Seu desafio é descobrir como as partes se ligam.</p>
+      <blockquote lang="la">In princípio creávit Deus cælum, et terram.</blockquote>
+      <p>Escolha os trechos e encaixe-os na cena.<br>Uma tarefa por vez, com pistas quando precisar.</p>
+      <button id="start" class="primary" hidden>Começar →</button>
+      <noscript><p>Este jogo usa JavaScript local, sem rede. Você pode ler os mesmos textos e consultar o apoio na <a href="../licoes.html">versão estática das lições</a>.</p></noscript>
+    </section>
+    <div id="play" hidden>
+      <div class="progress-row"><span id="progress-label"></span><progress id="progress" max="3" value="0" aria-label="Cenas concluídas"></progress></div>
+      <div id="screen"></div>
+    </div>
+    <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <footer>Protótipo em branch separada. Nada de estudo é salvo.<br><a href="../pesquisa/jogo-contextual/README.md">Pesquisa, decisão e limites (Markdown)</a></footer>
+  <script id="game-data" type="application/json">{"schema_version":1,"title":"Reconstrua a cena","rounds":[{"id":"criacao","lesson":"Genesis:1:1","span":[1,7],"reference":"Gn 1,1 · versículo completo","title":"Quem cria o céu e a terra?","goal":"Monte a cena que este versículo conta.","art":"creation","pieces":[{"id":"quando","span":[1,2],"text":"In princípio"},{"id":"acao","span":[3,3],"text":"creávit"},{"id":"agente","span":[4,4],"text":"Deus"},{"id":"criado","span":[5,7],"text":"cælum, et terram."}],"slots":[{"id":"tempo","label":"Quando?","symbol":"◷","answer":"quando","error":"Procure a expressão que situa o acontecimento no começo."},{"id":"origem","label":"Quem age?","symbol":"◆","answer":"agente","error":"A criação parte de alguém: quem realiza creávit?"},{"id":"evento","label":"O que fez?","symbol":"→","answer":"acao","error":"Procure o acontecimento narrado, da família de criar."},{"id":"destino","label":"Criou o quê?","symbol":"◇","answer":"criado","error":"O céu e a terra não são quem cria: são aquilo que é criado."}],"hint":"creávit = criou. Deus é quem cria; In princípio situa quando. O céu e a terra recebem a ação.","reading":"No princípio criou Deus o céu e a terra.","discovery":"A ordem latina não precisa começar por quem age: creávit vem antes de Deus. Et liga céu e terra como aquilo que foi criado.","quote":"In princípio creávit Deus cælum, et terram."},{"id":"estado","lesson":"Genesis:1:2","span":[1,6],"reference":"Gn 1,2 · trecho inicial, não o versículo inteiro","title":"A mesma terra. Outra relação.","goal":"Agora o texto descreve um estado. Reconstrua essa descrição.","art":"state","fixed_words":[2],"bridge":"autem faz a transição: porém. Já está no texto; não é uma peça desta cena.","pieces":[{"id":"terra","span":[1,1],"text":"Terra"},{"id":"ligacao","span":[3,3],"text":"erat"},{"id":"estado","span":[4,6],"text":"inánis et vácua,"}],"slots":[{"id":"tema","label":"De quem se fala?","symbol":"◎","answer":"terra","error":"É da terra que se descreve o estado; ela não pratica uma ação aqui."},{"id":"verbo","label":"Que palavra liga ao estado?","symbol":"↔","answer":"ligacao","error":"Procure a palavra que corresponde a estava, não uma ação de criar."},{"id":"descricao","label":"Como estava?","symbol":"≈","answer":"estado","error":"Procure a descrição da terra, unida por et."}],"hint":"erat = estava. Terra é aquilo de que se fala. inánis et vácua descreve como ela estava; inánis pode significar vazio, sem conteúdo.","reading":"A terra, porém, estava sem forma e vazia.","discovery":"terram, antes, era aquilo que Deus criou; Terra, agora, é aquilo cujo estado se descreve. É a mesma terra, não uma nova palavra. Ser sujeito não significa praticar uma ação. “Sem forma” é uma leitura contextual de inánis.","quote":"Terra autem erat inánis et vácua,"},{"id":"relacao","lesson":"Genesis:1:2","span":[14,18],"reference":"Gn 1,2 · trecho final, sem o et que o introduz","title":"Deus ou de Deus?","goal":"Experimente outro trecho. Leia a relação, não apenas a palavra familiar.","art":"movement","bridge":"Vocabulário de apoio: ferebátur, movia-se; super aquas, sobre as águas. A relação de Dei fica para você descobrir.","pieces":[{"id":"espirito","span":[14,14],"text":"Spíritus"},{"id":"dequem","span":[15,15],"text":"Dei"},{"id":"movimento","span":[16,16],"text":"ferebátur"},{"id":"lugar","span":[17,18],"text":"super aquas."}],"slots":[{"id":"sujeito","label":"Quem se movia?","symbol":"◎","answer":"espirito","error":"Procure aquilo a que o movimento é atribuído. Não troque Espírito por Deus só por reconhecer a família."},{"id":"relacao","label":"Espírito de quem?","symbol":"↔","answer":"dequem","error":"Nesta construção, a forma da família de Deus estabelece de quem: não é uma segunda pessoa se movendo."},{"id":"movimento","label":"O que ocorria?","symbol":"→","answer":"movimento","error":"Procure a palavra que corresponde a movia-se."},{"id":"lugar","label":"Onde?","symbol":"⌖","answer":"lugar","error":"Procure a expressão de posição: sobre as águas."}],"hint":"Spíritus Dei forma a expressão Espírito de Deus. Dei responde de quem; Spíritus é quem se movia.","reading":"O Espírito de Deus movia-se sobre as águas.","discovery":"Deus, em Gn 1,1, é quem cria; Dei, aqui, relaciona o Espírito a Deus. A família continua reconhecível, mas a relação na frase mudou. Este encaixe não decide debates teológicos sobre o versículo.","quote":"Spíritus Dei ferebátur super aquas."}]}</script>
+  <script defer src="../assets/jogo-model.js?v=d0dd86995cb10427f4f1b8c8880c99f45e94992239bc29f93041899cf88b7a7b"></script>
+  <script defer src="../assets/jogo.js?v=5e500415f0b305448557103ce6750d794012c56b82dffd937e923bff23aef82e"></script>
+</body>
+</html>
