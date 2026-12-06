@@ -19,7 +19,7 @@ const {chromium} = require('playwright');
     const lowercase = expected(source.lowercase_groups.map(row=>row.forms.reduce((sum,fid)=>sum+source.forms[fid-1][2].length,0)));
     const page = await browser.newPage({viewport:{width:1280,height:950}}), errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(url);
+    await page.goto(url);await page.selectOption('#study-approach','continuous');
     await page.click('#tab-statistics');
     await page.waitForSelector('#ranking-chart rect');
     const bars = ()=>page.locator('#ranking-chart .ranking-bar').evaluateAll(nodes=>nodes.map(node=>({rank:Number(node.dataset.rank),frequency:Number(node.dataset.frequency),types:Number(node.dataset.types)})));

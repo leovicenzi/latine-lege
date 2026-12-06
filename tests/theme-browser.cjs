@@ -52,6 +52,7 @@ const { chromium } = require('playwright');
     await restricted.goto(url);
     await restricted.selectOption('#theme-select','light');
     assert.equal(await restricted.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(250, 247, 239)');
+    await restricted.selectOption('#study-approach','continuous');
     await restricted.click('#mark-read');
     assert.equal(await restricted.locator('#mark-read').getAttribute('aria-pressed'),'true');
     assert.match(await restricted.locator('#app-status').textContent(), /marcado como lido/);

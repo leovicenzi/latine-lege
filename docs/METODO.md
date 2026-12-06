@@ -15,9 +15,27 @@ De **jgabc/estudo-latim**: sentido da palavra na passagem, perguntas curtas com 
 5. **Aprofundamento opcional**: gramática, formação, descendentes, empréstimos e cognatos distantes, com graus de evidência separados.
 6. **Recuperação ativa**: perguntas pequenas, respostas ocultas até ação do leitor, sem interromper a leitura por cota ou tempo.
 
-O leitor organiza essas camadas em **Ler / Revisar / Explorar**: texto contínuo com foco em um versículo, ajuda por palavra sob demanda, uma pergunta por vez e exploração separada. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–7. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
+O leitor organiza essas camadas em **Ler / Revisar / Explorar**, com Estatísticas em área separada. Em Ler, o padrão é a Jornada por palavras; Leitura contínua mantém a consulta livre do capítulo com apoio sob demanda. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–7. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
 
 Marcações e respostas de revisão são transitórias: só existem enquanto a página estiver aberta. Apenas o tema é persistido. Não há agendamento, histórico pessoal, exportação Anki ou geração automática de análise. O baralho e o código antigos são contexto, não funcionalidades prometidas.
+
+## Jornada: fases de compreensão, não um jogo de traduções
+
+Cada versículo preparado é uma fase. O percurso começa em Gn 1,1 e permite avançar e voltar palavra por palavra, inclusive entre versículos. O texto original permanece inteiro na tela; o jogador precisa identificar uma relação contextual antes de conferir a explicação. Reconstruir o sentido do versículo fecha a fase.
+
+Os selos têm símbolo e texto acessível: ◷ Quando?, ◆ Quem age?, ◇ O que recebe a ação?, ◎ O que é descrito?, ↔ De quem/de quê?, ⌖ Onde?, entre outros. São **funções na construção, não equivalências de casos**. Terra em Gn 1,2 não recebe o selo de agente: ela é aquilo cujo estado se descreve. Cæli pode ser do céu em um trecho e os céus em outro. Não se deve converter uma terminação em um selo sem ler a frase.
+
+A forma não necessariamente muda o sentido lexical; muda número, relação, função ou apresentação da ação. O treino compara ocorrências: terram/Terra, Deus/Dei, princípio/princípium, creávit/creáta sunt. In e et não são apresentados como palavras flexionáveis. A preposição pode permanecer igual enquanto muda a construção ao redor.
+
+A próxima comparação é escolhida por posição no corpus, entre exemplos posteriores revisados, priorizando mudança de forma/função antes de repetir o mesmo padrão. O critério é pedagógico e parcial: **não significa próxima flexão global comprovada nem paradigma completo**. A prévia é inline e não avança a leitura; se o jogador abrir a ocorrência distante, pode voltar ao ponto de origem.
+
+O protótipo possui 13 unidades e 42 ocorrências, conferidas contra o corpus. O primeiro versículo tem desafio fechado para cada palavra. Nos demais, lacunas são treino aberto: o leitor compara seu raciocínio com a pista editorial, sem nota automática. Uma ocorrência anotada fora de Gn 1,1–7 não implica que o versículo inteiro ganhou apoio.
+
+Pontos recompensam tentativas interpretativas: 10 por acerto, 5 após erro e zero se a explicação foi revelada; não se pontua novamente o mesmo desafio. Interpretar uma prévia e identificar seu selo são tarefas distintas, com IDs próprios. Acertos, pontos e fases percorridas **não certificam retenção ou domínio**. A fase pode ser percorrida com ajuda, e o texto continua livre para exploração sem completar o jogo.
+
+Nada do jogo persiste. Não há repetição espaçada, ranking entre pessoas, vidas ou pressão de tempo. O pedido atual é testar a natureza dos exercícios antes de escolher um agendador. Os nomes técnicos ficam sempre numa expansão opcional.
+
+Editar os exemplos em `data/estudo-guiado.json`: referência, palavra exata, intervalo do trecho, padrão contextual, análise, selo e exercício. `scripts/estudo_guiado.py` rejeita citações diferentes, intervalos inválidos, duplicatas, funções ausentes e divergências com as anotações das lições. A geração não infere morfologia por grafia ou pelos grupos provisórios.
 
 ## Limites da tradução isotópica
 
