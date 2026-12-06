@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#view-reader">Ir à leitura</a>
+<a class="skip" href="#reader-text">Ir ao texto</a>
 <header class="site-header">
   <a class="brand" href="index.html">Latine Lege</a><span class="tagline">O texto primeiro. A ajuda quando precisar.</span>
   <div id="theme-controls" hidden><label for="theme-select">Tema</label> <select id="theme-select"><option value="system" selected>Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
@@ -25,31 +25,15 @@
 <main>
   <p id="app-status" role="status" class="status"></p>
   <noscript><style>.support-panel { display:none; }</style><p>O texto de Gênesis 1 e o tema do sistema funcionam sem JavaScript. Para consultar as lições completas, traduções e perguntas, abra a <a href="licoes.html">versão estática das lições</a>. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript, sem servidor ou rede externa.</p></noscript>
-  <section id="view-reader" role="tabpanel" aria-labelledby="tab-reader" tabindex="-1">
+  <section id="view-reader" role="tabpanel" aria-labelledby="tab-reader">
+    <p class="static-link"><a id="biblioteca-link" href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e comentários dos santos (nova aba)</a></p>
     <div class="reader-toolbar" id="reader-controls" hidden>
-      <label>Modo <select id="study-approach"><option value="guided">Jornada · palavra por palavra</option><option value="continuous">Leitura contínua</option></select></label>
-    </div>
-    <details id="reader-jump" hidden><summary>Ir para outro livro, capítulo ou versículo</summary><div class="reader-toolbar">
       <label>Livro <select id="book-select">{{BOOK_OPTIONS}}</select></label>
       <label>Capítulo <select id="chapter-select"><option value="1">1</option></select></label>
       <label>Versículo <select id="verse-select"><option value="1">1</option></select></label>
       <label>Texto <select id="reading-mode"><option value="latin">Latim</option><option value="glosses">Latim com glosas</option><option value="translation">Tradução do foco</option></select></label>
-    </div></details>
-    <section id="guided-study" aria-labelledby="guide-title" hidden>
-      <h1 id="guide-title">Jornada de leitura</h1>
-      <p>Uma fase por versículo. Descubra o papel de cada palavra e prepare-se para as formas que virão. Não é preciso saber nomes de casos.</p>
-      <div class="guide-score"><strong id="guide-points" role="status">0 pontos</strong><span id="guide-level-status"></span></div>
-      <p class="muted">Pontos duram só nesta sessão; não medem domínio. A ajuda está sempre disponível.</p>
-      <div id="guide-levels" class="guide-levels" aria-label="Fases preparadas"></div>
-      <p id="guide-position" role="status"></p>
-      <div id="guide-verse" class="guide-verse" lang="la" aria-label="Versículo em estudo"></div>
-      <div class="actions"><button id="guide-previous">‹ Anterior</button><button id="guide-next">Próxima palavra ›</button><button id="guide-return" class="secondary" hidden>Voltar ao ponto de leitura</button></div>
-      <div id="guide-content"></div>
-      <section id="guide-checkpoint" class="guide-checkpoint" aria-labelledby="guide-checkpoint-title"><h2 id="guide-checkpoint-title">Desafio da fase · entenda o versículo inteiro</h2><p id="guide-progress"></p><div id="guide-stage-question"></div><p id="guide-completion" role="status"></p><button id="guide-next-stage">Continuar para o próximo versículo</button></section>
-      <p id="guide-addendum" hidden><a id="guide-addendum-link" href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca desta fase · história das traduções e comentários dos santos (nova aba)</a><br><small>Adendo opcional, sem pontos. Volte à aba original para continuar o jogo.</small></p>
-      <details><summary>Como funcionam os selos, os pontos e esta amostra?</summary><p>Pontos e fases somem ao recarregar. Acerto sem abrir a explicação do desafio: 10 pontos; depois de erro: 5; com explicação aberta: treino sem pontos. Repetir o mesmo desafio não soma novamente. Os selos representam funções nesta construção, não terminações fixas.</p><button id="guide-reset" class="secondary">Reiniciar jogo desta sessão</button><p>Os símbolos sempre vêm acompanhados de texto. Uma forma pode exercer funções diferentes; uma função pode aparecer em formas diferentes. Não são nomes secretos para casos gramaticais nem uma análise automática da Bíblia.</p><div id="guide-legend" class="guide-legend"></div><p id="guide-limit"></p><p>Primeiro interprete, depois confira. Os termos técnicos são opcionais. Nas palavras sem desafio fechado preparado, explique a relação e compare com a pista editorial; isso não recebe pontuação automática.</p></details>
-    </section>
-    <div class="reader-layout" id="continuous-reading">
+    </div>
+    <div class="reader-layout">
       <div class="chapter-column">
         <div class="chapter-heading"><h1 id="chapter-title">Gênesis · 1</h1><span id="read-count" class="muted">Sem marcação automática de leitura.</span></div>
         <div class="verse-navigation" id="verse-navigation" hidden><button id="previous-verse">‹ Anterior</button><span id="focus-reference">Gn 1,1</span><button id="next-verse">Próximo ›</button><button id="mark-read" aria-pressed="false">Marcar como lido</button></div>
@@ -157,7 +141,6 @@
 <footer>Latine Lege · Leitura contextual, offline e sem rastreamento.</footer>
 <script id="bootstrap" type="application/json">{{BOOTSTRAP}}</script>
 <script src="assets/app.js" defer></script>
-<script src="assets/guided.js" defer></script>
 <script src="assets/vocabulary.js" defer></script>
 <script src="assets/indices.js" defer></script>
 <script src="assets/ranking.js" defer></script>

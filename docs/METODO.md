@@ -15,13 +15,15 @@ De **jgabc/estudo-latim**: sentido da palavra na passagem, perguntas curtas com 
 5. **Aprofundamento opcional**: gramática, formação, descendentes, empréstimos e cognatos distantes, com graus de evidência separados.
 6. **Recuperação ativa**: perguntas pequenas, respostas ocultas até ação do leitor, sem interromper a leitura por cota ou tempo.
 
-O leitor organiza essas camadas em **Ler / Revisar / Explorar**, com Estatísticas em área separada. Em Ler, o padrão é a Jornada por palavras; Leitura contínua mantém a consulta livre do capítulo com apoio sob demanda. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–7. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
+O leitor organiza essas camadas em **Ler / Revisar / Explorar**, com Estatísticas em área separada. Em Ler, a tela principal é a consulta livre do capítulo com apoio sob demanda, restaurada após o teste da Jornada. Experimentos de jogo ficam em branch separada, não como substitutos do leitor. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–7. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
 
 Marcações e respostas de revisão são transitórias: só existem enquanto a página estiver aberta. Apenas o tema é persistido. Não há agendamento, histórico pessoal, exportação Anki ou geração automática de análise. O baralho e o código antigos são contexto, não funcionalidades prometidas.
 
-## Jornada: fases de compreensão, não um jogo de traduções
+## Primeira Jornada: registro de um protótipo retirado da interface
 
-Cada versículo preparado é uma fase. O percurso começa em Gn 1,1 e permite avançar e voltar palavra por palavra, inclusive entre versículos. O texto original permanece inteiro na tela; o jogador precisa identificar uma relação contextual antes de conferir a explicação. Reconstruir o sentido do versículo fecha a fase.
+**O texto abaixo registra a primeira tentativa, não o leitor atual.** Ela foi retirada da tela principal por excesso de elementos e falta de um percurso evidente. O acervo editorial foi preservado para novos experimentos em branch separada; o leitor não carrega nem apresenta o jogo antigo.
+
+Cada versículo preparado era uma fase. O percurso começa em Gn 1,1 e permite avançar e voltar palavra por palavra, inclusive entre versículos. O texto original permanece inteiro na tela; o jogador precisa identificar uma relação contextual antes de conferir a explicação. Reconstruir o sentido do versículo fecha a fase.
 
 Os selos têm símbolo e texto acessível: ◷ Quando?, ◆ Quem age?, ◇ O que recebe a ação?, ◎ O que é descrito?, ↔ De quem/de quê?, ⌖ Onde?, entre outros. São **funções na construção, não equivalências de casos**. Terra em Gn 1,2 não recebe o selo de agente: ela é aquilo cujo estado se descreve. Cæli pode ser do céu em um trecho e os céus em outro. Não se deve converter uma terminação em um selo sem ler a frase.
 
@@ -37,9 +39,9 @@ Nada do jogo persiste. Não há repetição espaçada, ranking entre pessoas, vi
 
 Editar os exemplos em `data/estudo-guiado.json`: referência, palavra exata, intervalo do trecho, padrão contextual, análise, selo e exercício. `scripts/estudo_guiado.py` rejeita citações diferentes, intervalos inválidos, duplicatas, funções ausentes e divergências com as anotações das lições. A geração não infere morfologia por grafia ou pelos grupos provisórios.
 
-## Biblioteca opcional da fase
+## Biblioteca opcional de Gn 1,1
 
-O adendo de Gn 1,1 (`adendos/genesis-1-1/index.html`) compara a história das traduções e sua recepção. Não é uma etapa obrigatória nem ganha pontos. Abre em outra aba na palavra atual para não substituir a tarefa de leitura nem perder o estado do jogo.
+A biblioteca de Gn 1,1 (`adendos/genesis-1-1/index.html`) compara a história das traduções e sua recepção. Não é uma etapa obrigatória nem ganha pontos. O link na tela principal abre outra aba para não substituir a leitura nem perder as marcações da sessão. Seu conteúdo e sua interface foram preservados na restauração do leitor.
 
 Cada testemunho deve indicar língua, tradição, base, edição consultada, citação breve e limites. Data de primeira tradução, revisão, exemplar e consulta não são intercambiáveis. Sem fac-símile, não certifique ortografia antiga. A pesquisa de Figueiredo 1885 inclui conferência visual do versículo e do frontispício; a divergência entre os testemunhos digitais espanhóis não foi corrigida em segredo.
 

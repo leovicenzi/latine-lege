@@ -27,7 +27,7 @@ Visite `http://localhost:8080`. Os arquivos necessários estão no repositório:
 
 ## Quatro áreas
 
-- **Ler:** começa em **Jornada · palavra por palavra**. Cada versículo é uma fase: interprete a construção com selos de função, compare mudanças em exemplos futuros e reconstrua o sentido do versículo. A opção **Leitura contínua** conserva o capítulo latino, a ajuda lateral/no painel móvel e a consulta dos índices por palavra. A navegação continua cobrindo os 73 livros.
+- **Ler:** capítulo latino, ajuda lateral/no painel móvel e consulta dos índices por palavra, com os controles de livro, capítulo e versículo à vista. O leitor voltou a ser a tela principal, sem o painel da Jornada. A navegação cobre os 73 livros. Um link visível abre a biblioteca de Gn 1,1 em outra aba.
 - **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **23 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
 - **Explorar:** busca e rankings separados por **conteúdo preparado**, **marcado como lido nesta sessão** e **Vulgata inteira**. A contagem global cobre somente formas, sem lematização automática. Lemas e bases exigem anotação editorial e mostram sua cobertura.
 
@@ -41,7 +41,7 @@ O novo painel **Faixas de frequência e cobertura do texto** compara uma hierarq
 
 A consulta também permite filtrar hapax ou entradas acima/abaixo da média do índice escolhido e ver **em quantos livros cada entrada ocorre**. Presença em livros não é dispersão ajustada: livros têm tamanhos diferentes. Filtros não alteram rankings ou totais globais.
 
-No modo **Leitura contínua**, passe o ponteiro sobre uma palavra para ver seu número nos três índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
+Em **Ler**, passe o ponteiro sobre uma palavra para ver seu número nos três índices, suas contagens e a próxima ocorrência de cada tipo. O foco por teclado também abre a caixa; F2 permite entrar nela e Esc fecha. No celular, toque na palavra para consultar os mesmos dados no painel. Os links levam à palavra exata, inclusive dentro do mesmo versículo.
 
 **Índices integrais:** 612.431 ocorrências, **51.272 grafias exatas**, **46.570 grafias sem distinção de caixa** e **46.259 grupos provisórios**. Exemplo real do índice 2: `cælum` (172) + `Cælum` (8) = 180, sem confundir æ com ae. O último total **não é um número certificado de lemas ou raízes**: há 13 famílias editoriais propostas, cobrindo 14.113 ocorrências; o restante agrupa apenas variantes gráficas e precisa de análise lexical. Veja [o método e os limites](docs/INDICES.md).
 
@@ -49,21 +49,15 @@ A navegação não marca leitura automaticamente. Marcações e respostas ficam 
 
 O texto latino completo pode ser lido independentemente das lições. Onde o apoio ainda não foi preparado, isso é indicado explicitamente: uma glosa de outro contexto não é transplantada automaticamente. Não há tradução portuguesa integral.
 
-## Jornada de leitura · protótipo de jogo
+## Leitor principal e experimentação separada
 
-O objetivo é compreender a Vulgata, não apenas acumular traduções. A Jornada acompanha uma palavra por vez, sempre com o versículo e um trecho de contexto. Os símbolos representam relações **naquela construção**: ◷ quando, ◆ quem age, ◇ o que recebe a ação, ◎ o que é descrito, ↔ de quem/de quê, entre outras. Eles não são substitutos mecânicos dos casos latinos; os termos técnicos ficam em aprofundamentos opcionais.
+A Jornada anterior foi retirada da interface principal após avaliação de usabilidade: misturava leitura, perguntas, fases e aprofundamentos numa mesma tela. O leitor anterior foi restaurado; o próximo jogo será pesquisado e experimentado em branch separada, sem substituir o leitor publicado.
 
-A amostra contém **13 unidades lexicais, 42 ocorrências contextualizadas e sete desafios de compreensão do versículo inteiro**. Todas as sete palavras de Gn 1,1 têm desafio de função. Há comparações como `terram → Terra` já em Gn 1,2, `Deus → Dei`, `princípio → princípium` e `cælum / cælo / cæli`. A mesma escrita pode ter funções diferentes. As prévias priorizam a próxima mudança entre **os exemplos revisados**, não uma lematização automática e exaustiva do corpus. Abrir uma prévia oferece retorno ao ponto original.
+O material editorial da primeira tentativa permanece em `data/estudo-guiado.json` e `scripts/estudo_guiado.py`: **13 unidades e 42 ocorrências conferidas**, reutilizáveis sem obrigar uma interface específica. Esses dados não são carregados pelo leitor. As 23 perguntas de Revisar continuam disponíveis.
 
-Os pontos são temporários: 10 por desafio resolvido sem abrir sua explicação, 5 se já houve erro, zero ao conferir a explicação. Um desafio não pontua duas vezes. Fases são percorridas ao conferir as palavras e o sentido do versículo; ajuda e treino aberto também permitem continuar, sem fingir correção automática ou domínio. Nas palavras ainda sem desafio fechado, o leitor escreve sua interpretação e compara com a pista editorial, sem pontos automáticos.
+## Biblioteca: Gn 1,1 através das línguas e dos séculos
 
-A leitura permanece livre: é possível explorar outras fases ou mudar para Leitura contínua. Não há vidas, punição por tempo, agendamento, conta, placar remoto ou persistência de pontos. Recarregar limpa o jogo; reiniciá-lo preserva o tema e as marcações do leitor. As 23 perguntas de Revisar continuam separadas dos novos desafios da Jornada.
-
-Fontes editáveis: `data/estudo-guiado.json`, validadas por `scripts/estudo_guiado.py` e apresentadas em `assets/guided.js`. Veja [o método](docs/METODO.md).
-
-## Adendo ao jogo: Gn 1,1 através das línguas e dos séculos
-
-Na fase de Gn 1,1, **Biblioteca desta fase** abre uma aba na palavra atual, sem apagar pontos ou mover a leitura original. O adendo também está acessível pela Leitura contínua e por `licoes.html`. Para preservar a sessão, volte à aba original; o link do adendo para o leitor abre outra página, não recupera pontos.
+O link **Biblioteca de Gn 1,1** aparece na tela principal e abre outra aba, preservando as marcações da sessão no leitor. A biblioteca também pode ser aberta pelo apoio de Gn 1,1 e por `licoes.html`. Para preservar a sessão, volte à aba original; o link da biblioteca para o leitor abre outra página, não recupera marcações de outra aba.
 
 A amostra reúne **20 testemunhos de tradução**, em latim, português, espanhol, francês, italiano e inglês; **12 comentários**, priorizando **seis santos** (Basílio, Ambrósio, Jerônimo, Agostinho, João Crisóstomo e Tomás de Aquino); **57 fontes utilizadas** e **114 tentativas de obtenção registradas**, incluindo falhas e descartes. Hebraico e grego entram como controles, não como traduções da Vulgata. Há cronologia, fichas de edições, comparação das sete palavras e sete desafios opcionais, sem pontos.
 
@@ -94,8 +88,7 @@ licoes.html                 sete lições completas, geradas, utilizáveis sem J
 templates/index.html        estrutura do leitor
 assets/style.css            estilos responsivos, temas e impressão
 assets/app.js               leitor offline, navegação e estado transitório
-assets/guided.js            jornada por palavra, selos, prévias e pontos temporários
-data/estudo-guiado.json     exemplos e desafios editoriais do jogo
+data/estudo-guiado.json     acervo editorial da primeira tentativa, fora da interface
 scripts/estudo_guiado.py    valida referências, palavras, contexto e desafios
 assets/books/*.js           73 livros locais gerados, carregados sob demanda
 assets/corpus-frequency.js  contagem global de formas normalizadas, gerada
@@ -151,7 +144,6 @@ node tests/reader-browser.cjs
 node tests/indices-browser.cjs
 node tests/ranking-browser.cjs
 node tests/distribution-browser.cjs
-node tests/guided-browser.cjs
 node tests/addendum-browser.cjs
 # Ou, para cada teste, use o Google Chrome instalado:
 PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs

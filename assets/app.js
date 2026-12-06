@@ -52,7 +52,7 @@
   let reviewIndex = 0;
   let rankingPage = 0;
   let frequencyRequest = 0;
-  let currentWord = null, readingWord = 1;
+  let currentWord = null;
   const currentKey = () => keyOf(current.book, current.chapter, current.verse);
   const currentLesson = () => boot.lessons[currentKey()];
   const currentVerse = () => verses.find(v => v.verse === current.verse);
@@ -160,18 +160,15 @@
       const bookIndex = boot.catalog.indexOf(meta), chapterIndex = meta.chapters.indexOf(String(chapter)), verseIndex = rows.findIndex(v => v.verse === target);
       $('previous-verse').disabled = bookIndex === 0 && chapterIndex === 0 && verseIndex === 0;
       $('next-verse').disabled = bookIndex === boot.catalog.length - 1 && chapterIndex === meta.chapters.length - 1 && verseIndex === rows.length - 1;
-      const requestedWord = options.word === -1 ? currentVerse().text.split(/\s+/).length : options.word;
-      const focusToken = Number.isInteger(requestedWord) && requestedWord >= 1 && requestedWord <= currentVerse().text.split(/\s+/).length ? requestedWord : null;
-      readingWord = focusToken || 1;
+      const focusToken = Number.isInteger(options.word) && options.word >= 1 && options.word <= currentVerse().text.split(/\s+/).length ? options.word : null;
       try { history.replaceState(null, '', hashFor(book, chapter, target) + (focusToken ? `/${focusToken}` : '')); } catch (_) {}
       if (options.help) openSupport();
       if (options.scroll) $(`verse-${target}`).scrollIntoView({ block: 'nearest' });
-      if (focusToken && !options.guided) {
+      if (focusToken) {
         const button = $(`verse-${target}`).querySelector(`[data-token="${focusToken - 1}"]`);
         button?.focus({ preventScroll: true });
         button?.scrollIntoView({ block: 'center' });
       }
-      document.dispatchEvent(new CustomEvent('latinelege:location', {detail:readerLocation()}));
       say('');
     } catch (error) {
       if (token === request) {
@@ -184,14 +181,14 @@
       if (token === request) $('reader-text').removeAttribute('aria-busy');
     }
   }
-  async function stepVerse(direction, options = {}) {
+  async function stepVerse(direction) {
     const index = verses.findIndex(v => v.verse === current.verse);
-    if (verses[index + direction]) return navigate(current.book, current.chapter, verses[index + direction].verse, { scroll: true, ...options });
+    if (verses[index + direction]) return navigate(current.book, current.chapter, verses[index + direction].verse, { scroll: true });
     const meta = boot.catalog.find(b => b.id === current.book);
     const ci = meta.chapters.indexOf(String(current.chapter));
-    if (meta.chapters[ci + direction]) return navigate(current.book, meta.chapters[ci + direction], direction > 0 ? 1 : -1, { scroll: true, ...options });
+    if (meta.chapters[ci + direction]) return navigate(current.book, meta.chapters[ci + direction], direction > 0 ? 1 : -1, { scroll: true });
     const nextBook = boot.catalog[boot.catalog.indexOf(meta) + direction];
-    if (nextBook) return navigate(nextBook.id, direction > 0 ? nextBook.chapters[0] : nextBook.chapters.at(-1), direction > 0 ? 1 : -1, { scroll: true, ...options });
+    if (nextBook) return navigate(nextBook.id, direction > 0 ? nextBook.chapters[0] : nextBook.chapters.at(-1), direction > 0 ? 1 : -1, { scroll: true });
   }
   $('reader-controls').hidden = false; $('verse-navigation').hidden = false;
   $('book-select').addEventListener('change', () => { const meta = boot.catalog.find(b => b.id === $('book-select').value); navigate(meta.id, meta.chapters[0], 1); });
@@ -224,8 +221,7 @@
   function showWord(index) {
     const surface = currentVerse().text.split(/\s+/)[index];
     if (surface === undefined) return;
-    currentWord = index; readingWord = index+1;
-    document.dispatchEvent(new CustomEvent('latinelege:location', {detail:readerLocation()}));
+    currentWord = index;
     $('verse-support').hidden = true; $('word-panel').hidden = false;
     $('word-heading').textContent = surface;
     const lesson = currentLesson(), word = lesson?.words[index];
@@ -370,7 +366,6 @@
     if (!confirm('Limpar marcações de leitura, revisão e respostas desta sessão? O tema será preservado.')) return;
     state = blankState(); reviewIndex = 0;
     renderReader(); renderSupport(); renderFrequency();
-    document.dispatchEvent(new Event('latinelege:study-cleared'));
     say('Marcações desta sessão limpas. Tema preservado.');
   });
 
@@ -381,15 +376,6 @@
       return {book: decodeURIComponent(book), chapter: Number(chapter), verse: Number(verse), word: word === undefined ? null : Number(word)};
     } catch (_) { return null; }
   }
-  function readerLocation() { return {...current,word:readingWord,text:currentVerse().text,position:currentVerse().word_start+readingWord-1}; }
-  window.LatineLegeReader = Object.freeze({
-    location:readerLocation,
-    go:(book,chapter,verse,word=1)=>navigate(book,chapter,verse,{word,guided:true}),
-    stepWord:direction=>{
-      const next=readingWord+direction;
-      return next>=1 && next<=currentVerse().text.split(/\s+/).length ? navigate(current.book,current.chapter,current.verse,{word:next,guided:true}) : stepVerse(direction,{word:direction>0?1:-1,guided:true});
-    }
-  });
   window.addEventListener('hashchange', () => { const target = hashPosition(); if (target) { setView('reader'); navigate(target.book, target.chapter, target.verse, {scroll:true, word:target.word}); } });
   const target = hashPosition() || boot.initial;
   if (boot.catalog.some(b => b.id === target.book && b.chapters.includes(String(target.chapter)))) navigate(target.book, target.chapter, target.verse, {word:target.word});
