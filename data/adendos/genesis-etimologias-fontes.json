@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "lat-in",
+      "title": "in - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/in",
+      "accessed_at": "2026-12-06T19:28:30.911194+00:00",
+      "sha256": "296f5146f01537282e0b5531190bee31190175654e4675e496c6533b04ba5ec2",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de in. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-principium",
+      "title": "principium - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/principium",
+      "accessed_at": "2026-12-06T19:28:30.911544+00:00",
+      "sha256": "233e4d884352e84e614c169002012aa3e35277210f96724531bf4c3860927322",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-princeps",
+      "title": "princeps - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/princeps",
+      "accessed_at": "2026-12-06T19:28:30.911658+00:00",
+      "sha256": "bc9b27dacc89bdaf23a43e034e0b349c6b38da9e094b38c05e1703f785503f95",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-capio",
+      "title": "capio - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/capio",
+      "accessed_at": "2026-12-06T19:28:30.911755+00:00",
+      "sha256": "8b3bfb201a133c6bb492eed81051fed309dcaa8a88608e55d9482c1a714ca8fe",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-creo",
+      "title": "creo - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/creo",
+      "accessed_at": "2026-12-06T19:28:30.911890+00:00",
+      "sha256": "3c81ac6bf7e66883813bd920a1210247c46b10f43bf4351d860a0228ceadc738",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de creō · creāre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-deus",
+      "title": "deus - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/deus",
+      "accessed_at": "2026-12-06T19:28:30.912018+00:00",
+      "sha256": "1648a6dd2b5ae4389138e7eab08693d9ec3e4c5a107751265d46062254f7bed1",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-caelum",
+      "title": "caelum - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/caelum",
+      "accessed_at": "2026-12-06T19:28:30.912134+00:00",
+      "sha256": "d6650e1d79f39ee2551c65e62b1bd78e42499809c355308ef5728bfa46866bdd",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de caelum · cælum. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-et",
+      "title": "et - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/et",
+      "accessed_at": "2026-12-06T19:28:30.912229+00:00",
+      "sha256": "0e08cc17d2747f947bbc8952da54248cb8c9e2b2fcb959247799e8d0d6edf71a",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de et. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-terra",
+      "title": "terra - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/terra",
+      "accessed_at": "2026-12-06T19:28:31.553605+00:00",
+      "sha256": "f38693663c1ff9dd46fcb3e9ae4499903580304123733d95a9cb1a6985a3c17b",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de terra. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-autem",
+      "title": "autem - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/autem",
+      "accessed_at": "2026-12-06T19:28:31.555544+00:00",
+      "sha256": "90f45484be66f560218bb2c9a6dd994c22612b8409fd5f10206cd5ff2203ac25",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de autem. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-sum",
+      "title": "sum - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/sum",
+      "accessed_at": "2026-12-06T19:28:32.266810+00:00",
+      "sha256": "7df90efa22d49f2a462f694bd1f000112d6aa13c80fa0730dea4c1773d91cee1",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de sum · esse. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-inanis",
+      "title": "inanis - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/inanis",
+      "accessed_at": "2026-12-06T19:28:32.662379+00:00",
+      "sha256": "590995a4d08892ba5e768ddb6662e26e3df340f043652e6b1b91e2887151a983",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de inānis. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-vacuus",
+      "title": "vacuus - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/vacuus",
+      "accessed_at": "2026-12-06T19:28:32.937578+00:00",
+      "sha256": "dfc5d68f9080f2494d65dc1d0a1e16d6c9059820b77ee737d7ed60efe1328703",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de vacuus · vacua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-tenebrae",
+      "title": "tenebrae - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/tenebrae",
+      "accessed_at": "2026-12-06T19:28:33.096474+00:00",
+      "sha256": "33aa780b16a50a3375da2eeb8acd6755b1af36bd26d94f5a10d6ad62e03e36ef",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-super",
+      "title": "super - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/super",
+      "accessed_at": "2026-12-06T19:28:33.235868+00:00",
+      "sha256": "79e73549f46d19406e7fa07df64c3795acb2a37aa6061fa5ba64fa51d2ca10bf",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de super. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-facies",
+      "title": "facies - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/facies",
+      "accessed_at": "2026-12-06T19:28:33.399903+00:00",
+      "sha256": "3eaa01693fce90f5cf430e5f13c8a066ea66627884986dfda9c96a2dd427e9d9",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de faciēs. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-abyssus",
+      "title": "abyssus - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/abyssus",
+      "accessed_at": "2026-12-06T19:28:33.422382+00:00",
+      "sha256": "0773b7260e2a7321b236f739111ba407453594725085daf21a23fc675f927add",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de abyssus · abyssī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-spiritus",
+      "title": "spiritus - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/spiritus",
+      "accessed_at": "2026-12-06T19:28:34.091910+00:00",
+      "sha256": "8e1b2e811d54f13771dd8bb77a2f539304d95ac9601e3089451d370e0fecc190",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-spiro",
+      "title": "spiro - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/spiro",
+      "accessed_at": "2026-12-06T19:28:34.132003+00:00",
+      "sha256": "d6d9fa2e3db8b5d03a9e1ebb0a632ab7ef14091f129996fdc13466307e6555a0",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-fero",
+      "title": "fero - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/fero",
+      "accessed_at": "2026-12-06T19:28:34.230686+00:00",
+      "sha256": "d18367213520ec3fbbb51ec16f4e97ead0829f827103a868f366dcd90a4c9103",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de ferō · ferre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-aqua",
+      "title": "aqua - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/aqua",
+      "accessed_at": "2026-12-06T19:28:34.693792+00:00",
+      "sha256": "47a373fa0cfbb50035d316723a1dd66cd524ce33426a10f34c310ee6259279ac",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "lat-abyssos",
+      "title": "ἄβυσσος - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/%E1%BC%84%CE%B2%CF%85%CF%83%CF%83%CE%BF%CF%82",
+      "accessed_at": "2026-12-06T19:28:34.714121+00:00",
+      "sha256": "61ce91754df7aae22b021c3029210b4fca0fac97aba68658c41389c4bdf917fd",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de abyssus · abyssī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-principe",
+      "title": "Étymologie de PRINCIPE | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/principe",
+      "accessed_at": "2026-12-06T19:28:41.095757+00:00",
+      "sha256": "d957d17b244c417b89ba8e20e4cdf77e16421d500e38e69207c03d1d2fc6d4b5",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-creer",
+      "title": "Étymologie de CRÉER | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/cr%C3%A9er",
+      "accessed_at": "2026-12-06T19:28:41.917351+00:00",
+      "sha256": "f1b4431f1946858fd0246288b8ad1e9265518c3354e9fc569e5842b148f05085",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de creō · creāre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-ciel",
+      "title": "Étymologie de CIEL | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/ciel",
+      "accessed_at": "2026-12-06T19:28:42.689519+00:00",
+      "sha256": "f85146a609292403518ede163064548afc6b5ed33015490a7f665105c4c61ea8",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de caelum · cælum. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-vide",
+      "title": "Étymologie de VIDE | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/vide",
+      "accessed_at": "2026-12-06T19:28:43.160311+00:00",
+      "sha256": "66fa2c3009d325c53032527fe7846fbb214463452d0fe597ff0afbe1312558a8",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de vacuus · vacua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-tenebres",
+      "title": "Étymologie de TÉNÈBRES | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/t%C3%A9n%C3%A8bres",
+      "accessed_at": "2026-12-06T19:28:43.208633+00:00",
+      "sha256": "7c977b3553128b1b27d4894c826b081cb60d3d0df97ef5591be8c5310ca43f55",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-face",
+      "title": "Étymologie de FACE | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/face",
+      "accessed_at": "2026-12-06T19:28:43.248893+00:00",
+      "sha256": "3cf186be4ec5d72d4176d87dbf3c27bc8b0c984cc6ae36dd1b55c4ae255b0063",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de faciēs. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-abime",
+      "title": "Étymologie de ABÎME | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/ab%C3%AEme",
+      "accessed_at": "2026-12-06T19:28:43.489951+00:00",
+      "sha256": "2d6cf227f5a3f12521f071b33f770be12983fbf79443310c82b902ff0ac206dc",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de abyssus · abyssī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-esprit",
+      "title": "Étymologie de ESPRIT | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/esprit",
+      "accessed_at": "2026-12-06T19:28:43.684463+00:00",
+      "sha256": "836f4344933293a2989b88bc228eaf4a713a18a01e02003cc484ffecc89ccdc2",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-eau",
+      "title": "Étymologie de EAU | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/eau",
+      "accessed_at": "2026-12-06T19:28:43.878029+00:00",
+      "sha256": "55a93b37430d6eba459180fa47ef035ab16bbd4cc8cafd5045c22746c1f680c8",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "fr-et",
+      "title": "Étymologie de ET | Portail lexical",
+      "url": "https://www.cnrtl.fr/etymologie/et",
+      "accessed_at": "2026-12-06T19:28:44.639074+00:00",
+      "sha256": "1284e7da94a9c61efe9e368ed87b8398dee2de097ba36a647b668a781037c310",
+      "kind": "TLFi/ATILF via CNRTL: seção de etimologia e história efetivamente lida",
+      "supports": "Formação, sentidos ou transmissão na ficha de et. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-principio",
+      "title": "princípio - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/princ%C3%ADpio",
+      "accessed_at": "2026-12-06T19:30:28.615015+00:00",
+      "sha256": "edf2966605fc87f0f84cbbf8c70c67192ba404ae4a3600e7fff6b20d31e55f8d",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-principe",
+      "title": "príncipe - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/pr%C3%ADncipe",
+      "accessed_at": "2026-12-06T19:30:28.615345+00:00",
+      "sha256": "c926eef762768348188fdd50614497ab677e8e92c9019911d16382d0d3583eea",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-criar",
+      "title": "criar - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/criar",
+      "accessed_at": "2026-12-06T19:30:28.615477+00:00",
+      "sha256": "029c521554aaf0a47445c359efdc3162b03d1cc8660805161f1173ac493f566e",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de creō · creāre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-Deus",
+      "title": "Deus - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/Deus",
+      "accessed_at": "2026-12-06T19:30:28.615581+00:00",
+      "sha256": "7d94f9d3ca7b84d1ffa7293da83225e5e64413a3ded8cad825abc6d5f4cdb457",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-ceu",
+      "title": "céu - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/c%C3%A9u",
+      "accessed_at": "2026-12-06T19:30:28.615736+00:00",
+      "sha256": "7a21e51527f1633ea45046ad5790a1a458f41adadbe40bb6b4fb998773779e57",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de caelum · cælum. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-e",
+      "title": "e - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/e",
+      "accessed_at": "2026-12-06T19:30:28.615859+00:00",
+      "sha256": "31dab485fb8054a4ac0b8aa75368dd6d01bcf575e365889f48a88fa33ca229fd",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de et. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-terra",
+      "title": "terra - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/terra",
+      "accessed_at": "2026-12-06T19:30:28.615958+00:00",
+      "sha256": "9c4b219fb8526003a6492ebe7e4f40232b88cbe29f82b5b94b83cf9c5e012dfc",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de terra. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-ser",
+      "title": "ser - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/ser",
+      "accessed_at": "2026-12-06T19:30:28.616062+00:00",
+      "sha256": "ae26caeb43ef44b881e34e8816006152ca246d86adc72b27d8e00f973cbe0f96",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de sum · esse. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-vacuo",
+      "title": "vácuo - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/v%C3%A1cuo",
+      "accessed_at": "2026-12-06T19:30:29.304217+00:00",
+      "sha256": "9096337ec683b9af351430e2d6659ef8c0240c4fe336752badb26e5ed3d40ccd",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de vacuus · vacua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-treva",
+      "title": "treva - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/treva",
+      "accessed_at": "2026-12-06T19:30:29.353274+00:00",
+      "sha256": "440a682c78c81c1e3e52467d070095dab97423044a61ecf755ac337e94c4c151",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-sobre",
+      "title": "sobre - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/sobre",
+      "accessed_at": "2026-12-06T19:30:29.411520+00:00",
+      "sha256": "0aad6cb4553d15951e99e0176c03d08015e3cd2edf9be2f489727a0714b1be30",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de super. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-face",
+      "title": "face - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/face",
+      "accessed_at": "2026-12-06T19:30:29.466889+00:00",
+      "sha256": "12a3ccb95ed833476b78d899a5650ced9d324f438c02524ae72f4cb89f842de2",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de faciēs. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-abismo",
+      "title": "abismo - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/abismo",
+      "accessed_at": "2026-12-06T19:30:29.581690+00:00",
+      "sha256": "f87244f5a4be4ededb84b6ce08dbff8bae6a739ace68ab95776377efd57e3894",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de abyssus · abyssī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-espirito",
+      "title": "espírito - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/esp%C3%ADrito",
+      "accessed_at": "2026-12-06T19:30:29.613614+00:00",
+      "sha256": "9d1b2ca88caaa2bd661b46f5d48710bb6784bead7a18376148856ba07228bfe1",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-ferir",
+      "title": "ferir - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/ferir",
+      "accessed_at": "2026-12-06T19:30:29.674704+00:00",
+      "sha256": "97be57d00fa30f9c1e8ad5c53b1cdbff77a6492aec1aac42cceb8f63daeb98e9",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de ferō · ferre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-agua",
+      "title": "água - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/%C3%A1gua",
+      "accessed_at": "2026-12-06T19:30:29.704748+00:00",
+      "sha256": "0cfae635bc28e936a832f03b6a8f9a03329575f09bd10fde61276f83a29a3f5c",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-em",
+      "title": "em - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/em",
+      "accessed_at": "2026-12-06T19:30:29.718025+00:00",
+      "sha256": "80507d5ef0eaee3168c0f29c1e55f417e9c206fb0f5927dc120bc02badb67103",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de in. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-vazio",
+      "title": "vazio - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/vazio",
+      "accessed_at": "2026-12-06T19:30:29.791716+00:00",
+      "sha256": "82b6037893c1b207f07c4ee329ecb5a61bc10eb3530e1682d16e1f21723ba1a3",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de inānis; vacuus · vacua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "wpt-tenebroso",
+      "title": "tenebroso - Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/tenebroso",
+      "accessed_at": "2026-12-06T19:30:29.988457+00:00",
+      "sha256": "f332b115f0d0a112ad125016a9c426d2fe2140a97b9831219ce6667b308674ae",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-principle",
+      "title": "principle - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/principle",
+      "accessed_at": "2026-12-06T19:30:30.119346+00:00",
+      "sha256": "3bba1746574e76e7ebcd89569cf6561570d3b3d6b61506d483de169336fec5ad",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-prince",
+      "title": "prince - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/prince",
+      "accessed_at": "2026-12-06T19:30:30.152098+00:00",
+      "sha256": "67c64cff2c453b6863da8ce10034edb5c5475df2ec4f4ab13302d29aa173119c",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-deity",
+      "title": "deity - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/deity",
+      "accessed_at": "2026-12-06T19:30:30.175416+00:00",
+      "sha256": "36f2f8077ee16d8865fda241fc5a97c09c330f0ffc6c1169af7f15be0ff0c1a6",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-God",
+      "title": "God - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/God",
+      "accessed_at": "2026-12-06T19:30:30.199263+00:00",
+      "sha256": "9bb13ddac5f6786e9b18835f8fdd0ed4c969021898e05da24a3f2da13135f67a",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-be",
+      "title": "be - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/be",
+      "accessed_at": "2026-12-06T19:30:30.285606+00:00",
+      "sha256": "2e6bed146b1fc0edf442af0e46e2f47cba7b16507ef2d096444d2da4d1339380",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de sum · esse. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-bear",
+      "title": "bear - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/bear",
+      "accessed_at": "2026-12-06T19:30:30.304009+00:00",
+      "sha256": "0a4cb29824b9ada1d070bbca33f6937d5dd018e24d06f616f613bd94944b84e7",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de ferō · ferre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-water",
+      "title": "water - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/water",
+      "accessed_at": "2026-12-06T19:30:30.445559+00:00",
+      "sha256": "744f3392633b24ba49656a20e32ce46fe403c17935f421a7b91b76934b2ee7a1",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-earth",
+      "title": "earth - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/earth",
+      "accessed_at": "2026-12-06T19:30:30.488493+00:00",
+      "sha256": "10ea2b369e6765bd9cb7900071e49cd84904d9a9d509fc0df2c92fd881bee248",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de terra. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-create",
+      "title": "create - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/create",
+      "accessed_at": "2026-12-06T19:30:30.693773+00:00",
+      "sha256": "ec355a101c5b378ecd3513586ddf303432f39d5dd650966fafd7a1762fdf195f",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de creō · creāre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-principio",
+      "title": "principio - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/principio",
+      "accessed_at": "2026-12-06T19:30:32.763729+00:00",
+      "sha256": "4517644678836a51a8e53b0a8b769f9f3120a52a6690e74e31453471814558cb",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-cielo",
+      "title": "cielo - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/cielo",
+      "accessed_at": "2026-12-06T19:30:32.993323+00:00",
+      "sha256": "f3640d4e9c1785a4312a8820a5a89964ef38cc00faa455a3722aa85e15d29882",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de caelum · cælum. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-Dio",
+      "title": "Dio - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/Dio",
+      "accessed_at": "2026-12-06T19:30:33.238753+00:00",
+      "sha256": "f395203ec1e2a4b88e632583d3996f606f8e86a2b6dd96afcb70e736a4f40346",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-Dios",
+      "title": "Dios - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/Dios",
+      "accessed_at": "2026-12-06T19:30:33.367912+00:00",
+      "sha256": "c97b1f42b538cbbe8c51d2b861f6b396927a2ecee29c34bcb3b12c573fcd5148",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-acqua",
+      "title": "acqua - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/acqua",
+      "accessed_at": "2026-12-06T19:30:33.559027+00:00",
+      "sha256": "ac0bc9931e00600fbd549bbaec5340a9d5b5f8ff52c8741b1f6d71c04ffe0585",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-agua",
+      "title": "agua - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/agua",
+      "accessed_at": "2026-12-06T19:30:33.620117+00:00",
+      "sha256": "b07192041e3515ebe8c4827f39e1a2dce34d293633f013e50ff0aa51d0d86bea",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-espiritu",
+      "title": "espíritu - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/esp%C3%ADritu",
+      "accessed_at": "2026-12-06T19:30:33.634735+00:00",
+      "sha256": "c7a112c9907352f328414e03e00c55eb4d2efeeefbf4fd1d17336a8aca1f8ff8",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-spirito",
+      "title": "spirito - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/spirito",
+      "accessed_at": "2026-12-06T19:30:34.337651+00:00",
+      "sha256": "d921149ab867554de9ba58f8a97e75a2288a81e9e098ce53ba6a293920ac6240",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-tenebre",
+      "title": "tenebre - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/tenebre",
+      "accessed_at": "2026-12-06T19:30:34.392558+00:00",
+      "sha256": "3446fc6264f42007fcc2ef6ac6d81ee9908cf339517ebd1e8de1159a3b7312f3",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w-aut",
+      "title": "aut - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/aut",
+      "accessed_at": "2026-12-06T19:30:34.841007+00:00",
+      "sha256": "7a94eb3cd58a56acdb72fea748059260465c4b942c1f0ac2db1939c81207f3f2",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de autem. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "w--ceps",
+      "title": "-ceps - Wiktionary, the free dictionary",
+      "url": "https://en.wiktionary.org/wiki/-ceps",
+      "accessed_at": "2026-12-06T19:30:34.862391+00:00",
+      "sha256": "7b0c0a3aa18529e6e46e926d4965125aea9c2faf6dc9a67a9a1e5b29028eab6a",
+      "kind": "Verbete colaborativo Wiktionary: seção linguística, etimologia e formas pertinentes; referências especializadas são mediação secundária, não leitura direta dos livros",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-principium",
+      "title": "Lewis & Short · principium",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=principium",
+      "accessed_at": "2026-12-06T19:30:34.872781+00:00",
+      "sha256": "c229dac143c10bef942294ad75387fa9d0ecc02e77fb276b90a2a5ead8530cbc",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-in",
+      "title": "Lewis & Short · in",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=in",
+      "accessed_at": "2026-12-06T19:32:55.122246+00:00",
+      "sha256": "321411dbd381c9e8c41c1076afc1883499acf313731864d88aa9aa63f4237887",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de in. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-princeps",
+      "title": "Lewis & Short · princeps",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=princeps",
+      "accessed_at": "2026-12-06T19:32:55.122576+00:00",
+      "sha256": "d89de024e34de1458105147dc97e839e0d9227f856c091b6b1f5a84087f273cf",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-creo",
+      "title": "Lewis & Short · creo",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=creo",
+      "accessed_at": "2026-12-06T19:32:55.122701+00:00",
+      "sha256": "1f08491b2d629a38497c08e78f22ea6b1376fa8b614f95d9a96934b4e52fb0ec",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de creō · creāre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-deus",
+      "title": "Lewis & Short · deus",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=deus",
+      "accessed_at": "2026-12-06T19:32:55.122804+00:00",
+      "sha256": "b3ac883127e4a98f4ad7bfdfd7c3e530421ff422dabaf11969028e77f5d79469",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de deus · deī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-caelum",
+      "title": "Lewis & Short · caelum",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=caelum",
+      "accessed_at": "2026-12-06T19:32:55.122949+00:00",
+      "sha256": "142f521de2fdb0d119317ed61886762f8e6733f8e8f277010cb2e996822f9198",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de caelum · cælum. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-et",
+      "title": "Lewis & Short · et",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=et",
+      "accessed_at": "2026-12-06T19:32:55.123062+00:00",
+      "sha256": "238dbd4403fac74d8aeaafc6d4325b0eae50907a5be3fa11dee58df87a2f416b",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de et. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-terra",
+      "title": "Lewis & Short · terra",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=terra",
+      "accessed_at": "2026-12-06T19:32:56.338105+00:00",
+      "sha256": "333a4de055d74494cc8f597fc4eec39d5e03e3e46061f2d0deeb5ff11fa60cf6",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de terra. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-autem",
+      "title": "Lewis & Short · autem",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=autem",
+      "accessed_at": "2026-12-06T19:32:56.552979+00:00",
+      "sha256": "ad9396690eb5dee2a22731cbeb9b860ef385f5fdcd2c1bf8c9185f2826b165e0",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de autem. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-sum",
+      "title": "Lewis & Short · sum",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=sum",
+      "accessed_at": "2026-12-06T19:32:56.587297+00:00",
+      "sha256": "b1bcdc6b4dc472e360fd87aca272491ef7749a9090cdbba656db83540e38829a",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de sum · esse. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-inanis",
+      "title": "Lewis & Short · inanis",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=inanis",
+      "accessed_at": "2026-12-06T19:32:56.589766+00:00",
+      "sha256": "3397692dcf6d96128ac371137b3cd28a1d0f41fab4f8bdac05879a143db109ff",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de inānis. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-vacuus",
+      "title": "Lewis & Short · vacuus",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=vacuus",
+      "accessed_at": "2026-12-06T19:32:56.808815+00:00",
+      "sha256": "e14bca122f4aaac0a1bdfea5c34981989026977967d0920301f8ac09198d064b",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de vacuus · vacua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-tenebrae",
+      "title": "Lewis & Short · tenebrae",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=tenebrae",
+      "accessed_at": "2026-12-06T19:32:57.135822+00:00",
+      "sha256": "94058b16871724870e3072e40713a5d6179a260af11b6c4080ac49a235639ad3",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de tenebrae · ténebræ. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-super",
+      "title": "Lewis & Short · super",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=super",
+      "accessed_at": "2026-12-06T19:32:57.623066+00:00",
+      "sha256": "4517c50086fbd88e1b6d1248c0abb2e5441a17c66c70f6ae45cab060cf44ab9c",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de super. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-facies",
+      "title": "Lewis & Short · facies",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=facies",
+      "accessed_at": "2026-12-06T19:32:57.777747+00:00",
+      "sha256": "6923eddc449d5ba9c0c82d736a4ff796a1229b655d96d109c066b20f5887a83d",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de faciēs. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-abyssus",
+      "title": "Lewis & Short · abyssus",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=abyssus",
+      "accessed_at": "2026-12-06T19:32:57.961778+00:00",
+      "sha256": "29eee3f9f4f0b2085fab4b19ad1aeb44b0515172bca7953632acd91427819f76",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de abyssus · abyssī. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-spiritus",
+      "title": "Lewis & Short · spiritus",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=spiritus",
+      "accessed_at": "2026-12-06T19:32:57.991618+00:00",
+      "sha256": "b1b11857d1fed0c60aaee0e28b1e72da4fec163082919178bb40f19e9f67041c",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de spīritus. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-fero",
+      "title": "Lewis & Short · fero",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=fero",
+      "accessed_at": "2026-12-06T19:32:58.316252+00:00",
+      "sha256": "5ceb1b2339415096c38465395e187c3ee2eaeefd407100c22fbfb6bb8f5577cb",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de ferō · ferre. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "ls-aqua",
+      "title": "Lewis & Short · aqua",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=aqua",
+      "accessed_at": "2026-12-06T19:32:58.411112+00:00",
+      "sha256": "14944c5a3cb4aba9447f2ba53d9e85dce2843601cadff1620063df84e01c8123",
+      "kind": "Léxico latino histórico: Lewis & Short (1879), transcrição pública Alatius; utilizado para formas e sentidos, não como autoridade moderna única de reconstrução",
+      "supports": "Formação, sentidos ou transmissão na ficha de aqua. Limites e vias são descritos na própria ficha."
+    },
+    {
+      "id": "jerome",
+      "title": "Quaestiones Hebraicae in Genesim (Hieronymus) - Wikisource",
+      "url": "https://la.wikisource.org/wiki/Quaestiones_Hebraicae_in_Genesim_(Hieronymus)",
+      "accessed_at": "2026-12-06T19:32:59.774204+00:00",
+      "sha256": "4be6a05677550c3b6fdea0963b13b563692814d83189b83a3a633aa8c489a6c0",
+      "kind": "Texto latino de Jerônimo em transcrição digital, Gn 1,1: etimologia e leitura cristológica distinguidas",
+      "supports": "Formação, sentidos ou transmissão na ficha de principium. Limites e vias são descritos na própria ficha."
+    }
+  ]
+}

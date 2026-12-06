@@ -11,6 +11,7 @@
 .ad-word { border-top:1px solid var(--line); padding-top:1.5rem; margin:1.5rem 0; }
 .ad-comparisons { list-style:none; padding:0; }.ad-comparisons li { display:grid; grid-template-columns:minmax(90px,1fr) 2fr; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--line); }.ad-comparisons strong { overflow-wrap:anywhere; }.ad-comparisons small { display:block; color:var(--muted); }
 .ad-caution { border-left:3px solid var(--accent); padding-left:1rem; }
+.ad-etymology { margin:1rem 0; overflow-wrap:anywhere; }.ad-etymology h3 { margin-top:1.5rem; }.ad-etym-relatives { list-style:none; padding:0; }.ad-etym-relatives>li { border-bottom:1px solid var(--line); padding:.8rem 0; }.ad-etym-relatives p { margin:.4rem 0; }
 .ad-exercise { margin:1.5rem 0; }.ad-sources { padding-left:1.5rem; }.ad-sources>li { padding-bottom:1.4rem; border-bottom:1px solid var(--line); }
 .ad-main :target { outline:2px solid var(--green); outline-offset:5px; }.ad-footer { color:var(--muted); border-top:1px solid var(--line); }
 @media(max-width:500px){.ad-header,.ad-main,.ad-footer { padding:1rem; }.ad-nav { padding:1rem; }.ad-header h1 { font-size:1.8rem; }.ad-main h2 { font-size:1.35rem; }.ad-collection { padding:.65rem; }}

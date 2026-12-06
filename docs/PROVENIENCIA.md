@@ -32,6 +32,12 @@ A ampliação medieval inclui Beda pela imagem da PL 91, col. 13; Isidoro, Alcu�
 
 As versões modernas continuam restritas a citações breves de Gn 1,1 e paráfrases para estudo, com atribuição. A citação já existente de Matos Soares foi reutilizada sem ampliar o corpus público nem certificar a edição local como impresso de 1932. Não há parecer jurídico nem autorização inferida para redistribuir traduções integrais. As fontes bibliográficas específicas do adendo não validam retroativamente todas as etimologias preliminares das lições anteriores.
 
+## Etimologia contextual de Gn 1,1–2
+
+As duas bibliotecas incluem análises editoriais das 25 posições, com 18 lemas compartilhados. Formação latina, flexão, história semântica, transmissão moderna e leitura espiritual são camadas distintas: principium pertence à família de princeps/primeiro; no Filho é interpretação cristológica com limite expresso em Jerônimo, não etimologia nem redação hebraica literal.
+
+A pesquisa utilizou 91 fontes e registrou 126 tentativas separadamente da pesquisa de traduções/comentários. Foram lidas seções pertinentes de Lewis & Short em Alatius, TLFi via CNRTL, Wiktionary e Jerônimo em transcrição digital. Obras especializadas apenas citadas por esses verbetes não são apresentadas como consultas diretas. Páginas Priberam/Logeion sem o verbete pretendido, mensagens de ausência de conteúdo e bloqueios Etymonline não serviram de evidência. Os dados guardam URLs, datas e hashes, não cópias integrais dos dicionários. Veja [relatório e limites](ETIMOLOGIA-GN-1-1-2.md).
+
 ## Biblioteca de Gn 1,2
 
 `data/adendos/genesis-1-2.json` contém 22 citações de tradução, 18 fichas contextuais, 13 comentários, três fichas de transmissão/comparação e dez exercícios. `genesis-1-2-consultas.json` registra 42 obtenções: 36 consultadas/utilizadas, cinco obtidas sem uso como evidência e uma resposta inadequada, todas com HTTP200. A bibliografia tem essas 36 fontes externas e a proveniência local. Os hashes foram conferidos com os corpos recebidos; não certificam qualidade filológica.

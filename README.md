@@ -74,6 +74,12 @@ No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.h
 
 Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `python3 scripts/construir.py`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
 
+## Etimologia nas duas bibliotecas
+
+A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1–2**, com **18 análises de lemas**, formação, flexão, história dos sentidos e comparações classificadas entre português, espanhol, francês, italiano e inglês quando documentadas. Distingue herança, empréstimo, família, cognato distante e mera equivalência; a origem remota incerta de `inánis` e `cælum` permanece incerta.
+
+`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o renderizador `scripts/etimologias_genesis.py`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
+
 ## Camadas de apoio
 
 - Citação latina exata, com acentos, ligaturas e pontuação do corpus.
