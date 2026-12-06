@@ -49,7 +49,7 @@ jobs:
 
           site = Path('_site')
           site.mkdir()
-          for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'data', 'docs', 'corpus'):
+          for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'adendos', 'data', 'docs', 'corpus'):
               source = Path(name)
               target = site / name
               if source.is_dir():
@@ -61,6 +61,7 @@ jobs:
           (site / '.nojekyll').touch()
           assert (site / 'index.html').is_file()
           assert (site / 'assets/indices-data.js').is_file()
+          assert (site / 'adendos/genesis-1-1/index.html').is_file()
           assert (site / 'pesquisa/indice-2-semantico/index.html').is_file()
           PY
 

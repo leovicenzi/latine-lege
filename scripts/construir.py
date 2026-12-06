@@ -16,6 +16,7 @@ import sys
 from frequencia import ROOT, build_report, outputs as frequency_outputs, words
 from indices import build_indexes
 from estudo_guiado import build_guided
+from adendo_genesis import outputs as addendum_outputs
 
 ORDER = ['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Josue','Judicum','Ruth','Regum 1','Regum 2','Regum 3','Regum 4','Paralipomenon 1','Paralipomenon 2','Esdræ','Nehemiæ','Tobiæ','Judith','Esther','Job','Psalmi','Proverbia','Ecclesiastes','Canticum Canticorum','Sapientia','Ecclesiasticus','Isaias','Jeremias','Lamentationes','Baruch','Ezechiel','Daniel','Osee','Joel','Amos','Abdias','Jonas','Michæa','Nahum','Habacuc','Sophonias','Aggæus','Zacharias','Malachias','Machabæorum 1','Machabæorum 2','Matthæus','Marcus','Lucas','Joannes','Actus Apostolorum','Ad Romanos','Ad Corinthios 1','Ad Corinthios 2','Ad Galatas','Ad Ephesios','Ad Philippenses','Ad Colossenses','Ad Thessalonicenses 1','Ad Thessalonicenses 2','Ad Timotheum 1','Ad Timotheum 2','Ad Titum','Ad Philemonem','Ad Hebræos','Jacobi','Petri 1','Petri 2','Joannis 1','Joannis 2','Joannis 3','Judæ','Apocalypsis']
 TITLES = {
@@ -100,7 +101,8 @@ def support_html(lesson, interactive=True):
     alignment = ''.join(f'<div class="token"><b lang="la">{escape(w["surface"])}</b><span>{escape(w["gloss"])}</span><small>{escape(w["hint"])}</small></div>' for w in lesson['words'])
     first_card = lesson.get('primary_review') or next((card['id'] for card in lesson['reviews']), None)
     review_button = f'<button data-mark-construction="{escape(first_card)}">Revisar esta construção</button>' if first_card and interactive else ''
-    return f'''<p class="label">Apoio preparado · {escape(lesson['reference'])}</p>
+    addendum = '<p><a href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e santos (nova aba)</a></p>' if lesson['id']=='Genesis:1:1' else ''
+    return f'''{addendum}<p class="label">Apoio preparado · {escape(lesson['reference'])}</p>
 <h3>{escape(lesson['title'])}</h3><p class="novelty">{escape(lesson['novelty'])}</p>
 <p>{escape(lesson['intro'])}</p>
 <div class="actions">{review_button}</div>
@@ -130,6 +132,7 @@ def generate(root=ROOT):
     if re.search(r'\{\{[A-Z_]+\}\}', template):
         raise ValueError('Marcador não substituído no template')
     output = frequency_outputs(root)
+    output.update(addendum_outputs(root, library['Genesis']['1'][0]['text'], prepared['Genesis:1:1']['translation']))
     output[root / 'index.html'] = template
     output[root / 'data/catalogo.json'] = json.dumps(catalog, ensure_ascii=False, indent=2) + '\n'
     for meta in catalog:

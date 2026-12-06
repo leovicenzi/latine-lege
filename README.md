@@ -10,6 +10,7 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 
 - **Leitor e Estatísticas:** https://leovicenzi.github.io/latine-lege/
 - **Lições estáticas:** https://leovicenzi.github.io/latine-lege/licoes.html
+- **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -59,6 +60,18 @@ Os pontos são temporários: 10 por desafio resolvido sem abrir sua explicação
 A leitura permanece livre: é possível explorar outras fases ou mudar para Leitura contínua. Não há vidas, punição por tempo, agendamento, conta, placar remoto ou persistência de pontos. Recarregar limpa o jogo; reiniciá-lo preserva o tema e as marcações do leitor. As 23 perguntas de Revisar continuam separadas dos novos desafios da Jornada.
 
 Fontes editáveis: `data/estudo-guiado.json`, validadas por `scripts/estudo_guiado.py` e apresentadas em `assets/guided.js`. Veja [o método](docs/METODO.md).
+
+## Adendo ao jogo: Gn 1,1 através das línguas e dos séculos
+
+Na fase de Gn 1,1, **Biblioteca desta fase** abre uma aba na palavra atual, sem apagar pontos ou mover a leitura original. O adendo também está acessível pela Leitura contínua e por `licoes.html`. Para preservar a sessão, volte à aba original; o link do adendo para o leitor abre outra página, não recupera pontos.
+
+A amostra reúne **20 testemunhos de tradução**, em latim, português, espanhol, francês, italiano e inglês; **12 comentários**, priorizando **seis santos** (Basílio, Ambrósio, Jerônimo, Agostinho, João Crisóstomo e Tomás de Aquino); **57 fontes utilizadas** e **114 tentativas de obtenção registradas**, incluindo falhas e descartes. Hebraico e grego entram como controles, não como traduções da Vulgata. Há cronologia, fichas de edições, comparação das sete palavras e sete desafios opcionais, sem pontos.
+
+A pesquisa separa data da tradição e data do exemplar. Figueiredo foi conferido visualmente num impresso de **1885** (`Deos`, `Ceo`); a KJV do portal corresponde à impressão de **1987**, não à tipografia de 1611; Wycliffe é citada em edição modernizada de **2001**. Não apresentamos revisões recentes como testemunhos literais das primeiras traduções. A divergência `crió / creó` entre páginas associadas à tradição Reina-Valera fica registrada, sem harmonização silenciosa.
+
+Os comentários distinguem tradução literal, interpretação teológica, sentido espiritual e discussão do hebraico. As sínteses em português são próprias e os loci estão identificados; não são citações portuguesas atribuídas aos santos. Isso é uma **amostra ampliável**, não levantamento exaustivo de todos os comentários ou todas as traduções.
+
+Edite `data/adendos/genesis-1-1.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; o registro de acessos está em `data/adendos/genesis-1-1-consultas.json`. `scripts/adendo_genesis.py`, integrado ao gerador principal, produz a página estática. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
 
 ## Camadas de apoio
 
@@ -139,6 +152,7 @@ node tests/indices-browser.cjs
 node tests/ranking-browser.cjs
 node tests/distribution-browser.cjs
 node tests/guided-browser.cjs
+node tests/addendum-browser.cjs
 # Ou, para cada teste, use o Google Chrome instalado:
 PLAYWRIGHT_CHANNEL=chrome node tests/reader-browser.cjs
 ```

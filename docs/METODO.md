@@ -37,6 +37,16 @@ Nada do jogo persiste. Não há repetição espaçada, ranking entre pessoas, vi
 
 Editar os exemplos em `data/estudo-guiado.json`: referência, palavra exata, intervalo do trecho, padrão contextual, análise, selo e exercício. `scripts/estudo_guiado.py` rejeita citações diferentes, intervalos inválidos, duplicatas, funções ausentes e divergências com as anotações das lições. A geração não infere morfologia por grafia ou pelos grupos provisórios.
 
+## Biblioteca opcional da fase
+
+O adendo de Gn 1,1 (`adendos/genesis-1-1/index.html`) compara a história das traduções e sua recepção. Não é uma etapa obrigatória nem ganha pontos. Abre em outra aba na palavra atual para não substituir a tarefa de leitura nem perder o estado do jogo.
+
+Cada testemunho deve indicar língua, tradição, base, edição consultada, citação breve e limites. Data de primeira tradução, revisão, exemplar e consulta não são intercambiáveis. Sem fac-símile, não certifique ortografia antiga. A pesquisa de Figueiredo 1885 inclui conferência visual do versículo e do frontispício; a divergência entre os testemunhos digitais espanhóis não foi corrigida em segredo.
+
+Os comentários priorizam santos, com obra/locus e indicação de original latino ou tradução inglesa consultada. Sínteses próprias não podem aparecer como citações portuguesas dos autores. Separe função contextual, sentido lexical, discussão do hebraico, interpretação doutrinal e aplicação espiritual. Não faça de uma controvérsia exegética uma alternativa pontuada como se fosse apenas uma questão de vocabulário.
+
+Fontes usadas, páginas obtidas sem utilização, descartes e falhas ficam separados no registro. HTTP 200 sozinho não atesta leitura nem adequação. As 57 fontes incluem uma fonte local; as 114 tentativas registradas são de obtenção externa. O arquivo editorial e o registro de acessos são dados revisáveis, não uma certificação filológica automática.
+
 ## Limites da tradução isotópica
 
 “Isotópica” é o nome de trabalho herdado do Missale para a preferência por correspondências etimológicas; não implica correspondência perfeita entre línguas ou adoção de uma teoria formal de tradução.

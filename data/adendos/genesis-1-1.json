@@ -1,0 +1,1750 @@
+{
+  "schema_version": 1,
+  "id": "genesis-1-1",
+  "reference": "Gênesis 1,1",
+  "verse": "In princípio creávit Deus cælum, et terram.",
+  "title": "O primeiro versículo através das línguas e dos séculos",
+  "scope": "Adendo de pesquisa, não fase obrigatória. Amostra documentada e ampliável: não é história exaustiva de todas as traduções nem inventário de todos os comentários. As paráfrases e as comparações são próprias; citações são identificadas separadamente.",
+  "method": [
+    "A Vulgata é o ponto de partida didático, não a origem de toda Bíblia posterior. Identificamos tradições latinas e traduções das línguas bíblicas em vez de desenhar uma descendência única.",
+    "Data da primeira tradução, data da revisão, data do exemplar e data de consulta são coisas diferentes. A redação de uma versão recente não foi retrodatada para a primeira edição da família.",
+    "As citações são breves. Números de versículos, marcas de notas e capitulares destacadas foram tratados apenas como aparato tipográfico; as reuniões de capitulares são declaradas. Grafias, acentos, ligaturas e palavras não foram modernizados silenciosamente.",
+    "Tradução, parentesco lexical, comentário literal e aplicação espiritual são camadas diferentes. As rotas etimológicas não pesquisadas ficam explicitamente abertas. Fontes colaborativas são evidência secundária, não uma consulta das monografias que elas citam.",
+    "Datas de composição dos comentários são faixas aproximadas. As sínteses em português são nossas; quando a consulta foi de uma tradução inglesa, isso é indicado. Não chamamos a tradução inglesa de original grego."
+  ],
+  "milestones": [
+    {
+      "date": "Antiguidade, antes da era cristã",
+      "title": "Pentateuco grego / Septuaginta",
+      "note": "É uma tradução anterior à Vulgata. Basílio comenta essa tradição grega, não o nosso creávit latino.",
+      "sources": [
+        "hebrew-chronology",
+        "greek"
+      ]
+    },
+    {
+      "date": "Século IV",
+      "title": "Latim bíblico de Ambrósio",
+      "note": "O comentário cita fecit e coelum. Uma citação patrística não deve ser reescrita para coincidir com a edição do jogo.",
+      "sources": [
+        "ambroseI"
+      ]
+    },
+    {
+      "date": "Fim do séc. IV – início do V",
+      "title": "Trabalho de Jerônimo e tradição da Vulgata",
+      "note": "Jerônimo compara hebraico, grego e latim. A transmissão posterior não equivale a uma única edição imutável.",
+      "sources": [
+        "jerome-valid",
+        "vulg-history"
+      ]
+    },
+    {
+      "date": "Fim do século XIV",
+      "title": "Tradição Wycliffe",
+      "note": "Círculo de traduções inglesas do latim. Só citamos sua redação modernizada publicada em 2001; manuscritos não foram cotejados.",
+      "sources": [
+        "wycliffe-date",
+        "wycliffe-encyc"
+      ]
+    },
+    {
+      "date": "1471",
+      "title": "Bibbia in Volgare de Jenson",
+      "note": "O portal identifica uma reimpressão de 1882–1887. A amostra mostra Iddio e lo cielo, sem certificar cada detalhe do impresso original.",
+      "sources": [
+        "volgare",
+        "diodati-date"
+      ]
+    },
+    {
+      "date": "1569 / 1602",
+      "title": "Reina / revisão de Valera",
+      "note": "São marcos da tradição espanhola. Não datam automaticamente a transcrição digital RVA nem a revisão de 1960.",
+      "sources": [
+        "rva-version"
+      ]
+    },
+    {
+      "date": "1592",
+      "title": "Vulgata Clementina",
+      "note": "Marco editorial da tradição do jogo. A edição exata que originou nossa transcrição permanece pendente.",
+      "sources": [
+        "vulg-history",
+        "local"
+      ]
+    },
+    {
+      "date": "1607",
+      "title": "Diodati",
+      "note": "Primeira tradução; o testemunho consultado é da revisão de 1821 impressa em 1877.",
+      "sources": [
+        "diodati-date"
+      ]
+    },
+    {
+      "date": "1609–1610",
+      "title": "Douay: publicação do Antigo Testamento",
+      "note": "A amostra é de 1899, posterior às revisões de Challoner de 1749–1752.",
+      "sources": [
+        "douay-history",
+        "douay"
+      ]
+    },
+    {
+      "date": "1611",
+      "title": "King James Version",
+      "note": "A redação do portal corresponde à impressão de 1987. Não estudamos aqui sua ortografia tipográfica original.",
+      "sources": [
+        "kjv-version"
+      ]
+    },
+    {
+      "date": "1748 / 1753",
+      "title": "Publicação do AT da tradição Almeida",
+      "note": "Fonte secundária registra os dois volumes. A ARC 2009 é um testemunho posterior, não uma fotografia linguística do século XVIII.",
+      "sources": [
+        "almeida-date",
+        "almeida"
+      ]
+    },
+    {
+      "date": "1781",
+      "title": "Tradução de Martini concluída",
+      "note": "Data informada pelo provedor. A edição impressa usada na transcrição digital continua não identificada.",
+      "sources": [
+        "diodati-date"
+      ]
+    },
+    {
+      "date": "1782–1790",
+      "title": "Publicação do AT de Figueiredo",
+      "note": "Não confundir início da publicação do NT, em 1778, com a publicação de Gênesis. Nosso exemplar efetivamente conferido é de 1885.",
+      "sources": [
+        "fig-date",
+        "fig-scan-2"
+      ]
+    },
+    {
+      "date": "1855 / 1877 / 1885 / 1899",
+      "title": "Edições históricas efetivamente comparadas",
+      "note": "Sacy, Diodati, Figueiredo e Douay-Rheims. Cada ficha distingue a data do exemplar da data da tradução original.",
+      "sources": [
+        "sacy-header",
+        "diodati-date",
+        "fig-scan-2",
+        "douay"
+      ]
+    },
+    {
+      "date": "1910",
+      "title": "Segond",
+      "note": "O testemunho francês traz les cieux, onde Sacy 1855 traz le ciel.",
+      "sources": [
+        "lsgwiki",
+        "sacy-valid"
+      ]
+    },
+    {
+      "date": "1932 / 1956",
+      "title": "Duas tradições de Matos Soares",
+      "note": "A notícia biográfica distingue a tradução da Vulgata e a dos originais. Nossa cópia não permite certificar a edição exata da citação.",
+      "sources": [
+        "matos-date",
+        "local"
+      ]
+    },
+    {
+      "date": "1960",
+      "title": "Reina-Valera 1960",
+      "note": "A edição traz creó. O testemunho RVA traz crió; o cotejo de um impresso de 1909 permanece pendente.",
+      "sources": [
+        "reina",
+        "rva-valid"
+      ]
+    },
+    {
+      "date": "1979",
+      "title": "Promulgação da Nova Vulgata",
+      "note": "É revisão latina moderna, não simplesmente outra tipografia da Clementina.",
+      "sources": [
+        "nova-date",
+        "vulgate"
+      ]
+    },
+    {
+      "date": "1993/2000 – 2001 – 2008 – 2009",
+      "title": "Edições modernas consultadas",
+      "note": "Créditos NVI-PT; edição Noble da Wycliffe; CEI 2008; ARC 2009. Data recente não apaga a história mais antiga de cada tradição.",
+      "sources": [
+        "nvi",
+        "wycliffe",
+        "cei",
+        "almeida"
+      ]
+    },
+    {
+      "date": "Debate contemporâneo",
+      "title": "NET, NABRE e nota portuguesa da NVI",
+      "note": "In the beginning pode abrir uma frase principal ou uma construção que continua até o v. 3. Rashi já discutia leitura dependente no séc. XI: não é uma ideia que surgiu apenas no século XX.",
+      "sources": [
+        "net-alt",
+        "nabre",
+        "nvi",
+        "sefaria-api"
+      ]
+    }
+  ],
+  "editions": [
+    {
+      "id": "jogo",
+      "language": "la",
+      "name": "Vulgata do jogo",
+      "date": "Transcrição atual; edição exata pendente",
+      "origin": "Tradição latina dos sécs. IV–V; Clementina 1592",
+      "base": "Tradição da Vulgata",
+      "quote": "In princípio creávit Deus cælum, et terram.",
+      "note": "Acentos, ligatura e pontuação preservados do corpus. Não é uma transcrição diplomática do autógrafo de Jerônimo.",
+      "sources": [
+        "local",
+        "vulg-history"
+      ]
+    },
+    {
+      "id": "ambrosio",
+      "language": "la",
+      "name": "Latim citado por Santo Ambrósio",
+      "date": "Séc. IV; testemunho em edição da PL",
+      "origin": "Anterior/contemporâneo à tradução hieronimiana",
+      "base": "Latim bíblico antigo, ligado à tradição grega",
+      "quote": "In principio fecit Deus coelum et terram",
+      "note": "Fecit não é erro a corrigir para creávit. Citamos a forma efetivamente comentada por Ambrósio; não a identificamos com a Clementina. Sem acrescentar pontuação final ao lema citado.",
+      "sources": [
+        "ambroseI"
+      ]
+    },
+    {
+      "id": "volgare",
+      "language": "it",
+      "name": "Bibbia in Volgare",
+      "date": "1471 • reimpressão de 1882–1887",
+      "origin": "Edição de Nicolas Jenson de 1471, conforme o provedor",
+      "base": "Tradição vernácula latina; edição detalhada requer cotejo",
+      "quote": "Nel principio creò Iddio lo cielo e la terra.",
+      "note": "Transcrição do provedor a partir de reimpressão oitocentista, não cotejo direto do impresso de 1471. Observe Iddio e lo cielo.",
+      "sources": [
+        "volgare",
+        "diodati-date"
+      ]
+    },
+    {
+      "id": "martini",
+      "language": "it",
+      "name": "Antonio Martini",
+      "date": "Concluída em 1781; transcrição digital s.d.",
+      "origin": "Tradução setecentista de Martini",
+      "base": "Vulgata latina",
+      "quote": "Al principio creò Dio il cielo e la terra.",
+      "note": "Data da tradição informada pelo provedor; o exemplar preciso da transcrição não foi identificado. Observe Al principio e a posição de Dio.",
+      "sources": [
+        "la-parola",
+        "diodati-date"
+      ]
+    },
+    {
+      "id": "sacy",
+      "language": "fr",
+      "name": "Lemaistre de Sacy",
+      "date": "1855 • revisão de 1759",
+      "origin": "Tradição de Sacy, não datada aqui pela primeira publicação",
+      "base": "Vulgata latina",
+      "quote": "AU commencement Dieu créa le ciel et la terre.",
+      "note": "Capitular A reunida ao U da transcrição; conservamos AU. O frontispício identifica a tradução da Vulgata. A edição de 1855 segue revisão de 1759: não projetar esta redação sobre todo o séc. XVII.",
+      "sources": [
+        "sacy-valid",
+        "sacy-header"
+      ]
+    },
+    {
+      "id": "diodati",
+      "language": "it",
+      "name": "Giovanni Diodati",
+      "date": "1877 • revisão de 1821",
+      "origin": "Primeira tradução em 1607",
+      "base": "Tradução/revisão sobre as línguas bíblicas; não simples versão da Vulgata",
+      "quote": "NEL principio Iddio creò il cielo e la terra.",
+      "note": "O próprio provedor distingue 1607, revisão de 1821 e edição de 1877. Não chamar esta grafia de transcrição literal de 1607.",
+      "sources": [
+        "la-parola",
+        "diodati-date"
+      ]
+    },
+    {
+      "id": "figueiredo",
+      "language": "pt",
+      "name": "António Pereira de Figueiredo",
+      "date": "1885 • Lisboa, exemplar conferido",
+      "origin": "AT publicado em 1782–1790",
+      "base": "Vulgata latina",
+      "quote": "No principio criou Deos o Ceo, e a Terra.",
+      "note": "Conferido na imagem da p. 1 e no frontispício, não apenas no OCR. A capitular N foi reunida ao o. Deos/Ceo são grafias deste exemplar; não deduzir pronúncia apenas pela escrita.",
+      "sources": [
+        "fig-scan-6",
+        "fig-scan-2",
+        "fig-date"
+      ]
+    },
+    {
+      "id": "douay",
+      "language": "en",
+      "name": "Douay-Rheims, American Edition",
+      "date": "1899 • edição consultada",
+      "origin": "AT de 1609–1610; revisões de Challoner 1749–1752",
+      "base": "Vulgata latina, com história de revisões",
+      "quote": "In the beginning God created heaven, and earth.",
+      "note": "A vírgula depois de heaven pertence ao testemunho consultado. Não é a ortografia original do impresso de 1609.",
+      "sources": [
+        "douay",
+        "douay-history"
+      ]
+    },
+    {
+      "id": "rvant",
+      "language": "es",
+      "name": "Reina-Valera Antigua",
+      "date": "Edição digital s.d.; não certificada como impresso de 1909",
+      "origin": "Reina 1569; Valera 1602",
+      "base": "Tradição reformada dos textos bíblicos; não derivação exclusiva da Vulgata",
+      "quote": "EN el principio crió Dios los cielos y la tierra.",
+      "note": "O portal não identifica aqui a edição impressa. A página Wikisource intitulada 1909 mostrou creó, e não crió. Conservamos os testemunhos separados e deixamos pendente o cotejo de 1909 em fac-símile.",
+      "sources": [
+        "rva-valid",
+        "rva-version",
+        "rva-wiki"
+      ]
+    },
+    {
+      "id": "segond",
+      "language": "fr",
+      "name": "Louis Segond",
+      "date": "1910 • edição consultada",
+      "origin": "Revisão da tradição Segond",
+      "base": "Tradição de tradução do hebraico",
+      "quote": "Au commencement, Dieu créa les cieux et la terre.",
+      "note": "Cieux é plural; Sacy tem ciel singular. Isso não demonstra, por si, mudança de doutrina nem variante do texto hebraico.",
+      "sources": [
+        "lsgwiki",
+        "hebrew"
+      ]
+    },
+    {
+      "id": "matos",
+      "language": "pt",
+      "name": "Padre Matos Soares",
+      "date": "Tradição de 1932; edição da cópia local não identificada",
+      "origin": "Distinguir da versão dos originais de 1956",
+      "base": "Vulgata latina",
+      "quote": "No principio criou Deus o céu e a terra.",
+      "note": "Breve citação já usada na lição. A notícia da tradição de 1932 não certifica a data/edição desta transcrição local. Corpus português integral não publicado.",
+      "sources": [
+        "local",
+        "matos-date"
+      ]
+    },
+    {
+      "id": "rv60",
+      "language": "es",
+      "name": "Reina-Valera 1960",
+      "date": "1960 • créditos da edição",
+      "origin": "Revisão da tradição Reina-Valera",
+      "base": "Revisão da tradição de tradução dos textos bíblicos",
+      "quote": "En el principio creó Dios los cielos y la tierra.",
+      "note": "Creó e crió são aqui escolhas lexicais testemunhadas, não uma regra de conversão letra por letra entre versões.",
+      "sources": [
+        "reina",
+        "rva-version"
+      ]
+    },
+    {
+      "id": "nova",
+      "language": "la",
+      "name": "Nova Vulgata",
+      "date": "1979 • promulgação; texto institucional atual",
+      "origin": "Revisão latina moderna",
+      "base": "Revisão latina com consulta das línguas bíblicas",
+      "quote": "In principio creavit Deus caelum et terram.",
+      "note": "Não substituir o latim do jogo por esta grafia: creavit/caelum e creávit/cælum pertencem a camadas editoriais distintas.",
+      "sources": [
+        "vulgate",
+        "nova-date"
+      ]
+    },
+    {
+      "id": "kjv",
+      "language": "en",
+      "name": "King James Version",
+      "date": "Impressão de 1987, segundo o provedor",
+      "origin": "Primeira publicação em 1611",
+      "base": "Tradução das línguas bíblicas, no contexto de revisões inglesas",
+      "quote": "In the beginning God created the heaven and the earth.",
+      "note": "O portal identifica expressamente a impressão de 1987. Não apresentamos a ortografia corrente como fac-símile de 1611. Heaven está no singular.",
+      "sources": [
+        "kjv",
+        "kjv-version"
+      ]
+    },
+    {
+      "id": "nvi",
+      "language": "pt",
+      "name": "Nova Versão Internacional",
+      "date": "Créditos ©1993, 2000",
+      "origin": "Tradução contemporânea em português",
+      "base": "Tradução dos textos bíblicos, não simples atualização da Vulgata",
+      "quote": "No princípio Deus criou os céus e a terra.",
+      "note": "A nota alternativa diz Quando Deus começou a criar… e envolve a ligação de Gn 1,1–3. Não é apenas sinônimo de princípio.",
+      "sources": [
+        "nvi"
+      ]
+    },
+    {
+      "id": "wycliffe",
+      "language": "en",
+      "name": "Tradição Wycliffe, edição Noble",
+      "date": "2001 • redação digital modernizada",
+      "origin": "Círculo Wycliffe, fim do séc. XIV; Early Version c.1382",
+      "base": "Tradição medieval traduzida do latim",
+      "quote": "In the beginning God made of nought heaven and earth.",
+      "note": "Citação da primeira frase da edição de 2001; omitida a paráfrase editorial entre parênteses. Não atesta diretamente a grafia de um manuscrito medieval. Nought significa nada aqui.",
+      "sources": [
+        "wycliffe",
+        "wycliffe-date",
+        "wycliffe-encyc"
+      ]
+    },
+    {
+      "id": "cei",
+      "language": "it",
+      "name": "Conferenza Episcopale Italiana",
+      "date": "2008 • edição institucional",
+      "origin": "Revisão italiana contemporânea",
+      "base": "Tradução/revisão a partir dos textos bíblicos",
+      "quote": "In principio Dio creò il cielo e la terra.",
+      "note": "Comparada a Martini, Dio aparece antes de creò e In substitui Al. A cena continua: Dio é quem cria.",
+      "sources": [
+        "cei"
+      ]
+    },
+    {
+      "id": "arc",
+      "language": "pt",
+      "name": "Almeida Revista e Corrigida",
+      "date": "2009 • créditos da edição",
+      "origin": "AT de Almeida publicado em 1748/1753, com continuação e revisões",
+      "base": "Tradição de tradução do hebraico, com revisão portuguesa",
+      "quote": "No princípio, criou Deus os céus e a terra.",
+      "note": "Não atribuir esta redação ou pontuação ao próprio Almeida no séc. XVII. A ordem criou Deus não faz de Deus algo criado.",
+      "sources": [
+        "almeida",
+        "almeida-date"
+      ]
+    },
+    {
+      "id": "net",
+      "language": "en",
+      "name": "NET Bible",
+      "date": "Edição digital contemporânea; impressão não identificada",
+      "origin": "Tradução nova, não revisão de outra versão inglesa",
+      "base": "Hebraico, aramaico e grego",
+      "quote": "In the beginning God created the heavens and the earth.",
+      "note": "A nota considera Gn 1,1 frase principal e discute se é resumo do capítulo ou primeiro ato. Heavens está no plural.",
+      "sources": [
+        "net-alt",
+        "net-version"
+      ]
+    },
+    {
+      "id": "nabre",
+      "language": "en",
+      "name": "New American Bible Revised Edition",
+      "date": "Texto institucional contemporâneo",
+      "origin": "Edição da USCCB",
+      "base": "Tradução do hebraico com notas exegéticas",
+      "quote": "In the beginning, when God created the heavens and the earth—",
+      "note": "O travessão conecta a descrição de v. 2 ao Then God said de v. 3. É apenas a citação de v. 1, não uma frase completa isolada. A nota defende esta análise, mas outras versões consultadas adotam outra.",
+      "sources": [
+        "nabre",
+        "net-alt"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": 1,
+      "title": "In · uma relação, não uma palavra solta",
+      "role": "◷ Quando?",
+      "summary": "In princípio situa a ação no começo. No português, No reúne em + o; por isso duas línguas não dividem a frase no mesmo número de palavras.",
+      "changes": "Compare No princípio, EN el principio, AU commencement, Nel principio e In the beginning. São maneiras de construir uma relação temporal; semelhança de tradução não comprova descendência etimológica de cada preposição.",
+      "warning": "O adendo compara traduções; não substitui o selo contextual do jogo. A expressão não deve ser decorada como uma regra universal para todo in.",
+      "examples": [
+        [
+          "figueiredo",
+          "No principio"
+        ],
+        [
+          "rvant",
+          "EN el principio"
+        ],
+        [
+          "sacy",
+          "AU commencement"
+        ],
+        [
+          "volgare",
+          "Nel principio"
+        ],
+        [
+          "kjv",
+          "In the beginning"
+        ]
+      ],
+      "sources": [
+        "local",
+        "fig-scan-6",
+        "la-parola"
+      ],
+      "comments": [
+        "jeronimo",
+        "basilio",
+        "tomas"
+      ]
+    },
+    {
+      "word": 2,
+      "title": "princípio · começo, origem e leitura cristológica",
+      "role": "◷ Quando?",
+      "summary": "Na leitura inicial, é o começo em que a criação é situada. Os comentários abrem perguntas adicionais: começo do tempo, fundamento ou criação no Verbo.",
+      "changes": "Principio continua reconhecível em espanhol e italiano. Commencement e beginning são equivalentes de tradução, não versões de principium alteradas letra por letra. O CNRTL documenta commencement como derivado de commencer.",
+      "warning": "Jerônimo distingue com precisão: interpretar no Filho não significa que o hebraico contenha literalmente as palavras no Filho. Uma leitura teológica não muda a glosa obrigatória do exercício.",
+      "examples": [
+        [
+          "jogo",
+          "princípio"
+        ],
+        [
+          "cei",
+          "principio"
+        ],
+        [
+          "rv60",
+          "principio"
+        ],
+        [
+          "segond",
+          "commencement"
+        ],
+        [
+          "net",
+          "beginning"
+        ]
+      ],
+      "sources": [
+        "jerome-valid",
+        "commencement",
+        "augustine11"
+      ],
+      "comments": [
+        "jeronimo",
+        "agostinho-verbo",
+        "tomas",
+        "rashi"
+      ]
+    },
+    {
+      "word": 3,
+      "title": "creávit · criou, fez e fez do nada",
+      "role": "✓ Realização narrada",
+      "summary": "A frase narra Deus criando. A palavra não é uma ordem como Fiat, nem o estado expresso por erat no versículo seguinte.",
+      "changes": "O latim de Ambrósio tem fecit; o jogo, creávit. O português Figueiredo já tem criou em 1885. O testemunho espanhol RVA tem crió; a revisão de 1960, creó. Créer francês é classificado como empréstimo latino pelo CNRTL; o inglês create também entrou por via latina. Não são todos o mesmo percurso de herança.",
+      "warning": "Made of nought explicita do nada dentro da tradução inglesa consultada. A doutrina cristã da criação não deve ser reduzida à afirmação de que o verbo latino, sozinho e em todos os contextos, significa criar do nada. As notas NET distinguem a palavra e a discussão teológica.",
+      "examples": [
+        [
+          "jogo",
+          "creávit"
+        ],
+        [
+          "ambrosio",
+          "fecit"
+        ],
+        [
+          "figueiredo",
+          "criou"
+        ],
+        [
+          "rvant",
+          "crió"
+        ],
+        [
+          "rv60",
+          "creó"
+        ],
+        [
+          "sacy",
+          "créa"
+        ],
+        [
+          "cei",
+          "creò"
+        ],
+        [
+          "wycliffe",
+          "made of nought"
+        ],
+        [
+          "net",
+          "created"
+        ]
+      ],
+      "sources": [
+        "ambroseI",
+        "creer",
+        "create-wikt",
+        "criar-wikt",
+        "crear-wikt",
+        "net-alt",
+        "aquinas45"
+      ],
+      "comments": [
+        "ambrosio",
+        "agostinho-criacao",
+        "tomas"
+      ]
+    },
+    {
+      "word": 4,
+      "title": "Deus · quem cria, mesmo quando vem depois do verbo",
+      "role": "◆ Quem age?",
+      "summary": "Deus é quem cria. Criou Deus e Deus criou mudam a disposição das palavras em português, não trocam quem cria e quem é criado.",
+      "changes": "Compare Deos, Deus, Dios, Dieu, Dio e Iddio. O italiano antigo/digital distingue Iddio e Dio. God é equivalente de tradução em inglês, mas é uma palavra de herança germânica, não um empréstimo de Deus.",
+      "warning": "O nome Deus na frase latina não autoriza transportar uma análise automática para toda ocorrência parecida. Tampouco uma forma hebraica isolada prova, por sua terminação, toda uma interpretação trinitária.",
+      "examples": [
+        [
+          "figueiredo",
+          "Deos"
+        ],
+        [
+          "arc",
+          "Deus"
+        ],
+        [
+          "rv60",
+          "Dios"
+        ],
+        [
+          "segond",
+          "Dieu"
+        ],
+        [
+          "volgare",
+          "Iddio"
+        ],
+        [
+          "cei",
+          "Dio"
+        ],
+        [
+          "net",
+          "God"
+        ]
+      ],
+      "sources": [
+        "fig-scan-6",
+        "deus-wikt",
+        "god-wikt",
+        "net-alt"
+      ],
+      "comments": [
+        "basilio",
+        "ambrosio"
+      ]
+    },
+    {
+      "word": 5,
+      "title": "cælum · céu, céus, ciel e heaven",
+      "role": "◇ O que recebe a ação?",
+      "summary": "Cælum é algo que Deus cria; et o une a terram. Algumas versões escolhem singular, outras plural: não se conclui só por isso que falem de universos diferentes.",
+      "changes": "No exemplar de 1885, Ceo; no jogo/Matos Soares, céu; em Sacy, ciel; em Segond, cieux; em italiano, cielo. Ciel e cielo são documentados a partir de caelum; coelum é grafia latina tardia registrada pela Treccani. Heaven tem história germânica, não descende de caelum.",
+      "warning": "Cælum, caelum e coelum aqui são diferenças editoriais de grafia, não três flexões distintas. Céu e terra também podem nomear os extremos para abranger o todo; os Padres exploram ainda outras leituras, que não devem ser impostas como única definição da palavra.",
+      "examples": [
+        [
+          "jogo",
+          "cælum"
+        ],
+        [
+          "ambrosio",
+          "coelum"
+        ],
+        [
+          "nova",
+          "caelum"
+        ],
+        [
+          "figueiredo",
+          "Ceo"
+        ],
+        [
+          "matos",
+          "céu"
+        ],
+        [
+          "sacy",
+          "ciel"
+        ],
+        [
+          "segond",
+          "cieux"
+        ],
+        [
+          "cei",
+          "cielo"
+        ],
+        [
+          "kjv",
+          "heaven"
+        ],
+        [
+          "net",
+          "heavens"
+        ]
+      ],
+      "sources": [
+        "ciel",
+        "cielo-treccani",
+        "ceu-wikt",
+        "heaven-wikt",
+        "basil",
+        "augustine12"
+      ],
+      "comments": [
+        "basilio",
+        "agostinho-ceus"
+      ]
+    },
+    {
+      "word": 6,
+      "title": "et · duas coisas ligadas à mesma ação",
+      "role": "＋ Liga partes",
+      "summary": "Et liga cælum e terram: o céu e a terra são criados. O selo descreve essa coordenação no trecho.",
+      "changes": "As versões usam e, y, et e and. São correspondências de tradução nesta frase; esta pesquisa não reconstruiu a etimologia de todas essas conjunções.",
+      "warning": "A posição da conjunção e dos artigos varia. Não tente reconstruir toda tradução copiando a ordem de sete palavras latinas. Pontuação, artigos e contrações também fazem parte das escolhas editoriais.",
+      "examples": [
+        [
+          "jogo",
+          "et"
+        ],
+        [
+          "figueiredo",
+          "e a Terra"
+        ],
+        [
+          "rv60",
+          "y la tierra"
+        ],
+        [
+          "sacy",
+          "et la terre"
+        ],
+        [
+          "net",
+          "and the earth"
+        ]
+      ],
+      "sources": [
+        "local",
+        "fig-scan-6",
+        "reina",
+        "sacy-valid"
+      ],
+      "comments": [
+        "basilio",
+        "agostinho-ceus"
+      ]
+    },
+    {
+      "word": 7,
+      "title": "terram · terra, terre e earth",
+      "role": "◇ O que recebe a ação?",
+      "summary": "Aqui a terra é algo criado. Logo em Gn 1,2, Terra é aquilo cujo estado se descreve: esta comparação de funções é mais importante que acumular traduções.",
+      "changes": "Terra/terre/tierra são correspondências românicas transparentes, enquanto earth chega pelo inglês antigo eorþe. Nesta ficha só a rota inglesa foi investigada lexicalmente; a história detalhada dos três vocábulos românicos fica para ampliação.",
+      "warning": "Não leia automaticamente terram como o planeta Terra no sentido científico moderno. Os comentários discutem a criação corporal, a matéria e o conjunto céu/terra. Essas possibilidades precisam do contexto de cada autor.",
+      "examples": [
+        [
+          "jogo",
+          "terram"
+        ],
+        [
+          "figueiredo",
+          "Terra"
+        ],
+        [
+          "cei",
+          "terra"
+        ],
+        [
+          "segond",
+          "terre"
+        ],
+        [
+          "rv60",
+          "tierra"
+        ],
+        [
+          "net",
+          "earth"
+        ]
+      ],
+      "sources": [
+        "earth-wikt",
+        "basil",
+        "augustine12",
+        "local"
+      ],
+      "comments": [
+        "basilio",
+        "agostinho-ceus",
+        "agostinho-espiritual"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "jeronimo",
+      "author": "São Jerônimo",
+      "work": "Questões hebraicas sobre Gênesis",
+      "date": "Fim do séc. IV",
+      "kind": "Tradução / filologia",
+      "title": "No princípio não é literalmente no Filho",
+      "locus": "Comentário a Gn 1,1",
+      "paragraphs": [
+        "Jerônimo registra que alguns autores afirmavam encontrar no hebraico a redação no Filho. Ele rejeita essa afirmação: distingue BRESITH de BABEN e compara as traduções gregas.",
+        "Admite ler o texto de Cristo segundo o sentido, não como tradução verbal. A distinção aparece expressamente em secundum sensum e secundum verbi translationem. O comentário começa com In principio fecit Deus coelum et terram, não com a redação acentuada do nosso jogo."
+      ],
+      "limit": "Síntese própria do latim consultado. Não substitui uma edição crítica nem atribui ao hebraico as letras de uma interpretação cristológica.",
+      "return_to": "Ao escolher ◷ Quando?, você resolve a relação inicial. O aprofundamento cristológico é outra camada, não uma tradução secreta de princípio.",
+      "sources": [
+        "jerome-valid"
+      ]
+    },
+    {
+      "id": "basilio",
+      "author": "São Basílio de Cesareia",
+      "work": "Hexaemeron, Homilia I",
+      "date": "Séc. IV",
+      "kind": "Sentido literal / cosmologia / vocabulário",
+      "title": "Começo, Criador e o conjunto céu–terra",
+      "locus": "I, §§2, 5–7",
+      "paragraphs": [
+        "Basílio lê o começo como afirmação contra a ausência de origem do mundo e destaca Deus como Criador. Em §5 discute vários usos de começo; em §6 considera o início indivisível e a rapidez do ato criador.",
+        "Em §7, céu e terra são os extremos que permitem abranger o conjunto e o que está entre eles. É uma leitura do par como totalidade, não uma enumeração de apenas dois objetos isolados.",
+        "O comentário pertence à tradição grega. A tradução inglesa consultada alterna made/created; não se deve tomar essa redação inglesa como prova de qual verbo latino Basílio teria comentado."
+      ],
+      "limit": "Síntese própria de tradução inglesa. As considerações físicas antigas são registradas historicamente, não apresentadas como cosmologia científica contemporânea.",
+      "return_to": "Leia quem cria e o que é criado antes de decidir tudo o que céu e terra podem abranger.",
+      "sources": [
+        "basil",
+        "greek"
+      ]
+    },
+    {
+      "id": "ambrosio",
+      "author": "Santo Ambrósio",
+      "work": "Hexaemeron I",
+      "date": "Séc. IV",
+      "kind": "Exegese latina / criação / sentidos de princípio",
+      "title": "Fecit e vários sentidos de principium",
+      "locus": "I, 2.5; 3.8; 4.12–16; 5.19; 6.20",
+      "paragraphs": [
+        "Ambrósio comenta In principio fecit Deus coelum et terram. Em 2.5 reúne início das coisas, autor do mundo e criação da matéria; não imagina Deus apenas copiando um modelo sobre matéria independente.",
+        "Em 4.12–16, princípio pode referir tempo, ordem, fundamento e leitura mística em Cristo. Em 6.20 afirma que o tempo é a partir do mundo, não anterior ao mundo.",
+        "Em 5.19 contrapõe o mundo, que começou a existir, ao Verbo, que era no princípio. A leitura cristológica não transforma a palavra fecit em um erro nem obriga substituir a citação por creávit."
+      ],
+      "limit": "Síntese própria do latim da transcrição PL. Registramos as leituras do autor; não tratamos toda possibilidade como significado lexical obrigatório.",
+      "return_to": "Você reencontrará fecit em Gn 1,7: compare formas e construções reais sem presumir que fazer e criar sejam sempre intercambiáveis.",
+      "sources": [
+        "ambroseI"
+      ]
+    },
+    {
+      "id": "agostinho-verbo",
+      "author": "Santo Agostinho",
+      "work": "Confissões XI",
+      "date": "Fim do séc. IV – início do V",
+      "kind": "Teologia / leitura cristológica",
+      "title": "No princípio, isto é, no Verbo e na Sabedoria",
+      "locus": "XI, 8.10–9.11",
+      "paragraphs": [
+        "Agostinho relaciona o princípio ao Verbo, Filho, Poder e Sabedoria em que Deus fez céu e terra. A leitura reúne Gênesis com João e a linguagem bíblica da Sabedoria.",
+        "Isso explica por que uma mesma expressão permite meditação além da localização temporal inicial. Mas não prova que um dicionário de latim deva traduzir todo principium como Filho."
+      ],
+      "limit": "Síntese própria da tradução inglesa consultada; não é uma citação portuguesa de edição das Confissões.",
+      "return_to": "Separe a primeira leitura da frase das conexões entre passagens que o santo desenvolve.",
+      "sources": [
+        "augustine11",
+        "jerome-valid"
+      ]
+    },
+    {
+      "id": "agostinho-criacao",
+      "author": "Santo Agostinho",
+      "work": "Confissões XI",
+      "date": "Fim do séc. IV – início do V",
+      "kind": "Criação / tempo / cuidado de atribuição",
+      "title": "O que havia antes? O próprio tempo é criado",
+      "locus": "XI, 5.7; 12.14–13.15",
+      "paragraphs": [
+        "Agostinho contrasta o artífice humano, que trabalha com materiais, com Deus, de quem também dependem os materiais. Ao perguntar pelo antes da criação, inclui o tempo no que foi criado.",
+        "Ele menciona a resposta jocosa de que Deus preparava o inferno para os curiosos, mas declara que não responde assim. Não se deve espalhar a frase como se fosse sua resposta doutrinal aprovada."
+      ],
+      "limit": "Síntese própria. Distinguir uma frase mencionada de uma posição defendida é parte de ler comentários com cuidado.",
+      "return_to": "O começo da narrativa não exige imaginar um relógio já funcionando por tempo infinito antes dela.",
+      "sources": [
+        "augustine11",
+        "aquinas45"
+      ]
+    },
+    {
+      "id": "agostinho-ceus",
+      "author": "Santo Agostinho",
+      "work": "Confissões XII",
+      "date": "Fim do séc. IV – início do V",
+      "kind": "Interpretação / matéria / pluralidade",
+      "title": "O que céu e terra designam neste início?",
+      "locus": "XII, 19.28–21.30; 29.40",
+      "paragraphs": [
+        "Agostinho enumera leituras que relacionam céu e terra à criação espiritual e corporal, ao universo visível ou à matéria ainda sem forma a partir da qual se distinguem as coisas.",
+        "Também distingue ser anterior no tempo de ser anterior quanto à origem: o som não precisa existir primeiro isolado para só depois receber a forma de uma canção. A analogia serve à discussão da matéria e da forma."
+      ],
+      "limit": "Não é uma tese de que céu significa sempre espírito e terra significa sempre matéria. São interpretações contextuais apresentadas e discutidas pelo autor.",
+      "return_to": "Guarde a estrutura Deus criou X e Y; depois compare o alcance de X e Y nas diferentes interpretações.",
+      "sources": [
+        "augustine12"
+      ]
+    },
+    {
+      "id": "agostinho-caridade",
+      "author": "Santo Agostinho",
+      "work": "Confissões XII",
+      "date": "Fim do séc. IV – início do V",
+      "kind": "Método de leitura / caridade",
+      "title": "Distinguir uma leitura verdadeira da intenção certa do autor",
+      "locus": "XII, 25.34–35; 30–32",
+      "paragraphs": [
+        "Agostinho repreende a presunção de quem, encontrando um sentido verdadeiro, afirma sem suficiente fundamento que somente esse poderia ter sido o sentido de Moisés.",
+        "A exegese deve procurar verdade e intenção do autor sem destruir a caridade na discussão. Isso não equivale a aceitar qualquer interpretação, pois ele continua distinguindo verdade e falsidade."
+      ],
+      "limit": "Síntese própria; pluralidade de leituras verdadeiras não significa que todas as traduções ou todas as afirmações gramaticais sejam igualmente corretas.",
+      "return_to": "Comparar versões pode produzir perguntas melhores, não apenas uma competição para declarar um vencedor.",
+      "sources": [
+        "augustine12"
+      ]
+    },
+    {
+      "id": "agostinho-espiritual",
+      "author": "Santo Agostinho",
+      "work": "Confissões XIII",
+      "date": "Fim do séc. IV – início do V",
+      "kind": "Sentido espiritual / Igreja / conversão",
+      "title": "Céu e terra na vida da Igreja",
+      "locus": "XIII, 12.13",
+      "paragraphs": [
+        "Numa leitura expressamente espiritual, Agostinho relaciona céu e terra ao povo espiritual e carnal da Igreja, e a terra sem forma à vida ainda não formada pela doutrina.",
+        "A luz e a passagem das trevas à iluminação prolongam a aplicação à conversão. Essa interpretação não apaga a referência à criação nem fornece glosas que possam ser coladas automaticamente a cada palavra."
+      ],
+      "limit": "Aplicação espiritual identificada como tal. Não a misturar à tradução corrida de Matos Soares ou à resposta básica do jogo.",
+      "return_to": "Você pode ler um versículo em mais de uma camada sem perder quem faz o quê na frase.",
+      "sources": [
+        "augustine13"
+      ]
+    },
+    {
+      "id": "crisostomo",
+      "author": "São João Crisóstomo",
+      "work": "Homilias sobre o Evangelho de João IV",
+      "date": "Fim do séc. IV",
+      "kind": "Comparação entre passagens / cristologia",
+      "title": "Criou em Gênesis, era em João",
+      "locus": "Homilia IV, §1",
+      "paragraphs": [
+        "Ao explicar Jo 1,1–2, Crisóstomo cita Gn 1,1 e pergunta o que seu princípio indica: céu e terra foram criados antes das demais coisas visíveis. Sobre o Verbo, a discussão é sua preexistência e relação com o Pai.",
+        "A mesma abertura não torna criou e era equivalentes. O predicado e o contexto distinguem uma criatura que começa e o Verbo de que o evangelho fala."
+      ],
+      "limit": "O texto consultado é uma homilia sobre João que compara Gênesis, não uma tradução da Homilia II sobre Gênesis. Esta última não foi obtida nas tentativas registradas.",
+      "return_to": "Observe não apenas o primeiro grupo de palavras, mas o verbo e o que a frase diz dele.",
+      "sources": [
+        "chrysostom4"
+      ]
+    },
+    {
+      "id": "tomas",
+      "author": "São Tomás de Aquino",
+      "work": "Suma Teológica I, q.46, a.3; q.45, a.1",
+      "date": "Séc. XIII",
+      "kind": "Síntese medieval / tradução e sentido / criação",
+      "title": "Três leituras de in principio",
+      "locus": "I, q.46, a.3, resposta e ad 1; q.45, a.1",
+      "paragraphs": [
+        "Tomás reúne três explicações: no começo do tempo; no Filho, enquanto princípio exemplar; antes de todas as coisas. As associa a problemas doutrinais distintos, sem reduzir o texto a uma única substituição vocabular.",
+        "Na resposta à primeira objeção, esclarece que céu e terra são criados junto com o tempo, não como se um tempo anterior medisse a criação. Na q.45 distingue criação de uma transformação sobre algo pressuposto."
+      ],
+      "limit": "Síntese própria da tradução inglesa dominicana. A questão escolástica não é um dicionário do latim e deve ser lida no seu contexto argumentativo.",
+      "return_to": "Uma pergunta sobre função na frase e uma pergunta sobre alcance teológico são exercícios diferentes.",
+      "sources": [
+        "aquinas46",
+        "aquinas45"
+      ]
+    },
+    {
+      "id": "rashi",
+      "author": "Rashi (Salomão ben Isaac)",
+      "work": "Comentário a Gênesis 1,1",
+      "date": "Séc. XI",
+      "kind": "Contraponto judaico / sintaxe hebraica",
+      "title": "Quando Deus começou: o problema não nasceu ontem",
+      "locus": "Gn 1,1, comentário 2",
+      "paragraphs": [
+        "Rashi propõe ler o início ligado ao que segue: no começo da criação, quando a terra estava sem forma, Deus disse que houvesse luz. Discute a construção hebraica e rejeita deduzir só dela a ordem completa de todos os atos criadores.",
+        "É um contraponto histórico útil à afirmação excessivamente ampla de que só a modernidade pensou em ligar a primeira linha às seguintes. Não é comentário cristão nem estudo do latim de Jerônimo."
+      ],
+      "limit": "Síntese própria da tradução inglesa em Sefaria. Não transferir a análise hebraica automaticamente para a construção latina do jogo.",
+      "return_to": "Uma tradução pode reorganizar a dependência entre três versículos, não apenas trocar uma palavra por outra.",
+      "sources": [
+        "sefaria-api"
+      ]
+    },
+    {
+      "id": "modernos",
+      "author": "Notas dos tradutores: NET / USCCB–NABRE / NVI",
+      "work": "Notas a Gn 1,1–3",
+      "date": "Edições contemporâneas",
+      "kind": "Tradução / sintaxe / sentido lexical",
+      "title": "Frase principal, resumo ou abertura dependente?",
+      "locus": "NET Gn 1,1, notas; NABRE nota a 1,1–2,3; NVI nota 1,1–3",
+      "paragraphs": [
+        "A NET conserva uma frase principal e discute duas leituras: primeiro ato de criação ou resumo do que o capítulo narrará. Sua nota distingue criar do nada como doutrina da afirmação de que o verbo hebraico, por si, sempre a expresse.",
+        "A NABRE adota when…then e lê a descrição de v. 2 entre a abertura de v. 1 e a fala divina de v. 3. A nota portuguesa da NVI oferece Quando Deus começou a criar… como alternativa.",
+        "A formulação histórica abrangente da nota NABRE não é adotada aqui como prova de inexistência de antecedentes medievais: o comentário de Rashi já fornece um contraponto. Tampouco o adendo declara encerrado o debate sintático."
+      ],
+      "limit": "Comparação de posições editoriais, não consenso atribuído a todos os exegetas. Nenhuma opção teológica será convertida em requisito para ganhar pontos.",
+      "return_to": "Mantenha o latim do jogo intacto e use o contraste para perceber o que cada tradução resolveu explicitar.",
+      "sources": [
+        "net-alt",
+        "nabre",
+        "nvi",
+        "sefaria-api"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "comparar-1",
+      "question": "Qual mudança você enxerga entre Figueiredo 1885 e a citação de Matos Soares?",
+      "answer": "Compare No principio criou Deos o Ceo, e a Terra. com a citação de Matos. Há mudanças de grafia, capitalização e pontuação; o adendo não demonstra por isso uma mudança equivalente de pronúncia ou doutrina.",
+      "sources": [
+        "fig-scan-6",
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-2",
+      "question": "Deus criou e criou Deus trocam quem realiza a criação?",
+      "answer": "Não. Compare NVI e ARC: muda a ordem, mas Deus continua sendo quem cria. A posição isolada não basta para identificar a relação na frase.",
+      "sources": [
+        "nvi",
+        "almeida"
+      ]
+    },
+    {
+      "id": "comparar-3",
+      "question": "No Filho é a tradução literal que Jerônimo encontra no hebraico?",
+      "answer": "Não. Jerônimo rejeita essa afirmação e admite a leitura cristológica no plano do sentido. Tradução verbal e interpretação teológica não são a mesma operação.",
+      "sources": [
+        "jerome-valid"
+      ]
+    },
+    {
+      "id": "comparar-4",
+      "question": "Made of nought e created tornam explícita a mesma quantidade de explicação?",
+      "answer": "Não. Made of nought inclui do nada na própria redação. Isso não prova que as outras versões neguem a criação do nada: não explicitar uma doutrina em uma palavra não equivale a negá-la.",
+      "sources": [
+        "wycliffe",
+        "net-alt",
+        "aquinas45"
+      ]
+    },
+    {
+      "id": "comparar-5",
+      "question": "Qual destes é aparentado lexicalmente ao latim de criar: create, heaven ou earth?",
+      "answer": "Create tem origem latina documentada; heaven e earth chegam pelo inglês antigo. As três palavras podem traduzir o versículo sem pertencer à mesma família histórica.",
+      "sources": [
+        "create-wikt",
+        "heaven-wikt",
+        "earth-wikt"
+      ]
+    },
+    {
+      "id": "comparar-6",
+      "question": "Uma página chamada Reina-Valera 1909 basta para certificar cada letra de uma edição de 1909?",
+      "answer": "Não. Os dois testemunhos digitais consultados divergem entre crió e creó em Gn 1,1. É preciso identificar a edição e cotejar o impresso, não harmonizar silenciosamente as páginas.",
+      "sources": [
+        "rva-valid",
+        "rva-wiki"
+      ]
+    },
+    {
+      "id": "comparar-7",
+      "question": "A leitura Quando Deus começou a criar… muda apenas uma palavra?",
+      "answer": "Não. Ela pode reorganizar a relação entre Gn 1,1, a descrição de 1,2 e a fala de 1,3. É uma questão de construção da frase hebraica, distinta da leitura inicial do latim.",
+      "sources": [
+        "nvi",
+        "nabre",
+        "net-alt",
+        "sefaria-api"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "basil",
+      "title": "São Basílio de Cesareia · Hexaemeron I",
+      "kind": "Primária em tradução inglesa de Blomfield Jackson, NPNF, 1895, via New Advent",
+      "locus": "I, §§2, 5–7",
+      "supports": "Princípio, ato criador e céu/terra como extremos que abrangem o conjunto.",
+      "url": "https://www.newadvent.org/fathers/32011.htm",
+      "accessed_at": "2026-12-06T16:03:07.681108+00:00",
+      "sha256": "8d12ff51656ce820b58c0c5c63c96762a414f288eb2fb2021823e4885f955d55",
+      "status": "consultada"
+    },
+    {
+      "id": "ambroseI",
+      "title": "Santo Ambrósio · Hexaemeron I",
+      "kind": "Primária latina, transcrição da PL 14",
+      "locus": "I, 2.5; 3.8; 4.12–16; 5.19; 6.20",
+      "supports": "Fecit, sentidos de principium, criação e começo do tempo.",
+      "url": "https://la.wikisource.org/wiki/Hexaemeron/I",
+      "accessed_at": "2026-12-06T16:05:43.247039+00:00",
+      "sha256": "6ac793d928f8e5a57043cd3f3a0974070fcc9dcc312bec308191402501c5f3af",
+      "status": "consultada"
+    },
+    {
+      "id": "jerome-valid",
+      "title": "São Jerônimo · Quaestiones Hebraicae in Genesim",
+      "kind": "Primária latina, transcrição da PL 23",
+      "locus": "Comentário a Gn 1,1",
+      "supports": "Distingue in principio de in filio e tradução verbal de interpretação cristológica.",
+      "url": "https://la.wikisource.org/wiki/Quaestiones_Hebraicae_in_Genesim_(Hieronymus)",
+      "accessed_at": "2026-12-06T16:05:43.247628+00:00",
+      "sha256": "4be6a05677550c3b6fdea0963b13b563692814d83189b83a3a633aa8c489a6c0",
+      "status": "consultada"
+    },
+    {
+      "id": "augustine11",
+      "title": "Santo Agostinho · Confissões XI",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF, 1887, via New Advent",
+      "locus": "XI, 5–9; 12–13",
+      "supports": "Criação no Verbo; tempo criado; rejeição da resposta jocosa sobre o inferno.",
+      "url": "https://www.newadvent.org/fathers/110111.htm",
+      "accessed_at": "2026-12-06T16:03:07.681637+00:00",
+      "sha256": "6f3579dd7966336d4067bfa41600cebbdd3858aac06b39eb2d8777f5d9b17856",
+      "status": "consultada"
+    },
+    {
+      "id": "augustine12",
+      "title": "Santo Agostinho · Confissões XII",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF, 1887, via New Advent",
+      "locus": "XII, 19–21; 25; 29–32",
+      "supports": "Pluralidade de interpretações verdadeiras, céu/terra e caridade exegética.",
+      "url": "https://www.newadvent.org/fathers/110112.htm",
+      "accessed_at": "2026-12-06T16:03:07.681723+00:00",
+      "sha256": "9bd5aa22b9e1cb8f281ddb552c2cc4834b6f6cf396abb27708001e8d62875ada",
+      "status": "consultada"
+    },
+    {
+      "id": "augustine13",
+      "title": "Santo Agostinho · Confissões XIII",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF, 1887, via New Advent",
+      "locus": "XIII, 12.13",
+      "supports": "Leitura espiritual de céu e terra como povo espiritual e carnal da Igreja.",
+      "url": "https://www.newadvent.org/fathers/110113.htm",
+      "accessed_at": "2026-12-06T16:03:07.681803+00:00",
+      "sha256": "49f265985e3c586cab68b14053670b9dbedd1abe03347e86a3782ca388e7260b",
+      "status": "consultada"
+    },
+    {
+      "id": "chrysostom4",
+      "title": "São João Crisóstomo · Homilias sobre João IV",
+      "kind": "Primária em tradução inglesa de Charles Marriott, NPNF, 1889, via New Advent",
+      "locus": "Homilia IV, §1",
+      "supports": "Compara o princípio de Gn 1,1 com a preexistência do Verbo em Jo 1,1–2.",
+      "url": "https://www.newadvent.org/fathers/240104.htm",
+      "accessed_at": "2026-12-06T16:08:01.917819+00:00",
+      "sha256": "8a9f56783cd0b5bf99c2c9d022fffecccfc11cb08b88bfb30f177de491ac055e",
+      "status": "consultada"
+    },
+    {
+      "id": "aquinas46",
+      "title": "São Tomás de Aquino · Suma Teológica I, q.46",
+      "kind": "Primária, tradução inglesa dominicana, ed. 1920",
+      "locus": "Art. 3, resposta e respostas às objeções",
+      "supports": "Três leituras de in principio: tempo, Filho e prioridade de criação.",
+      "url": "https://www.newadvent.org/summa/1046.htm",
+      "accessed_at": "2026-12-06T16:03:07.681889+00:00",
+      "sha256": "102d7b2230bb96a61b5fd83bd81281fc951acec1b5d1056d1226ce946ff39987",
+      "status": "consultada"
+    },
+    {
+      "id": "aquinas45",
+      "title": "São Tomás de Aquino · Suma Teológica I, q.45",
+      "kind": "Primária, tradução inglesa dominicana, ed. 1920",
+      "locus": "Art. 1, resposta",
+      "supports": "Criação como produção do ser inteiro, não transformação de matéria pressuposta.",
+      "url": "https://www.newadvent.org/summa/1045.htm",
+      "accessed_at": "2026-12-06T16:03:07.681969+00:00",
+      "sha256": "6c3cb709edb4bae4605e3c32759f1e1e5ac41ea4f01688a30280d1dba4f5104e",
+      "status": "consultada"
+    },
+    {
+      "id": "vulgate",
+      "title": "Nova Vulgata · Liber Genesis",
+      "kind": "Edição institucional, Vaticano",
+      "locus": "Gn 1,1",
+      "supports": "In principio creavit Deus caelum et terram.",
+      "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_genesis_lt.html",
+      "accessed_at": "2026-12-06T16:03:08.107181+00:00",
+      "sha256": "c7a864d143641f7cf530c3eed5d36c7ca7a233905a2113712a6e0025659a0221",
+      "status": "consultada"
+    },
+    {
+      "id": "nova-date",
+      "title": "São João Paulo II · Scripturarum Thesaurus",
+      "kind": "Constituição apostólica, Vaticano",
+      "locus": "25 de abril de 1979",
+      "supports": "Promulgação da Nova Vulgata; não é um novo nome para a Clementina.",
+      "url": "https://www.vatican.va/content/john-paul-ii/la/apost_constitutions/documents/hf_jp-ii_apc_19790425_scripturarum-thesaurus.html",
+      "accessed_at": "2026-12-06T16:08:02.030043+00:00",
+      "sha256": "8cd050b77758c949ef55249056f797763aab397d3a3314dca0818fd65b2c9bb4",
+      "status": "consultada"
+    },
+    {
+      "id": "vulg-history",
+      "title": "Catholic Encyclopedia · Revision of Vulgate",
+      "kind": "História editorial secundária, início do séc. XX",
+      "locus": "Abertura e história da revisão",
+      "supports": "Clementina publicada em 1592; transmissão e revisão da Vulgata.",
+      "url": "https://www.newadvent.org/cathen/15515b.htm",
+      "accessed_at": "2026-12-06T16:05:44.180904+00:00",
+      "sha256": "5fe90806b68e6ec60e1705277a797482a3355e8285ba5c1c292411fc50672733",
+      "status": "consultada"
+    },
+    {
+      "id": "hebrew",
+      "title": "Mechon-Mamre · Genesis 1",
+      "kind": "Texto hebraico e tradução inglesa",
+      "locus": "Gn 1,1",
+      "supports": "Controle do hebraico; não é tradução da Vulgata.",
+      "url": "https://mechon-mamre.org/p/pt/pt0101.htm",
+      "accessed_at": "2026-12-06T16:04:16.245712+00:00",
+      "sha256": "c3b4651c1c68166c38e63ed1e1c18416629e3830db8db3d4194792d1c66c22e1",
+      "status": "consultada"
+    },
+    {
+      "id": "greek",
+      "title": "Blue Letter Bible · Septuaginta, Genesis 1",
+      "kind": "Transcrição digital grega",
+      "locus": "Gn 1,1",
+      "supports": "ἐν ἀρχῇ ἐποίησεν; contexto grego dos Padres.",
+      "url": "https://www.blueletterbible.org/lxx/gen/1/1/s_1001",
+      "accessed_at": "2026-12-06T16:04:16.397662+00:00",
+      "sha256": "c2ee53b7e6ed6dd38379d4abdd894a893461947931956fca9d6b815c098c267d",
+      "status": "consultada"
+    },
+    {
+      "id": "hebrew-chronology",
+      "title": "Catholic Encyclopedia · Septuagint Version",
+      "kind": "História secundária, início do séc. XX",
+      "locus": "Origem e importância histórica",
+      "supports": "Pentateuco grego anterior à era cristã; o artigo separa tradição e discussão histórica.",
+      "url": "https://www.newadvent.org/cathen/13722a.htm",
+      "accessed_at": "2026-12-06T16:13:18.987052+00:00",
+      "sha256": "1a2aa30b12dd2c990b5383cccb42c6d916c9e45a92bed50f490ec3b9f31f5c87",
+      "status": "consultada"
+    },
+    {
+      "id": "nabre",
+      "title": "USCCB · New American Bible Revised Edition",
+      "kind": "Tradução e notas institucionais católicas",
+      "locus": "Gn 1,1–3 e nota 1,1–2,3",
+      "supports": "Construção dependente when…then; posição editorial, não consenso universal.",
+      "url": "https://bible.usccb.org/bible/genesis/1",
+      "accessed_at": "2026-12-06T16:03:08.614478+00:00",
+      "sha256": "e9ba00586d72b20451130c2198f31991bafb66d88d1882fcb27cb3d9645fe24a",
+      "status": "consultada"
+    },
+    {
+      "id": "net-alt",
+      "title": "NET Bible · Genesis 1:1 e notas",
+      "kind": "Tradução e notas dos tradutores, via Bible Gateway",
+      "locus": "Notas tn/sn a Gn 1,1",
+      "supports": "Frase principal; resumo ou primeiro ato; bara e criação; merismo.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A1&version=NET",
+      "accessed_at": "2026-12-06T16:08:04.288924+00:00",
+      "sha256": "4e1582b9d13216f9c31a64ce0a75c94370c1ab7a168e342296e35b85014546ed",
+      "status": "consultada"
+    },
+    {
+      "id": "net-version",
+      "title": "NET Bible · informações da versão",
+      "kind": "Apresentação dos responsáveis, via Bible Gateway",
+      "locus": "Version Information",
+      "supports": "Tradução feita dos textos hebraicos, aramaicos e gregos, não da Vulgata.",
+      "url": "https://www.biblegateway.com/versions/New-English-Translation-NET-Bible/",
+      "accessed_at": "2026-12-06T16:16:20.975745+00:00",
+      "sha256": "880643da2a8199822af3cd89ea5b9c9fd72cf8b7d274932846e76adcf5d225e7",
+      "status": "consultada"
+    },
+    {
+      "id": "sefaria-api",
+      "title": "Rashi · comentário a Gênesis 1,1",
+      "kind": "Comentário judaico medieval, tradução inglesa em Sefaria",
+      "locus": "Gn 1,1, comentário 2",
+      "supports": "Proposta de leitura dependente anterior às versões modernas.",
+      "url": "https://www.sefaria.org/api/texts/Rashi_on_Genesis.1.1?context=0",
+      "accessed_at": "2026-12-06T16:05:43.952933+00:00",
+      "sha256": "5ecc4cae2a2735ed635cf6814e5539b569ceb14059507e142589030ee6995f8c",
+      "status": "consultada"
+    },
+    {
+      "id": "wycliffe",
+      "title": "Wycliffe Bible · Gn 1,1, edição Noble",
+      "kind": "Texto digital modernizado, via Bible Gateway",
+      "locus": "Gn 1,1; crédito 2001",
+      "supports": "Made of nought; inclui glosa entre parênteses que não copiamos como texto medieval.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A1&version=WYC",
+      "accessed_at": "2026-12-06T16:03:08.643426+00:00",
+      "sha256": "b437ecbb6270e6c3eaed4ed9b05becfafc0638a2a7615bce7c337c037bae1e03",
+      "status": "consultada"
+    },
+    {
+      "id": "wycliffe-date",
+      "title": "Wycliffe Bible · informações da edição",
+      "kind": "Apresentação do editor Terence P. Noble",
+      "locus": "Early Version c.1382; edição ©2001",
+      "supports": "Distingue Early/Later Version e edição moderna; suas alegações de influência não são adotadas como prova de filiação.",
+      "url": "https://www.biblegateway.com/versions/Wycliffe-Bible-WYC/",
+      "accessed_at": "2026-12-06T16:05:43.846268+00:00",
+      "sha256": "f3f57ade3b85b4d9f7c676ceb90420ece9a33fbcd7d15ba34f7e073b14332653",
+      "status": "consultada"
+    },
+    {
+      "id": "wycliffe-encyc",
+      "title": "Catholic Encyclopedia · John Wyclif",
+      "kind": "Fonte secundária histórica",
+      "locus": "Obras e atribuição das versões bíblicas",
+      "supports": "A atribuição individual e a composição das versões são questões históricas; não tratar a tradição como obra homogênea de um só tradutor.",
+      "url": "https://www.newadvent.org/cathen/15722a.htm",
+      "accessed_at": "2026-12-06T16:13:18.986978+00:00",
+      "sha256": "868fad5dee9c1feb3151931de7e5e88fe4209441746d565d3d75e8007d73db3c",
+      "status": "consultada"
+    },
+    {
+      "id": "douay",
+      "title": "Douay-Rheims · 1899 American Edition",
+      "kind": "Texto digital, via Bible Gateway",
+      "locus": "Gn 1,1 e nome da edição",
+      "supports": "Created heaven, and earth; versão consultada é de 1899, não fac-símile de 1609.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A1&version=DRA",
+      "accessed_at": "2026-12-06T16:03:08.668930+00:00",
+      "sha256": "a673ef4989ba6c85274d003a6aba41f8767002ee4a1cab869c685ad8a34dd75d",
+      "status": "consultada"
+    },
+    {
+      "id": "douay-history",
+      "title": "Catholic Encyclopedia · Douay Bible",
+      "kind": "História editorial secundária",
+      "locus": "Publicação do AT e revisão Challoner",
+      "supports": "AT 1609–1610; revisões de Challoner 1749–1752.",
+      "url": "https://www.newadvent.org/cathen/05140a.htm",
+      "accessed_at": "2026-12-06T16:05:43.931445+00:00",
+      "sha256": "b5865fb5c8b6acbc861dd1d19c9cb61b3bb28d9f1d0956fed38530421adb7baf",
+      "status": "consultada"
+    },
+    {
+      "id": "kjv",
+      "title": "King James Version · Gn 1,1",
+      "kind": "Texto digital, via Bible Gateway",
+      "locus": "Gn 1,1",
+      "supports": "The heaven, no singular.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A1&version=KJV",
+      "accessed_at": "2026-12-06T16:03:08.669400+00:00",
+      "sha256": "8b0f7e291bf5631abb5191c0307b4a666a0bf5c89525c1dae73ae9485cc351f3",
+      "status": "consultada"
+    },
+    {
+      "id": "kjv-version",
+      "title": "King James Version · informações da versão",
+      "kind": "Informação do provedor",
+      "locus": "Version Information",
+      "supports": "Primeira edição 1611; o texto do portal corresponde à impressão de 1987.",
+      "url": "https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/",
+      "accessed_at": "2026-12-06T16:16:20.975678+00:00",
+      "sha256": "4cebfdef6bae84246a0f241f42b7b13db82d1f60c2195930ead9b07b38258ed9",
+      "status": "consultada"
+    },
+    {
+      "id": "rva-valid",
+      "title": "Reina-Valera Antigua · Gn 1,1",
+      "kind": "Texto digital, via Bible Gateway",
+      "locus": "Gn 1,1",
+      "supports": "EN el principio crió Dios los cielos y la tierra. Não certifica sozinho uma edição impressa de 1909.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%A9nesis%201%3A1&version=RVA",
+      "accessed_at": "2026-12-06T16:13:18.986178+00:00",
+      "sha256": "1a4a7ebaaf8bacfbb676305dff3089bdbb8563c9af2a8835a4a2eaf96cda35fc",
+      "status": "consultada"
+    },
+    {
+      "id": "rva-version",
+      "title": "Reina-Valera Antigua · informações da versão",
+      "kind": "Informação do provedor",
+      "locus": "Version Information",
+      "supports": "Origem em Reina 1569 e revisão Valera 1602; não data a transcrição específica do versículo.",
+      "url": "https://www.biblegateway.com/versions/Reina-Valera-Antigua-RVA-Biblia/",
+      "accessed_at": "2026-12-06T16:16:20.975446+00:00",
+      "sha256": "3f37671cd183b06dfbf52d3bf8a39ae3b5e818ce1fc15779fc638eef2133a547",
+      "status": "consultada"
+    },
+    {
+      "id": "rva-wiki",
+      "title": "Wikisource · página intitulada Reina-Valera 1909",
+      "kind": "Transcrição colaborativa, usada como controle de divergência",
+      "locus": "Gn 1,1",
+      "supports": "Na consulta exibe creó onde o testemunho RVA do Bible Gateway exibe crió. Não harmonizamos os dois.",
+      "url": "https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909/G%C3%A9nesis/1",
+      "accessed_at": "2026-12-06T16:13:18.986689+00:00",
+      "sha256": "e16e7c699244959462213c5cc535cb1c0f074494af9dbd0cf2a7cd7c4255f6f0",
+      "status": "consultada"
+    },
+    {
+      "id": "reina",
+      "title": "Reina-Valera 1960 · Gn 1,1",
+      "kind": "Texto e créditos da edição, via Bible Gateway",
+      "locus": "Gn 1,1; ©1960",
+      "supports": "Creó, em contraste com crió do testemunho RVA.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%A9nesis%201%3A1&version=RVR1960",
+      "accessed_at": "2026-12-06T16:03:09.569244+00:00",
+      "sha256": "55dcbb1c555ac098a489b7a043f0254648d649a79e417eb5dc582f933df6d6ad",
+      "status": "consultada"
+    },
+    {
+      "id": "la-parola",
+      "title": "LaParola · Diodati e Martini, Gn 1,1",
+      "kind": "Transcrições digitais",
+      "locus": "Gn 1,1",
+      "supports": "NEL principio Iddio creò; Al principio creò Dio.",
+      "url": "https://www.laparola.net/testo.php?riferimento=Genesi+1%3A1&versioni%5B%5D=Diodati&versioni%5B%5D=Martini",
+      "accessed_at": "2026-12-06T16:04:15.842473+00:00",
+      "sha256": "dd23d11d0584a2f795662e1c05594bde705e8ffb1e42039a30d97b29bfd6b0f3",
+      "status": "consultada"
+    },
+    {
+      "id": "diodati-date",
+      "title": "LaParola · informações sobre as versões",
+      "kind": "Identificação editorial do provedor",
+      "locus": "Seções Diodati, Martini e Bibbia in Volgare",
+      "supports": "Diodati 1607/revisão 1821/edição 1877; Martini concluída em 1781; Volgare 1471/reimpressão 1882–1887.",
+      "url": "https://www.laparola.net/versioni.php",
+      "accessed_at": "2026-12-06T16:05:43.690854+00:00",
+      "sha256": "39a37202aab36f5377b873f5222757ea68e19eeea95e75fe6043e07fff0ad63f",
+      "status": "consultada"
+    },
+    {
+      "id": "volgare",
+      "title": "LaParola · Bibbia in Volgare",
+      "kind": "Transcrição de reimpressão histórica",
+      "locus": "Gn 1,1",
+      "supports": "Nel principio creò Iddio lo cielo e la terra.",
+      "url": "https://www.laparola.net/testo.php?riferimento=Genesi+1%3A1&versioni%5B%5D=Volgare",
+      "accessed_at": "2026-12-06T16:08:01.917995+00:00",
+      "sha256": "80778412ccce30dd5b9628af22bdfb1e136461bbab2c416dc3c843f60963d287",
+      "status": "consultada"
+    },
+    {
+      "id": "cei",
+      "title": "Conferenza Episcopale Italiana · CEI 2008",
+      "kind": "Edição institucional italiana",
+      "locus": "Gn 1,1",
+      "supports": "In principio Dio creò il cielo e la terra.",
+      "url": "https://www.bibbiaedu.it/CEI2008/at/Gen/1/",
+      "accessed_at": "2026-12-06T16:03:09.561622+00:00",
+      "sha256": "f22a67657e120cdcbe576eb99374978f1003abe1a88d636b07f92525185f5941",
+      "status": "consultada"
+    },
+    {
+      "id": "sacy-valid",
+      "title": "Lemaistre de Sacy · edição de 1855",
+      "kind": "Transcrição vinculada a fac-símile em Wikisource",
+      "locus": "Genèse, chapitre I, verset 1",
+      "supports": "Le ciel, no singular; capitular inicial reunida em AU.",
+      "url": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se",
+      "accessed_at": "2026-12-06T16:05:43.247820+00:00",
+      "sha256": "480859baf7333dba9d1d77a19de1aff012de8fa5cdf43279f407ce9de6c1e763",
+      "status": "consultada"
+    },
+    {
+      "id": "sacy-header",
+      "title": "Sacy · folha de rosto e nota editorial de 1855",
+      "kind": "Frontispício e nota de Wikisource",
+      "locus": "Entete",
+      "supports": "Traduite sur la Vulgate; edição de 1855 conforme revisão de 1759.",
+      "url": "https://fr.wikisource.org/wiki/Bible_Sacy/Entete",
+      "accessed_at": "2026-12-06T16:05:43.846888+00:00",
+      "sha256": "962560e69811fcd6b72acc2c05a5a9d9ec679050e718f70f04b8a79f7ecdee59",
+      "status": "consultada"
+    },
+    {
+      "id": "lsgwiki",
+      "title": "Louis Segond · edição de 1910",
+      "kind": "Transcrição vinculada a fac-símile em Wikisource",
+      "locus": "Genèse 1,1",
+      "supports": "Au commencement, Dieu créa les cieux et la terre.",
+      "url": "https://fr.wikisource.org/wiki/Bible_Segond_1910/Gen%C3%A8se",
+      "accessed_at": "2026-12-06T16:03:09.433515+00:00",
+      "sha256": "a2bdeb9635123a37f91306368cb37a145442c39184c214d6cf65dd9bd14e5911",
+      "status": "consultada"
+    },
+    {
+      "id": "fig-scan-6",
+      "title": "Pereira de Figueiredo · 1885, página de Gênesis",
+      "kind": "Fac-símile conferido visualmente, Internet Archive",
+      "locus": "Página impressa 1; folha digital n6",
+      "supports": "No principio criou Deos o Ceo, e a Terra. OCR foi apenas auxiliar; capitular N reunida ao o.",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n6.jpg",
+      "accessed_at": "2026-12-06T16:10:10.297833+00:00",
+      "sha256": "2ee5b19d7a261719f8cc756eacd0d1c9341949a7b19caa4923291c8fd7e89bbf",
+      "status": "consultada"
+    },
+    {
+      "id": "fig-scan-2",
+      "title": "Pereira de Figueiredo · 1885, folha de rosto",
+      "kind": "Fac-símile conferido visualmente, Internet Archive",
+      "locus": "Folha digital n2",
+      "supports": "Lisboa, 1885; traduzida segundo a Vulgata Latina.",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n2.jpg",
+      "accessed_at": "2026-12-06T16:10:13.065238+00:00",
+      "sha256": "a45208d0f60914cfa14738b235e2c8fa04eef8206a5ef795524879cb50592ae4",
+      "status": "consultada"
+    },
+    {
+      "id": "fig-date",
+      "title": "António Pereira de Figueiredo · biografia",
+      "kind": "Fonte secundária colaborativa",
+      "locus": "Tradução da Bíblia",
+      "supports": "Cronologia do AT 1782–1790; não foi tomada como testemunho literal da edição de 1885.",
+      "url": "https://pt.wikipedia.org/wiki/Ant%C3%B3nio_Pereira_de_Figueiredo",
+      "accessed_at": "2026-12-06T16:05:43.249172+00:00",
+      "sha256": "22c9627738e14499c8e2af9efe6bf95ca163f1982534844cdc5c9e5ae6afc4e4",
+      "status": "consultada"
+    },
+    {
+      "id": "almeida-date",
+      "title": "João Ferreira de Almeida · biografia",
+      "kind": "Fonte secundária colaborativa",
+      "locus": "Publicação do AT",
+      "supports": "AT publicado em dois volumes, 1748 e 1753; não prova a redação da ARC 2009 no séc. XVIII.",
+      "url": "https://pt.wikipedia.org/wiki/Jo%C3%A3o_Ferreira_de_Almeida",
+      "accessed_at": "2026-12-06T16:05:43.668188+00:00",
+      "sha256": "f77d0eff4e8c9a1090e841b7826ac5cd25e272008b3d2ad7540166953a2ccbb0",
+      "status": "consultada"
+    },
+    {
+      "id": "almeida",
+      "title": "Almeida Revista e Corrigida · 2009",
+      "kind": "Texto e créditos, Sociedade Bíblica do Brasil via Bible Gateway",
+      "locus": "Gn 1,1; ©2009",
+      "supports": "No princípio, criou Deus os céus e a terra.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%AAnesis%201%3A1&version=ARC",
+      "accessed_at": "2026-12-06T16:03:09.940025+00:00",
+      "sha256": "1988c1a50d8aaa28a4cef14036e44db0f5848b8f216eb08789053b9faef5116d",
+      "status": "consultada"
+    },
+    {
+      "id": "nvi",
+      "title": "Nova Versão Internacional · português",
+      "kind": "Texto e nota, Biblica via Bible Gateway",
+      "locus": "Gn 1,1 e nota 1,1–3; ©1993,2000",
+      "supports": "Ordem Deus criou; nota alternativa Quando Deus começou a criar.",
+      "url": "https://www.biblegateway.com/passage/?search=G%C3%AAnesis%201%3A1&version=NVI-PT",
+      "accessed_at": "2026-12-06T16:03:09.987617+00:00",
+      "sha256": "9efb8eca9e9036da912271b53a4943eecd9c95927d7b5e41e950c37de1059eb2",
+      "status": "consultada"
+    },
+    {
+      "id": "matos-date",
+      "title": "Padre Matos Soares · biografia",
+      "kind": "Fonte secundária colaborativa",
+      "locus": "Versão da Vulgata e versão dos originais",
+      "supports": "Distingue a tradição de 1932 e a versão dos originais de 1956; edição da cópia local não identificada.",
+      "url": "https://pt.wikipedia.org/wiki/Padre_Matos_Soares",
+      "accessed_at": "2026-12-06T16:05:44.211090+00:00",
+      "sha256": "c13a993f2eaea85dca843ce57696a9c96e58017c0ae0481d5498a6d600fcca0f",
+      "status": "consultada"
+    },
+    {
+      "id": "commencement",
+      "title": "CNRTL / TLFi · commencement",
+      "kind": "Dicionário histórico institucional",
+      "locus": "Étymologie et histoire",
+      "supports": "Derivado de commencer; atestado cumencement em 1119. Não é descendente de principium.",
+      "url": "https://www.cnrtl.fr/etymologie/commencement",
+      "accessed_at": "2026-12-06T16:04:16.858113+00:00",
+      "sha256": "178ca11b4e64bc663e5d0d4e4cc2ef88b9fe41645445fe351e24ce8d01a1e407",
+      "status": "consultada"
+    },
+    {
+      "id": "creer",
+      "title": "CNRTL / TLFi · créer",
+      "kind": "Dicionário histórico institucional",
+      "locus": "Étymologie et histoire",
+      "supports": "Atesta crier/creer e classifica créer como empréstimo do latim creare.",
+      "url": "https://www.cnrtl.fr/etymologie/cr%C3%A9er",
+      "accessed_at": "2026-12-06T16:04:17.038682+00:00",
+      "sha256": "f1b4431f1946858fd0246288b8ad1e9265518c3354e9fc569e5842b148f05085",
+      "status": "consultada"
+    },
+    {
+      "id": "ciel",
+      "title": "CNRTL / TLFi · ciel",
+      "kind": "Dicionário histórico institucional",
+      "locus": "Étymologie et histoire",
+      "supports": "Origem latina caelum; registros medievais e plural não idêntico ao português.",
+      "url": "https://www.cnrtl.fr/etymologie/ciel",
+      "accessed_at": "2026-12-06T16:04:17.040172+00:00",
+      "sha256": "f85146a609292403518ede163064548afc6b5ed33015490a7f665105c4c61ea8",
+      "status": "consultada"
+    },
+    {
+      "id": "cielo-treccani",
+      "title": "Treccani · cielo",
+      "kind": "Dicionário institucional italiano",
+      "locus": "Cabeça do verbete",
+      "supports": "Latim caelum, grafia tardia coelum.",
+      "url": "https://www.treccani.it/vocabolario/cielo/",
+      "accessed_at": "2026-12-06T16:04:17.498635+00:00",
+      "sha256": "4b5793a9bd7c3b63547a63a01e4be7bd0b35ec14381214aad9a880fa211e1fea",
+      "status": "consultada"
+    },
+    {
+      "id": "create-wikt",
+      "title": "Wiktionary · create",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "English, Etymology",
+      "supports": "Middle English createn, do latim creatus; não é herança do inglês antigo.",
+      "url": "https://en.wiktionary.org/wiki/create",
+      "accessed_at": "2026-12-06T16:05:44.215183+00:00",
+      "sha256": "2cd68e4f98382fa46945eea200ec50553582d18505914c376e7b3fc4140e9075",
+      "status": "consultada"
+    },
+    {
+      "id": "heaven-wikt",
+      "title": "Wiktionary · heaven",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "English, Etymology",
+      "supports": "Inglês antigo heofon; origem mais remota explicitamente incerta.",
+      "url": "https://en.wiktionary.org/wiki/heaven",
+      "accessed_at": "2026-12-06T16:05:44.220531+00:00",
+      "sha256": "1407294daa778cee62e780d34238868de2ca6bbb4993492be4b9061fc8e8c8f3",
+      "status": "consultada"
+    },
+    {
+      "id": "earth-wikt",
+      "title": "Wiktionary · earth",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "English, Etymology",
+      "supports": "Inglês antigo eorþe; não empréstimo do latim terra.",
+      "url": "https://en.wiktionary.org/wiki/earth",
+      "accessed_at": "2026-12-06T16:05:44.342828+00:00",
+      "sha256": "58813c2892d1ee4a326d27628a7bb7c17b3e4443820e5e99ce598240aa2dd1dc",
+      "status": "consultada"
+    },
+    {
+      "id": "god-wikt",
+      "title": "Wiktionary · god",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "English, Etymology",
+      "supports": "Herança germânica via inglês antigo god; não empréstimo de Deus.",
+      "url": "https://en.wiktionary.org/wiki/god",
+      "accessed_at": "2026-12-06T16:08:02.252494+00:00",
+      "sha256": "9d4ab106cb56bbc1cb68de958d42537f0357c36bfd9e7bfd107adf1e89339766",
+      "status": "consultada"
+    },
+    {
+      "id": "deus-wikt",
+      "title": "Wiktionary · deus",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "Latin e Old Galician-Portuguese/Portuguese",
+      "supports": "Família latina de Deus; não consultamos diretamente as monografias citadas pelo verbete.",
+      "url": "https://en.wiktionary.org/wiki/deus",
+      "accessed_at": "2026-12-06T16:08:02.418072+00:00",
+      "sha256": "5a451d668f7d4a7a59583ee30d99e3ce82a7b2f578a833d457b290bbb10a1898",
+      "status": "consultada"
+    },
+    {
+      "id": "ceu-wikt",
+      "title": "Wiktionary · céu",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "Portuguese, Etymology",
+      "supports": "Família histórica latina de céu, complementar a ciel/cielo.",
+      "url": "https://en.wiktionary.org/wiki/c%C3%A9u",
+      "accessed_at": "2026-12-06T16:16:20.974922+00:00",
+      "sha256": "fda31ffd99b18118d28d26e912b5a918b11f612a60b8b25ea8637a90ed9388b2",
+      "status": "consultada"
+    },
+    {
+      "id": "crear-wikt",
+      "title": "Wiktionary · crear",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "Spanish, Etymology",
+      "supports": "Crear é classificado como empréstimo erudito de creare, ao lado do herdado criar.",
+      "url": "https://en.wiktionary.org/wiki/crear",
+      "accessed_at": "2026-12-06T16:13:18.986843+00:00",
+      "sha256": "2c044c433a6fe96f25c114ff3595e245b73c9a6f3922d0ba552864eba1bd65d8",
+      "status": "consultada"
+    },
+    {
+      "id": "criar-wikt",
+      "title": "Wiktionary · criar",
+      "kind": "Dicionário colaborativo, evidência secundária",
+      "locus": "Portuguese e Spanish, Etymology",
+      "supports": "Português criar e espanhol criar como heranças; não são equivalentes em todos os usos atuais.",
+      "url": "https://en.wiktionary.org/wiki/criar",
+      "accessed_at": "2026-12-06T16:08:02.875890+00:00",
+      "sha256": "e5dffcd389cdc98b2879daa66f85c931b57d8619c5167e9e8113944543477b8f",
+      "status": "consultada"
+    },
+    {
+      "id": "local",
+      "title": "Latine Lege · corpus e lição Gn 1,1",
+      "kind": "Fontes locais do projeto",
+      "locus": "corpus/vulgate/Genesis.txt; data/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
+      "supports": "Latim exato do jogo e breve citação de Matos Soares já conferida; edição moderna da transcrição não identificada.",
+      "url": "../../docs/PROVENIENCIA.md",
+      "status": "local"
+    }
+  ],
+  "pending": [
+    "Cotejar em fac-símile os manuscritos Wycliffe e os impressos inaugurais de cada tradição; não confundir suas edições modernas com a grafia original.",
+    "Confirmar a edição impressa correspondente ao testemunho RVA e a divergência da transcrição rotulada 1909; localizar uma edição crítica ou fac-símile de Reina 1569 e Valera 1602.",
+    "Identificar a edição exata das transcrições do latim do projeto, de Matos Soares e de Martini.",
+    "Ampliar comentários de São Beda e Santo Efrém, verificando texto e atribuição em fontes adequadas antes de incluir. Nenhum texto foi adotado aqui como obra certificada desses autores.",
+    "Obter uma edição consultável das Homilias sobre Gênesis de Crisóstomo; a homilia sobre João consultada é identificada como tal.",
+    "Ampliar para traduções medievais francesas, catalão, galego e romeno, com exemplares concretos, em vez de preencher lacunas com frases reconstruídas.",
+    "Revisão filológica externa, das línguas bíblicas e das atribuições patrísticas. O teste automático não certifica a verdade histórica de cada nota."
+  ]
+}

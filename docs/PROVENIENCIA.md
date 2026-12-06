@@ -20,6 +20,16 @@ Pesquisa realizada antes da publicação:
 
 Não reintroduza o corpus completo sem verificar a edição e uma autorização ou fundamento de domínio público aplicável.
 
+## Adendo histórico a Gn 1,1
+
+`data/adendos/genesis-1-1.json` identifica as citações breves de vinte testemunhos, os comentários e suas fontes. `genesis-1-1-consultas.json` conserva URLs, datas de acesso, estados HTTP, hashes do conteúdo obtido e avaliação de uso/descarte. Não contém corpora completos de traduções nem as páginas externas integrais.
+
+A citação de Figueiredo vem de um exemplar de Lisboa, 1885, no Internet Archive (`india.history.resource.105919`), conferido visualmente na página impressa 1 (folha digital n6) e no frontispício (n2). O OCR foi apenas auxiliar: reuniu-se a capitular N ao o inicial, declaradamente. A data histórica de publicação do AT de Figueiredo não foi usada para retrodatá-la. A capitular inicial de Sacy também foi reunida, preservando AU. Índices de versículos e notas não são parte das citações corridas.
+
+Os textos patrísticos foram consultados em transcrições latinas (Ambrósio/Jerônimo) ou traduções inglesas identificadas (Basílio/Agostinho/Crisóstomo), além da tradução dominicana inglesa da Suma. As sínteses portuguesas são novas e próprias, não traduções atribuídas a edições portuguesas desses autores. Não afirmamos ter consultado diretamente monografias citadas por dicionários colaborativos.
+
+As versões modernas continuam restritas a citações breves de Gn 1,1 e paráfrases para estudo, com atribuição. A citação já existente de Matos Soares foi reutilizada sem ampliar o corpus público nem certificar a edição local como impresso de 1932. Não há parecer jurídico nem autorização inferida para redistribuir traduções integrais. As fontes bibliográficas específicas do adendo não validam retroativamente todas as etimologias preliminares das lições anteriores.
+
 ## Material de contexto
 
 De `jgabc/estudo-latim`, foram selecionados README, levantamento etimológico, baralho, etimologias e origens. Estão em `contexto/estudo-latim/`; são um retrato de referência, não módulos executados nesta página. A raiz do projeto de origem contém Unlicense. Isso não foi tratado como liberação de direitos de terceiros sobre traduções citadas. As notas não constituem uma edição integral da Bíblia portuguesa.

@@ -36,6 +36,8 @@
   function render() {
     const loc=reader.location(), key=keyOf(loc), lesson=boot.lessons[key], tokens=loc.text.split(/\s+/), word=lesson?.words[loc.word-1];
     const entry=entries.get(loc.position), unit=entry?.unit||data.units[word?.lemma], example=entry?.example;
+    $('guide-addendum').hidden=key!=='Genesis:1:1';
+    $('guide-addendum-link').href=`adendos/genesis-1-1/index.html#palavra-${loc.word}`;
     $('guide-points').textContent=`${points} pontos nesta sessão`;
     $('guide-level-status').textContent=`${completed.size} de ${stageKeys.length} fases percorridas`;
     $('guide-levels').innerHTML=stageKeys.map((stage,i)=>`<button class="secondary" data-guide-level="${esc(stage)}" aria-current="${stage===key?'step':'false'}">${completed.has(stage)?'✓ ':''}Fase ${i+1} · ${esc(boot.lessons[stage].reference)}</button>`).join('');
