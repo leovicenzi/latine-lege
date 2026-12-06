@@ -4,7 +4,7 @@
 
 O leitor separa três recortes, sem misturar preparação editorial com aprendizado:
 
-1. **Conteúdo preparado:** Gn 1,1–6, com 71 ocorrências, 51 formas, 36 lemas e 31 bases didáticas (51 ocorrências com base). Cada versículo entra uma vez em `data/repeticoes.json`, independentemente de visitas ou revisões. É um registro editorial verificável, não um histórico pessoal.
+1. **Conteúdo preparado:** Gn 1,1–7, com 91 ocorrências, 59 formas, 40 lemas e 32 bases didáticas (62 ocorrências com base). Cada versículo entra uma vez em `data/repeticoes.json`, independentemente de visitas ou revisões. É um registro editorial verificável, não um histórico pessoal.
 2. **Marcado como lido nesta sessão:** somente versículos explicitamente marcados pelo leitor. Navegar ou consultar uma palavra não marca leitura. As formas são contadas a partir do texto; lemas/bases cobrem apenas as passagens que também têm anotação editorial. Desmarcar remove o versículo; marcar novamente não duplica. Tudo fica na memória da página e desaparece ao recarregar.
 3. **Vulgata inteira:** contagem reproduzível de **formas**, sem lematização global ou inferência de bases. Os 73 livros atuais têm 35.809 linhas de versículo, 612.431 ocorrências e 46.316 formas. `et` aparece 51.038 vezes com esta normalização.
 
@@ -38,6 +38,8 @@ Em Gn 1,4, lucem reencontra o lema lux, mas introduz a base didática luc-, dist
 Em Gn 1,5, Diem e dies recebem o lema dies e a base die-, contando como duas formas e um reencontro de lema dentro do versículo. ténebras reencontra tenebrae/tenebr-. factumque permanece uma forma escrita única, com lema facio e base fact-, como facta; não gera um token que separado. Appellavitque também permanece indiviso na contagem e recebe appello. unus é anotado como unus, não primus, apesar de “primeiro” na tradução de referência. vespere é vinculado ao lema vesper; mane é anotado como mane, sem base didática nesta etapa. Noctem recebe nox/noct-, sem ainda haver uma ocorrência da forma nox no percurso.
 
 Em Gn 1,6, aquárum, aquas e aquis reencontram aqua/aqu-. Dívidat reencontra o lema divido de divísit, mas usa a base divid-, não divis-. Dixit reencontra dico/dix-, sem ser a mesma forma escrita de Dixítque. Quoque é uma palavra independente. Ab e a são formas diferentes do mesmo lema a. Médio recebe medius/medi-, anotado conforme o uso substantivado no contexto; firmaméntum recebe firmamentum/firmament-.
+
+Em Gn 1,7, fecit reencontra facio com base didática fec-, distinta de fact- em factum. Divisítque reencontra divido/divis- e continua um token, sem acrescentar et. Firmaménto e as duas ocorrências de firmaméntum reencontram firmamentum/firmament-. Quæ recebe o lema do pronome relativo qui, diferente da conjunção quod de Gn 1,4. His recebe hic; ambos ficam sem base didática nesta etapa. Erant reencontra sum/era- e est recebe sum/es-, inclusive na construção factum est. Sub e ita recebem lemas próprios e base nula. São 20 ocorrências novas, oito formas normalizadas novas, quatro lemas novos e uma base didática nova.
 
 As bases são escolhas de segmentação pedagógica, não uma análise morfológica completa: spirit- não descreve sozinho todo o tema flexional de spiritus. de- só anota o segmento de Deus/Dei; não agrupa a preposição de nem outras palavras que comecem com essas letras. Partículas como et, in, autem e super recebem base `null` e continuam contadas por forma e lema. O ranking de bases é, portanto, parcial e explicita sua cobertura.
 

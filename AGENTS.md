@@ -1,6 +1,6 @@
 # Latine Lege — instruções de trabalho
 
-Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; o apoio contextual atual cobre Gn 1,1–6. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
+Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; o apoio contextual atual cobre Gn 1,1–7. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
 
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
 - Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.

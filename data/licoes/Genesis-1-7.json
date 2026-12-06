@@ -1,0 +1,49 @@
+{
+  "id": "Genesis:1:7",
+  "book": "Genesis",
+  "chapter": 1,
+  "verse": 7,
+  "reference": "Gn 1,7",
+  "title": "Da ordem à execução: fecit e divisítque",
+  "novelty": "Fiat anunciava a ordem; fecit narra o que Deus fez. Quæ retoma as águas, e ab his apresenta aquelas de que são separadas.",
+  "intro": "O versículo executa a ordem de Gn 1,6: Deus faz o firmamento e separa as águas que estavam debaixo dele daquelas que estavam acima.",
+  "scene_html": "<p><strong>Quem age?</strong> Deus. <strong>O que faz?</strong> O firmamento. <strong>O que separa?</strong> As águas que estavam debaixo do firmamento daquelas que estavam acima dele. <strong>Como termina?</strong> Com a confirmação de que assim se fez.</p>",
+  "translation": "E fez Deus o firmamento, e separou as águas que estavam por baixo, das águas que estavam por cima do firmamento. E assim se fez.",
+  "reading": "E fez Deus o firmamento e separou as águas que estavam debaixo do firmamento daquelas que estavam acima do firmamento. E assim se fez.",
+  "words": [
+    {"surface": "Et", "gloss": "e", "hint": "Liga a execução à ordem anterior."},
+    {"surface": "fecit", "gloss": "fez", "hint": "Deus realizou a ação; já não é a ordem Fiat."},
+    {"surface": "Deus", "gloss": "Deus", "hint": "Quem fez o firmamento e separou as águas."},
+    {"surface": "firmaméntum,", "gloss": "(o) firmamento,", "hint": "Aquilo que Deus fez."},
+    {"surface": "divisítque", "gloss": "e separou", "hint": "Divísit com a enclítica -que; o sujeito continua sendo Deus."},
+    {"surface": "aquas,", "gloss": "(as) águas,", "hint": "Aquilo que Deus separou."},
+    {"surface": "quæ", "gloss": "que", "hint": "Retoma as águas e introduz onde elas estavam."},
+    {"surface": "erant", "gloss": "estavam", "hint": "No plural: as águas estavam. Reencontra erant de Gn 1,2."},
+    {"surface": "sub", "gloss": "debaixo de", "hint": "Indica a posição das primeiras águas."},
+    {"surface": "firmaménto,", "gloss": "(o) firmamento,", "hint": "Com sub: debaixo do firmamento."},
+    {"surface": "ab", "gloss": "de", "hint": "Indica de quais outras águas as primeiras foram separadas."},
+    {"surface": "his,", "gloss": "aquelas,", "hint": "Retoma as outras águas; ab his resulta em daquelas na leitura corrida."},
+    {"surface": "quæ", "gloss": "que", "hint": "Agora retoma as águas indicadas por his."},
+    {"surface": "erant", "gloss": "estavam", "hint": "Também no plural: refere-se às águas, não ao firmamento."},
+    {"surface": "super", "gloss": "acima de", "hint": "Contrasta com sub, debaixo de."},
+    {"surface": "firmaméntum.", "gloss": "(o) firmamento.", "hint": "Com super: acima do firmamento."},
+    {"surface": "Et", "gloss": "e", "hint": "Introduz a confirmação final."},
+    {"surface": "factum", "gloss": "feito", "hint": "Com est: foi feito, fez-se. Compare facta est lux."},
+    {"surface": "est", "gloss": "foi", "hint": "Aqui integra factum est, não uma afirmação isolada de que algo é."},
+    {"surface": "ita.", "gloss": "assim.", "hint": "Confirma que a ordem se realizou desse modo."}
+  ],
+  "notes_html": [
+    "<details><summary>Fiat / fecit / factum est · ordem e realização</summary><p>Fiat firmaméntum, em Gn 1,6, expressava uma ordem: ‘seja feito um firmamento’. Fecit Deus firmaméntum agora narra a execução: ‘fez Deus o firmamento’. No encerramento, factum est ita confirma: ‘assim se fez’.</p><p>Gramática opcional: fecit é perfeito do indicativo ativo de facio, na terceira pessoa do singular. Factum est é uma construção de perfeito passivo de facio; não traduza est isoladamente por ‘é’ nesta expressão. Mantemos fio como lema de Fiat e facio como lema de fecit e factum, conforme o critério contextual das lições anteriores. As bases didáticas fec- e fact- ficam separadas: reconhecer o mesmo verbo não exige fingir que a forma escrita seja igual.</p></details>",
+    "<details><summary>Aquas, quæ erant… · as águas que estavam…</summary><p>O primeiro quæ retoma aquas, as águas que Deus separou. O segundo quæ retoma as águas indicadas por his. Nos dois trechos, são as águas que estavam em determinada posição; o firmamento não é o sujeito de erant.</p><p>Gramática opcional: quæ é nominativo feminino plural do relativo qui, sujeito de erant. Seu antecedente aquas está no acusativo porque é objeto de divisítque; o relativo tem a função que exerce em sua própria oração. Este quæ não deve ser confundido com quod de quod esset bona, Gn 1,4: ali anotamos uma conjunção; aqui, um pronome relativo.</p></details>",
+    "<details><summary>Sub firmaménto / super firmaméntum · abaixo e acima</summary><p>As expressões situam as duas águas em lados distintos do firmamento. Firmaménto e firmaméntum pertencem ao mesmo lema firmamentum. Na primeira ocorrência, fecit firmaméntum, o firmamento é aquilo que Deus fez; nas outras duas, integra expressões de posição.</p><p>Gramática opcional: sub firmamento usa ablativo; super firmamentum usa acusativo, embora aqui expresse posição, não deslocamento. Não transforme ‘acusativo = movimento’ em regra universal. O relato conserva a imagem antiga do firmamento separando águas; a lição não a identifica automaticamente com uma estrutura da astronomia moderna.</p></details>",
+    "<details><summary>Ab his, quæ… · daquelas que…</summary><p>Ab his retoma as águas do outro lado da separação. Nossa leitura usa ‘daquelas que estavam acima do firmamento’. His é uma forma de hic e, neste contexto, aponta para essas outras águas; o sentido não se reduz a escolher mecanicamente ‘estas’ em toda ocorrência.</p><p>Gramática opcional: his é ablativo plural, aqui feminino, depois de ab. Não há um segundo aquas escrito depois de ab: a glosa mostra o pronome. Matos Soares explicita o referente como ‘das águas que estavam por cima’; é uma escolha da tradução de referência, não uma palavra latina adicional.</p></details>",
+    "<details><summary>Divísit / dívidat / divisítque · reencontrar sem contar palavras extras</summary><p>Divísit, em Gn 1,4, narrava ‘separou’; dívidat, em Gn 1,6, continuava a ordem, ‘que ele separe’; divisítque agora volta ao relato passado e acrescenta ‘e’ pela enclítica -que. O sujeito de divisítque é Deus, expresso em fecit Deus; o sujeito subentendido de dívidat na ordem anterior era o firmamento.</p><p>No log, divisítque continua uma única palavra escrita, anotada como divido e com base didática divis-. Não acrescentamos uma ocorrência independente de et só porque traduzimos -que por ‘e’. Os acentos do corpus são preservados exatamente.</p></details>",
+    "<p class=\"muted\">As glosas são próprias e preservam a ordem latina. Na leitura corrida, ‘de’ + ‘aquelas’ torna-se ‘daquelas’; factum est é lido como uma construção completa. A citação de Matos Soares mantém inclusive sua pontuação original.</p>"
+  ],
+  "reviews": [
+    {"id": "gn-1-7-q20", "question_html": "O que muda entre <span lang=\"la\">Fiat firmaméntum</span> e <span lang=\"la\">fecit Deus firmaméntum</span>?", "answer_html": "<strong>Da ordem à execução.</strong> Fiat pede que o firmamento seja feito; fecit narra que Deus o fez. Fecit pertence a facio; a lição mantém Fiat sob fio."},
+    {"id": "gn-1-7-q21", "question_html": "Em <span lang=\"la\">aquas, quæ erant sub firmaménto</span>, quem estava debaixo do firmamento?", "answer_html": "<strong>As águas.</strong> Quæ retoma aquas e é sujeito de erant, ‘estavam’. O firmamento integra a expressão de posição, não é o sujeito de erant."},
+    {"id": "gn-1-7-q22", "question_html": "A que se refere <span lang=\"la\">ab his, quæ erant super firmaméntum</span>?", "answer_html": "<strong>Às outras águas, que estavam acima do firmamento.</strong> Ab his é ‘daquelas’; Deus separou as águas debaixo do firmamento daquelas que estavam acima."},
+    {"id": "gn-1-7-q23", "question_html": "Como ler <span lang=\"la\">Et factum est ita</span> sem traduzir cada palavra isoladamente?", "answer_html": "<strong>E assim se fez.</strong> Factum est forma uma construção de passado: ‘foi feito’, ‘fez-se’. Ita significa ‘assim’; est não é traduzido aqui isoladamente como ‘é’."}
+  ]
+}

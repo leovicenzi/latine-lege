@@ -15,7 +15,7 @@ De **jgabc/estudo-latim**: sentido da palavra na passagem, perguntas curtas com 
 5. **Aprofundamento opcional**: gramática, formação, descendentes, empréstimos e cognatos distantes, com graus de evidência separados.
 6. **Recuperação ativa**: perguntas pequenas, respostas ocultas até ação do leitor, sem interromper a leitura por cota ou tempo.
 
-O leitor organiza essas camadas em **Ler / Revisar / Explorar**: texto contínuo com foco em um versículo, ajuda por palavra sob demanda, uma pergunta por vez e exploração separada. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–6. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
+O leitor organiza essas camadas em **Ler / Revisar / Explorar**: texto contínuo com foco em um versículo, ajuda por palavra sob demanda, uma pergunta por vez e exploração separada. A navegação cobre os 73 livros; o apoio contextual cobre Gn 1,1–7. Sem apoio revisado, mostre a lacuna, não uma análise automática ou glosa herdada de outro contexto.
 
 Marcações e respostas de revisão são transitórias: só existem enquanto a página estiver aberta. Apenas o tema é persistido. Não há agendamento, histórico pessoal, exportação Anki ou geração automática de análise. O baralho e o código antigos são contexto, não funcionalidades prometidas.
 
@@ -31,7 +31,7 @@ Os prompts originais contêm exemplos que precisam de revisão. Por exemplo, `es
 
 ## Evidências
 
-Uma fonte deve trazer URL, obra, afirmação sustentada e estado de consulta. Não chamar um link sugerido de fonte consultada. Não remover marcadores como “talvez”. O material de Gn 1,1–6 tem validação contra o corpus local; as explicações etimológicas são preliminares, com links para futura conferência externa.
+Uma fonte deve trazer URL, obra, afirmação sustentada e estado de consulta. Não chamar um link sugerido de fonte consultada. Não remover marcadores como “talvez”. O material de Gn 1,1–7 tem validação contra o corpus local; as explicações etimológicas são preliminares, com links para futura conferência externa.
 
 ## Registro progressivo de palavras
 

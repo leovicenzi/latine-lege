@@ -58,7 +58,7 @@ class ContentTests(unittest.TestCase):
 
     def test_exact_corpus_and_word_alignment(self):
         annotations = json.loads((ROOT / 'data/leituras.json').read_text())['verses']
-        self.assertEqual(len(self.lessons), 6)
+        self.assertEqual(len(self.lessons), 7)
         for reading in annotations:
             key = f"{reading['book']}:{reading['chapter']}:{reading['verse']}"
             text = read_verse(ROOT, reading)
@@ -66,7 +66,7 @@ class ContentTests(unittest.TestCase):
             node = self.fallback.ids[key.replace(':','-')]
             quote = next(n for n in node['children'] if n['tag'] == 'blockquote')
             self.assertEqual(quote['text'], text)
-        self.assertEqual(sum(len(l['words']) for l in self.lessons.values()), 71)
+        self.assertEqual(sum(len(l['words']) for l in self.lessons.values()), 91)
 
     def test_reference_quotes_preserved(self):
         expected = [
@@ -76,6 +76,7 @@ class ContentTests(unittest.TestCase):
             'E Deus viu que a luz era boa, e separou a luz das trevas.',
             'Chamou à luz dia. e às trevas noite. E fez-se tarde e manhã, (e foi) o primeiro dia.',
             'Disse também Deus: Faça-se o firmamento no meio das águas, e separe umas águas das outras águas.',
+            'E fez Deus o firmamento, e separou as águas que estavam por baixo, das águas que estavam por cima do firmamento. E assim se fez.',
         ]
         for verse, text in enumerate(expected, 1):
             self.assertEqual(self.lessons[f'Genesis:1:{verse}']['translation'], text)
@@ -83,8 +84,9 @@ class ContentTests(unittest.TestCase):
 
     def test_original_reviews_and_notes_preserved(self):
         reviews = [q for lesson in self.lessons.values() for q in lesson['reviews']]
-        self.assertEqual(len(reviews), 19)
-        self.assertEqual(len({q['id'] for q in reviews}), 19)
+        self.assertEqual(len(reviews), 23)
+        self.assertEqual(len({q['id'] for q in reviews}), 23)
+        self.assertEqual({f'gn-1-7-q{n}' for n in range(20,24)}, {q['id'] for q in self.lessons['Genesis:1:7']['reviews']})
         self.assertIn('gn-1-1-q1', {q['id'] for q in reviews})
         self.assertIn('gn-1-5-q16', {q['id'] for q in reviews})
         for lesson in self.lessons.values():

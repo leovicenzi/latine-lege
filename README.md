@@ -2,7 +2,7 @@
 
 Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 
-**Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–6.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
+**Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–7.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
 ## Acessar pela internet
 
@@ -27,7 +27,7 @@ Visite `http://localhost:8080`. Os arquivos necessários estão no repositório:
 ## Quatro áreas
 
 - **Ler:** capítulo latino contínuo; navegação por livro, capítulo e versículo; anterior/próximo atravessam capítulos e livros. Selecione um versículo para abrir o apoio ou uma palavra para consultar seu sentido **naquela ocorrência**. No computador, a ajuda fica ao lado; no celular, em um painel inferior recolhível.
-- **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **19 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
+- **Revisar:** uma pergunta por vez, com resposta inicialmente oculta. Marque palavras ou uma construção durante a leitura, ou consulte todas as **23 perguntas editoriais**. Perguntas de vocabulário são montadas apenas para palavras com glosa revisada. “Ainda difícil” e “Reconheci em contexto” valem para aquela pergunta, não para o domínio de um lema. Sem agendador, cota ou cronômetro.
 - **Explorar:** busca e rankings separados por **conteúdo preparado**, **marcado como lido nesta sessão** e **Vulgata inteira**. A contagem global cobre somente formas, sem lematização automática. Lemas e bases exigem anotação editorial e mostram sua cobertura.
 
 - **Estatísticas:** três índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, filtros de frequência e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 reúne **somente diferenças de caixa**, sem retirar acentos ou expandir ligaturas; o índice 3 conserva os agrupamentos provisórios e seus IDs anteriores, distinguindo famílias propostas de grupos apenas gráficos.
@@ -57,15 +57,15 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 - Breves citações de Matos Soares separadas das explicações próprias.
 - Encontros do mesmo lema nas lições, sem equiparar repetição a aprendizado.
 
-Gn 1,6 acrescenta `Fiat firmaméntum`, `aquárum / aquas / aquis`, o contraste `divísit / dívidat`, `a / ab` e `Dixit quoque`. As explicações e as 16 perguntas anteriores foram preservadas.
+Gn 1,7 acrescenta a execução da ordem: `fecit`, `divisítque`, `quæ erant`, `sub firmaménto / super firmaméntum`, `ab his` e `Et factum est ita`. São quatro perguntas novas, preservando as 19 anteriores. As glosas e a leitura própria permanecem separadas da breve citação conferida de Matos Soares.
 
-**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as seis lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
+**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as sete lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
 
 ## Estrutura
 
 ```text
 index.html                  leitor gerado; não editar diretamente
-licoes.html                 seis lições completas, geradas, utilizáveis sem JS
+licoes.html                 sete lições completas, geradas, utilizáveis sem JS
 templates/index.html        estrutura do leitor
 assets/style.css            estilos responsivos, temas e impressão
 assets/app.js               interface offline e estado transitório
@@ -113,7 +113,7 @@ python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs       # teste do modelo, só Node, sem pacotes
 ```
 
-O recorte preparado tem **6 versículos, 71 ocorrências, 51 formas, 36 lemas e 31 bases didáticas**, cobrindo 51 ocorrências com base anotada. Cada versículo entra uma vez, independentemente de visitas, marcações ou revisão. A Vulgata inteira tem **612.431 ocorrências e 46.316 formas normalizadas** nesta tokenização. Veja `docs/FREQUENCIA.md` para critérios e limites.
+O recorte preparado tem **7 versículos, 91 ocorrências, 59 formas, 40 lemas e 32 bases didáticas**, cobrindo 62 ocorrências com base anotada. Cada versículo entra uma vez, independentemente de visitas, marcações ou revisão. A Vulgata inteira tem **612.431 ocorrências e 46.316 formas normalizadas** nesta tokenização. Veja `docs/FREQUENCIA.md` para critérios e limites.
 
 Testes de navegador opcionais, com Playwright já disponível no ambiente de desenvolvimento:
 
@@ -143,6 +143,6 @@ Se houver uma skill global com o mesmo nome, confira qual foi carregada. Não h�
 
 ## Publicação
 
-Os 73 livros latinos foram copiados sem alterações. O corpus completo de Matos Soares permanece fora dos arquivos e do histórico público. Há somente breves citações atribuídas de Gn 1,1–6, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
+Os 73 livros latinos foram copiados sem alterações. O corpus completo de Matos Soares permanece fora dos arquivos e do histórico público. Há somente breves citações atribuídas de Gn 1,1–7, para estudo. Não acrescente a tradução integral sem verificar autorização ou domínio público aplicável.
 
 Nenhuma licença geral foi escolhida para código e notas novas. Repositório público não significa licença irrestrita; consulte `docs/PROVENIENCIA.md`. O apoio é um rascunho editorial, ainda sujeito a revisão linguística externa.

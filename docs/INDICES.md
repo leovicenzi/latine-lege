@@ -65,7 +65,7 @@ Sem regra editorial, o fallback reúne **somente variantes gráficas**, usando a
 - `proposed`: família flexional proposta, com revisão contextual pendente;
 - `orthographic`: agrupamento apenas gráfico, flexões não analisadas.
 
-Regras globais conflitantes são rejeitadas pelo gerador. Homógrafos exigem decisões por ocorrência, não a inclusão indiscriminada da grafia em duas famílias. Os lemas e bases das seis lições continuam anotações contextuais independentes; grupos não são traduções nem substituem glosas.
+Regras globais conflitantes são rejeitadas pelo gerador. Homógrafos exigem decisões por ocorrência, não a inclusão indiscriminada da grafia em duas famílias. Os lemas e bases das lições preparadas continuam anotações contextuais independentes; grupos não são traduções nem substituem glosas.
 
 ## Camadas futuras: lexema, sentido e conceito
 

@@ -64,6 +64,16 @@ Reencontros de versículos anteriores:
 - Lemas: a, aqua, deus, dico, divido, et, fio, in.
 - Bases: aqu-, de-, dix-, fi-.
 
+## Gn 1,7
+
++20 ocorrências; acumulado: 91.
+Formas distintas: 59; lemas: 40; bases anotadas: 32.
+
+Reencontros de versículos anteriores:
+- Formas: ab, aquas, deus, erant, est, et, firmamentum, super.
+- Lemas: a, aqua, deus, divido, et, facio, firmamentum, sum, super.
+- Bases: aqu-, de-, divis-, era-, es-, fact-, firmament-.
+
 ## Cada ocorrência e seus encontros anteriores
 
 “Anteriores” inclui o que já apareceu no mesmo versículo; “versículos anteriores” não inclui repetições internas.
@@ -141,3 +151,23 @@ Reencontros de versículos anteriores:
 | Gn 1,6 | 11 | aquas | aquas | aqua | aqu- | 1 / 2 / 2 | 1 / 1 / 1 |
 | Gn 1,6 | 12 | ab | ab | a | — | 0 / 1 / — | 0 / 1 / — |
 | Gn 1,6 | 13 | aquis. | aquis | aqua | aqu- | 0 / 3 / 3 | 0 / 1 / 1 |
+| Gn 1,7 | 1 | Et | et | et | — | 10 / 10 / — | 10 / 10 / — |
+| Gn 1,7 | 2 | fecit | fecit | facio | fec- | 0 / 2 / 0 | 0 / 2 / 0 |
+| Gn 1,7 | 3 | Deus | deus | deus | de- | 4 / 5 / 5 | 4 / 5 / 5 |
+| Gn 1,7 | 4 | firmaméntum, | firmamentum | firmamentum | firmament- | 1 / 1 / 1 | 1 / 1 / 1 |
+| Gn 1,7 | 5 | divisítque | divisitque | divido | divis- | 0 / 2 / 1 | 0 / 2 / 1 |
+| Gn 1,7 | 6 | aquas, | aquas | aqua | aqu- | 2 / 4 / 4 | 2 / 4 / 4 |
+| Gn 1,7 | 7 | quæ | quae | qui | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,7 | 8 | erant | erant | sum | era- | 1 / 5 / 2 | 1 / 5 / 2 |
+| Gn 1,7 | 9 | sub | sub | sub | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,7 | 10 | firmaménto, | firmamento | firmamentum | firmament- | 0 / 2 / 2 | 0 / 1 / 1 |
+| Gn 1,7 | 11 | ab | ab | a | — | 1 / 2 / — | 1 / 2 / — |
+| Gn 1,7 | 12 | his, | his | hic | — | 0 / 0 / — | 0 / 0 / — |
+| Gn 1,7 | 13 | quæ | quae | qui | — | 1 / 1 / — | 0 / 0 / — |
+| Gn 1,7 | 14 | erant | erant | sum | era- | 2 / 6 / 3 | 1 / 5 / 2 |
+| Gn 1,7 | 15 | super | super | super | — | 2 / 2 / — | 2 / 2 / — |
+| Gn 1,7 | 16 | firmaméntum. | firmamentum | firmamentum | firmament- | 2 / 3 / 3 | 1 / 1 / 1 |
+| Gn 1,7 | 17 | Et | et | et | — | 11 / 11 / — | 10 / 10 / — |
+| Gn 1,7 | 18 | factum | factum | facio | fact- | 0 / 3 / 2 | 0 / 2 / 2 |
+| Gn 1,7 | 19 | est | est | sum | es- | 2 / 7 / 3 | 2 / 5 / 3 |
+| Gn 1,7 | 20 | ita. | ita | ita | — | 0 / 0 / — | 0 / 0 / — |

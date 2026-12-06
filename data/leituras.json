@@ -102,6 +102,31 @@
         {"surface": "ab", "lemma": "a", "base": null},
         {"surface": "aquis.", "lemma": "aqua", "base": "aqu-"}
       ]
+    },
+    {
+      "book": "Genesis", "chapter": 1, "verse": 7, "reference": "Gn 1,7", "token_container": "tokens-7",
+      "tokens": [
+        {"surface": "Et", "lemma": "et", "base": null},
+        {"surface": "fecit", "lemma": "facio", "base": "fec-"},
+        {"surface": "Deus", "lemma": "deus", "base": "de-"},
+        {"surface": "firmaméntum,", "lemma": "firmamentum", "base": "firmament-"},
+        {"surface": "divisítque", "lemma": "divido", "base": "divis-"},
+        {"surface": "aquas,", "lemma": "aqua", "base": "aqu-"},
+        {"surface": "quæ", "lemma": "qui", "base": null},
+        {"surface": "erant", "lemma": "sum", "base": "era-"},
+        {"surface": "sub", "lemma": "sub", "base": null},
+        {"surface": "firmaménto,", "lemma": "firmamentum", "base": "firmament-"},
+        {"surface": "ab", "lemma": "a", "base": null},
+        {"surface": "his,", "lemma": "hic", "base": null},
+        {"surface": "quæ", "lemma": "qui", "base": null},
+        {"surface": "erant", "lemma": "sum", "base": "era-"},
+        {"surface": "super", "lemma": "super", "base": null},
+        {"surface": "firmaméntum.", "lemma": "firmamentum", "base": "firmament-"},
+        {"surface": "Et", "lemma": "et", "base": null},
+        {"surface": "factum", "lemma": "facio", "base": "fact-"},
+        {"surface": "est", "lemma": "sum", "base": "es-"},
+        {"surface": "ita.", "lemma": "ita", "base": null}
+      ]
     }
   ]
 }

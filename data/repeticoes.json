@@ -4,12 +4,12 @@
   "normalization": "Minúsculas; NFD sem marcas combinantes; æ→ae e œ→oe; pontuação e números não são palavras; i/j e u/v preservados; enclíticas não separadas.",
   "annotation": "Lemas e bases didáticas anotados manualmente por ocorrência; sem inferência por sufixos. null indica base não anotada. Não são raízes históricas nem contagens de conceitos.",
   "totals": {
-    "verses": 6,
-    "tokens": 71,
-    "distinct_forms": 51,
-    "distinct_lemmas": 36,
-    "distinct_bases": 31,
-    "tokens_with_base": 51
+    "verses": 7,
+    "tokens": 91,
+    "distinct_forms": 59,
+    "distinct_lemmas": 40,
+    "distinct_bases": 32,
+    "tokens_with_base": 62
   },
   "progression": [
     {
@@ -142,6 +142,44 @@
         "de-",
         "dix-",
         "fi-"
+      ]
+    },
+    {
+      "reference": "Gn 1,7",
+      "added_tokens": 20,
+      "cumulative_tokens": 91,
+      "distinct_forms": 59,
+      "distinct_lemmas": 40,
+      "distinct_bases": 32,
+      "repeated_forms_from_prior_verses": [
+        "ab",
+        "aquas",
+        "deus",
+        "erant",
+        "est",
+        "et",
+        "firmamentum",
+        "super"
+      ],
+      "repeated_lemmas_from_prior_verses": [
+        "a",
+        "aqua",
+        "deus",
+        "divido",
+        "et",
+        "facio",
+        "firmamentum",
+        "sum",
+        "super"
+      ],
+      "repeated_bases_from_prior_verses": [
+        "aqu-",
+        "de-",
+        "divis-",
+        "era-",
+        "es-",
+        "fact-",
+        "firmament-"
       ]
     }
   ],
@@ -1423,13 +1461,373 @@
         "lemma": 1,
         "base": 1
       }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 1,
+      "surface": "Et",
+      "form": "et",
+      "lemma": "et",
+      "base": null,
+      "previous_in_reading": {
+        "form": 10,
+        "lemma": 10,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 10,
+        "lemma": 10,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 2,
+      "surface": "fecit",
+      "form": "fecit",
+      "lemma": "facio",
+      "base": "fec-",
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 2,
+        "base": 0
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 2,
+        "base": 0
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 3,
+      "surface": "Deus",
+      "form": "deus",
+      "lemma": "deus",
+      "base": "de-",
+      "previous_in_reading": {
+        "form": 4,
+        "lemma": 5,
+        "base": 5
+      },
+      "previous_in_prior_verses": {
+        "form": 4,
+        "lemma": 5,
+        "base": 5
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 4,
+      "surface": "firmaméntum,",
+      "form": "firmamentum",
+      "lemma": "firmamentum",
+      "base": "firmament-",
+      "previous_in_reading": {
+        "form": 1,
+        "lemma": 1,
+        "base": 1
+      },
+      "previous_in_prior_verses": {
+        "form": 1,
+        "lemma": 1,
+        "base": 1
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 5,
+      "surface": "divisítque",
+      "form": "divisitque",
+      "lemma": "divido",
+      "base": "divis-",
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 2,
+        "base": 1
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 2,
+        "base": 1
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 6,
+      "surface": "aquas,",
+      "form": "aquas",
+      "lemma": "aqua",
+      "base": "aqu-",
+      "previous_in_reading": {
+        "form": 2,
+        "lemma": 4,
+        "base": 4
+      },
+      "previous_in_prior_verses": {
+        "form": 2,
+        "lemma": 4,
+        "base": 4
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 7,
+      "surface": "quæ",
+      "form": "quae",
+      "lemma": "qui",
+      "base": null,
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 8,
+      "surface": "erant",
+      "form": "erant",
+      "lemma": "sum",
+      "base": "era-",
+      "previous_in_reading": {
+        "form": 1,
+        "lemma": 5,
+        "base": 2
+      },
+      "previous_in_prior_verses": {
+        "form": 1,
+        "lemma": 5,
+        "base": 2
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 9,
+      "surface": "sub",
+      "form": "sub",
+      "lemma": "sub",
+      "base": null,
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 10,
+      "surface": "firmaménto,",
+      "form": "firmamento",
+      "lemma": "firmamentum",
+      "base": "firmament-",
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 2,
+        "base": 2
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 1,
+        "base": 1
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 11,
+      "surface": "ab",
+      "form": "ab",
+      "lemma": "a",
+      "base": null,
+      "previous_in_reading": {
+        "form": 1,
+        "lemma": 2,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 1,
+        "lemma": 2,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 12,
+      "surface": "his,",
+      "form": "his",
+      "lemma": "hic",
+      "base": null,
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 13,
+      "surface": "quæ",
+      "form": "quae",
+      "lemma": "qui",
+      "base": null,
+      "previous_in_reading": {
+        "form": 1,
+        "lemma": 1,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 14,
+      "surface": "erant",
+      "form": "erant",
+      "lemma": "sum",
+      "base": "era-",
+      "previous_in_reading": {
+        "form": 2,
+        "lemma": 6,
+        "base": 3
+      },
+      "previous_in_prior_verses": {
+        "form": 1,
+        "lemma": 5,
+        "base": 2
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 15,
+      "surface": "super",
+      "form": "super",
+      "lemma": "super",
+      "base": null,
+      "previous_in_reading": {
+        "form": 2,
+        "lemma": 2,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 2,
+        "lemma": 2,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 16,
+      "surface": "firmaméntum.",
+      "form": "firmamentum",
+      "lemma": "firmamentum",
+      "base": "firmament-",
+      "previous_in_reading": {
+        "form": 2,
+        "lemma": 3,
+        "base": 3
+      },
+      "previous_in_prior_verses": {
+        "form": 1,
+        "lemma": 1,
+        "base": 1
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 17,
+      "surface": "Et",
+      "form": "et",
+      "lemma": "et",
+      "base": null,
+      "previous_in_reading": {
+        "form": 11,
+        "lemma": 11,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 10,
+        "lemma": 10,
+        "base": null
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 18,
+      "surface": "factum",
+      "form": "factum",
+      "lemma": "facio",
+      "base": "fact-",
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 3,
+        "base": 2
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 2,
+        "base": 2
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 19,
+      "surface": "est",
+      "form": "est",
+      "lemma": "sum",
+      "base": "es-",
+      "previous_in_reading": {
+        "form": 2,
+        "lemma": 7,
+        "base": 3
+      },
+      "previous_in_prior_verses": {
+        "form": 2,
+        "lemma": 5,
+        "base": 3
+      }
+    },
+    {
+      "reference": "Gn 1,7",
+      "token": 20,
+      "surface": "ita.",
+      "form": "ita",
+      "lemma": "ita",
+      "base": null,
+      "previous_in_reading": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      },
+      "previous_in_prior_verses": {
+        "form": 0,
+        "lemma": 0,
+        "base": null
+      }
     }
   ],
   "forms": [
     {
       "rank": 1,
       "key": "et",
-      "count": 10,
+      "count": 12,
       "forms": [
         "et"
       ],
@@ -1443,13 +1841,14 @@
         "Gn 1,3",
         "Gn 1,4",
         "Gn 1,5",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 2,
       "key": "deus",
-      "count": 4,
+      "count": 5,
       "forms": [
         "deus"
       ],
@@ -1461,7 +1860,74 @@
         "Gn 1,1",
         "Gn 1,3",
         "Gn 1,4",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
+      "key": "aquas",
+      "count": 3,
+      "forms": [
+        "aquas"
+      ],
+      "surfaces": [
+        "aquas.",
+        "aquas",
+        "aquas,"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
+      "key": "erant",
+      "count": 3,
+      "forms": [
+        "erant"
+      ],
+      "surfaces": [
+        "erant"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
+      "key": "est",
+      "count": 3,
+      "forms": [
+        "est"
+      ],
+      "surfaces": [
+        "est"
+      ],
+      "references": [
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
+      "key": "firmamentum",
+      "count": 3,
+      "forms": [
+        "firmamentum"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaméntum."
+      ],
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
@@ -1480,38 +1946,37 @@
       ]
     },
     {
-      "rank": 4,
-      "key": "aquas",
-      "count": 2,
+      "rank": 3,
+      "key": "super",
+      "count": 3,
       "forms": [
-        "aquas"
+        "super"
       ],
       "surfaces": [
-        "aquas.",
-        "aquas"
+        "super"
       ],
       "references": [
         "Gn 1,2",
-        "Gn 1,6"
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 4,
-      "key": "est",
+      "rank": 9,
+      "key": "ab",
       "count": 2,
       "forms": [
-        "est"
+        "ab"
       ],
       "surfaces": [
-        "est"
+        "ab"
       ],
       "references": [
-        "Gn 1,3",
-        "Gn 1,5"
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 4,
+      "rank": 9,
       "key": "fiat",
       "count": 2,
       "forms": [
@@ -1526,7 +1991,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 9,
       "key": "in",
       "count": 2,
       "forms": [
@@ -1542,7 +2007,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 9,
       "key": "lux",
       "count": 2,
       "forms": [
@@ -1556,21 +2021,21 @@
       ]
     },
     {
-      "rank": 4,
-      "key": "super",
+      "rank": 9,
+      "key": "quae",
       "count": 2,
       "forms": [
-        "super"
+        "quae"
       ],
       "surfaces": [
-        "super"
+        "quæ"
       ],
       "references": [
-        "Gn 1,2"
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "a",
       "count": 1,
       "forms": [
@@ -1584,21 +2049,7 @@
       ]
     },
     {
-      "rank": 10,
-      "key": "ab",
-      "count": 1,
-      "forms": [
-        "ab"
-      ],
-      "surfaces": [
-        "ab"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 10,
+      "rank": 14,
       "key": "abyssi",
       "count": 1,
       "forms": [
@@ -1612,7 +2063,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "appellavitque",
       "count": 1,
       "forms": [
@@ -1626,7 +2077,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "aquarum",
       "count": 1,
       "forms": [
@@ -1640,7 +2091,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "aquis",
       "count": 1,
       "forms": [
@@ -1654,7 +2105,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "autem",
       "count": 1,
       "forms": [
@@ -1668,7 +2119,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "bona",
       "count": 1,
       "forms": [
@@ -1682,7 +2133,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "caelum",
       "count": 1,
       "forms": [
@@ -1696,7 +2147,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "creavit",
       "count": 1,
       "forms": [
@@ -1710,7 +2161,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "dei",
       "count": 1,
       "forms": [
@@ -1724,7 +2175,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "diem",
       "count": 1,
       "forms": [
@@ -1738,7 +2189,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "dies",
       "count": 1,
       "forms": [
@@ -1752,7 +2203,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "dividat",
       "count": 1,
       "forms": [
@@ -1766,7 +2217,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "divisit",
       "count": 1,
       "forms": [
@@ -1780,7 +2231,21 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "divisitque",
+      "count": 1,
+      "forms": [
+        "divisitque"
+      ],
+      "surfaces": [
+        "divisítque"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "dixit",
       "count": 1,
       "forms": [
@@ -1794,7 +2259,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "dixitque",
       "count": 1,
       "forms": [
@@ -1808,21 +2273,7 @@
       ]
     },
     {
-      "rank": 10,
-      "key": "erant",
-      "count": 1,
-      "forms": [
-        "erant"
-      ],
-      "surfaces": [
-        "erant"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 10,
+      "rank": 14,
       "key": "erat",
       "count": 1,
       "forms": [
@@ -1836,7 +2287,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "esset",
       "count": 1,
       "forms": [
@@ -1850,7 +2301,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "faciem",
       "count": 1,
       "forms": [
@@ -1864,7 +2315,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "facta",
       "count": 1,
       "forms": [
@@ -1878,7 +2329,21 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "factum",
+      "count": 1,
+      "forms": [
+        "factum"
+      ],
+      "surfaces": [
+        "factum"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "factumque",
       "count": 1,
       "forms": [
@@ -1892,7 +2357,21 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "fecit",
+      "count": 1,
+      "forms": [
+        "fecit"
+      ],
+      "surfaces": [
+        "fecit"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "ferebatur",
       "count": 1,
       "forms": [
@@ -1906,21 +2385,35 @@
       ]
     },
     {
-      "rank": 10,
-      "key": "firmamentum",
+      "rank": 14,
+      "key": "firmamento",
       "count": 1,
       "forms": [
-        "firmamentum"
+        "firmamento"
       ],
       "surfaces": [
-        "firmaméntum"
+        "firmaménto,"
       ],
       "references": [
-        "Gn 1,6"
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "his",
+      "count": 1,
+      "forms": [
+        "his"
+      ],
+      "surfaces": [
+        "his,"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "inanis",
       "count": 1,
       "forms": [
@@ -1934,7 +2427,21 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "ita",
+      "count": 1,
+      "forms": [
+        "ita"
+      ],
+      "surfaces": [
+        "ita."
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "mane",
       "count": 1,
       "forms": [
@@ -1948,7 +2455,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "medio",
       "count": 1,
       "forms": [
@@ -1962,7 +2469,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "noctem",
       "count": 1,
       "forms": [
@@ -1976,7 +2483,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "principio",
       "count": 1,
       "forms": [
@@ -1990,7 +2497,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "quod",
       "count": 1,
       "forms": [
@@ -2004,7 +2511,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "quoque",
       "count": 1,
       "forms": [
@@ -2018,7 +2525,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "spiritus",
       "count": 1,
       "forms": [
@@ -2032,7 +2539,21 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
+      "key": "sub",
+      "count": 1,
+      "forms": [
+        "sub"
+      ],
+      "surfaces": [
+        "sub"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 14,
       "key": "tenebrae",
       "count": 1,
       "forms": [
@@ -2046,7 +2567,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "tenebras",
       "count": 1,
       "forms": [
@@ -2060,7 +2581,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "tenebris",
       "count": 1,
       "forms": [
@@ -2074,7 +2595,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "terra",
       "count": 1,
       "forms": [
@@ -2088,7 +2609,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "terram",
       "count": 1,
       "forms": [
@@ -2102,7 +2623,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "unus",
       "count": 1,
       "forms": [
@@ -2116,7 +2637,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "vacua",
       "count": 1,
       "forms": [
@@ -2130,7 +2651,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "vespere",
       "count": 1,
       "forms": [
@@ -2144,7 +2665,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 14,
       "key": "vidit",
       "count": 1,
       "forms": [
@@ -2162,7 +2683,7 @@
     {
       "rank": 1,
       "key": "et",
-      "count": 10,
+      "count": 12,
       "forms": [
         "et"
       ],
@@ -2176,13 +2697,38 @@
         "Gn 1,3",
         "Gn 1,4",
         "Gn 1,5",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 2,
+      "key": "sum",
+      "count": 8,
+      "forms": [
+        "erant",
+        "erat",
+        "esset",
+        "est"
+      ],
+      "surfaces": [
+        "erat",
+        "erant",
+        "est",
+        "esset"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
       "key": "deus",
-      "count": 5,
+      "count": 6,
       "forms": [
         "dei",
         "deus"
@@ -2197,11 +2743,34 @@
         "Gn 1,2",
         "Gn 1,3",
         "Gn 1,4",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 2,
+      "rank": 4,
+      "key": "aqua",
+      "count": 5,
+      "forms": [
+        "aquarum",
+        "aquas",
+        "aquis"
+      ],
+      "surfaces": [
+        "aquas.",
+        "aquárum:",
+        "aquas",
+        "aquis.",
+        "aquas,"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 4,
       "key": "lux",
       "count": 5,
       "forms": [
@@ -2219,50 +2788,101 @@
       ]
     },
     {
-      "rank": 2,
-      "key": "sum",
-      "count": 5,
-      "forms": [
-        "erant",
-        "erat",
-        "esset",
-        "est"
-      ],
-      "surfaces": [
-        "erat",
-        "erant",
-        "est",
-        "esset"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 5,
-      "key": "aqua",
+      "rank": 6,
+      "key": "facio",
       "count": 4,
       "forms": [
-        "aquarum",
-        "aquas",
-        "aquis"
+        "facta",
+        "factum",
+        "factumque",
+        "fecit"
       ],
       "surfaces": [
-        "aquas.",
-        "aquárum:",
-        "aquas",
-        "aquis."
+        "facta",
+        "factúmque",
+        "fecit",
+        "factum"
       ],
       "references": [
-        "Gn 1,2",
-        "Gn 1,6"
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 6,
+      "key": "firmamentum",
+      "count": 4,
+      "forms": [
+        "firmamento",
+        "firmamentum"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaménto,",
+        "firmaméntum."
+      ],
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 8,
+      "key": "a",
+      "count": 3,
+      "forms": [
+        "a",
+        "ab"
+      ],
+      "surfaces": [
+        "a",
+        "ab"
+      ],
+      "references": [
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 8,
+      "key": "divido",
+      "count": 3,
+      "forms": [
+        "dividat",
+        "divisit",
+        "divisitque"
+      ],
+      "surfaces": [
+        "divísit",
+        "dívidat",
+        "divisítque"
+      ],
+      "references": [
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 8,
+      "key": "super",
+      "count": 3,
+      "forms": [
+        "super"
+      ],
+      "surfaces": [
+        "super"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 8,
       "key": "tenebrae",
       "count": 3,
       "forms": [
@@ -2282,24 +2902,7 @@
       ]
     },
     {
-      "rank": 7,
-      "key": "a",
-      "count": 2,
-      "forms": [
-        "a",
-        "ab"
-      ],
-      "surfaces": [
-        "a",
-        "ab"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 12,
       "key": "dico",
       "count": 2,
       "forms": [
@@ -2316,7 +2919,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 12,
       "key": "dies",
       "count": 2,
       "forms": [
@@ -2332,41 +2935,7 @@
       ]
     },
     {
-      "rank": 7,
-      "key": "divido",
-      "count": 2,
-      "forms": [
-        "dividat",
-        "divisit"
-      ],
-      "surfaces": [
-        "divísit",
-        "dívidat"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 7,
-      "key": "facio",
-      "count": 2,
-      "forms": [
-        "facta",
-        "factumque"
-      ],
-      "surfaces": [
-        "facta",
-        "factúmque"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 12,
       "key": "fio",
       "count": 2,
       "forms": [
@@ -2381,7 +2950,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 12,
       "key": "in",
       "count": 2,
       "forms": [
@@ -2397,21 +2966,21 @@
       ]
     },
     {
-      "rank": 7,
-      "key": "super",
+      "rank": 12,
+      "key": "qui",
       "count": 2,
       "forms": [
-        "super"
+        "quae"
       ],
       "surfaces": [
-        "super"
+        "quæ"
       ],
       "references": [
-        "Gn 1,2"
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 7,
+      "rank": 12,
       "key": "terra",
       "count": 2,
       "forms": [
@@ -2428,7 +2997,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "abyssus",
       "count": 1,
       "forms": [
@@ -2442,7 +3011,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "appello",
       "count": 1,
       "forms": [
@@ -2456,7 +3025,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "autem",
       "count": 1,
       "forms": [
@@ -2470,7 +3039,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "bonus",
       "count": 1,
       "forms": [
@@ -2484,7 +3053,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "caelum",
       "count": 1,
       "forms": [
@@ -2498,7 +3067,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "creo",
       "count": 1,
       "forms": [
@@ -2512,7 +3081,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "facies",
       "count": 1,
       "forms": [
@@ -2526,7 +3095,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "fero",
       "count": 1,
       "forms": [
@@ -2540,21 +3109,21 @@
       ]
     },
     {
-      "rank": 16,
-      "key": "firmamentum",
+      "rank": 18,
+      "key": "hic",
       "count": 1,
       "forms": [
-        "firmamentum"
+        "his"
       ],
       "surfaces": [
-        "firmaméntum"
+        "his,"
       ],
       "references": [
-        "Gn 1,6"
+        "Gn 1,7"
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "inanis",
       "count": 1,
       "forms": [
@@ -2568,7 +3137,21 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
+      "key": "ita",
+      "count": 1,
+      "forms": [
+        "ita"
+      ],
+      "surfaces": [
+        "ita."
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 18,
       "key": "mane",
       "count": 1,
       "forms": [
@@ -2582,7 +3165,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "medius",
       "count": 1,
       "forms": [
@@ -2596,7 +3179,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "nox",
       "count": 1,
       "forms": [
@@ -2610,7 +3193,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "principium",
       "count": 1,
       "forms": [
@@ -2624,7 +3207,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "quod",
       "count": 1,
       "forms": [
@@ -2638,7 +3221,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "quoque",
       "count": 1,
       "forms": [
@@ -2652,7 +3235,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "spiritus",
       "count": 1,
       "forms": [
@@ -2666,7 +3249,21 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
+      "key": "sub",
+      "count": 1,
+      "forms": [
+        "sub"
+      ],
+      "surfaces": [
+        "sub"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 18,
       "key": "unus",
       "count": 1,
       "forms": [
@@ -2680,7 +3277,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "vacuus",
       "count": 1,
       "forms": [
@@ -2694,7 +3291,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "vesper",
       "count": 1,
       "forms": [
@@ -2708,7 +3305,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 18,
       "key": "video",
       "count": 1,
       "forms": [
@@ -2726,7 +3323,7 @@
     {
       "rank": 1,
       "key": "de-",
-      "count": 5,
+      "count": 6,
       "forms": [
         "dei",
         "deus"
@@ -2741,13 +3338,14 @@
         "Gn 1,2",
         "Gn 1,3",
         "Gn 1,4",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 2,
       "key": "aqu-",
-      "count": 4,
+      "count": 5,
       "forms": [
         "aquarum",
         "aquas",
@@ -2757,17 +3355,36 @@
         "aquas.",
         "aquárum:",
         "aquas",
-        "aquis."
+        "aquis.",
+        "aquas,"
       ],
       "references": [
         "Gn 1,2",
-        "Gn 1,6"
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 3,
+      "key": "era-",
+      "count": 4,
+      "forms": [
+        "erant",
+        "erat"
+      ],
+      "surfaces": [
+        "erat",
+        "erant"
+      ],
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 3,
       "key": "es-",
-      "count": 3,
+      "count": 4,
       "forms": [
         "esset",
         "est"
@@ -2779,11 +3396,51 @@
       "references": [
         "Gn 1,3",
         "Gn 1,4",
-        "Gn 1,5"
+        "Gn 1,5",
+        "Gn 1,7"
       ]
     },
     {
       "rank": 3,
+      "key": "firmament-",
+      "count": 4,
+      "forms": [
+        "firmamento",
+        "firmamentum"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaménto,",
+        "firmaméntum."
+      ],
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 6,
+      "key": "fact-",
+      "count": 3,
+      "forms": [
+        "facta",
+        "factum",
+        "factumque"
+      ],
+      "surfaces": [
+        "facta",
+        "factúmque",
+        "factum"
+      ],
+      "references": [
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 6,
       "key": "luc-",
       "count": 3,
       "forms": [
@@ -2798,7 +3455,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 6,
       "key": "tenebr-",
       "count": 3,
       "forms": [
@@ -2818,7 +3475,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
       "key": "die-",
       "count": 2,
       "forms": [
@@ -2834,7 +3491,24 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
+      "key": "divis-",
+      "count": 2,
+      "forms": [
+        "divisit",
+        "divisitque"
+      ],
+      "surfaces": [
+        "divísit",
+        "divisítque"
+      ],
+      "references": [
+        "Gn 1,4",
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 9,
       "key": "dix-",
       "count": 2,
       "forms": [
@@ -2851,40 +3525,7 @@
       ]
     },
     {
-      "rank": 6,
-      "key": "era-",
-      "count": 2,
-      "forms": [
-        "erant",
-        "erat"
-      ],
-      "surfaces": [
-        "erat",
-        "erant"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "fact-",
-      "count": 2,
-      "forms": [
-        "facta",
-        "factumque"
-      ],
-      "surfaces": [
-        "facta",
-        "factúmque"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 6,
+      "rank": 9,
       "key": "fi-",
       "count": 2,
       "forms": [
@@ -2899,7 +3540,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
       "key": "lux-",
       "count": 2,
       "forms": [
@@ -2913,7 +3554,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
       "key": "terr-",
       "count": 2,
       "forms": [
@@ -2930,7 +3571,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "abyss-",
       "count": 1,
       "forms": [
@@ -2944,7 +3585,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "appella-",
       "count": 1,
       "forms": [
@@ -2958,7 +3599,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "bon-",
       "count": 1,
       "forms": [
@@ -2972,7 +3613,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "cael-",
       "count": 1,
       "forms": [
@@ -2986,7 +3627,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "crea-",
       "count": 1,
       "forms": [
@@ -3000,7 +3641,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "divid-",
       "count": 1,
       "forms": [
@@ -3014,21 +3655,7 @@
       ]
     },
     {
-      "rank": 13,
-      "key": "divis-",
-      "count": 1,
-      "forms": [
-        "divisit"
-      ],
-      "surfaces": [
-        "divísit"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 13,
+      "rank": 15,
       "key": "facie-",
       "count": 1,
       "forms": [
@@ -3042,7 +3669,21 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
+      "key": "fec-",
+      "count": 1,
+      "forms": [
+        "fecit"
+      ],
+      "surfaces": [
+        "fecit"
+      ],
+      "references": [
+        "Gn 1,7"
+      ]
+    },
+    {
+      "rank": 15,
       "key": "fer-",
       "count": 1,
       "forms": [
@@ -3056,21 +3697,7 @@
       ]
     },
     {
-      "rank": 13,
-      "key": "firmament-",
-      "count": 1,
-      "forms": [
-        "firmamentum"
-      ],
-      "surfaces": [
-        "firmaméntum"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 13,
+      "rank": 15,
       "key": "inan-",
       "count": 1,
       "forms": [
@@ -3084,7 +3711,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "medi-",
       "count": 1,
       "forms": [
@@ -3098,7 +3725,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "noct-",
       "count": 1,
       "forms": [
@@ -3112,7 +3739,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "principi-",
       "count": 1,
       "forms": [
@@ -3126,7 +3753,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "spirit-",
       "count": 1,
       "forms": [
@@ -3140,7 +3767,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "un-",
       "count": 1,
       "forms": [
@@ -3154,7 +3781,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "vacu-",
       "count": 1,
       "forms": [
@@ -3168,7 +3795,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "vesper-",
       "count": 1,
       "forms": [
@@ -3182,7 +3809,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 15,
       "key": "vid-",
       "count": 1,
       "forms": [
