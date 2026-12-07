@@ -80,6 +80,14 @@ A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1�
 
 `Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o renderizador `scripts/etimologias_genesis.py`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
 
+## Flexões e contagens das sete palavras de Gn 1,1
+
+A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **sete fichas e 40 formas de referência atestadas**, com análise gramatical, grafias exatas, exemplos comentados e ocorrências no corpus completo. Os totais por lema/palavra são: **in: 22.662; principium: 70; creo: 89; deus: 5.177; caelum: 836; et: 51.038; terra: 3.153**. `in` e `et` são invariáveis, não paradigmas flexionais.
+
+Formas livres e formas com a conjunção enclítica `-que` ficam separadas. Grafias sincréticas não recebem uma contagem duplicada para cada caso. Há revisão contextual dos 15 `creáta` (cinco femininos singulares/dez neutros plurais) e exclusões dos homógrafos de outros lemas. As contagens integrais incluem notas e outros trechos entre colchetes do corpus; cada ficha mostra essa parcela e a restante. Por exemplo, `princípium` tem 24 ocorrências integrais, mas 23 fora dos colchetes. O recorte fora de colchetes não é apresentado como edição crítica depurada.
+
+Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py`, integrado ao gerador principal, produz o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
+
 ## Camadas de apoio
 
 - Citação latina exata, com acentos, ligaturas e pontuação do corpus.

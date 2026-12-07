@@ -32,6 +32,14 @@ A ampliação medieval inclui Beda pela imagem da PL 91, col. 13; Isidoro, Alcu�
 
 As versões modernas continuam restritas a citações breves de Gn 1,1 e paráfrases para estudo, com atribuição. A citação já existente de Matos Soares foi reutilizada sem ampliar o corpus público nem certificar a edição local como impresso de 1932. Não há parecer jurídico nem autorização inferida para redistribuir traduções integrais. As fontes bibliográficas específicas do adendo não validam retroativamente todas as etimologias preliminares das lições anteriores.
 
+## Flexões de Gn 1,1: contagem no corpus e limites
+
+`data/adendos/genesis-1-1-flexoes.json` registra os inventários morfológicos, explicações próprias, exemplos e exclusões por ocorrência. `scripts/flexoes_genesis.py` gera a contagem dos 73 arquivos sem alterá-los e sem redefinir os grupos provisórios dos índices. O JSON gerado conserva o hash de cada livro, grafias exatas e subtotais; o relatório é `FLEXOES-GN-1-1.md`.
+
+As 40 formas de referência atestadas não equivalem a 40 casos ou tempos sintaticamente desambiguados. Formas sincréticas contam uma vez; -que é conjunção, não terminação flexional. Todos os 15 creáta foram revistos em contexto, assim como os 15 príncipi de princeps, os seis creator e os 40 tokens nas três formas de creatura homógrafas de formas verbais teóricas. Os inventários de referência se apoiam nas tabelas latinas dos verbetes Wiktionary já recebidos na pesquisa etimológica, relidos em cache, e em Lewis & Short; isso não é uma nova consulta HTTP nem leitura direta dos livros que esses verbetes citam.
+
+O corpus contém 479 tokens dentro de colchetes, incluindo notas editoriais, títulos e o prólogo de Eclesiástico. As contagens integrais conservam esses trechos; a nova camada mostra a parcela selecionada dentro/fora deles, sem chamar todo conteúdo entre colchetes de não bíblico nem apresentar o restante como edição crítica. Uma das 24 ocorrências de princípium vem da nota de Est 11,2. Essa distinção não altera retrospectivamente os números dos índices gráficos existentes.
+
 ## Etimologia contextual de Gn 1,1–2
 
 As duas bibliotecas incluem análises editoriais das 25 posições, com 18 lemas compartilhados. Formação latina, flexão, história semântica, transmissão moderna e leitura espiritual são camadas distintas: principium pertence à família de princeps/primeiro; no Filho é interpretação cristológica com limite expresso em Jerônimo, não etimologia nem redação hebraica literal.
