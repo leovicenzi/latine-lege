@@ -1,6 +1,6 @@
 # Latine Lege
 
-> **Branch experimental `experimento/jogo-contextual`.** O novo jogo fica em **`jogo/index.html`**, separado do leitor. Abra esse arquivo localmente ou sirva esta pasta e visite `/jogo/index.html`. [Pesquisa, escolha da abordagem e limites](pesquisa/jogo-contextual/README.md) · [Cenas e conteúdo do protótipo](pesquisa/jogo-contextual/cenas.md). **O GitHub Pages continua publicando apenas o leitor da main e a biblioteca; não esta experiência.**
+> **Branch experimental `experimento/jogo-contextual`.** O jogo **“O que a forma muda?”** fica em **`jogo/index.html`**, separado do leitor: **14 desafios de interpretação e comparação bíblica em Gn 1,1–3**, sem frases latinas artificiais. Abra esse arquivo localmente ou sirva esta pasta e visite `/jogo/index.html`. Há também [comparações sem JavaScript](jogo/comparacoes.html), [pesquisa e critérios de frequência/proximidade](pesquisa/jogo-contextual/README.md) e [caderno editorial com contagens e respostas](pesquisa/jogo-contextual/cenas.md). **O GitHub Pages continua publicando apenas o leitor da main e a biblioteca; não esta experiência.**
 
 Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 

@@ -1,79 +1,856 @@
 {
-  "schema_version": 1,
-  "title": "Reconstrua a cena",
-  "rounds": [
+  "schema_version": 2,
+  "title": "O que a forma muda?",
+  "policy": [
+    "Usar ocorrências bíblicas reais, com contexto revisado e grafia exata; não fabricar inversões do relato para treinar casos.",
+    "Preferir, quando forem ilustrativas, formas frequentes e encontros próximos no percurso de leitura. São critérios editoriais não absolutos, não uma seleção automática nem promessa de aprendizagem.",
+    "A clareza da distinção pode prevalecer: Fiant em1,14 explica número melhor que repetir Fiat em1,6; creo/credo justifica uma visita distante.",
+    "Contagens são de formas livres normalizadas em camada analítica: incluem caixa/acentos/ligaturas reunidos e o corpus integral, inclusive colchetes. Não são frequências por caso ou sentido; não se remove -que automaticamente.",
+    "Nenhum modelo lematiza ou decide funções em execução. Todos os contrastes e respostas são editoriais; só o tema persiste."
+  ],
+  "verses": [
+    {
+      "ref": "Genesis:1:1",
+      "reference": "Gn 1,1",
+      "reading": "No princípio criou Deus o céu e a terra."
+    },
+    {
+      "ref": "Genesis:1:2",
+      "reference": "Gn 1,2",
+      "reading": "A terra, porém, estava sem forma e vazia, e as trevas estavam sobre a face do abismo; e o Espírito de Deus movia-se sobre as águas."
+    },
+    {
+      "ref": "Genesis:1:3",
+      "reference": "Gn 1,3",
+      "reading": "E disse Deus: Seja feita a luz. E a luz foi feita."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "deus",
+      "anchor": "Genesis:1:1",
+      "forms": [
+        "deus",
+        "dei",
+        "deo",
+        "deum",
+        "dii",
+        "deos",
+        "deorum",
+        "diis"
+      ],
+      "selected": [
+        "dei"
+      ],
+      "reason": "Dei é frequente e já aparece em Gn1,2. Preferimos essa relação nominal a um acusativo mais distante, sem afirmar que frequência decide a análise."
+    },
+    {
+      "id": "terra",
+      "anchor": "Genesis:1:1",
+      "forms": [
+        "terram",
+        "terra",
+        "terrae"
+      ],
+      "selected": [
+        "terra"
+      ],
+      "reason": "Terra surge em Gn1,2 como sujeito de estado, imediatamente após terram objeto em1,1. Proximidade e mudança de relação coincidem."
+    },
+    {
+      "id": "sum",
+      "anchor": "Genesis:1:2",
+      "forms": [
+        "erat",
+        "erant",
+        "est"
+      ],
+      "selected": [
+        "erant",
+        "est"
+      ],
+      "reason": "Erat/erant já estão no mesmo versículo; est vem em1,3 como auxiliar. O contexto, não a frequência isolada, estabelece a função."
+    },
+    {
+      "id": "principium",
+      "anchor": "Genesis:1:1",
+      "forms": [
+        "principio",
+        "principium",
+        "princeps",
+        "principi"
+      ],
+      "selected": [
+        "princeps"
+      ],
+      "reason": "Contraste lexical entre principium e princeps, não flexões do mesmo nome. Escolhemos o primeiro princeps posterior, Gn21,22, com a função de Ficol identificada por exércitus. Principium em Gn10,10 seria uma flexão mais próxima, mas não substitui o contraste entre lemas."
+    },
+    {
+      "id": "creo",
+      "anchor": "Genesis:1:1",
+      "forms": [
+        "creavit",
+        "creo",
+        "credo"
+      ],
+      "selected": [
+        "creo",
+        "credo"
+      ],
+      "reason": "A raridade de creo não o exclui: a confusão com português creio é relevante. Is65,17 é o primeiro creo. O primeiro credo gráfico está em Tb5,27, mas escolhemos Jo9,38 pela fala curta dirigida explicitamente ao Senhor, não por uma falsa alegação de proximidade absoluta."
+    },
+    {
+      "id": "dico",
+      "anchor": "Genesis:1:3",
+      "forms": [
+        "dixitque",
+        "dixit"
+      ],
+      "selected": [
+        "dixit"
+      ],
+      "reason": "Dixit em Gn1,6 reaparece sem a conjunção enclítica. É contraste de presença de -que, não nova flexão por sufixo."
+    },
+    {
+      "id": "lux",
+      "anchor": "Genesis:1:3",
+      "forms": [
+        "lux",
+        "lucem",
+        "lucis",
+        "luce"
+      ],
+      "selected": [
+        "lucem"
+      ],
+      "reason": "Lucem aparece já em Gn1,4 como objeto de vidit; mudam forma e função sem inventar uma frase."
+    },
+    {
+      "id": "fio",
+      "anchor": "Genesis:1:3",
+      "forms": [
+        "fiat",
+        "fiant",
+        "fit",
+        "fieri"
+      ],
+      "selected": [
+        "fiant"
+      ],
+      "reason": "O próximo Fiat está em Gn1,6, mas é a mesma forma. Fiant em1,14 permite comparar singular/plural; a diferença ilustrativa prevalece sobre a proximidade absoluta."
+    }
+  ],
+  "steps": [
     {
       "id": "criacao",
-      "lesson": "Genesis:1:1",
-      "span": [1, 7],
-      "reference": "Gn 1,1 · versículo completo",
-      "title": "Quem cria o céu e a terra?",
-      "goal": "Monte a cena que este versículo conta.",
-      "art": "creation",
-      "pieces": [
-        {"id": "quando", "span": [1, 2]},
-        {"id": "acao", "span": [3, 3]},
-        {"id": "agente", "span": [4, 4]},
-        {"id": "criado", "span": [5, 7]}
+      "verse": 1,
+      "title": "Quem cria?",
+      "prompt": "Toque no trecho que identifica quem cria.",
+      "quotes": [
+        {
+          "ref": "Genesis:1:1"
+        }
       ],
-      "slots": [
-        {"id": "tempo", "label": "Quando?", "symbol": "◷", "answer": "quando", "error": "Procure a expressão que situa o acontecimento no começo."},
-        {"id": "origem", "label": "Quem age?", "symbol": "◆", "answer": "agente", "error": "A criação parte de alguém: quem realiza creávit?"},
-        {"id": "evento", "label": "O que fez?", "symbol": "→", "answer": "acao", "error": "Procure o acontecimento narrado, da família de criar."},
-        {"id": "destino", "label": "Criou o quê?", "symbol": "◇", "answer": "criado", "error": "O céu e a terra não são quem cria: são aquilo que é criado."}
+      "options": [
+        {
+          "id": "tempo",
+          "quote": 0,
+          "span": [
+            1,
+            2
+          ],
+          "feedback": "In princípio situa o relato no começo; não identifica quem cria.",
+          "correct": false
+        },
+        {
+          "id": "acao",
+          "quote": 0,
+          "span": [
+            3,
+            3
+          ],
+          "feedback": "Creávit diz o que aconteceu: criou. Procure o sujeito dessa ação.",
+          "correct": false
+        },
+        {
+          "id": "deus",
+          "quote": 0,
+          "span": [
+            4,
+            4
+          ],
+          "feedback": "Deus é quem cria nesta construção.",
+          "correct": true
+        },
+        {
+          "id": "criado",
+          "quote": 0,
+          "span": [
+            5,
+            7
+          ],
+          "feedback": "Cælum, et terram. é aquilo que Deus criou, não quem cria.",
+          "correct": false
+        }
       ],
-      "hint": "creávit = criou. Deus é quem cria; In princípio situa quando. O céu e a terra recebem a ação.",
-      "reading": "No princípio criou Deus o céu e a terra.",
-      "discovery": "A ordem latina não precisa começar por quem age: creávit vem antes de Deus. Et liga céu e terra como aquilo que foi criado."
+      "hint": "Creávit significa criou. A ordem da frase não precisa começar por quem age.",
+      "explanation": "Deus é sujeito de creávit; cælum e terram são aquilo que foi criado. A ordem latina não precisa imitar a portuguesa.",
+      "bridge": "Sujeito não quer dizer agente em toda frase: em Gn1,2 a terra será sujeito de uma descrição.",
+      "library": "../adendos/genesis-1-1/index.html#palavra-4",
+      "context": ""
+    },
+    {
+      "id": "criado",
+      "verse": 1,
+      "title": "O que foi criado?",
+      "prompt": "Escolha o grupo inteiro que responde a criou o quê.",
+      "quotes": [
+        {
+          "ref": "Genesis:1:1",
+          "focus": [
+            5,
+            7
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "grupo",
+          "quote": 0,
+          "span": [
+            5,
+            7
+          ],
+          "feedback": "Et liga céu e terra como aquilo que foi criado.",
+          "correct": true
+        },
+        {
+          "id": "sujeito",
+          "quote": 0,
+          "span": [
+            4,
+            4
+          ],
+          "feedback": "Deus é quem cria, não aquilo que o versículo diz ter sido criado.",
+          "correct": false
+        },
+        {
+          "id": "tempo",
+          "quote": 0,
+          "span": [
+            1,
+            2
+          ],
+          "feedback": "In princípio responde quando, não criou o quê.",
+          "correct": false
+        }
+      ],
+      "hint": "Et liga as duas partes do grupo. Leia cælum, et terram. em conjunto.",
+      "explanation": "O grupo cælum, et terram. recebe a ação de criar. Terram reaparecerá como Terra no próximo versículo: o nome é o mesmo, a relação será outra.",
+      "bridge": "Português terra ajuda a reconhecer o nome; o final de terram ajuda nesta construção, mas não vira regra universal para todo -am.",
+      "library": "../adendos/genesis-1-1/index.html#palavra-7",
+      "context": "",
+      "comparison": "terra"
+    },
+    {
+      "id": "principio-princeps",
+      "verse": 1,
+      "title": "Começo ou pessoa?",
+      "prompt": "Em Gn21,22, princeps caracteriza o quê?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:1",
+          "focus": [
+            2,
+            2
+          ]
+        },
+        {
+          "ref": "Genesis:21:22",
+          "span": [
+            1,
+            11
+          ],
+          "focus": [
+            7,
+            7
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "pessoa",
+          "text": "Uma pessoa, Ficol, apresentado como chefe.",
+          "feedback": "Phicol é identificado como princeps exércitus ejus: chefe de seu exército.",
+          "correct": true
+        },
+        {
+          "id": "inicio",
+          "text": "O começo de um período.",
+          "feedback": "Esse é o sentido inicial de In princípio, mas princeps caracteriza Ficol, não o começo de um período.",
+          "correct": false
+        },
+        {
+          "id": "filho",
+          "text": "Necessariamente o filho de um rei.",
+          "feedback": "O título aqui indica chefe do exército, sem exigir a acepção moderna portuguesa de filho de rei.",
+          "correct": false
+        }
+      ],
+      "hint": "O trecho apresenta Abimélech e Phicol. Princeps exércitus ejus identifica uma posição exercida por Ficol.",
+      "explanation": "Princípio pertence a principium, começo; princeps é outro nome, aqui um título de Ficol, chefe do exército. Não são duas flexões de um mesmo substantivo.",
+      "bridge": "As palavras são da mesma família histórica da precedência: o começo e quem ocupa a primeira posição. Parentesco não as torna sinônimas.",
+      "library": "../adendos/genesis-1-1/index.html#etimologia-2",
+      "context": "A segunda passagem é uma visita adiante: duas pessoas falam a Abraão. Depois voltaremos ao início de Gênesis.",
+      "comparison": "principium"
+    },
+    {
+      "id": "creo-credo",
+      "verse": 1,
+      "title": "Uma letra, outro verbo",
+      "prompt": "Qual forma expressa eu creio, e não eu crio?",
+      "quotes": [
+        {
+          "ref": "Isaias:65:17",
+          "span": [
+            1,
+            9
+          ],
+          "focus": [
+            4,
+            4
+          ]
+        },
+        {
+          "ref": "Joannes:9:38",
+          "span": [
+            1,
+            5
+          ],
+          "focus": [
+            4,
+            4
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "creo",
+          "quote": 0,
+          "span": [
+            4,
+            4
+          ],
+          "feedback": "Creo é eu crio, de creare. No anúncio de Isaías, o presente participa da promessa dos novos céus e da nova terra.",
+          "correct": false
+        },
+        {
+          "id": "credo",
+          "quote": 1,
+          "span": [
+            4,
+            4
+          ],
+          "feedback": "Credo é eu creio, de credere. É a declaração de fé dirigida ao Senhor.",
+          "correct": true
+        }
+      ],
+      "hint": "O verbo de creávit é creare, criar. O português crer vem de credere. Procure o d em credo.",
+      "explanation": "Creo e Credo são formas de dois verbos diferentes. Creo não é uma grafia latina de creio. Em Gn1,1, creávit narra criou.",
+      "bridge": "Criar continua creare; crer continua credere. A semelhança portuguesa faz sentido, mas aponta para credo, não creo.",
+      "library": "../adendos/genesis-1-1/index.html#etimologia-3",
+      "context": "Dois trechos reais da Bíblia, fora da sequência imediata. As leituras explicativas são próprias; a grafia latina é a do corpus.",
+      "comparison": "creo"
+    },
+    {
+      "id": "deus-dei",
+      "verse": 2,
+      "title": "A mesma palavra, outra relação",
+      "prompt": "Spíritus Dei significa o quê nesta passagem?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:1",
+          "focus": [
+            4,
+            4
+          ]
+        },
+        {
+          "ref": "Genesis:1:2",
+          "focus": [
+            14,
+            15
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "relacao",
+          "text": "Espírito de Deus.",
+          "feedback": "Dei estabelece a relação de Deus com Spíritus.",
+          "correct": true
+        },
+        {
+          "id": "sujeito",
+          "text": "Deus é o espírito.",
+          "feedback": "Essa frase faria uma afirmação de identidade. Spíritus Dei é um grupo nominal: Espírito de Deus.",
+          "correct": false
+        },
+        {
+          "id": "separado",
+          "text": "Dois participantes separados: Espírito e Deus.",
+          "feedback": "Dei não introduz outro participante: relaciona Spíritus a Deus num só grupo nominal.",
+          "correct": false
+        }
+      ],
+      "hint": "Deus é quem cria em Gn1,1. No grupo Spíritus Dei, procure a relação de quem é o Espírito.",
+      "explanation": "Deus e Dei são flexões do mesmo nome. No primeiro versículo Deus é sujeito de creávit; em Spíritus Dei, Dei significa de Deus.",
+      "bridge": "Dei é a segunda forma nominal mais frequente de deus no corpus analisado e já aparece neste versículo. Isso favorece o contraste, sem torná-lo regra absoluta para escolher exemplos.",
+      "library": "../adendos/genesis-1-2/index.html#palavra-15",
+      "context": "",
+      "comparison": "deus"
     },
     {
       "id": "estado",
-      "lesson": "Genesis:1:2",
-      "span": [1, 6],
-      "reference": "Gn 1,2 · trecho inicial, não o versículo inteiro",
-      "title": "A mesma terra. Outra relação.",
-      "goal": "Agora o texto descreve um estado. Reconstrua essa descrição.",
-      "art": "state",
-      "fixed_words": [2],
-      "bridge": "autem faz a transição: porém. Já está no texto; não é uma peça desta cena.",
-      "pieces": [
-        {"id": "terra", "span": [1, 1]},
-        {"id": "ligacao", "span": [3, 3]},
-        {"id": "estado", "span": [4, 6]}
+      "verse": 2,
+      "title": "A terra não está agindo",
+      "prompt": "Inánis et vácua descreve quem?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:2",
+          "focus": [
+            1,
+            6
+          ]
+        }
       ],
-      "slots": [
-        {"id": "tema", "label": "De quem se fala?", "symbol": "◎", "answer": "terra", "error": "É da terra que se descreve o estado; ela não pratica uma ação aqui."},
-        {"id": "verbo", "label": "Que palavra liga ao estado?", "symbol": "↔", "answer": "ligacao", "error": "Procure a palavra que corresponde a estava, não uma ação de criar."},
-        {"id": "descricao", "label": "Como estava?", "symbol": "≈", "answer": "estado", "error": "Procure a descrição da terra, unida por et."}
+      "options": [
+        {
+          "id": "terra",
+          "quote": 0,
+          "span": [
+            1,
+            1
+          ],
+          "feedback": "Terra é o sujeito dessa descrição de estado.",
+          "correct": true
+        },
+        {
+          "id": "trevas",
+          "quote": 0,
+          "span": [
+            8,
+            8
+          ],
+          "feedback": "Ténebræ pertence à oração seguinte, com erant.",
+          "correct": false
+        },
+        {
+          "id": "espirito",
+          "quote": 0,
+          "span": [
+            14,
+            15
+          ],
+          "feedback": "Spíritus Dei pertence ao trecho final, com ferebátur.",
+          "correct": false
+        }
       ],
-      "hint": "erat = estava. Terra é aquilo de que se fala. inánis et vácua descreve como ela estava; inánis pode significar vazio, sem conteúdo.",
-      "reading": "A terra, porém, estava sem forma e vazia.",
-      "discovery": "terram, antes, era aquilo que Deus criou; Terra, agora, é aquilo cujo estado se descreve. É a mesma terra, não uma nova palavra. Ser sujeito não significa praticar uma ação. “Sem forma” é uma leitura contextual de inánis."
+      "hint": "Leia o primeiro grupo: Terra autem erat inánis et vácua,. Erat significa estava.",
+      "explanation": "A terra era aquilo que fora criado em Gn1,1; aqui é o sujeito de estava sem forma e vazia. Sujeito não significa alguém praticando uma ação.",
+      "bridge": "Terram e Terra são formas de terra, não palavras de famílias diferentes. A mudança próxima explica a relação melhor do que uma frase artificial.",
+      "library": "../adendos/genesis-1-2/index.html#palavra-1",
+      "context": "",
+      "comparison": "terra"
     },
     {
-      "id": "relacao",
-      "lesson": "Genesis:1:2",
-      "span": [14, 18],
-      "reference": "Gn 1,2 · trecho final, sem o et que o introduz",
-      "title": "Deus ou de Deus?",
-      "goal": "Experimente outro trecho. Leia a relação, não apenas a palavra familiar.",
-      "art": "movement",
-      "bridge": "Vocabulário de apoio: ferebátur, movia-se; super aquas, sobre as águas. A relação de Dei fica para você descobrir.",
-      "pieces": [
-        {"id": "espirito", "span": [14, 14]},
-        {"id": "dequem", "span": [15, 15]},
-        {"id": "movimento", "span": [16, 16]},
-        {"id": "lugar", "span": [17, 18]}
+      "id": "erat-erant",
+      "verse": 2,
+      "title": "Estava ou estavam?",
+      "prompt": "A que palavra erant se liga aqui?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:2",
+          "focus": [
+            8,
+            9
+          ]
+        }
       ],
-      "slots": [
-        {"id": "sujeito", "label": "Quem se movia?", "symbol": "◎", "answer": "espirito", "error": "Procure aquilo a que o movimento é atribuído. Não troque Espírito por Deus só por reconhecer a família."},
-        {"id": "relacao", "label": "Espírito de quem?", "symbol": "↔", "answer": "dequem", "error": "Nesta construção, a forma da família de Deus estabelece de quem: não é uma segunda pessoa se movendo."},
-        {"id": "movimento", "label": "O que ocorria?", "symbol": "→", "answer": "movimento", "error": "Procure a palavra que corresponde a movia-se."},
-        {"id": "lugar", "label": "Onde?", "symbol": "⌖", "answer": "lugar", "error": "Procure a expressão de posição: sobre as águas."}
+      "options": [
+        {
+          "id": "terra",
+          "quote": 0,
+          "span": [
+            1,
+            1
+          ],
+          "feedback": "Terra é singular e se liga a erat na primeira oração.",
+          "correct": false
+        },
+        {
+          "id": "trevas",
+          "quote": 0,
+          "span": [
+            8,
+            8
+          ],
+          "feedback": "Ténebræ é plural: as trevas estavam.",
+          "correct": true
+        },
+        {
+          "id": "espirito",
+          "quote": 0,
+          "span": [
+            14,
+            14
+          ],
+          "feedback": "Spíritus está ligado a ferebátur, não a erant.",
+          "correct": false
+        }
       ],
-      "hint": "Spíritus Dei forma a expressão Espírito de Deus. Dei responde de quem; Spíritus é quem se movia.",
-      "reading": "O Espírito de Deus movia-se sobre as águas.",
-      "discovery": "Deus, em Gn 1,1, é quem cria; Dei, aqui, relaciona o Espírito a Deus. A família continua reconhecível, mas a relação na frase mudou. Este encaixe não decide debates teológicos sobre o versículo."
+      "hint": "Compare Terra erat com ténebræ erant dentro do mesmo versículo.",
+      "explanation": "Erat e erant são formas de sum: estava e estavam. A terra é singular; as trevas são plural. A comparação usa os dois sujeitos presentes, não só a última letra.",
+      "bridge": "O mesmo lema sum aparecerá de novo como est em facta est, mas lá será auxiliar de uma construção verbal.",
+      "library": "../adendos/genesis-1-2/index.html#palavra-9",
+      "context": "",
+      "comparison": "sum"
+    },
+    {
+      "id": "faciem-abyssi",
+      "verse": 2,
+      "title": "Face de quê?",
+      "prompt": "Em fáciem abýssi, abýssi estabelece qual relação?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:2",
+          "span": [
+            7,
+            12
+          ],
+          "focus": [
+            11,
+            12
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "abismo",
+          "text": "A face do abismo.",
+          "feedback": "Abýssi especifica de quê é a face.",
+          "correct": true
+        },
+        {
+          "id": "aguas",
+          "text": "A face das águas.",
+          "feedback": "Águas aparece mais adiante como aquas; neste grupo o nome é abýssi.",
+          "correct": false
+        },
+        {
+          "id": "igualdade",
+          "text": "A face é o abismo.",
+          "feedback": "O grupo não contém uma afirmação de identidade: abýssi se liga a fáciem como do abismo.",
+          "correct": false
+        }
+      ],
+      "hint": "O grupo começa por super, sobre. Leia fáciem e abýssi juntos.",
+      "explanation": "As trevas estavam sobre a face do abismo. Abýssi liga um nome a outro, como Dei em Spíritus Dei. Isso não autoriza traduzir todo -i por de.",
+      "bridge": "Abýssi é uma flexão de abyssus, empréstimo de uma palavra grega. A origem ajuda a reconhecer abismo, sem substituir o contexto.",
+      "library": "../adendos/genesis-1-2/index.html#etimologia-12",
+      "context": ""
+    },
+    {
+      "id": "movimento",
+      "verse": 2,
+      "title": "Onde se movia?",
+      "prompt": "Qual trecho localiza o movimento do Espírito?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:2",
+          "span": [
+            13,
+            18
+          ],
+          "focus": [
+            16,
+            18
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "onde",
+          "quote": 0,
+          "span": [
+            17,
+            18
+          ],
+          "feedback": "Super aquas. indica sobre as águas.",
+          "correct": true
+        },
+        {
+          "id": "quem",
+          "quote": 0,
+          "span": [
+            14,
+            15
+          ],
+          "feedback": "Spíritus Dei identifica o Espírito de Deus, não a localização.",
+          "correct": false
+        },
+        {
+          "id": "verbo",
+          "quote": 0,
+          "span": [
+            16,
+            16
+          ],
+          "feedback": "Ferebátur expressa o movimento, não o lugar.",
+          "correct": false
+        }
+      ],
+      "hint": "Ferebátur: movia-se / era levado. Super: sobre.",
+      "explanation": "Spíritus Dei é o sujeito; ferebátur expressa o movimento; super aquas o localiza sobre as águas. Dei não é outro participante separado a mover.",
+      "bridge": "Ferebátur pertence a fero/ferre, não ao verbo latino ferire, ferir. A aparência portuguesa pode enganar.",
+      "library": "../adendos/genesis-1-2/index.html#etimologia-16",
+      "context": ""
+    },
+    {
+      "id": "dixitque",
+      "verse": 3,
+      "title": "Onde está o e?",
+      "prompt": "Qual leitura corresponde a Dixítque neste início?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:3",
+          "focus": [
+            1,
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "disse",
+          "text": "E disse.",
+          "feedback": "Dixit é disse e -que é a conjunção ligada ao verbo.",
+          "correct": true
+        },
+        {
+          "id": "disseque",
+          "text": "Disse que…",
+          "feedback": "O -que latino aqui não é o que português que introduz uma oração.",
+          "correct": false
+        },
+        {
+          "id": "diz",
+          "text": "E diz.",
+          "feedback": "A conjunção está reconhecida, mas dixit é passado: disse.",
+          "correct": false
+        }
+      ],
+      "hint": "Compare o et independente com o -que ligado ao fim de dixit.",
+      "explanation": "Dixítque reúne dixit e -que: e disse. Continua uma palavra escrita no corpus; a conjunção não é uma flexão e não gera outro token de et.",
+      "bridge": "Dico/dicere é a família de dizer; dixi/dixit e dictum mostram outras bases do mesmo paradigma.",
+      "library": "../adendos/genesis-1-3/index.html#etimologia-1",
+      "context": "",
+      "comparison": "dico"
+    },
+    {
+      "id": "ordem-realizacao",
+      "verse": 3,
+      "title": "Da fala ao acontecimento",
+      "prompt": "Toque no trecho que narra a realização, e não a ordem.",
+      "quotes": [
+        {
+          "ref": "Genesis:1:3",
+          "focus": [
+            3,
+            8
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "ordem",
+          "quote": 0,
+          "span": [
+            3,
+            4
+          ],
+          "feedback": "Fiat lux. expressa a ordem para que a luz venha a existir.",
+          "correct": false
+        },
+        {
+          "id": "resultado",
+          "quote": 0,
+          "span": [
+            6,
+            8
+          ],
+          "feedback": "Facta est lux. narra que a luz foi feita.",
+          "correct": true
+        }
+      ],
+      "hint": "Fiat está na fala de Deus. Depois de Et, o narrador conta o resultado.",
+      "explanation": "Fiat lux expressa a ordem; facta est lux apresenta o acontecimento. Não são duas ordens seguidas. A luz é sujeito nas duas orações, não agente que faz outra coisa.",
+      "bridge": "Fio funciona aqui como passivo de facio. A relação é gramatical e supletiva: não se inventa uma transformação regular de fi- em fact-.",
+      "library": "../adendos/genesis-1-3/index.html#etimologia-3",
+      "context": ""
+    },
+    {
+      "id": "facta-est",
+      "verse": 3,
+      "title": "Ler duas palavras juntas",
+      "prompt": "Que leitura corresponde ao conjunto facta est lux?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:3",
+          "span": [
+            5,
+            8
+          ],
+          "focus": [
+            6,
+            7
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "passado",
+          "text": "A luz foi feita.",
+          "feedback": "Facta est é perfeito passivo: narra um acontecimento passado.",
+          "correct": true
+        },
+        {
+          "id": "presente",
+          "text": "A luz é feita.",
+          "feedback": "Est isolado lembra é, mas junto de facta compõe aqui o passado foi feita.",
+          "correct": false
+        },
+        {
+          "id": "ativa",
+          "text": "A luz fez algo.",
+          "feedback": "Facta concorda com lux e integra uma construção passiva; a luz não é quem fez algo.",
+          "correct": false
+        }
+      ],
+      "hint": "Est pertence a sum, como erat e erant; aqui está junto do particípio facta.",
+      "explanation": "Facta é feminino singular porque concorda com lux; est é auxiliar. A leitura do conjunto é foi feita, também expressa por veio a existir em uma paráfrase.",
+      "bridge": "Fazer continua facere. A ligação ajuda a reconhecer feita, sem reduzir est a uma tradução fixa em todo contexto.",
+      "library": "../adendos/genesis-1-3/index.html#etimologia-6",
+      "context": "",
+      "comparison": "sum"
+    },
+    {
+      "id": "lux-lucem",
+      "verse": 3,
+      "title": "A luz no próximo versículo",
+      "prompt": "Em Gn1,4, lucem é o quê nesta oração?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:3",
+          "focus": [
+            8,
+            8
+          ]
+        },
+        {
+          "ref": "Genesis:1:4",
+          "span": [
+            1,
+            7
+          ],
+          "focus": [
+            4,
+            4
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "vista",
+          "text": "Aquilo que Deus viu.",
+          "feedback": "Deus é quem viu; lucem é a luz que foi vista.",
+          "correct": true
+        },
+        {
+          "id": "sujeito",
+          "text": "Quem viu Deus.",
+          "feedback": "O sujeito de vidit é Deus. Lucem não passa a ser quem vê por estar perto do verbo.",
+          "correct": false
+        },
+        {
+          "id": "plural",
+          "text": "Várias luzes.",
+          "feedback": "Lucem é singular, uma flexão do mesmo nome lux; não é plural por mudar a aparência.",
+          "correct": false
+        }
+      ],
+      "hint": "Vidit significa viu. Compare a luz que veio a existir com a luz que Deus viu.",
+      "explanation": "Lux era sujeito de facta est. Em vidit Deus lucem, lucem é objeto de viu. É o mesmo nome com outra forma e outra função, já no versículo seguinte.",
+      "bridge": "Luz continua a família latina lux/lucem. O italiano luce preserva uma pista da base luc-, e o inglês light é parente distante, não empréstimo latino.",
+      "library": "../adendos/genesis-1-3/index.html#etimologia-4",
+      "context": "Visita curta a Gn1,4, o versículo seguinte. A biblioteca desta fase continua sendo Gn1,3.",
+      "comparison": "lux"
+    },
+    {
+      "id": "fiat-fiant",
+      "verse": 3,
+      "title": "Uma luz, vários luminares",
+      "prompt": "Por que Fiant muda de forma no segundo trecho?",
+      "quotes": [
+        {
+          "ref": "Genesis:1:3",
+          "span": [
+            3,
+            4
+          ],
+          "focus": [
+            3,
+            4
+          ]
+        },
+        {
+          "ref": "Genesis:1:14",
+          "span": [
+            1,
+            8
+          ],
+          "focus": [
+            4,
+            5
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "plural",
+          "text": "A ordem agora se refere a luminária, no plural.",
+          "feedback": "Fiat acompanha lux, singular; Fiant acompanha luminária, plural.",
+          "correct": true
+        },
+        {
+          "id": "passado",
+          "text": "Porque agora a frase já narra o resultado passado.",
+          "feedback": "Fiant continua exprimindo uma ordem, não o resultado narrado.",
+          "correct": false
+        },
+        {
+          "id": "deus",
+          "text": "Porque há vários deuses falando.",
+          "feedback": "Deus permanece singular. Quem é plural neste grupo é luminária, os luminares.",
+          "correct": false
+        }
+      ],
+      "hint": "Luminária significa luminares. Compare o número de lux e luminária, não o de Deus.",
+      "explanation": "Fiat lux e Fiant luminária mantêm o valor de ordem, mas mudam o número. Em Gn1,6 há outro Fiat ainda mais perto; ele não mostraria esta distinção singular/plural.",
+      "bridge": "Luminária pertence à família latina da luz. Não é o significado literal de uma terminação: a relação vem da concordância entre verbo e sujeito.",
+      "library": "../adendos/genesis-1-3/index.html#etimologia-3",
+      "context": "Antecipação de Gn1,14 para comparar o número. O desenho de luz não representa o sol nem antecipa uma interpretação cosmológica.",
+      "comparison": "fio"
     }
   ]
 }

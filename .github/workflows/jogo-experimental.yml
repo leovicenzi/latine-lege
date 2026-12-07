@@ -31,4 +31,11 @@ jobs:
           node tests/vocabulary-model.cjs
           node tests/jogo-model.cjs
           node --check assets/jogo.js
+          node --check assets/jogo-model.js
           git diff --exit-code
+      - name: Preparar navegador apenas para testes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-tests" --no-package-lock --no-save playwright@1.61.1
+          "$RUNNER_TEMP/browser-tests/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Conferir percurso offline e acessibilidade básica (sem publicação)
+        run: NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node tests/jogo-browser.cjs

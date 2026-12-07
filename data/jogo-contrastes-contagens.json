@@ -1,0 +1,1461 @@
+{
+  "schema_version": 1,
+  "editorial_sha256": "08d46a14a7bb1cc2626dea4930b7bace03f5720391be98cbcf0ef8fb2b5c5e1a",
+  "method": [
+    "Usar ocorrências bíblicas reais, com contexto revisado e grafia exata; não fabricar inversões do relato para treinar casos.",
+    "Preferir, quando forem ilustrativas, formas frequentes e encontros próximos no percurso de leitura. São critérios editoriais não absolutos, não uma seleção automática nem promessa de aprendizagem.",
+    "A clareza da distinção pode prevalecer: Fiant em1,14 explica número melhor que repetir Fiat em1,6; creo/credo justifica uma visita distante.",
+    "Contagens são de formas livres normalizadas em camada analítica: incluem caixa/acentos/ligaturas reunidos e o corpus integral, inclusive colchetes. Não são frequências por caso ou sentido; não se remove -que automaticamente.",
+    "Nenhum modelo lematiza ou decide funções em execução. Todos os contrastes e respostas são editoriais; só o tema persiste."
+  ],
+  "tokens": 612431,
+  "bracket_tokens": 479,
+  "books": [
+    {
+      "book": "Genesis",
+      "sha256": "91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481",
+      "bytes": 183682
+    },
+    {
+      "book": "Exodus",
+      "sha256": "b1fbb4a65e645381ba5825efeafd99af0f5b36c4ff744dda6f9650458e461cb2",
+      "bytes": 150550
+    },
+    {
+      "book": "Leviticus",
+      "sha256": "0d3657192e0e0dfd847604310fa508685231bb9acf8c1159b28152b3263f7f5f",
+      "bytes": 104340
+    },
+    {
+      "book": "Numeri",
+      "sha256": "4859ab3543677d7e862ef66683a77948754c101ba462093cf8da63ba50f5d7e2",
+      "bytes": 149265
+    },
+    {
+      "book": "Deuteronomium",
+      "sha256": "44a67ccbb78701fd9215c5f7a1f43a113a0335f295797f5a379204fac981cccd",
+      "bytes": 132867
+    },
+    {
+      "book": "Josue",
+      "sha256": "0288054c570c12245028e2c5d69e118c098a4e4ddc5d71ffaaffec8f53ad5264",
+      "bytes": 90845
+    },
+    {
+      "book": "Judicum",
+      "sha256": "906e5d0fd4f7076bbfc7f0b3683d7762fca3d9b5ea6c175485f15461170d1ceb",
+      "bytes": 93408
+    },
+    {
+      "book": "Ruth",
+      "sha256": "66c8576d2abeaac2f91cd7022c7be0f711f8d6e723e530fc0618ba7ba29bbe87",
+      "bytes": 12648
+    },
+    {
+      "book": "Regum 1",
+      "sha256": "ad017420fc426950de5f39eaa1239e1c23ee20f09afcbacb1faab1a2d4ef7c9d",
+      "bytes": 127414
+    },
+    {
+      "book": "Regum 2",
+      "sha256": "50210b131566097b10b37a7504597933b41a350c8f891f91efb0774afc17930c",
+      "bytes": 102582
+    },
+    {
+      "book": "Regum 3",
+      "sha256": "1452bca1003e66edf5b035a30854307ad6ac7256d33f03a5ac30fd6764c04857",
+      "bytes": 122919
+    },
+    {
+      "book": "Regum 4",
+      "sha256": "a7983c34da2d9b8e48a691b8b5eb473046ffd58fe24cd2facbf3e6922d8427ea",
+      "bytes": 114448
+    },
+    {
+      "book": "Paralipomenon 1",
+      "sha256": "f1087efb58ca16adc5c1ecbd0c4dd7a84545689551620e6ad6e974be387097df",
+      "bytes": 106552
+    },
+    {
+      "book": "Paralipomenon 2",
+      "sha256": "d2249a8515a04e23cc0eb54ec7f7d6cb4f4b0d5b458b0d87cf1203da3aa9f012",
+      "bytes": 133474
+    },
+    {
+      "book": "Esdræ",
+      "sha256": "55671d4b476633821d55bbff47bbe1dc899217da974e50eeb1c95e987a452660",
+      "bytes": 37610
+    },
+    {
+      "book": "Nehemiæ",
+      "sha256": "8909b05447d8ccf5ffc2b5638b13049e4d090f40e6a9874bbe019ef6f4cd24c4",
+      "bytes": 53928
+    },
+    {
+      "book": "Tobiæ",
+      "sha256": "db13ef4f356378551eeb8b4925011ea09f6e3bb6e1a374647134d95962bc2dea",
+      "bytes": 36311
+    },
+    {
+      "book": "Judith",
+      "sha256": "0f2b74b1066914b4098a1a3a8bbea0aaf3835b0dc9dc2c9097b6101cadeac76c",
+      "bytes": 48859
+    },
+    {
+      "book": "Esther",
+      "sha256": "f22194e5a4358dddb6b41a6f71555a2f4b6dd6d4d177aba55736bb6bd1c55afa",
+      "bytes": 45477
+    },
+    {
+      "book": "Job",
+      "sha256": "481c9890c1eecfb180c60426e2d35b89f712ea9f7db92cf6d7d60d1401db7f22",
+      "bytes": 93180
+    },
+    {
+      "book": "Psalmi",
+      "sha256": "9548f1fd1ff0bd95a91992d5087548bcd85835dc5d1043b51c5e29427c668ab7",
+      "bytes": 228965
+    },
+    {
+      "book": "Proverbia",
+      "sha256": "d2c53cd37e7b696aba17534f51f306b11b199a531901014522836023a3f468be",
+      "bytes": 79266
+    },
+    {
+      "book": "Ecclesiastes",
+      "sha256": "f4368e0343a2fe5f84bff6eacf402ab5507205df43ac71b641a5cccdb3e8b602",
+      "bytes": 27193
+    },
+    {
+      "book": "Canticum Canticorum",
+      "sha256": "67b27ef6a97b408b4bca878faa0bede5489987c895459b886671776d30781b3e",
+      "bytes": 13220
+    },
+    {
+      "book": "Sapientia",
+      "sha256": "755ecadab70016cc9058587be2e714b0cb11e1c9b576f2bda73c6df22efbc197",
+      "bytes": 55982
+    },
+    {
+      "book": "Ecclesiasticus",
+      "sha256": "a6854082b0a4b00528ec13259ec5d1f64a58610960e4cc363437702a57697ce9",
+      "bytes": 156148
+    },
+    {
+      "book": "Isaias",
+      "sha256": "3bebbe9b20148f3c774a4fc903b5d732def0cb18eab6bdf077c2937426f974ef",
+      "bytes": 178425
+    },
+    {
+      "book": "Jeremias",
+      "sha256": "cd7829cbec0445be347d40e2fdc8060b36cd5bd375be0c94382bc948f59a6625",
+      "bytes": 209944
+    },
+    {
+      "book": "Lamentationes",
+      "sha256": "85be85c1e532d08bdb4d6031c682ca54b23a895f51dbdebcecade1f1767aea97",
+      "bytes": 18273
+    },
+    {
+      "book": "Baruch",
+      "sha256": "b14df06841f57a61035729ce4ef3ac168b9a51ef540f63bdefc1a468bbd050b9",
+      "bytes": 25963
+    },
+    {
+      "book": "Ezechiel",
+      "sha256": "2b6ed38e18b82f89fffe80a65d839ba4000333ad6fb49bc48ad8afb3d23e1b10",
+      "bytes": 191094
+    },
+    {
+      "book": "Daniel",
+      "sha256": "b330febb50f84b2ceeb5a7a0a9a7ef4d0bf9192f73b57956bab228a58306188b",
+      "bytes": 78824
+    },
+    {
+      "book": "Osee",
+      "sha256": "a90acb0151709fb573e1dfe011826b5f509ba3e22baf567485344b182c6c48e2",
+      "bytes": 25170
+    },
+    {
+      "book": "Joel",
+      "sha256": "e51e78aa44a95f3fea6b950f7ae3c27057a133d202b3428779a7d4cf64ad5be2",
+      "bytes": 9909
+    },
+    {
+      "book": "Amos",
+      "sha256": "2210f64720bb17eab4601ed3dbad707f1b83c966231def688e80d2ad17bf09c7",
+      "bytes": 20044
+    },
+    {
+      "book": "Abdias",
+      "sha256": "bbee623a49c39c81d77e2c321230347ce077cdfcb18a503e8ceecdf07a8ed202",
+      "bytes": 3033
+    },
+    {
+      "book": "Jonas",
+      "sha256": "f0c34d58f50fdbaff75be98a819f8095185572086248d2d48e666b853b2141ca",
+      "bytes": 6352
+    },
+    {
+      "book": "Michæa",
+      "sha256": "107924db46a8b7aed5eab13f2e52c08df7323f28baaba8a6e94250c2bfddb8c3",
+      "bytes": 14862
+    },
+    {
+      "book": "Nahum",
+      "sha256": "eb68547f0cc2f78949d39ec87f2745ff09ed298666383b8e10bdaef8a442da52",
+      "bytes": 6382
+    },
+    {
+      "book": "Habacuc",
+      "sha256": "c858fa7b707a074aabbc394ac49a0eead4f35e9a3f2a6b7e5ba6864dd39904ec",
+      "bytes": 7276
+    },
+    {
+      "book": "Sophonias",
+      "sha256": "10eb0d3349b2933c31294c3de887da4b50650aa14e18d93ff9db86a3d44cae2c",
+      "bytes": 7787
+    },
+    {
+      "book": "Aggæus",
+      "sha256": "6648aefbef384707ac23dedeb0e0923615c06becf78ca55c7eeef49f27c1c074",
+      "bytes": 5648
+    },
+    {
+      "book": "Zacharias",
+      "sha256": "e5b8fbe9a8a2f656afd97b2e675c8636973a4f2b2e8dbd73421188e99612b0b4",
+      "bytes": 30428
+    },
+    {
+      "book": "Malachias",
+      "sha256": "ff2c679bb23b3d884cf6e53b7533972744162cfe21fd4a0958609cfb0eb4417b",
+      "bytes": 8601
+    },
+    {
+      "book": "Machabæorum 1",
+      "sha256": "151ea2605409a77db88deb6a5c47c03fc4cf9d82a9e9e4170a89d4b7b49747ca",
+      "bytes": 119875
+    },
+    {
+      "book": "Machabæorum 2",
+      "sha256": "bb740f340b10205f96b8212716d35ac8223334a673c68b2524c7ccfb25441dbd",
+      "bytes": 82844
+    },
+    {
+      "book": "Matthæus",
+      "sha256": "c5cc5d3c1f5d72498a2e027eadc5af186856a77fc2ebedb12bbc78ed4cb6e28d",
+      "bytes": 119126
+    },
+    {
+      "book": "Marcus",
+      "sha256": "80af98e096fa1be93be827fe3f1bb1141afb97b12c24b061e0ab602af41f8dbe",
+      "bytes": 74250
+    },
+    {
+      "book": "Lucas",
+      "sha256": "d3082dcfd4d1ad8ab07b1cb35659a7654b8be735bd138b4aea04d5d485c61140",
+      "bytes": 128619
+    },
+    {
+      "book": "Joannes",
+      "sha256": "829248a4fb054023a417b9c5de0a6f568ed92107a8607ac9a8e6f73b94169a8f",
+      "bytes": 95282
+    },
+    {
+      "book": "Actus Apostolorum",
+      "sha256": "bc73178dc92f9340483edc2a024cc2b488bdee33252f99aa4a187197309a0791",
+      "bytes": 125426
+    },
+    {
+      "book": "Ad Romanos",
+      "sha256": "88c921d9d9ad1ccd735c9692724f75bfb740844f0b7cfda4fa21239c8fb03d79",
+      "bytes": 48224
+    },
+    {
+      "book": "Ad Corinthios 1",
+      "sha256": "713b807e612572b50d213a8b2fba286a9ea73d523af0653c97216ae99f87e415",
+      "bytes": 47091
+    },
+    {
+      "book": "Ad Corinthios 2",
+      "sha256": "8fb83c6e9b947e2f006077333e1a3950e3ddc34aaa584dd1c897c38214e786c3",
+      "bytes": 31267
+    },
+    {
+      "book": "Ad Galatas",
+      "sha256": "f2f4eddf6b83d4b10574c41668a02d5058afd216ff3090dcf8fe43fc96a4ddec",
+      "bytes": 15578
+    },
+    {
+      "book": "Ad Ephesios",
+      "sha256": "4b8f4f922502f610e86687b207f1b193dac0cec0e00e473d97244715206d64c6",
+      "bytes": 16113
+    },
+    {
+      "book": "Ad Philippenses",
+      "sha256": "a3dab6f2c5c48317857286b93e290ebbb220312b20ca706d8b535f499fb4c36a",
+      "bytes": 11276
+    },
+    {
+      "book": "Ad Colossenses",
+      "sha256": "af6e247cea95332d58bf2bf51074d21409087002904c86970df23d5af98d2a0e",
+      "bytes": 10746
+    },
+    {
+      "book": "Ad Thessalonicenses 1",
+      "sha256": "1564bdcf04c91e0d43809db5f3fbc8b4a92049cd3cfcea5556dbfa2ef3a6702b",
+      "bytes": 9917
+    },
+    {
+      "book": "Ad Thessalonicenses 2",
+      "sha256": "7b1cb1b0815964243b5ac18d8783606e87685378d199b2ceaada8c2ff7a641a9",
+      "bytes": 5339
+    },
+    {
+      "book": "Ad Timotheum 1",
+      "sha256": "c72b6dc92ea59868d97db41bd35b7e404fbf890d33f30ecb478e2283a3bfce66",
+      "bytes": 12265
+    },
+    {
+      "book": "Ad Timotheum 2",
+      "sha256": "60006be774ab7285aa1230ac432278c01ff5be74032f22d76f3629f9ce07d1ce",
+      "bytes": 8749
+    },
+    {
+      "book": "Ad Titum",
+      "sha256": "3dae0d1bb4e9a6b52b57fa6f07601ea520fbe22e568c9d4f131bd7b837628a88",
+      "bytes": 5094
+    },
+    {
+      "book": "Ad Philemonem",
+      "sha256": "52deba66627284b95142f987092eebad9ea26d4acb094896ce3dc80fe11c7535",
+      "bytes": 2188
+    },
+    {
+      "book": "Ad Hebræos",
+      "sha256": "6eb5f17d2d82a41eaba77dd679c2f63214d27b92c30f4598a856623c2d1d511e",
+      "bytes": 35707
+    },
+    {
+      "book": "Jacobi",
+      "sha256": "f465f8cbdec0b4f2048b6f693471ce2920b414c087b1c8cd54af9b5de2576199",
+      "bytes": 12360
+    },
+    {
+      "book": "Petri 1",
+      "sha256": "4da85c06372834317c6c4619e897403492aa127e1d806d53869fb9ed81fa9101",
+      "bytes": 12940
+    },
+    {
+      "book": "Petri 2",
+      "sha256": "358324dba0c92e7e1347f7ab4bb0e63143296ba3ac711e3637184e0fe29e98b0",
+      "bytes": 8255
+    },
+    {
+      "book": "Joannis 1",
+      "sha256": "2e65b2aba4c7790b2ad9987a064545e90e43cbb3d11819d654235ab2de22bc3e",
+      "bytes": 12442
+    },
+    {
+      "book": "Joannis 2",
+      "sha256": "5e2b6162b4197c8dfabb3f88ae9a4e077471f1ec9ecd67bdb4505bd6dae0ace5",
+      "bytes": 1499
+    },
+    {
+      "book": "Joannis 3",
+      "sha256": "195fa84f0b6f7170fe86a84cd0da8dc8a13c7ae602ce2defa0cf7b900be10fe5",
+      "bytes": 1576
+    },
+    {
+      "book": "Judæ",
+      "sha256": "470389fdd2bf6539ed911a951f43d76d5b36a150cfbfb7e23d29a0ee380d83c7",
+      "bytes": 3551
+    },
+    {
+      "book": "Apocalypsis",
+      "sha256": "8a7812c06e6e61f39eec9c2d4b0c1eaa4a5df9696fa24ccd5a75ba27cdaafcd0",
+      "bytes": 58415
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "deus",
+      "anchor": "Genesis:1:1",
+      "anchor_word": 4,
+      "selected": [
+        "dei"
+      ],
+      "reason": "Dei é frequente e já aparece em Gn1,2. Preferimos essa relação nominal a um acusativo mais distante, sem afirmar que frequência decide a análise.",
+      "forms": [
+        {
+          "form": "deus",
+          "count": 2098,
+          "bracket_count": 0,
+          "outside_brackets": 2098,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 1,
+            "word": 4,
+            "surface": "Deus",
+            "position": 4,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 2,
+            "surface": "Deus:",
+            "position": 27,
+            "bracket": false
+          },
+          "spellings": [
+            "Deus",
+            "Deus),",
+            "Deus,",
+            "Deus.",
+            "Deus:",
+            "Deus?",
+            "deus"
+          ]
+        },
+        {
+          "form": "dei",
+          "count": 1473,
+          "bracket_count": 0,
+          "outside_brackets": 1473,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 15,
+            "surface": "Dei",
+            "position": 22,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 15,
+            "surface": "Dei",
+            "position": 22,
+            "bracket": false
+          },
+          "spellings": [
+            "Dei",
+            "Dei),",
+            "Dei,",
+            "Dei.",
+            "Dei:",
+            "Dei?",
+            "dei"
+          ]
+        },
+        {
+          "form": "deo",
+          "count": 689,
+          "bracket_count": 1,
+          "outside_brackets": 688,
+          "first": {
+            "book": "Genesis",
+            "chapter": 5,
+            "verse": 22,
+            "word": 5,
+            "surface": "Deo:",
+            "position": 2124,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 5,
+            "verse": 22,
+            "word": 5,
+            "surface": "Deo:",
+            "position": 2124,
+            "bracket": false
+          },
+          "spellings": [
+            "Deo",
+            "Deo,",
+            "Deo.",
+            "Deo.]",
+            "Deo:",
+            "Deo?",
+            "deo"
+          ]
+        },
+        {
+          "form": "deum",
+          "count": 651,
+          "bracket_count": 0,
+          "outside_brackets": 651,
+          "first": {
+            "book": "Genesis",
+            "chapter": 4,
+            "verse": 1,
+            "word": 16,
+            "surface": "Deum.",
+            "position": 1437,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 4,
+            "verse": 1,
+            "word": 16,
+            "surface": "Deum.",
+            "position": 1437,
+            "bracket": false
+          },
+          "spellings": [
+            "Deum",
+            "Deum,",
+            "Deum.",
+            "Deum:",
+            "Deum?",
+            "deum",
+            "deum,",
+            "deum.",
+            "deum:"
+          ]
+        },
+        {
+          "form": "dii",
+          "count": 63,
+          "bracket_count": 0,
+          "outside_brackets": 63,
+          "first": {
+            "book": "Genesis",
+            "chapter": 3,
+            "verse": 5,
+            "word": 17,
+            "surface": "dii,",
+            "position": 1048,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 3,
+            "verse": 5,
+            "word": 17,
+            "surface": "dii,",
+            "position": 1048,
+            "bracket": false
+          },
+          "spellings": [
+            "Dii",
+            "Dii,",
+            "dii",
+            "dii,",
+            "dii.",
+            "dii:",
+            "dii?"
+          ]
+        },
+        {
+          "form": "deos",
+          "count": 110,
+          "bracket_count": 0,
+          "outside_brackets": 110,
+          "first": {
+            "book": "Genesis",
+            "chapter": 31,
+            "verse": 30,
+            "word": 16,
+            "surface": "deos",
+            "position": 14974,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 31,
+            "verse": 30,
+            "word": 16,
+            "surface": "deos",
+            "position": 14974,
+            "bracket": false
+          },
+          "spellings": [
+            "Deos",
+            "deos",
+            "deos,",
+            "deos.",
+            "deos:",
+            "deos?"
+          ]
+        },
+        {
+          "form": "deorum",
+          "count": 28,
+          "bracket_count": 0,
+          "outside_brackets": 28,
+          "first": {
+            "book": "Exodus",
+            "chapter": 23,
+            "verse": 13,
+            "word": 10,
+            "surface": "deórum",
+            "position": 36669,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Exodus",
+            "chapter": 23,
+            "verse": 13,
+            "word": 10,
+            "surface": "deórum",
+            "position": 36669,
+            "bracket": false
+          },
+          "spellings": [
+            "deórum",
+            "deórum,",
+            "deórum:"
+          ]
+        },
+        {
+          "form": "diis",
+          "count": 64,
+          "bracket_count": 0,
+          "outside_brackets": 64,
+          "first": {
+            "book": "Exodus",
+            "chapter": 12,
+            "verse": 12,
+            "word": 22,
+            "surface": "diis",
+            "position": 30885,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Exodus",
+            "chapter": 12,
+            "verse": 12,
+            "word": 22,
+            "surface": "diis",
+            "position": 30885,
+            "bracket": false
+          },
+          "spellings": [
+            "Diis",
+            "diis",
+            "diis,",
+            "diis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "anchor": "Genesis:1:1",
+      "anchor_word": 7,
+      "selected": [
+        "terra"
+      ],
+      "reason": "Terra surge em Gn1,2 como sujeito de estado, imediatamente após terram objeto em1,1. Proximidade e mudança de relação coincidem.",
+      "forms": [
+        {
+          "form": "terram",
+          "count": 1130,
+          "bracket_count": 0,
+          "outside_brackets": 1130,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 1,
+            "word": 7,
+            "surface": "terram.",
+            "position": 7,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 10,
+            "word": 5,
+            "surface": "Terram,",
+            "position": 127,
+            "bracket": false
+          },
+          "spellings": [
+            "Terram",
+            "Terram,",
+            "terram",
+            "terram),",
+            "terram,",
+            "terram.",
+            "terram.)",
+            "terram:",
+            "terram?"
+          ]
+        },
+        {
+          "form": "terra",
+          "count": 1238,
+          "bracket_count": 0,
+          "outside_brackets": 1238,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 1,
+            "surface": "Terra",
+            "position": 8,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 1,
+            "surface": "Terra",
+            "position": 8,
+            "bracket": false
+          },
+          "spellings": [
+            "Terra",
+            "Terra,",
+            "terra",
+            "terra!",
+            "terra),",
+            "terra,",
+            "terra.",
+            "terra:",
+            "terra?"
+          ]
+        },
+        {
+          "form": "terrae",
+          "count": 677,
+          "bracket_count": 0,
+          "outside_brackets": 677,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 24,
+            "word": 16,
+            "surface": "terræ",
+            "position": 368,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 24,
+            "word": 16,
+            "surface": "terræ",
+            "position": 368,
+            "bracket": false
+          },
+          "spellings": [
+            "Terræ",
+            "terræ",
+            "terræ,",
+            "terræ.",
+            "terræ:",
+            "terræ?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "anchor": "Genesis:1:2",
+      "anchor_word": 3,
+      "selected": [
+        "erant",
+        "est"
+      ],
+      "reason": "Erat/erant já estão no mesmo versículo; est vem em1,3 como auxiliar. O contexto, não a frequência isolada, estabelece a função.",
+      "forms": [
+        {
+          "form": "erat",
+          "count": 1219,
+          "bracket_count": 1,
+          "outside_brackets": 1218,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 3,
+            "surface": "erat",
+            "position": 10,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 2,
+            "verse": 5,
+            "word": 24,
+            "surface": "erat",
+            "position": 627,
+            "bracket": false
+          },
+          "spellings": [
+            "(Erat",
+            "(erat",
+            "Erat",
+            "erat",
+            "erat)",
+            "erat),",
+            "erat,",
+            "erat.",
+            "erat:",
+            "erat?"
+          ]
+        },
+        {
+          "form": "erant",
+          "count": 792,
+          "bracket_count": 1,
+          "outside_brackets": 791,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 9,
+            "surface": "erant",
+            "position": 16,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 2,
+            "word": 9,
+            "surface": "erant",
+            "position": 16,
+            "bracket": false
+          },
+          "spellings": [
+            "(Erant",
+            "(erant",
+            "Erant",
+            "erant",
+            "erant):",
+            "erant,",
+            "erant.",
+            "erant:",
+            "erant?"
+          ]
+        },
+        {
+          "form": "est",
+          "count": 8763,
+          "bracket_count": 8,
+          "outside_brackets": 8755,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 7,
+            "surface": "est",
+            "position": 32,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 7,
+            "surface": "est",
+            "position": 32,
+            "bracket": false
+          },
+          "spellings": [
+            "Est",
+            "Est,",
+            "Est.",
+            "Est:",
+            "est",
+            "est!",
+            "est)",
+            "est),",
+            "est,",
+            "est.",
+            "est.)",
+            "est:",
+            "est?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principium",
+      "anchor": "Genesis:1:1",
+      "anchor_word": 2,
+      "selected": [
+        "princeps"
+      ],
+      "reason": "Contraste lexical entre principium e princeps, não flexões do mesmo nome. Escolhemos o primeiro princeps posterior, Gn21,22, com a função de Ficol identificada por exércitus. Principium em Gn10,10 seria uma flexão mais próxima, mas não substitui o contraste entre lemas.",
+      "forms": [
+        {
+          "form": "principio",
+          "count": 45,
+          "bracket_count": 0,
+          "outside_brackets": 45,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 1,
+            "word": 2,
+            "surface": "princípio",
+            "position": 2,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 2,
+            "verse": 8,
+            "word": 8,
+            "surface": "princípio:",
+            "position": 669,
+            "bracket": false
+          },
+          "spellings": [
+            "princípio",
+            "princípio,",
+            "princípio.",
+            "princípio:"
+          ]
+        },
+        {
+          "form": "principium",
+          "count": 24,
+          "bracket_count": 1,
+          "outside_brackets": 23,
+          "first": {
+            "book": "Genesis",
+            "chapter": 10,
+            "verse": 10,
+            "word": 3,
+            "surface": "princípium",
+            "position": 4004,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 10,
+            "verse": 10,
+            "word": 3,
+            "surface": "princípium",
+            "position": 4004,
+            "bracket": false
+          },
+          "spellings": [
+            "Princípium",
+            "Princípium,",
+            "princípium",
+            "princípium,",
+            "princípium."
+          ]
+        },
+        {
+          "form": "princeps",
+          "count": 185,
+          "bracket_count": 0,
+          "outside_brackets": 185,
+          "first": {
+            "book": "Genesis",
+            "chapter": 21,
+            "verse": 22,
+            "word": 7,
+            "surface": "princeps",
+            "position": 8877,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 21,
+            "verse": 22,
+            "word": 7,
+            "surface": "princeps",
+            "position": 8877,
+            "bracket": false
+          },
+          "spellings": [
+            "Princeps",
+            "Princeps,",
+            "princeps",
+            "princeps,",
+            "princeps.",
+            "princeps:",
+            "princeps?"
+          ]
+        },
+        {
+          "form": "principi",
+          "count": 15,
+          "bracket_count": 0,
+          "outside_brackets": 15,
+          "first": {
+            "book": "Exodus",
+            "chapter": 22,
+            "verse": 28,
+            "word": 5,
+            "surface": "príncipi",
+            "position": 36450,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Exodus",
+            "chapter": 22,
+            "verse": 28,
+            "word": 5,
+            "surface": "príncipi",
+            "position": 36450,
+            "bracket": false
+          },
+          "spellings": [
+            "Príncipi",
+            "príncipi",
+            "príncipi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creo",
+      "anchor": "Genesis:1:1",
+      "anchor_word": 3,
+      "selected": [
+        "creo",
+        "credo"
+      ],
+      "reason": "A raridade de creo não o exclui: a confusão com português creio é relevante. Is65,17 é o primeiro creo. O primeiro credo gráfico está em Tb5,27, mas escolhemos Jo9,38 pela fala curta dirigida explicitamente ao Senhor, não por uma falsa alegação de proximidade absoluta.",
+      "forms": [
+        {
+          "form": "creavit",
+          "count": 37,
+          "bracket_count": 0,
+          "outside_brackets": 37,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 1,
+            "word": 3,
+            "surface": "creávit",
+            "position": 3,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 27,
+            "word": 2,
+            "surface": "creávit",
+            "position": 425,
+            "bracket": false
+          },
+          "spellings": [
+            "Creávit",
+            "creávit",
+            "creávit,",
+            "creávit:"
+          ]
+        },
+        {
+          "form": "creo",
+          "count": 3,
+          "bracket_count": 0,
+          "outside_brackets": 3,
+          "first": {
+            "book": "Isaias",
+            "chapter": 65,
+            "verse": 17,
+            "word": 4,
+            "surface": "creo",
+            "position": 364120,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Isaias",
+            "chapter": 65,
+            "verse": 17,
+            "word": 4,
+            "surface": "creo",
+            "position": 364120,
+            "bracket": false
+          },
+          "spellings": [
+            "creo",
+            "creo:"
+          ]
+        },
+        {
+          "form": "credo",
+          "count": 9,
+          "bracket_count": 0,
+          "outside_brackets": 9,
+          "first": {
+            "book": "Tobiæ",
+            "chapter": 5,
+            "verse": 27,
+            "word": 1,
+            "surface": "Credo",
+            "position": 237636,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Tobiæ",
+            "chapter": 5,
+            "verse": 27,
+            "word": 1,
+            "surface": "Credo",
+            "position": 237636,
+            "bracket": false
+          },
+          "spellings": [
+            "Credo",
+            "Credo,",
+            "credo",
+            "credo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dico",
+      "anchor": "Genesis:1:3",
+      "anchor_word": 1,
+      "selected": [
+        "dixit"
+      ],
+      "reason": "Dixit em Gn1,6 reaparece sem a conjunção enclítica. É contraste de presença de -que, não nova flexão por sufixo.",
+      "forms": [
+        {
+          "form": "dixitque",
+          "count": 445,
+          "bracket_count": 0,
+          "outside_brackets": 445,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 1,
+            "surface": "Dixítque",
+            "position": 26,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 29,
+            "word": 1,
+            "surface": "Dixítque",
+            "position": 469,
+            "bracket": false
+          },
+          "spellings": [
+            "(Dixítque",
+            "Dixítque",
+            "Dixítque:",
+            "dixítque",
+            "dixítque:"
+          ]
+        },
+        {
+          "form": "dixit",
+          "count": 1392,
+          "bracket_count": 1,
+          "outside_brackets": 1391,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 6,
+            "word": 1,
+            "surface": "Dixit",
+            "position": 59,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 6,
+            "word": 1,
+            "surface": "Dixit",
+            "position": 59,
+            "bracket": false
+          },
+          "spellings": [
+            "(Dixit",
+            "Dixit",
+            "Dixit,",
+            "dixit",
+            "dixit,",
+            "dixit:",
+            "dixit:]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lux",
+      "anchor": "Genesis:1:3",
+      "anchor_word": 4,
+      "selected": [
+        "lucem"
+      ],
+      "reason": "Lucem aparece já em Gn1,4 como objeto de vidit; mudam forma e função sem inventar uma frase.",
+      "forms": [
+        {
+          "form": "lux",
+          "count": 62,
+          "bracket_count": 0,
+          "outside_brackets": 62,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 4,
+            "surface": "lux.",
+            "position": 29,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 8,
+            "surface": "lux.",
+            "position": 33,
+            "bracket": false
+          },
+          "spellings": [
+            "Lux",
+            "lux",
+            "lux,",
+            "lux.",
+            "lux:"
+          ]
+        },
+        {
+          "form": "lucem",
+          "count": 58,
+          "bracket_count": 0,
+          "outside_brackets": 58,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 4,
+            "word": 4,
+            "surface": "lucem",
+            "position": 37,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 4,
+            "word": 4,
+            "surface": "lucem",
+            "position": 37,
+            "bracket": false
+          },
+          "spellings": [
+            "lucem",
+            "lucem,",
+            "lucem.",
+            "lucem:"
+          ]
+        },
+        {
+          "form": "lucis",
+          "count": 13,
+          "bracket_count": 0,
+          "outside_brackets": 13,
+          "first": {
+            "book": "Paralipomenon 2",
+            "chapter": 24,
+            "verse": 18,
+            "word": 9,
+            "surface": "lucis",
+            "position": 215971,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Paralipomenon 2",
+            "chapter": 24,
+            "verse": 18,
+            "word": 9,
+            "surface": "lucis",
+            "position": 215971,
+            "bracket": false
+          },
+          "spellings": [
+            "lucis",
+            "lucis,",
+            "lucis.",
+            "lucis:"
+          ]
+        },
+        {
+          "form": "luce",
+          "count": 17,
+          "bracket_count": 0,
+          "outside_brackets": 17,
+          "first": {
+            "book": "Regum 3",
+            "chapter": 3,
+            "verse": 21,
+            "word": 15,
+            "surface": "luce,",
+            "position": 159864,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Regum 3",
+            "chapter": 3,
+            "verse": 21,
+            "word": 15,
+            "surface": "luce,",
+            "position": 159864,
+            "bracket": false
+          },
+          "spellings": [
+            "Luce",
+            "luce",
+            "luce,"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "anchor": "Genesis:1:3",
+      "anchor_word": 3,
+      "selected": [
+        "fiant"
+      ],
+      "reason": "O próximo Fiat está em Gn1,6, mas é a mesma forma. Fiant em1,14 permite comparar singular/plural; a diferença ilustrativa prevalece sobre a proximidade absoluta.",
+      "forms": [
+        {
+          "form": "fiat",
+          "count": 89,
+          "bracket_count": 0,
+          "outside_brackets": 89,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 3,
+            "word": 3,
+            "surface": "Fiat",
+            "position": 28,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 6,
+            "word": 4,
+            "surface": "Fiat",
+            "position": 62,
+            "bracket": false
+          },
+          "spellings": [
+            "Fiat",
+            "Fiat,",
+            "fiat",
+            "fiat,",
+            "fiat.",
+            "fiat:"
+          ]
+        },
+        {
+          "form": "fiant",
+          "count": 48,
+          "bracket_count": 0,
+          "outside_brackets": 48,
+          "first": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 14,
+            "word": 4,
+            "surface": "Fiant",
+            "position": 204,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 1,
+            "verse": 14,
+            "word": 4,
+            "surface": "Fiant",
+            "position": 204,
+            "bracket": false
+          },
+          "spellings": [
+            "Fiant",
+            "Fiant,",
+            "fiant",
+            "fiant,",
+            "fiant."
+          ]
+        },
+        {
+          "form": "fit",
+          "count": 31,
+          "bracket_count": 0,
+          "outside_brackets": 31,
+          "first": {
+            "book": "Leviticus",
+            "chapter": 11,
+            "verse": 32,
+            "word": 22,
+            "surface": "fit",
+            "position": 50184,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Leviticus",
+            "chapter": 11,
+            "verse": 32,
+            "word": 22,
+            "surface": "fit",
+            "position": 50184,
+            "bracket": false
+          },
+          "spellings": [
+            "fit",
+            "fit,",
+            "fit.",
+            "fit:"
+          ]
+        },
+        {
+          "form": "fieri",
+          "count": 108,
+          "bracket_count": 1,
+          "outside_brackets": 107,
+          "first": {
+            "book": "Genesis",
+            "chapter": 18,
+            "verse": 11,
+            "word": 10,
+            "surface": "fíeri",
+            "position": 7086,
+            "bracket": false
+          },
+          "first_next_graphic": {
+            "book": "Genesis",
+            "chapter": 18,
+            "verse": 11,
+            "word": 10,
+            "surface": "fíeri",
+            "position": 7086,
+            "bracket": false
+          },
+          "spellings": [
+            "fíeri",
+            "fíeri,",
+            "fíeri.",
+            "fíeri:",
+            "fíeri?"
+          ]
+        }
+      ]
+    }
+  ]
+}

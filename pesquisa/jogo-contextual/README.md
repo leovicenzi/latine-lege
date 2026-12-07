@@ -2,11 +2,64 @@
 
 **Branch:** `experimento/jogo-contextual`. **Estado:** protótipo funcional para avaliação, não produto validado com alunos. O leitor restaurado e a biblioteca permanecem independentes. Esta pesquisa é uma revisão direcionada de **9 trabalhos/artigos**, não uma revisão sistemática, ranking de aplicativos ou levantamento exaustivo.
 
-## Resposta curta
+## Versão atual · comparações bíblicas em Gn1,1–3
+
+O jogo foi reformulado após o pedido de privilegiar **ocorrências reais**, formas frequentes e encontros próximos. O exemplo artificial de céu/terra criando Deus foi retirado da proposta e não integra o conteúdo. A interface atual está em `jogo/index.html`: **14 desafios**, com um objetivo por tela, escolha de trecho ou leitura, conferência explícita, feedback específico e continuação. Não há mais peças a encaixar. Depois de conferir corretamente, permanece apenas a alternativa escolhida e sua explicação, reduzindo os elementos sem função na tela.
+
+| Fase | Desafios | Distinções |
+|---|---:|---|
+| Gn1,1 | 4 | Quem cria; o que é criado; principium/princeps; creo/credo |
+| Gn1,2 | 5 | Deus/Dei; terram/Terra; erat/erant; fáciem abýssi; super aquas |
+| Gn1,3 | 5 | Dixítque e -que; ordem/realização; facta est; lux/lucem; Fiat/Fiant |
+
+Os três versículos aparecem completos no início de sua fase e voltam completos ao final, com leitura própria. Visitas a Gn21,22, Is65,17, Jo9,38, Gn1,4 e Gn1,14 são identificadas como recortes/comparações, não como novas fases ou apoio integral para esses versículos. As citações vêm do corpus, sem latim hipotético. A hipótese sobre eficácia permanece em aberto: acertar escolhas com esse apoio não demonstra transferência ou retenção.
+
+### Política de escolha — critérios, não automatismo
+
+1. **Texto real e revisão contextual são pré-requisitos.** Uma forma frequente não recebe função sintática por sua grafia.
+2. **Frequência e proximidade favorecem uma comparação**, quando a distinção for clara e útil. Não são regras absolutas ou pesos de um modelo.
+3. **Deus/Dei**: 2.098/1.473 ocorrências das formas livres; Dei já aparece em Gn1,2. Deum tem 651 e sua primeira ocorrência é Gn4,1. Optou-se por Dei, não por fabricar um objeto de criação.
+4. **Terram/Terra**: a mudança de objeto para sujeito de uma descrição está já em Gn1,1–2. Sujeito não é agente por definição.
+5. **Principium/princeps**: são lemas diferentes, da mesma família. O primeiro princeps posterior está em Gn21,22: Ficol é chefe do exército. A flexão princípium de Gn10,10 é mais próxima, mas não substituiria esse contraste lexical.
+6. **Creo/credo**: creo é raro (três ocorrências) e distante, mas a confusão portuguesa é relevante. Usa-se Is65,17. O primeiro credo gráfico está em Tb5,27; escolheu-se Jo9,38 pela fala curta dirigida ao Senhor. A exceção à proximidade fica explícita.
+7. **Lux/lucem**: o contraste de função aparece já em Gn1,4. **Fiat/Fiant**: o próximo Fiat está em1,6; escolhemos Fiant de1,14 porque muda número, em vez de apenas repetir a mesma forma.
+
+`data/jogo-contrastes-contagens.json` é **gerado diretamente dos 73 livros**, sem alterar corpus/índices ou lematizar automaticamente. Registra inventários explícitos de formas livres normalizadas, contagens, parcela entre colchetes, primeira ocorrência, primeira gráfica posterior à âncora e hashes dos livros. **Não é um censo por caso, lema, referente ou sentido.** Não se remove -que: terra (1.238) não inclui três terraque; creavit (37) não inclui creavitque. O corpus integral contém 479 tokens entre colchetes; o restante não é edição crítica depurada. O diagnóstico sustenta a escolha editorial, não escolhe sozinho os exemplos.
+
+### Pesquisa linguística reaproveitada e nova
+
+As bibliotecas de Gn1,1–3, as etimologias e os inventários flexionais da main foram incorporados **à branch do experimento**, não o contrário. O leitor continua independente, sem carregar o jogo. A nova biblioteca de Gn1,3 fornece tradução, morfologia, etimologia e recepção histórica; as sínteses portuguesas são próprias. Pontos disputados sobre Espírito/vento ou natureza da primeira luz não são alternativas doutrinais pontuadas.
+
+`contrastes-fontes.json` identifica essas camadas reaproveitadas e registra **três fontes lexicográficas adicionais**, efetivamente obtidas: Lewis & Short credo via Alatius, a seção latina credo do Wiktionary e crer/conjugação no Wikcionário. Sustentam credo/credere e crer/creio. Não são três novos estudos de aprendizagem, nem releituras contadas como novas requisições. Os nove trabalhos de desenho e suas 26 tentativas anteriores permanecem intactos. Nenhum livro apenas citado por verbetes foi declarado diretamente lido.
+
+### Funcionamento e estado da sessão
+
+- Escolher → conferir → ler a consequência → continuar. A alternativa errada tem feedback próprio; tentar de novo não custa vidas.
+- Pista é ação explícita; uma segunda ação mostra a leitura com ajuda. O resumo distingue primeira conferência sem pista, novas tentativas, pista e leitura mostrada; não atribui domínio.
+- Só o tema persiste, na chave anterior. Respostas ficam na memória. Referências e bibliotecas abrem outra aba sem apagar a sessão original.
+- Sem sidebar, mapa selecionável, modo, pontuação, cronômetro, conta, modelo, backend, rastreamento ou requisição externa obrigatória. O desenho da luz é abstrato, sem disco solar.
+- `jogo/comparacoes.html` contém as mesmas perguntas e respostas em controles nativos, utilizáveis **sem JavaScript** e offline.
+- `cenas.md` e o JSON de contagens são gerados: edite dados/assets/templates e regenere, não edite os resultados à mão.
+
+```sh
+python3 scripts/construir_jogo.py
+python3 scripts/construir_jogo.py --check
+python3 -m unittest discover -s tests -q
+node tests/jogo-model.cjs
+PLAYWRIGHT_CHANNEL=chrome node tests/jogo-browser.cjs
+```
+
+O gerador escreve **somente** `jogo/index.html`, `jogo/comparacoes.html`, o caderno `cenas.md` e `data/jogo-contrastes-contagens.json`. Não escreve leitor, bibliotecas, lições, índices ou corpus. Validam-se referências, trechos, destaques, alternativas latinas derivadas, cobertura dos três versículos, sequência, fontes, âncoras da biblioteca e contagens; não há inferência linguística automática.
+
+**Validação técnica desta versão:** 86 testes Python; modelos Node do leitor e do jogo; 11 suítes de navegador (bibliotecas de Gn1,1/1,2/1,3, etimologias, flexões, leitor, índices, ranking, distribuição, tema e jogo). Conferidos offline/file, trechos exatos, teclado/foco, telas de 320/375 px, fontes em nova aba, tentativa/pista/revelação, reinício, armazenamento bloqueado, alternativa sem JS e impressão branca sob tema escuro explícito e do sistema. Também conferida a nova biblioteca publicada por HTTPS. Isso não substitui revisão filológica externa, testes humanos, leitor de tela real ou validação em Safari/Firefox.
+
+**Para testar localmente:** sirva esta branch e abra `http://127.0.0.1:8081/jogo/index.html`, ou abra `jogo/index.html` diretamente. O Pages continua publicando apenas main; o jogo não foi integrado nem publicado lá.
+
+## Resposta curta da pesquisa inicial
 
 Não encontramos base para declarar um aplicativo ou gênero como universalmente “o mais eficaz”. Há resultados positivos para jogos e gamificação, mas **usar o jogo, gostar dele, concluí-lo e aprender a ler são resultados diferentes**.
 
-A proposta escolhida é um **quebra-cabeça curto de reconstrução de cenas**: o jogador relaciona trechos latinos às partes de uma cena, confere o sentido e passa ao trecho seguinte. O conteúdo linguístico é a tarefa do jogo; não uma barreira para ganhar um prêmio sem relação com o texto. A decisão é uma **hipótese de desenho para este público**, não uma eficácia já demonstrada.
+A proposta inicialmente escolhida foi um **quebra-cabeça curto de reconstrução de cenas** (hoje substituído pelas comparações acima): o jogador relaciona trechos latinos às partes de uma cena, confere o sentido e passa ao trecho seguinte. O conteúdo linguístico é a tarefa do jogo; não uma barreira para ganhar um prêmio sem relação com o texto. A decisão é uma **hipótese de desenho para este público**, não uma eficácia já demonstrada.
 
 ## O que foi pesquisado e o que conta como sucesso
 
@@ -44,11 +97,11 @@ Não houve curso autenticado percorrido, entrevista com usuários de aplicativos
 
 Não usamos “input estruturado” como se tivéssemos reproduzido ou validado um protocolo experimental específico de aquisição de L2. É um quebra-cabeça editorial de compreensão, inspirado em tarefas com significado e integração entre tarefa e mecânica.
 
-## Como o protótipo muda o desenho
+## Primeiro protótipo de encaixes · registro histórico
 
 **Antes:** leitura, ajuda, desafios, fases, selos, prévias e biblioteca competiam na mesma tela; vários controles colapsáveis ainda deixavam ao usuário decidir a ordem.
 
-**Agora:**
+**Na versão inicial de encaixes (não é a interface atual):**
 
 1. Uma abertura com um único botão principal: **Começar**.
 2. Um trecho e um objetivo por vez. Escolher uma peça → escolher seu lugar na cena → **Conferir cena**.
@@ -61,7 +114,7 @@ Não usamos “input estruturado” como se tivéssemos reproduzido ou validado 
 
 Os encaixes têm símbolo **e texto**; sua função depende desta construção, não da terminação. O Espírito que se move não recebe automaticamente o rótulo “agente” por ser sujeito. Grupos como `In princípio` e `cælum, et terram.` são peças inteiras para não converter leitura em sete traduções desconexas.
 
-### Amostra deliberadamente pequena
+### Amostra inicial histórica
 
 | Cena | Texto | Relação trabalhada |
 | --- | --- | --- |
@@ -69,7 +122,7 @@ Os encaixes têm símbolo **e texto**; sua função depende desta construção, 
 | 2 | Gn 1,2, palavras 1–6, preservando a vírgula do recorte | `Terra` como tema de descrição, não agente. `autem` é uma ligação fixa, explicitamente fora das peças |
 | 3 | Gn 1,2, palavras 14–18, sem o `et` introdutório | `Dei` relaciona o Espírito a Deus; movimento e posição. Há apoio para `ferebátur / super aquas`, sem glosa inicial para `Dei` |
 
-São **11 peças em três cenas**, não uma conversão de todos os sete versículos preparados. A terceira usa um trecho ainda não praticado neste percurso, mas tem andaimes e vocabulário de apoio: é uma **comparação guiada**, não uma medição independente de transferência. O corpus, os índices, as anotações anteriores e a biblioteca não foram alterados.
+Na versão inicial, eram **11 peças em três cenas**, não uma conversão de todos os sete versículos preparados. A terceira usa um trecho ainda não praticado neste percurso, mas tem andaimes e vocabulário de apoio: é uma **comparação guiada**, não uma medição independente de transferência. O corpus, os índices, as anotações anteriores e a biblioteca não foram alterados.
 
 O desenho abstrato de céu/terra/águas é um sinal visual de progresso, não uma representação de Deus ou uma reconstrução da cosmologia bíblica. Não há resposta pontuada a disputas teológicas. O latim mantém sua grafia, pontuação, acentos e ligaturas; recortes são identificados como recortes, não como versículos completos ou frases com pontuação reconstituída.
 
@@ -79,9 +132,9 @@ O desenho abstrato de céu/terra/águas é um sinal visual de progresso, não um
 
 Convidar, com consentimento, cerca de cinco leitores de português sem prática de latim. Sem instrução adicional, observar manualmente:
 
-- Entendem que devem apertar Começar? Conseguem fazer o primeiro encaixe e descobrir como conferir?
+- Entendem que devem apertar Começar? Conseguem selecionar um trecho ou leitura e descobrir como conferir?
 - Sabem o próximo passo depois do feedback? Percebem quando pediram ajuda?
-- Conseguem corrigir um encaixe e usar teclado/toque sem arrastar?
+- Conseguem corrigir uma interpretação e usar teclado/toque sem arrastar?
 - Onde esperam outro comportamento? O jogo parece tarefa de leitura ou adivinhação de posições?
 
 O tamanho proposto serve para achar problemas de interface, não estimar eficácia. Não há analytics ou armazenamento implementados. As avaliações automáticas verificam comportamento do software, não substituem esse piloto.
@@ -107,7 +160,7 @@ python3 -m http.server 8081
 
 Também há [caderno estático das cenas](cenas.md) para inspecionar o conteúdo sem executar o jogo. Sem JavaScript, a abertura do jogo mostra o primeiro versículo e um link às lições estáticas, em vez de um botão inoperante. Abrir o jogo no navegador não carrega os índices de 16,9 MB, não faz requisições externas e não exige instalação de bibliotecas. Os links externos da pesquisa são opcionais.
 
-Fontes editáveis: `data/jogo-contextual.json`, `templates/jogo-contextual.html`, `assets/jogo-model.js`, `assets/jogo.js`, `assets/jogo.css`. `scripts/construir_jogo.py` gera **somente** `jogo/index.html`; valida referências, recortes e cobertura das peças contra corpus e lições, sem inferência linguística. Não altera `scripts/construir.py` nem a biblioteca. Os assets têm hashes de conteúdo.
+Fontes editáveis: `data/jogo-contextual.json`, `templates/jogo-contextual.html`, `assets/jogo-model.js`, `assets/jogo.js`, `assets/jogo.css`. `scripts/construir_jogo.py` gera os quatro arquivos experimentais descritos na seção atual; valida citações, destaques, sequência, alternativas, fontes e diagnóstico gráfico contra o corpus, sem inferência linguística. Não altera `scripts/construir.py` nem a biblioteca. Os assets têm hashes de conteúdo.
 
 Validação técnica inicial: **45 testes Python**, dois testes de modelo em Node e **sete suítes de navegador** (jogo, biblioteca, leitor, índices, ranking, distribuição e temas) passaram em Chrome. Foram conferidos abertura direta por `file://`, HTTP local, ausência de recursos externos no jogo, teclado/foco, ajuda, reinício, armazenamento bloqueado, alternativa sem JS, impressão branca e viewports de 375/320 px. O leitor restaurado e o link público da biblioteca também foram conferidos no Pages. Isso não substitui avaliação com alunos, leitor de tela humano, Safari/Firefox ou aparelhos físicos.
 

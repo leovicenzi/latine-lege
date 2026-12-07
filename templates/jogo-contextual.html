@@ -1,43 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Experimento separado do leitor: reconstrua as relações de sentido de três trechos da Vulgata.">
-  <title>Reconstrua a cena · Latine Lege experimental</title>
-  <script>try { const t=localStorage.getItem('latine-lege-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; } catch(_) {}</script>
-  <link rel="stylesheet" href="../assets/jogo.css">
-</head>
-<body>
-  <a class="skip" href="#game">Ir ao jogo</a>
-  <header>
-    <a class="brand" href="../index.html">Latine Lege <small>laboratório</small></a>
-    <nav aria-label="Fora do jogo">
-      <a href="../index.html" target="_blank" rel="noopener">Leitor ↗</a>
-      <a href="../adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca ↗</a>
-      <label id="theme-controls" hidden>Tema <select id="theme-select"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
-    </nav>
-  </header>
-  <main id="game" tabindex="-1">
-    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
-      <div class="emblem" aria-hidden="true">✧</div>
-      <p class="eyebrow">Experimento · 3 cenas · sem cronômetro</p>
-      <h1 id="welcome-title">Reconstrua a cena.</h1>
-      <p class="lead">O latim conta uma história.<br>Seu desafio é descobrir como as partes se ligam.</p>
-      <blockquote lang="la">{{FIRST_QUOTE}}</blockquote>
-      <p>Escolha os trechos e encaixe-os na cena.<br>Uma tarefa por vez, com pistas quando precisar.</p>
-      <button id="start" class="primary" hidden>Começar →</button>
-      <noscript><p>Este jogo usa JavaScript local, sem rede. Você pode ler os mesmos textos e consultar o apoio na <a href="../licoes.html">versão estática das lições</a>.</p></noscript>
-    </section>
-    <div id="play" hidden>
-      <div class="progress-row"><span id="progress-label"></span><progress id="progress" max="3" value="0" aria-label="Cenas concluídas"></progress></div>
-      <div id="screen"></div>
-    </div>
-    <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-  </main>
-  <footer>Protótipo em branch separada. Nada de estudo é salvo.<br><a href="../pesquisa/jogo-contextual/README.md">Pesquisa, decisão e limites (Markdown)</a></footer>
-  <script id="game-data" type="application/json">{{GAME_DATA}}</script>
-  <script defer src="../assets/jogo-model.js"></script>
-  <script defer src="../assets/jogo.js"></script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latine Lege · O que a forma muda?</title>
+<script>try { const t=localStorage.getItem('latine-lege-theme'); if(t==='light'||t==='dark')document.documentElement.dataset.theme=t; } catch (_) {}</script>
+<link rel="stylesheet" href="../assets/jogo.css"><script src="../assets/jogo-model.js" defer></script><script src="../assets/jogo.js" defer></script></head>
+<body><a class="skip" href="#conteudo">Ir ao jogo</a><header class="game-header"><a href="../index.html" target="_blank" rel="noopener" class="brand">Latine Lege ↗</a><span>Experimento · Gn 1,1–3</span><div id="theme-controls" hidden><label for="theme-select">Tema</label> <select id="theme-select"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div></header>
+<main id="conteudo" class="game-main"><section id="welcome" aria-labelledby="welcome-title"><p class="eyebrow">Três versículos · passagens reais</p><h1 id="welcome-title">O que a forma muda?</h1><blockquote class="quote" lang="la">{{FIRST_QUOTE}}</blockquote><p class="lead">Acompanhe o começo de Gênesis.<br>Descubra quem age, de quem se fala e o que muda quando a forma muda.</p><p>Um pequeno desafio por vez. As visitas a outras passagens são comparações: você volta ao relato sem perder o lugar.</p><button id="start" class="primary" hidden>Começar a leitura →</button><noscript><p>O jogo interativo usa JavaScript. As mesmas comparações e respostas ocultas estão disponíveis sem ele:</p></noscript><p><a href="comparacoes.html">Ler as comparações sem JavaScript</a></p><p class="limit">Sem pontos, vidas, cronômetro ou conta. Respostas e pistas ficam só nesta aba; recarregar reinicia. Só o tema pode ser salvo. Este é um protótipo para testar, não uma avaliação de domínio.</p></section>
+<section id="play" hidden aria-label="Desafio atual"><div class="progress-wrap"><p id="progress-label"></p><progress id="progress" max="{{STEP_COUNT}}" value="0" aria-label="Comparações concluídas nesta sessão"></progress></div><div id="screen"></div></section><p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></main>
+<footer class="game-footer"><p>Citações latinas exatas; leituras e explicações portuguesas próprias. Fontes e aprofundamentos ficam fora do percurso, em nova aba.</p><a id="library-link" href="../adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 ↗</a> · <a href="../pesquisa/jogo-contextual/README.md" target="_blank" rel="noopener">Pesquisa e limites ↗</a></footer>
+<script id="game-data" type="application/json">{{GAME_DATA}}</script></body></html>

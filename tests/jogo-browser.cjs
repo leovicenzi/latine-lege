@@ -1,87 +1,56 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const {pathToFileURL}=require('node:url');
-const {chromium}=require('playwright');
+const{pathToFileURL}=require('node:url');
+const{chromium}=require('playwright');
 (async()=>{
-  const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
-  try {
-    const errors=[],requests=[];
-    const context=await browser.newContext({offline:true,viewport:{width:1280,height:950},reducedMotion:'reduce'});
-    context.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()));});
-    const page=await context.newPage();
-    const url=pathToFileURL(path.resolve(__dirname,'../jogo/index.html')).href;
-    const data=async p=>JSON.parse(await p.locator('#game-data').textContent());
-    async function place(p,piece,slot) {await p.locator(`[data-piece="${piece}"]`).click();await p.locator(`[data-slot="${slot}"]`).click();}
-    async function solve(p,scene) {for(const slot of scene.slots)await place(p,slot.answer,slot.id);await p.click('#primary');}
-    await page.goto(url);await page.waitForSelector('#start');
-    assert.equal(await page.locator('details').count(),0);
-    assert.equal(await page.locator('.primary:visible').count(),1);
-    assert.equal(await page.locator('#welcome').isVisible(),true);
-    await page.locator('#start').focus();await page.keyboard.press('Enter');
-    assert.equal(await page.locator('#scene-title').evaluate(e=>e===document.activeElement),true);
-    assert.equal(await page.locator('#primary').isDisabled(),true);
-    const scenes=(await data(page)).rounds;
-    // Selecionar por teclado move o foco à cena; Escape desfaz sem apagar encaixes.
-    await page.locator('[data-piece="agente"]').focus();await page.keyboard.press('Enter');
-    assert.equal(await page.locator('[data-slot="tempo"]').evaluate(e=>e===document.activeElement),true);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('[data-piece="agente"]').getAttribute('aria-pressed'),'false');
-    await page.locator('[data-piece="agente"]').focus();await page.keyboard.press('Enter');
-    await page.locator('[data-slot="origem"]').focus();await page.keyboard.press('Enter');
-    assert.match(await page.locator('[data-slot="origem"]').innerText(),/Deus/);
-    // Uma primeira tentativa errada não vira acerto de primeira no resumo.
-    for(let i=0;i<scenes[0].slots.length;i++)await place(page,scenes[0].slots[(i+1)%scenes[0].slots.length].answer,scenes[0].slots[i].id);
-    await page.click('#primary');assert.match(await page.locator('#feedback').innerText(),/ainda não corresponde/);
-    assert.ok(await page.locator('.slot.wrong').count()>0);
-    await solve(page,scenes[0]);assert.equal(await page.locator('.slot.correct').count(),4);
-    assert.equal(await page.locator('#primary').textContent(),'Próxima cena →');
-    assert.match(await page.locator('#feedback').innerText(),/No princípio criou Deus o céu e a terra/);
-    await page.screenshot({path:'/tmp/latine-lege-jogo-desktop-resolvido.png'});
-    await page.click('#primary');assert.match(await page.locator('.quote').innerText(),/^Terra autem/);
-    await page.click('#help');assert.match(await page.locator('#instruction').innerText(),/erat = estava/);
-    await solve(page,scenes[1]);await page.click('#primary');
-    assert.match(await page.locator('.quote').innerText(),/^Spíritus Dei/);
-    assert.equal(await page.locator('details').count(),0);
-    // Biblioteca abre fora do percurso e não altera a cena.
-    const popup=page.waitForEvent('popup');await page.getByRole('link',{name:'Biblioteca ↗',exact:true}).click();
-    const library=await popup;await library.waitForSelector('#descobertas');assert.equal(await library.locator('.ad-edition').count(),20);await library.close();
-    assert.match(await page.locator('#scene-title').innerText(),/Deus ou de Deus/);
-    await solve(page,scenes[2]);await page.click('#primary');
-    assert.equal(await page.locator('#summary-title').isVisible(),true);
-    assert.deepEqual(await page.locator('.results strong').allTextContents(),['Após novas tentativas','Com pista','1ª conferência · sem pista']);
-    await page.click('#again');assert.equal(await page.locator('#progress-label').textContent(),'Cena 1 de 3');
-    for(let i=0;i<3;i++) {await page.click('#help');await page.click('#help');assert.match(await page.locator('#feedback h2').innerText(),/montada com ajuda/);await page.click('#primary');}
-    assert.deepEqual(await page.locator('.results strong').allTextContents(),Array(3).fill('Montada com ajuda'));
-    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[]);
-    await page.selectOption('#theme-select','dark');
-    await page.reload();await page.waitForSelector('#start');
-    assert.equal(await page.locator('#welcome').isVisible(),true);
-    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),['latine-lege-theme']);
-    const phone=await context.newPage();await phone.setViewportSize({width:375,height:812});await phone.goto(url);await phone.click('#start');
-    await phone.selectOption('#theme-select','light');
-    for(const scene of scenes) {
-      assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      await solve(phone,scene);assert.ok(await phone.locator('#primary').isEnabled());await phone.click('#primary');
-    }
-    assert.ok(await phone.locator('#summary-title').isVisible());
-    await phone.setViewportSize({width:320,height:640});await phone.click('#again');
-    assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await phone.screenshot({path:'/tmp/latine-lege-jogo-mobile.png',fullPage:true});
-    await phone.selectOption('#theme-select','system');
-    await phone.emulateMedia({media:'screen',colorScheme:'dark'});assert.equal(await phone.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 31, 27)');
-    await phone.emulateMedia({media:'print',colorScheme:'dark'});assert.equal(await phone.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
-    await phone.emulateMedia({media:'screen',colorScheme:'dark'});await phone.selectOption('#theme-select','dark');
-    await phone.emulateMedia({media:'print',colorScheme:'dark'});assert.equal(await phone.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
-    const nojs=await browser.newContext({offline:true,javaScriptEnabled:false});const staticPage=await nojs.newPage();await staticPage.goto(url);
-    assert.equal(await staticPage.locator('#start').isVisible(),false);assert.equal(await staticPage.locator('#welcome blockquote').textContent(),'In princípio creávit Deus cælum, et terram.');
-    await staticPage.getByRole('link',{name:'versão estática das lições'}).click();assert.match(staticPage.url(),/licoes.html$/);
-    const blocked=await browser.newContext({offline:true});
-    await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
-    const denied=await blocked.newPage();denied.on('pageerror',e=>errors.push(e.message));await denied.goto(url);await denied.click('#start');await denied.selectOption('#theme-select','dark');
-    await solve(denied,scenes[0]);assert.equal(await denied.locator('#primary').isEnabled(),true);
-    assert.deepEqual(errors,[]);assert.deepEqual(requests.filter(u=>/^https?:/.test(u)),[]);
-    assert.deepEqual(requests.filter(u=>/indices-data\.js|assets\/books\//.test(u)),[]);
-    console.log('Jogo: percurso linear, 11 encaixes, trocas/erros/pistas/revelação, teclado/foco, nova aba, resumo honesto, reinício, mobile 375/320, offline/file, sem JS, tema, impressão e armazenamento bloqueado: OK.');
-  } finally {await browser.close();}
+ const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
+ try{
+  const context=await browser.newContext({offline:true,viewport:{width:1280,height:950}}),errors=[],external=[];
+  context.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))external.push(r.url());});});
+  const page=await context.newPage(),url=pathToFileURL(path.resolve(__dirname,'../jogo/index.html')).href;
+  await page.goto(url);const data=await page.locator('#game-data').evaluate(e=>JSON.parse(e.textContent));assert.equal(data.steps.length,14);
+  assert.equal(await page.locator('#start').isVisible(),true);assert.equal(await page.locator('#play').isVisible(),false);
+  await page.setViewportSize({width:375,height:812});await page.screenshot({path:'/tmp/latine-lege-jogo-v2-abertura.png'});
+  await page.locator('#start').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#step-title').evaluate(e=>e===document.activeElement),true);
+  assert.equal(await page.locator('#primary').isDisabled(),true);assert.equal(await page.locator('#feedback').isVisible(),false);
+  const first=data.steps[0],wrong=first.options.find(o=>!o.correct),correct=first.options.find(o=>o.correct);
+  await page.locator(`[data-choice="${correct.id}"]`).focus();await page.keyboard.press('Enter');assert.equal(await page.locator(`[data-choice="${correct.id}"]`).getAttribute('aria-pressed'),'true');
+  await page.keyboard.press('Escape');assert.equal(await page.locator('#primary').isDisabled(),true);
+  await page.locator(`[data-choice="${wrong.id}"]`).click();await page.locator('#primary').click();assert.equal(await page.locator('#primary').isDisabled(),true);assert.match(await page.locator('#feedback').innerText(),new RegExp(wrong.feedback.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  assert.equal(await page.locator('#feedback').evaluate(e=>e===document.activeElement),true);
+  await page.locator(`[data-choice="${correct.id}"]`).click();await page.locator('#primary').click();assert.match(await page.locator('#feedback').innerText(),/É essa relação/);
+  assert.equal(await page.locator('#primary').innerText(),'Continuar →');
+  const opening=page.waitForEvent('popup');await page.locator('#feedback a').click();const library=await opening;await library.waitForSelector('#conteudo');assert.match(library.url(),/genesis-1-1/);assert.equal(await page.locator('.challenge').getAttribute('data-step'),first.id);await library.close();
+  await page.locator('#primary').click();
+  for(let i=1;i<data.steps.length;i++){
+   const s=data.steps[i];assert.equal(await page.locator('.challenge').getAttribute('data-step'),s.id);
+   assert.equal(await page.locator('#feedback').isVisible(),false);
+   assert.match(await page.locator('#library-link').getAttribute('href'),new RegExp(`genesis-1-${s.verse}/index.html$`));
+   const quotes=await page.locator('.quote-card blockquote').allTextContents();assert.deepEqual(quotes,s.quotes.map(q=>q.text));
+   for(const width of [320,375]){await page.setViewportSize({width,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),s.id+' '+width);}
+   if(i===1){await page.locator('#help').click();assert.equal(await page.locator('#instruction').innerText(),s.hint);}
+   if(i===2){await page.locator('#help').click();await page.locator('#help').click();assert.match(await page.locator('#feedback').innerText(),/Leitura mostrada com ajuda/);}
+   else{await page.locator(`[data-choice="${s.options.find(o=>o.correct).id}"]`).click();await page.locator('#primary').click();}
+   if(s.id==='deus-dei'){await page.setViewportSize({width:1280,height:950});await page.screenshot({path:'/tmp/latine-lege-jogo-v2-desktop.png'});}
+   if(s.id==='facta-est')await page.screenshot({path:'/tmp/latine-lege-jogo-v2-mobile.png'});
+   await page.locator('#primary').click();
+  }
+  assert.equal(await page.locator('.verse-summary').count(),3);assert.equal(await page.locator('.session-results li').count(),14);assert.match(await page.locator('.summary').innerText(),/não uma prova independente/);
+  await page.locator('.session-results summary').click();const labels=await page.locator('.session-results strong').allTextContents();assert.deepEqual(labels.slice(0,3),['Após novas tentativas','Com pista','Leitura mostrada']);assert.equal(labels[3],'1ª conferência · sem pista');
+  await page.selectOption('#theme-select','dark');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),['latine-lege-theme']);
+  for(const preference of ['dark','system']){
+   await page.emulateMedia({media:'screen',colorScheme:'dark'});
+   await page.selectOption('#theme-select',preference);await page.emulateMedia({media:'print',colorScheme:'dark'});
+   assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
+   assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--ink').trim()),'#000');
+   assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--accent').trim()),'#000');
+  }
+  await page.emulateMedia({media:'screen',colorScheme:'light'});await page.selectOption('#theme-select','dark');
+  await page.locator('#again').click();assert.equal(await page.locator('.challenge').getAttribute('data-step'),'criacao');assert.equal(await page.locator('#feedback').isVisible(),false);assert.equal(await page.locator('#progress').getAttribute('value'),'0');
+  await page.reload();assert.equal(await page.locator('#welcome').isVisible(),true);assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  const blocked=await browser.newContext({offline:true});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));const denied=await blocked.newPage();denied.on('pageerror',e=>errors.push(e.message));await denied.goto(url);await denied.click('#start');await denied.click('#help');await denied.click('#help');assert.match(await denied.locator('#feedback').innerText(),/com ajuda/);await denied.selectOption('#theme-select','light');assert.equal(await denied.locator('html').getAttribute('data-theme'),'light');
+  const nojs=await browser.newContext({offline:true,javaScriptEnabled:false,viewport:{width:320,height:812}}),staticPage=await nojs.newPage();await staticPage.goto(url);assert.equal(await staticPage.locator('#start').isVisible(),false);await staticPage.getByRole('link',{name:'Ler as comparações sem JavaScript'}).click();assert.equal(await staticPage.locator('article').count(),14);assert.equal(await staticPage.locator('article details p').first().isVisible(),false);await staticPage.locator('article summary').first().focus();await staticPage.keyboard.press('Enter');assert.equal(await staticPage.locator('article details p').first().isVisible(),true);assert.ok(await staticPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  console.log('Jogo v2: 14 desafios/3 versículos, latim exato, erros/pistas/revelação, teclado/foco, fontes em outra aba, sequência, reinício, sem persistência, offline/file, mobile320/375, print e alternativa noJS: OK.');
+ }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
