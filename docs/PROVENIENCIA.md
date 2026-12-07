@@ -54,6 +54,12 @@ Figueiredo1885 foi conferido visualmente em Gn I,2, reunindo apenas `tré-vas` e
 
 As versões modernas são citadas apenas neste versículo e com atribuição; a breve citação de Matos Soares é a da lição já existente. Não se publicou seu corpus integral nem se certificaram edições locais ainda não identificadas. A implementação não altera o corpus, as anotações das lições ou o jogo experimental. Veja [relatório de consulta e limites](BIBLIOTECA-GN-1-2.md).
 
+## Biblioteca de Gn1,3
+
+A biblioteca em `data/adendos/genesis-1-3.json` reúne 22 traduções breves, oito posições, 13 comentários, três fichas de transmissão e dez exercícios. Há 36 fontes textuais/bibliográficas, incluindo a proveniência local; sua auditoria distingue 14 novas obtenções HTTP (13 usadas e uma resposta vazia descartada) de 22 releituras de cache com hashes verificados. Releituras não são novas obtenções nem testemunhos independentes. A resposta de Rashi1,3 não forneceu comentário; a ficha judaica efetivamente utilizada é de Ramban, na tradução inglesa Chavel1971–1976, com notas separadas do texto do autor.
+
+Figueiredo1885 em GnI,3 e BedaPL91 cols.16–17 foram examinados visualmente; outros loci e traduções consultadas estão identificados no [relatório](BIBLIOTECA-GN-1-3.md). A breve citação de Matos Soares é a já existente na lição, não ampliação de seu corpus público. `genesis-1-3-etimologias*.json` acrescenta quatro análises e 17 fontes lexicográficas auditadas, reutilizando deus/et/sum da base anterior. A origem antiga conjectural de facio e a glosa medieval lux a luendo não são certificadas como etimologia moderna. Corpus, índices e lições anteriores permanecem intactos; revisão filológica externa continua pendente.
+
 ## Material de contexto
 
 De `jgabc/estudo-latim`, foram selecionados README, levantamento etimológico, baralho, etimologias e origens. Estão em `contexto/estudo-latim/`; são um retrato de referência, não módulos executados nesta página. A raiz do projeto de origem contém Unlicense. Isso não foi tratado como liberação de direitos de terceiros sobre traduções citadas. As notas não constituem uma edição integral da Bíblia portuguesa.

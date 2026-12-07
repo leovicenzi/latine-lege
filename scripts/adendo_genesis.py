@@ -10,7 +10,7 @@ from flexoes_genesis import REPORT as FLEXION_REPORT, render as flexion_html
 LANGUAGES={'la':'Latim','pt':'Português','es':'Espanhol','fr':'Francês','it':'Italiano','en':'Inglês','ca':'Catalão','gl':'Galego / galego-português','ro':'Romeno'}
 
 def load(root,verse,matos,slug='genesis-1-1'):
-    if slug not in ('genesis-1-1','genesis-1-2'):raise ValueError('Biblioteca desconhecida')
+    if slug not in ('genesis-1-1','genesis-1-2','genesis-1-3'):raise ValueError('Biblioteca desconhecida')
     data=json.loads((root/f'data/adendos/{slug}.json').read_text())
     audit=json.loads((root/f'data/adendos/{slug}-consultas.json').read_text())
     if slug=='genesis-1-1':
@@ -114,8 +114,14 @@ def outputs(root,verse,matos,slug='genesis-1-1',flexions=None):
     exercises=''.join(f'<article class="ad-exercise" id="{e(row["id"])}"><h3>{e(row["question"])}</h3><details><summary>Conferir a comparação · sem pontos</summary><p>{e(row["answer"])}</p>{refs(row)}</details></article>' for row in data['exercises'])
     bibliography=''.join(f'<li id="fonte-{e(row["id"])}"><h3>{e(row["title"])}</h3><p>{e(row["kind"])} · {e(row["locus"])}</p><p>{e(row["supports"])}</p><p><a href="{e(row["url"],quote=True)}">Consultar a fonte</a> · {e("Fonte local" if row["status"]=="local" else "Consultada em "+row["accessed_at"][:10])}</p></li>' for row in data['sources'])
     failures=sum(row['status']!=200 for row in audit['attempts'])
+    reused=sum(row.get('acquisition','').startswith('cache verificado') for row in audit['attempts'])
     content={'EDITION_COUNT':str(len(data['editions'])),'TITLE':e(data['title']),'VERSE':e(verse),'SCOPE':e(data['scope']),'METHOD':'<ul>'+''.join(f'<li>{e(p)}</li>' for p in data['method'])+'</ul>','TIMELINE':milestones,'TRANSLATIONS':translations,'WORDS':''.join(words),'ETYMOLOGIES':etymology_html(root,slug,verse),'FLEXIONS':flexion_html(flexions if flexions is not None else json.loads((root/FLEXION_REPORT).read_text())) if slug=='genesis-1-1' else '','COMMENTS':comments,'RECEPTIONS':receptions,'EXERCISES':exercises,'SOURCES':bibliography,'PENDING':'<ul>'+''.join(f'<li>{e(p)}</li>' for p in data['pending'])+'</ul>','COUNTS':f'{len(data["editions"])} testemunhos de tradução · {len(data["comments"])} comentários · {len(data["receptions"])} fichas de recepção e transmissão · {len(data["sources"])} fontes utilizadas · {len(audit["attempts"])} tentativas de obtenção registradas, {failures} sem HTTP 200'}
-    template=(root/('templates/adendo-genesis.html' if slug=='genesis-1-1' else 'templates/adendo-genesis-1-2.html')).read_text()
+    if reused:
+        content['COUNTS']=(f'{len(data["editions"])} testemunhos de tradução · {len(data["comments"])} comentários · '
+                           f'{len(data["receptions"])} fichas de transmissão · {len(data["sources"])} fontes utilizadas · '
+                           f'{len(audit["attempts"])} registros de evidência: {len(audit["attempts"])-reused} novas obtenções e '
+                           f'{reused} releituras de cache, sem nova requisição HTTP')
+    template=(root/('templates/adendo-genesis.html' if slug=='genesis-1-1' else f'templates/adendo-{slug}.html')).read_text()
     for marker,value in content.items():template=template.replace('{{'+marker+'}}',value)
     for asset in ['style.css','adendo.css','adendo.js']:
         digest=hashlib.sha256((root/'assets'/asset).read_bytes()).hexdigest()

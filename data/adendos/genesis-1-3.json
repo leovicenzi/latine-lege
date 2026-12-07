@@ -1,0 +1,1517 @@
+{
+  "schema_version": 1,
+  "id": "genesis-1-3",
+  "reference": "Gênesis 1,3",
+  "verse": "Dixítque Deus: Fiat lux. Et facta est lux.",
+  "title": "Seja feita a luz: a palavra e sua realização",
+  "scope": "Biblioteca opcional de Gn 1,3: traduções, oito posições do corpus, etimologia e comentários antigos e medievais. Leia o que ajudar a compreender; não é etapa obrigatória nem levantamento exaustivo.",
+  "method": [
+    "O corpus latino é preservado integralmente. A Vulgata é ponto de comparação, não ancestral exclusivo de todas as traduções. Hebraico e grego são controles distintos.",
+    "Citações breves preservam palavras, grafia e pontuação. Foram retirados somente números de versículo, chamadas de notas e quebras de composição. Espaços tipográficos franceses foram apresentados como espaços comuns. O travessão catalão e Ş/ş romenos foram conservados.",
+    "Composição, tradução, revisão, exemplar e consulta são datas diferentes. Noble2001 não é grafia medieval; Diodati1877 e KJV1987 não foram retrodatados a1607/1611. As revisões impressas exatas dos portais catalão, galego e romeno continuam pendentes.",
+    "Sínteses portuguesas e alinhamentos são próprios. Basílio e Agostinho foram lidos em traduções inglesas identificadas, Tomás na tradução dominicana, Beda em imagem da PL91 e outros autores em latim digital. Ramban foi examinado pela tradução inglesa de Chavel; não se afirma uma tradução própria direta do hebraico do comentário.",
+    "Fiat é forma de fio, que funciona aqui como passivo de facio. Facta est combina o particípio de facio com est de sum. Mantemos esses lemas editoriais separados, como nas lições. -que é conjunção enclítica, não flexão nem token adicional de et.",
+    "Luz corporal, iluminação da criatura espiritual e conversão pela fé são leituras atribuídas, não três traduções lexicais obrigatórias de lux. As explicações medievais lux a luendo são testemunhos de exegese verbal, não etimologia moderna certificada.",
+    "Releituras de páginas e imagens já recebidas têm hash verificado e campo de reutilização; não são novas requisições HTTP. A resposta vazia de Rashi foi descartada para fornecer comentário; isso não demonstra ausência de toda tradição sobre a passagem.",
+    "Não se fizeram colação de manuscritos, revisão filológica externa nem estudo com alunos. Fontes, limites e alternativas não se tornam respostas teológicas pontuadas no jogo."
+  ],
+  "milestones": [
+    {
+      "date": "Antes da Vulgata",
+      "title": "Hebraico e grego",
+      "note": "Ordem e realização têm verbos distintos; não se confunde transcrição digital com testemunho crítico.",
+      "sources": [
+        "hebrew",
+        "greek-wiki"
+      ]
+    },
+    {
+      "date": "Século IV",
+      "title": "Basílio e Ambrósio",
+      "note": "Luz corporal e eficácia da palavra; fontes em tradução inglesa e latim digital, respectivamente.",
+      "sources": [
+        "basil2",
+        "ambrose1"
+      ]
+    },
+    {
+      "date": "Séculos IV–V",
+      "title": "Agostinho",
+      "note": "Criatura espiritual e conversão humana são leituras identificadas das ConfissõesXIII.",
+      "sources": [
+        "augustine13"
+      ]
+    },
+    {
+      "date": "Séculos VII–VIII",
+      "title": "Isidoro e Beda",
+      "note": "Fé em Isidoro; luz material e Verbo em Beda, com imagem conferida.",
+      "sources": [
+        "isidore",
+        "bede16",
+        "bede18"
+      ]
+    },
+    {
+      "date": "Séculos VIII–XII",
+      "title": "Alcuíno, Glossa e Comestor",
+      "note": "Perguntas e respostas, compilação de glosas e história comentada são gêneros diferentes.",
+      "sources": [
+        "alcuin",
+        "gloss",
+        "comestor"
+      ]
+    },
+    {
+      "date": "Séculos XIII–XIV",
+      "title": "Tomás, Ramban e Lira",
+      "note": "Tradições e escolhas distintas, não um consenso artificial nem uma só autoria.",
+      "sources": [
+        "aquinas67",
+        "ramban",
+        "lyra"
+      ]
+    },
+    {
+      "date": "1471; reimpressão1882–1887",
+      "title": "Bibbia in Volgare",
+      "note": "Redação digital identificada pelo provedor, não manuscrito colacionado.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "date": "Séculos XVII–XVIII; impressos posteriores",
+      "title": "Diodati, KJV, Sacy e Martini",
+      "note": "Origem da família e redação consultada têm datas separadas.",
+      "sources": [
+        "italian-info",
+        "kjv-version",
+        "sacy"
+      ]
+    },
+    {
+      "date": "1885",
+      "title": "Figueiredo, Lisboa",
+      "note": "Página e rosto examinados visualmente. Deos e Faça-se preservados.",
+      "sources": [
+        "figueiredo",
+        "fig-title"
+      ]
+    },
+    {
+      "date": "1899–2009; portais atuais",
+      "title": "Revisões modernas",
+      "note": "Douay1899, Noble2001, CEI2008 e ARC2009 não foram retrodatados.",
+      "sources": [
+        "douay",
+        "wycliffe",
+        "cei",
+        "arc",
+        "bci",
+        "galego",
+        "romeno"
+      ]
+    }
+  ],
+  "editions": [
+    {
+      "id": "jogo",
+      "language": "la",
+      "name": "Vulgata do corpus",
+      "date": "Transcrição atual; edição exata pendente",
+      "origin": "Tradição latina dos sécs. IV–V; Clementina 1592",
+      "base": "Tradição da Vulgata",
+      "quote": "Dixítque Deus: Fiat lux. Et facta est lux.",
+      "note": "Oito posições exatas, inclusive dois lux. Não se separou -que como novo token.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "matos",
+      "language": "pt",
+      "name": "Padre Matos Soares",
+      "date": "Tradição de 1932; edição da cópia local não identificada",
+      "origin": "Distinguir da versão dos originais de 1956",
+      "base": "Vulgata latina",
+      "quote": "E Deus disse: Exista a luz. E a luz existiu.",
+      "note": "Breve citação atribuída, já presente na lição. Exista/existiu são do tradutor; nossa leitura explicativa é separada.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "figueiredo",
+      "language": "pt",
+      "name": "António Pereira de Figueiredo",
+      "date": "1885 • Lisboa, exemplar conferido",
+      "origin": "AT publicado em 1782–1790",
+      "base": "Vulgata latina",
+      "quote": "E disse Deos: Faça-se a luz; e foi feita a luz.",
+      "note": "Conferido visualmente no impresso1885. Não modernizamos Deos ou o ponto e vírgula.",
+      "sources": [
+        "figueiredo",
+        "fig-title"
+      ]
+    },
+    {
+      "id": "nova",
+      "language": "la",
+      "name": "Nova Vulgata",
+      "date": "1979 • promulgação; texto institucional atual",
+      "origin": "Revisão latina moderna",
+      "base": "Revisão latina com consulta das línguas bíblicas",
+      "quote": "Dixitque Deus: “Fiat lux”. Et facta est lux.",
+      "note": "Aspas e ponto depois do fecho são os do portal; não harmonizados à pontuação do corpus.",
+      "sources": [
+        "nova"
+      ]
+    },
+    {
+      "id": "volgare",
+      "language": "it",
+      "name": "Bibbia in Volgare",
+      "date": "1471 • reimpressão de 1882–1887",
+      "origin": "Edição de Nicolas Jenson de 1471, conforme o provedor",
+      "base": "Tradição vernácula latina; edição detalhada requer cotejo",
+      "quote": "Disse Iddio: sia fatta la luce, e fatta è la luce.",
+      "note": "Citação da transcrição identificada pelo provedor; datas da família, revisão e reimpressão permanecem distintas. A ordem fatta è do Volgare não foi alterada.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "martini",
+      "language": "it",
+      "name": "Antonio Martini",
+      "date": "Concluída em 1781; transcrição digital s.d.",
+      "origin": "Tradução setecentista de Martini",
+      "base": "Vulgata latina",
+      "quote": "E Dio disse: Sia fatta la luce. E la luce fu fatta.",
+      "note": "Citação da transcrição identificada pelo provedor; datas da família, revisão e reimpressão permanecem distintas. A ordem fatta è do Volgare não foi alterada.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "diodati",
+      "language": "it",
+      "name": "Giovanni Diodati",
+      "date": "1877 • revisão de 1821",
+      "origin": "Primeira tradução em 1607",
+      "base": "Tradução/revisão sobre as línguas bíblicas; não simples versão da Vulgata",
+      "quote": "E Iddio disse: Sia la luce. E la luce fu.",
+      "note": "Citação da transcrição identificada pelo provedor; datas da família, revisão e reimpressão permanecem distintas. A ordem fatta è do Volgare não foi alterada.",
+      "sources": [
+        "italian",
+        "italian-info"
+      ]
+    },
+    {
+      "id": "sacy",
+      "language": "fr",
+      "name": "Lemaistre de Sacy",
+      "date": "1855 • revisão de 1759",
+      "origin": "Tradição de Sacy, não datada aqui pela primeira publicação",
+      "base": "Vulgata latina",
+      "quote": "Or Dieu dit : Que la lumière soit faite. Et la lumière fut faite.",
+      "note": "Transcrição da edição1855/revisão1759. Conservado Or inicial e a repetição de faite; somente espaços tipográficos regularizados.",
+      "sources": [
+        "sacy"
+      ]
+    },
+    {
+      "id": "segond",
+      "language": "fr",
+      "name": "Louis Segond",
+      "date": "1910 • edição consultada",
+      "origin": "Revisão da tradição Segond",
+      "base": "Tradição de tradução do hebraico",
+      "quote": "Dieu dit : Que la lumière soit ! Et la lumière fut.",
+      "note": "Segond1910; não se acrescentou faite para imitar a Vulgata. Espaços tipográficos apresentados como espaços comuns.",
+      "sources": [
+        "segond"
+      ]
+    },
+    {
+      "id": "douay",
+      "language": "en",
+      "name": "Douay-Rheims, American Edition",
+      "date": "1899 • edição consultada",
+      "origin": "AT de 1609–1610; revisões de Challoner 1749–1752",
+      "base": "Vulgata latina, com história de revisões",
+      "quote": "And God said: Be light made. And light was made.",
+      "note": "Edição americana1899; be made / was made.",
+      "sources": [
+        "douay"
+      ]
+    },
+    {
+      "id": "rvant",
+      "language": "es",
+      "name": "Reina-Valera Antigua",
+      "date": "Edição digital s.d.; não certificada como impresso de 1909",
+      "origin": "Reina 1569; Valera 1602",
+      "base": "Tradição reformada dos textos bíblicos; não derivação exclusiva da Vulgata",
+      "quote": "Y dijo Dios: Sea la luz: y fué la luz.",
+      "note": "Fué não foi convertido em fue. Essa grafia, sozinha, não certifica uma impressão1909.",
+      "sources": [
+        "rva"
+      ]
+    },
+    {
+      "id": "rv60",
+      "language": "es",
+      "name": "Reina-Valera 1960",
+      "date": "1960 • créditos da edição",
+      "origin": "Revisão da tradição Reina-Valera",
+      "base": "Revisão da tradição de tradução dos textos bíblicos",
+      "quote": "Y dijo Dios: Sea la luz; y fue la luz.",
+      "note": "Fue sem acento e ponto e vírgula, ao contrário da RVA.",
+      "sources": [
+        "rvr60"
+      ]
+    },
+    {
+      "id": "kjv",
+      "language": "en",
+      "name": "King James Version",
+      "date": "Impressão de 1987, segundo o provedor",
+      "origin": "Primeira publicação em 1611",
+      "base": "Tradução das línguas bíblicas, no contexto de revisões inglesas",
+      "quote": "And God said, Let there be light: and there was light.",
+      "note": "Impressão1987 segundo o provedor, não tipografia1611.",
+      "sources": [
+        "kjv",
+        "kjv-version"
+      ]
+    },
+    {
+      "id": "nvi",
+      "language": "pt",
+      "name": "Nova Versão Internacional",
+      "date": "Créditos ©1993, 2000",
+      "origin": "Tradução contemporânea em português",
+      "base": "Tradução dos textos bíblicos, não simples atualização da Vulgata",
+      "quote": "Disse Deus: “Haja luz”, e houve luz.",
+      "note": "Citação breve©1993/2000; vírgula depois das aspas preservada.",
+      "sources": [
+        "nvi"
+      ]
+    },
+    {
+      "id": "wycliffe",
+      "language": "en",
+      "name": "Tradição Wycliffe, edição Noble",
+      "date": "2001 • redação digital modernizada",
+      "origin": "Círculo Wycliffe, fim do séc. XIV; Early Version c.1382",
+      "base": "Tradição medieval traduzida do latim",
+      "quote": "And God said, Light be made, and the light was made.",
+      "note": "Redação Noble2001, não testemunho diplomático medieval.",
+      "sources": [
+        "wycliffe"
+      ]
+    },
+    {
+      "id": "arc",
+      "language": "pt",
+      "name": "Almeida Revista e Corrigida",
+      "date": "2009 • créditos da edição",
+      "origin": "AT de Almeida publicado em 1748/1753, com continuação e revisões",
+      "base": "Tradição de tradução do hebraico, com revisão portuguesa",
+      "quote": "E disse Deus: Haja luz. E houve luz.",
+      "note": "Citação breve ARC2009; frase da ordem e resultado separados por ponto.",
+      "sources": [
+        "arc"
+      ]
+    },
+    {
+      "id": "net",
+      "language": "en",
+      "name": "NET Bible",
+      "date": "Edição digital contemporânea; impressão não identificada",
+      "origin": "Tradução nova, não revisão de outra versão inglesa",
+      "base": "Hebraico, aramaico e grego",
+      "quote": "God said, “Let there be light.” And there was light!",
+      "note": "Redação inglesa e nota de comando; a exclamação final pertence ao resultado nesta versão.",
+      "sources": [
+        "net"
+      ]
+    },
+    {
+      "id": "cei",
+      "language": "it",
+      "name": "Conferenza Episcopale Italiana",
+      "date": "2008 • edição institucional",
+      "origin": "Revisão italiana contemporânea",
+      "base": "Tradução/revisão a partir dos textos bíblicos",
+      "quote": "Dio disse: \"Sia la luce!\". E la luce fu.",
+      "note": "CEI2008; aspas, exclamação e ponto preservados.",
+      "sources": [
+        "cei"
+      ]
+    },
+    {
+      "id": "nabre",
+      "language": "en",
+      "name": "New American Bible Revised Edition",
+      "date": "Texto institucional contemporâneo",
+      "origin": "Edição da USCCB",
+      "base": "Tradução do hebraico com notas exegéticas",
+      "quote": "Then God said: Let there be light, and there was light.",
+      "note": "O Then conclui a construção começada em1,1; não reescrevemos o segmento como frase independente iniciada por And.",
+      "sources": [
+        "nabre"
+      ]
+    },
+    {
+      "id": "ca-bci",
+      "language": "ca",
+      "name": "Bíblia Catalana Interconfessional",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "Déu digué: —Que existeixi la llum. I la llum va existir.",
+      "note": "Travessão do diálogo preservado; va existir é passado perifrástico catalão, não futuro.",
+      "sources": [
+        "bci"
+      ]
+    },
+    {
+      "id": "gl-digital",
+      "language": "gl",
+      "name": "A Biblia Galega · redação digital",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "Mandou Deus que houbese luz, e houbo luz.",
+      "note": "Mandou explicita a ordem; não substituído por dixo para harmonizar as línguas.",
+      "sources": [
+        "galego"
+      ]
+    },
+    {
+      "id": "ro-ortodoxa",
+      "language": "ro",
+      "name": "BibliaOrtodoxa.ro · redação digital",
+      "date": "Redação digital atual; revisão impressa não identificada",
+      "origin": "Tradição da língua; redação atual não retrodatada",
+      "base": "Texto digital identificado na fonte; não se presume descendência exclusiva da Vulgata",
+      "quote": "Şi a zis Dumnezeu: \"Să fie lumină!\" Şi a fost lumină.",
+      "note": "Preservados Ş/ş, aspas e pontuação; não atribuído aos impressos de1582/1688.",
+      "sources": [
+        "romeno"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": 1,
+      "title": "Dixítque · e disse",
+      "role": "Fala e ligação",
+      "summary": "Dixit diz que alguém falou; -que liga a narrativa: e disse. Deus é o sujeito.",
+      "changes": "Traduções podem usar e, or, then ou apenas iniciar a fala; a partícula não é uma flexão.",
+      "warning": "Não traduzir dixit por criou em toda ocorrência só porque a palavra divina é eficaz nesta cena.",
+      "examples": [
+        [
+          "matos",
+          "E Deus disse:"
+        ],
+        [
+          "figueiredo",
+          "E disse Deos:"
+        ],
+        [
+          "nabre",
+          "Then God said:"
+        ]
+      ],
+      "comments": [
+        "ambrosio",
+        "alcuino"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "nabre",
+        "alcuin"
+      ]
+    },
+    {
+      "word": 2,
+      "title": "Deus · quem fala?",
+      "role": "Sujeito da fala",
+      "summary": "Deus é quem disse. Dei em Gn1,2 era a relação de Deus em Spíritus Dei; a palavra conhecida tem função contextual diferente.",
+      "changes": "Dio, Dieu, Déu e Dumnezeu são equivalências do sujeito nesta construção, não todos da mesma história lexical.",
+      "warning": "O sujeito não é sempre agente, embora nesta oração Deus seja quem fala.",
+      "examples": [
+        [
+          "cei",
+          "Dio"
+        ],
+        [
+          "ca-bci",
+          "Déu"
+        ],
+        [
+          "ro-ortodoxa",
+          "Dumnezeu"
+        ]
+      ],
+      "comments": [
+        "basilio",
+        "ramban"
+      ],
+      "sources": [
+        "local",
+        "cei",
+        "bci",
+        "romeno"
+      ]
+    },
+    {
+      "word": 3,
+      "title": "Fiat · seja feita / exista",
+      "role": "Ordem expressa na fala",
+      "summary": "Fiat lux pede que a luz venha a existir. Fiat é de fio; aqui funciona como passivo de facio, mas não é o particípio facta.",
+      "changes": "Matos diz Exista; Figueiredo Faça-se; Martini sia fatta; outras versões preferem haja ou seja.",
+      "warning": "É subjuntivo com valor jussivo, não um futuro do indicativo nem imperativo de segunda pessoa.",
+      "examples": [
+        [
+          "matos",
+          "Exista"
+        ],
+        [
+          "figueiredo",
+          "Faça-se"
+        ],
+        [
+          "martini",
+          "Sia fatta"
+        ],
+        [
+          "nvi",
+          "Haja luz"
+        ]
+      ],
+      "comments": [
+        "basilio",
+        "lira"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "italian",
+        "nvi",
+        "lyra"
+      ]
+    },
+    {
+      "word": 4,
+      "title": "lux · o que deve existir?",
+      "role": "Sujeito de Fiat",
+      "summary": "Lux é luz e é feminino singular. A luz não faz outra coisa nesta oração: é aquilo cuja existência se ordena.",
+      "changes": "Luz/luz/luce/lumière/light ajudam a comparar o sentido, mas parentesco histórico exige análise própria.",
+      "warning": "Lux não é objeto acusativo só porque aparece depois do verbo; lucem surgirá já em Gn1,4.",
+      "examples": [
+        [
+          "figueiredo",
+          "a luz"
+        ],
+        [
+          "sacy",
+          "la lumière"
+        ],
+        [
+          "kjv",
+          "light"
+        ]
+      ],
+      "comments": [
+        "beda",
+        "tomas-sentido"
+      ],
+      "sources": [
+        "local",
+        "figueiredo",
+        "sacy",
+        "kjv"
+      ]
+    },
+    {
+      "word": 5,
+      "title": "Et · a narrativa continua",
+      "role": "Ligação",
+      "summary": "Et introduz a realização: e a luz foi feita. Não é um novo Fiat nem sinal de outra coisa criada.",
+      "changes": "A ligação pode aparecer dentro da mesma frase ou entre duas frases; pontuação não divide os lemas automaticamente.",
+      "warning": "Et é palavra invariável; -que em Dixítque tem função conjuntiva sem se tornar um segundo token de et.",
+      "examples": [
+        [
+          "matos",
+          "E a luz"
+        ],
+        [
+          "volgare",
+          "e fatta"
+        ],
+        [
+          "net",
+          "And there"
+        ]
+      ],
+      "comments": [
+        "ambrosio",
+        "glossa"
+      ],
+      "sources": [
+        "local",
+        "italian",
+        "net"
+      ]
+    },
+    {
+      "word": 6,
+      "title": "facta · feita",
+      "role": "Particípio na construção facta est",
+      "summary": "Facta concorda com lux, feminino singular, e junto de est narra o acontecimento: foi feita. Não é a luz que fez algo.",
+      "changes": "Fut faite, fu fatta e was made conservam uma expressão passiva; existiu/houve luz exprimem o resultado de outra maneira.",
+      "warning": "Facta isolada pode admitir outras análises; aqui lux e est resolvem a relação. Não contar um token para cada análise possível.",
+      "examples": [
+        [
+          "sacy",
+          "fut faite"
+        ],
+        [
+          "martini",
+          "fu fatta"
+        ],
+        [
+          "wycliffe",
+          "was made"
+        ]
+      ],
+      "comments": [
+        "ambrosio",
+        "lira"
+      ],
+      "sources": [
+        "local",
+        "sacy",
+        "italian",
+        "wycliffe"
+      ]
+    },
+    {
+      "word": 7,
+      "title": "est · parte de foi feita",
+      "role": "Auxiliar de facta",
+      "summary": "Est pertence a sum, assim como erat e erant de Gn1,2. Aqui não é um simples é isolado: integra o perfeito passivo facta est.",
+      "changes": "O Volgare tem fatta è; Matos usa existiu. A tradução do conjunto orienta o alinhamento, não uma soma mecânica.",
+      "warning": "Não traduzir facta est como é feita só por reconhecer est fora desta construção.",
+      "examples": [
+        [
+          "volgare",
+          "fatta è"
+        ],
+        [
+          "matos",
+          "existiu"
+        ],
+        [
+          "douay",
+          "was made"
+        ]
+      ],
+      "comments": [
+        "alcuino",
+        "lira"
+      ],
+      "sources": [
+        "local",
+        "italian",
+        "douay"
+      ]
+    },
+    {
+      "word": 8,
+      "title": "lux · o que veio a existir?",
+      "role": "Sujeito de facta est",
+      "summary": "A mesma luz da ordem é agora apresentada no acontecimento narrado. A forma é a mesma; o contexto verbal mudou.",
+      "changes": "Repetir luz torna a correspondência explícita. A NABRE conclui aqui a construção iniciada em1,1.",
+      "warning": "A gramática não decide sozinha se um autor fará aplicação à fé, aos anjos ou à luz corporal.",
+      "examples": [
+        [
+          "matos",
+          "a luz existiu"
+        ],
+        [
+          "gl-digital",
+          "houbo luz"
+        ],
+        [
+          "nabre",
+          "there was light."
+        ]
+      ],
+      "comments": [
+        "agostinho-criatura",
+        "isidoro",
+        "ramban"
+      ],
+      "sources": [
+        "local",
+        "galego",
+        "nabre"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "basilio",
+      "author": "São Basílio",
+      "work": "Hexaemeron",
+      "date": "Século IV; tradução inglesa1895",
+      "title": "A ordem é operação",
+      "locus": "II §7",
+      "paragraphs": [
+        "Basílio descreve a primeira palavra divina como criadora da natureza da luz: a ordem não é uma instrução que depende de um artesão externo para ser realizada. A luz torna o mundo visível e dá às águas a capacidade de refletir o brilho.",
+        "Ele adverte que voz, palavra e ordem não significam som produzido por órgãos da fala ou choque do ar. A linguagem de ordem torna inteligível ao ouvinte a vontade divina."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Tradução inglesa de Jackson consultada, não original grego colacionado. A descrição do éter e da propagação instantânea pertence à cosmologia histórica, não certifica física moderna.",
+      "return_to": "Distinguir Fiat lux, o conteúdo da fala, e facta est lux, a realização narrada.",
+      "sources": [
+        "basil2"
+      ]
+    },
+    {
+      "id": "ambrosio",
+      "author": "Santo Ambrósio",
+      "work": "Hexaemeron I",
+      "date": "Século IV; transcrição da PL14",
+      "title": "Disse e realizou",
+      "locus": "Cap.9 §33, cols.141D–142C",
+      "paragraphs": [
+        "Ambrósio distingue a luz inacessível de Deus da luz que pode ser percebida pelos olhos corporais. Como numa casa cuja iluminação deve ser prevista, a luz é o começo conveniente do ornamento do mundo.",
+        "Para ele, a palavra divina não é preparação demorada: ao dizer, conclui a obra. O trecho rejeita uma voz produzida por língua e órgãos corporais; a operação manifesta a vontade."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Síntese do latim digital; analogia arquitetônica e doutrina não são palavras adicionais do versículo.",
+      "return_to": "A passagem tem fala e efeito, mas não duas ordens sucessivas.",
+      "sources": [
+        "ambrose1"
+      ],
+      "quote": "Non ideo dixit, ut sequeretur operatio, sed dicto absolvit negotium.",
+      "quote_language": "la"
+    },
+    {
+      "id": "agostinho-criatura",
+      "author": "Santo Agostinho",
+      "work": "Confissões XIII",
+      "date": "Fim do séc.IV–início do V; tradução1887",
+      "title": "A criatura iluminada",
+      "locus": "XIII3 §4;10 §11",
+      "paragraphs": [
+        "Agostinho entende a luz, nesta leitura, como a criatura espiritual iluminada ao voltar-se para a luz imutável. Existir e viver feliz na contemplação não são equivalentes; ambos dependem da graça, não de um mérito que a criatura teria antes de existir.",
+        "Em XIII10, distingue a apresentação narrativa das causas de uma suposta demora cronológica na iluminação dessa criatura. Não transfere automaticamente à criação espiritual a sucessão temporal da conversão humana."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Leitura espiritual identificada, não prova de que lux signifique lexicalmente anjo em qualquer frase. Tradução inglesa de Pilkington efetivamente consultada.",
+      "return_to": "Lux pode receber interpretações diferentes sem deixar de ser sujeito de Fiat e facta est.",
+      "sources": [
+        "augustine13"
+      ]
+    },
+    {
+      "id": "agostinho-conversao",
+      "author": "Santo Agostinho",
+      "work": "Confissões XIII",
+      "date": "Fim do séc.IV–início do V; tradução1887",
+      "title": "Da escuridão à conversão",
+      "locus": "XIII12 §13",
+      "paragraphs": [
+        "Agostinho relê a ordem da luz junto do chamado ao arrependimento e de Ef5,8: antes trevas, agora luz no Senhor. A alma recorda Deus, desagrada-se de sua escuridão e volta-se para ele.",
+        "É uma aplicação espiritual ao leitor, não a substituição do texto de Gênesis por uma narrativa humana ou uma etimologia de lux."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "As referências cruzadas e a leitura espiritual pertencem a Agostinho; não são a tradução literal exigida no exercício.",
+      "return_to": "Uma comparação pode esclarecer a aplicação espiritual sem mudar o que a frase latina afirma.",
+      "sources": [
+        "augustine13"
+      ]
+    },
+    {
+      "id": "beda",
+      "author": "São Beda",
+      "work": "In Genesim I",
+      "date": "Século VIII; imagem da PL91",
+      "title": "Luz material e o Verbo",
+      "locus": "Cols.16C–17A",
+      "paragraphs": [
+        "Beda afirma que convém o ornamento do mundo começar pela luz: a luz material permite que apareçam as demais coisas. Distingue essa luz criada da luz verdadeira e inacessível, cuja visão atribui aos anjos.",
+        "Dizer que Deus falou não significa um som corporal, mas que fez todas as coisas por seu Verbo, identificado com o Filho unigênito e relacionado ao prólogo de João. A continuação da col.17 discute onde poderia brilhar a luz quando as águas ainda cobriam a terra."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "As duas imagens foram examinadas visualmente. O vínculo trinitário e as hipóteses cosmológicas são comentários, não análise morfológica de dixit. Não se atribui a Beda uma edição crítica não consultada.",
+      "return_to": "Quem fala é Deus; o que a fala ordena é que a luz venha a existir.",
+      "sources": [
+        "bede16",
+        "bede18"
+      ],
+      "quote": "Congruit operibus Dei",
+      "quote_language": "la"
+    },
+    {
+      "id": "isidoro",
+      "author": "Santo Isidoro",
+      "work": "Quaestiones in Vetus Testamentum",
+      "date": "Século VII; transcrição da PL83",
+      "title": "A primeira luz da fé",
+      "locus": "In Genesin I §4, col.210A",
+      "paragraphs": [
+        "Isidoro aplica Fiat lux à iluminação da fé: a fé vem primeiro na conversão. Relaciona a passagem ao primeiro mandamento e à manifestação visível do Senhor no mundo.",
+        "Essa aplicação lê a criação como figura da vida espiritual; não pretende fornecer uma nova tradução corrida do hebraico ou uma decomposição de lux."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Sentido espiritual atribuído, não resposta lexical única nem etimologia.",
+      "return_to": "Antes de interpretar a luz como fé, reconhecer a ordem expressa por Fiat.",
+      "sources": [
+        "isidore"
+      ],
+      "quote": "Dixit quoque Deus: Fiat lux, id est, illuminatio",
+      "quote_language": "la"
+    },
+    {
+      "id": "alcuino",
+      "author": "Alcuíno",
+      "work": "Interrogationes et responsiones in Genesin",
+      "date": "Fim do século VIII–início do IX; transcrição da PL100",
+      "title": "Dixit pro fecit",
+      "locus": "Perguntas31 e33, col.520A",
+      "paragraphs": [
+        "Na pergunta31, Alcuíno explica que o escritor usa disse por fez para evidenciar a rapidez ou facilidade da obra divina. Na33, a luz temporal procede da luz eterna para que as outras criaturas possam aparecer.",
+        "É uma explicação do dizer eficaz nesta passagem, não uma regra para traduzir todo dixit bíblico por fez. Perguntas vizinhas e variantes editoriais não foram fundidas numa só resposta."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Não transformar equivalência interpretativa em identidade etimológica de dico e facio.",
+      "return_to": "Dixítque continua significando e disse; o comentário explica a eficácia dessa fala.",
+      "sources": [
+        "alcuin"
+      ],
+      "quote": "Dixit, pro fecit, scriptor posuit, ut celeritatem vel facilitatem operis Dei ostenderet.",
+      "quote_language": "la"
+    },
+    {
+      "id": "glossa",
+      "author": "Glossa ordinaria",
+      "work": "Gloss-e, Gênesis1",
+      "date": "Formação medieval; Rusch1480/1481 e edição eletrônica moderna",
+      "title": "Luz corporal, angélica e fé",
+      "locus": "Gn1,3, interlinear e marginal",
+      "paragraphs": [
+        "As glosas interlineares apresentam luz corporal, natureza angélica e iluminação da fé. A marginal identificada com Alcuíno destaca a eficácia de disse; outras, atribuídas a Agostinho, discutem a voz divina e as alternativas para a luz anterior aos luminares.",
+        "O texto inclui lux a luendo, explicada como dissipar/purgar trevas. Registramos esse modo medieval de explicar as palavras, sem adotá-lo como genealogia linguística comprovada."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Compilação com camadas e atribuições, não obra integral de um único autor. A semelhança sonora lux/luendo não substitui pesquisa etimológica moderna.",
+      "return_to": "A mesma frase foi recebida em diferentes níveis de leitura; distinguir esses níveis ajuda a não exigir uma doutrina para acertar uma relação gramatical.",
+      "sources": [
+        "gloss"
+      ]
+    },
+    {
+      "id": "comestor",
+      "author": "Pedro Comestor",
+      "work": "Historia scholastica, Genesis",
+      "date": "Século XII; transcrição latina",
+      "title": "Fiat e a luz em ato",
+      "locus": "Cap.III, De opere primae diei",
+      "paragraphs": [
+        "Comestor relaciona fiat à presença ou presciência da luz em Deus e a realização à existência em ato. Descreve a luz como uma nuvem luminosa de brilho tênue que percorre alternadamente hemisférios.",
+        "Combina narrativa, explicações cosmológicas e derivações verbais antigas, incluindo lux por luere. Essas explicações precisam ser reconhecidas como históricas e não como resultado da linguística moderna."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "História bíblica comentada, não tradução independente inteira nem descrição científica atual. A hipótese da nuvem não é consenso de todos os autores.",
+      "return_to": "Ordem e resultado são distintos no relato, ainda quando o comentador sustenta a facilidade imediata da ação divina.",
+      "sources": [
+        "comestor"
+      ]
+    },
+    {
+      "id": "tomas-sentido",
+      "author": "São Tomás de Aquino",
+      "work": "Suma Teológica I q.67 a.1",
+      "date": "Século XIII; tradução dominicana revisada1920",
+      "title": "O alcance da palavra luz",
+      "locus": "Art.1, corpo",
+      "paragraphs": [
+        "Tomás distingue aplicação primária e uso ampliado de uma palavra. Luz, no sentido primeiro, torna algo manifesto à visão; em uso ampliado, torna algo manifesto a qualquer conhecimento.",
+        "Assim, o emprego espiritual pode ser metafórico em relação ao primeiro sentido e próprio dentro do uso ampliado. A distinção não é simplesmente luz material certa contra luz espiritual errada."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Síntese do corpo do artigo, não de uma objeção tomada como conclusão; não certifica etimologia de lux.",
+      "return_to": "Perguntar qual sentido se sustenta neste contexto, sem confundir interpretação e terminação.",
+      "sources": [
+        "aquinas67"
+      ]
+    },
+    {
+      "id": "tomas-criacao",
+      "author": "São Tomás de Aquino",
+      "work": "Suma Teológica I q.67 a.4",
+      "date": "Século XIII; tradução dominicana revisada1920",
+      "title": "Por que a luz no primeiro dia?",
+      "locus": "Art.4, corpo e respostas2–4",
+      "paragraphs": [
+        "Tomás expõe a leitura agostiniana da formação da criatura espiritual e a de autores que tratam da luz corporal. Apresenta a luz como condição de manifestação das outras obras e da distinção entre dia e noite.",
+        "A resposta2 discute e rejeita hipóteses sobre uma nuvem luminosa, e propõe sua própria explicação de luz solar ainda sem determinações posteriores. As alternativas não devem ser atribuídas indistintamente a Tomás, Basílio e Agostinho."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Cosmologia e exegese escolásticas históricas, não física moderna. A menção de Crisóstomo por Tomás não significa que sua homilia tenha sido diretamente lida.",
+      "return_to": "Fiat lux não menciona explicitamente o sol: as relações com o quarto dia pertencem à explicação dos autores.",
+      "sources": [
+        "aquinas67"
+      ]
+    },
+    {
+      "id": "lira",
+      "author": "Nicolau de Lira",
+      "work": "Postilla e Tractatus de differentia",
+      "date": "Século XIV; edição eletrônica Gloss-e",
+      "title": "Fiat/facta e sit/fuit",
+      "locus": "Gn1,3, postilla §§1–2; differentia LYR3.1.3T; moraliter §1",
+      "paragraphs": [
+        "A postilla inicia aqui a obra de distinção, explica o dizer como vontade prática com efeito e entende a luz como luz solar. O argumento de que a luz torna manifesta a distinção é separado da aplicação moral à razão natural.",
+        "Na camada differentia, o latim de comparação sit lux et fuit lux é contraposto a fiat e factum est. Lira associa sit/fuit à instantaneidade; esse é seu argumento tradutório, não prova de que fieri sempre exija duração. As additiones de Burgensis foram mantidas separadas."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Sit/fuit é formulação latina do comparador, não citação do hebraico em caracteres latinos. Não se atribui toda a página a Lira nem se normaliza factum para facta em seu comentário.",
+      "return_to": "Duas traduções podem conservar ordem e realização sem ter a mesma estrutura verbal.",
+      "sources": [
+        "lyra"
+      ]
+    },
+    {
+      "id": "ramban",
+      "author": "Ramban · Nachmânides",
+      "work": "Comentário à Torá",
+      "date": "Século XIII; tradução inglesa de Chavel1971–1976",
+      "title": "Dizer, querer e pensar",
+      "locus": "Gn1,3, comentários1–2",
+      "paragraphs": [
+        "Ramban interpreta o dizer como vontade ou pensamento e ressalta a ausência de esforço na criação. Não reduz a ação a uma vontade sem razão: a criação é pensada e tem propósito.",
+        "Nota que o texto diz houve luz em vez da fórmula assim foi de outras obras, vinculando essa diferença à condição da luz que não permaneceu sempre igual. Sua discussão inclui planos literal e mais recôndito, próprios da tradição judaica."
+      ],
+      "kind": "Síntese própria de comentário identificado",
+      "limit": "Não é leitura trinitária cristã. Examinada a tradução inglesa e seus metadados; notas de Chavel não foram apresentadas como fala direta de Ramban nem como comentário de Rashi.",
+      "return_to": "Comparar a formulação repetida da luz com outras realizações, sem supor que toda repetição seja redundante.",
+      "sources": [
+        "ramban"
+      ]
+    }
+  ],
+  "receptions": [
+    {
+      "id": "hebraico-grego",
+      "title": "Duas formas verbais, uma luz repetida",
+      "language": "la",
+      "kind": "Controle textual, não árvore de descendência",
+      "locus": "Gn1,3",
+      "date": "Tradições antigas; transcrições digitais atuais",
+      "paragraphs": [
+        "O hebraico consultado tem yehi or e wayehi or; o grego tem γενηθήτω φῶς e ἐγένετο φῶς. A ordem e a realização permanecem distintas, com repetição de luz.",
+        "As semelhanças de organização não significam que a Vulgata seja a origem do hebraico ou de toda tradução moderna."
+      ],
+      "limit": "Não se identificou uma edição crítica para a transcrição grega nem se fez colação manuscrita.",
+      "sources": [
+        "hebrew",
+        "greek-wiki",
+        "nova"
+      ]
+    },
+    {
+      "id": "ser-feita-existir",
+      "title": "Seja feita, seja, haja, exista",
+      "language": "la",
+      "kind": "Comparação de escolhas tradutórias",
+      "locus": "Gn1,3 e metadados dos portais",
+      "date": "Exemplares/revisões identificados nas fichas",
+      "paragraphs": [
+        "Figueiredo, Martini, Sacy e Douay mantêm uma expressão de ser feita; Diodati, Segond e versões com haja/exista não reproduzem a mesma forma passiva. O sentido da ordem e de sua realização não depende de uma só solução portuguesa.",
+        "No galego, Mandou explicita a ordem; no catalão, va existir é passado, não uma promessa futura. Na NABRE, Then conclui a frase que atravessa1,1–3."
+      ],
+      "limit": "Comparação contextual, não equivalência lexical perfeita ou etimologia; não harmonizar a pontuação.",
+      "sources": [
+        "figueiredo",
+        "italian",
+        "sacy",
+        "segond",
+        "douay",
+        "galego",
+        "bci",
+        "nabre"
+      ]
+    },
+    {
+      "id": "medieval",
+      "title": "Tradução medieval, história e etimologia antiga",
+      "language": "la",
+      "kind": "Transmissão e limites da atribuição",
+      "locus": "Volgare; Glossa e Comestor em Gn1,3",
+      "date": "Tradições medievais; testemunhos digitais e reimpressão indicados",
+      "paragraphs": [
+        "A ficha Volgare identifica a tradição1471 na reimpressão1882–1887; não certifica manuscritos portugueses ou franceses. A Glossa e Comestor comentam a criação da luz, mas não são novas traduções portuguesas do versículo.",
+        "A explicação lux a luendo pertence à história da interpretação. A etimologia comparativa moderna é exposta na seção própria; as Cantigas de Gn1,1 não foram reutilizadas como prova de Gn1,3."
+      ],
+      "limit": "Português antigo, francês medieval e edições críticas continuam pendentes, sem reconstrução de frases ausentes.",
+      "sources": [
+        "italian-info",
+        "italian",
+        "gloss",
+        "comestor"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "comparar-1",
+      "question": "Onde está o e de Dixítque?",
+      "answer": "Em -que, conjunção ligada a dixit. Não é flexão de tempo nem token adicional de et.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-2",
+      "question": "Deus em Dixítque Deus tem a mesma relação de Dei em Spíritus Dei?",
+      "answer": "Não. Deus é quem fala; Dei relaciona o Espírito a Deus: de Deus. A proximidade de Gn1,2 torna a comparação especialmente útil.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-3",
+      "question": "Fiat lux e facta est lux são duas ordens?",
+      "answer": "Não. O primeiro trecho exprime a ordem; o segundo narra a realização.",
+      "sources": [
+        "local",
+        "basil2"
+      ]
+    },
+    {
+      "id": "comparar-4",
+      "question": "Por que facta e não uma leitura neutra plural neste contexto?",
+      "answer": "Lux é feminino singular e é sujeito de facta est. A análise vem da construção inteira, não de toda palavra terminada em -a.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-5",
+      "question": "Est exige a tradução é em facta est?",
+      "answer": "Não. Integra o perfeito passivo: foi feita. Reconhecer o auxiliar isoladamente não basta.",
+      "sources": [
+        "local"
+      ]
+    },
+    {
+      "id": "comparar-6",
+      "question": "Faça-se / Exista / Haja são traduções idênticas palavra por palavra?",
+      "answer": "Não. Figueiredo, Matos e a NVI exprimem a ordem com estruturas diferentes. São traduções atribuídas, não versões corrigidas umas pelas outras.",
+      "sources": [
+        "figueiredo",
+        "local",
+        "nvi"
+      ]
+    },
+    {
+      "id": "comparar-7",
+      "question": "Va existir na BCI é futuro?",
+      "answer": "Não. É passado perifrástico catalão: a luz existiu. A aparência portuguesa de vai não determina o valor catalão.",
+      "sources": [
+        "bci"
+      ]
+    },
+    {
+      "id": "comparar-8",
+      "question": "Basílio diz que Deus produz um som com órgãos da fala?",
+      "answer": "Não. Em II§7 ele rejeita essa leitura corporal e explica a linguagem como sinal da vontade divina.",
+      "sources": [
+        "basil2"
+      ]
+    },
+    {
+      "id": "comparar-9",
+      "question": "A aplicação de luz à fé em Isidoro é etimologia?",
+      "answer": "Não. É aplicação espiritual. A glosa lux a luendo em fontes medievais também não certifica a genealogia moderna de lux.",
+      "sources": [
+        "isidore",
+        "gloss",
+        "comestor"
+      ]
+    },
+    {
+      "id": "comparar-10",
+      "question": "Todos os comentadores explicam a primeira luz como a mesma nuvem?",
+      "answer": "Não. Há luz corporal, leitura espiritual, nuvem luminosa e explicações solares diferentes. Tomás discute e rejeita hipóteses; suas objeções não são sua conclusão.",
+      "sources": [
+        "aquinas67",
+        "comestor",
+        "augustine13"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "basil2",
+      "title": "São Basílio · Hexaemeron II",
+      "kind": "Primária em tradução inglesa de Blomfield Jackson, NPNF1895",
+      "locus": "II §7; contexto §§8–9",
+      "supports": "A ordem é operação; luz torna visível o mundo; fala divina não é colisão de ar ou som de órgãos corporais.",
+      "status": "consultada",
+      "url": "https://www.newadvent.org/fathers/32012.htm",
+      "sha256": "a6d1ddee9e6107cada0273ceeb9cc85ef9509e0d04bb060b52b133c7819da80b",
+      "accessed_at": "2026-12-06T18:55:36.850606+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.871954+00:00"
+    },
+    {
+      "id": "ambrose1",
+      "title": "Santo Ambrósio · Hexaemeron I",
+      "kind": "Primária latina em transcrição da PL14",
+      "locus": "I, cap.9 §33, cols.141D–142C",
+      "supports": "Luz corporal, vontade divina e eficácia da palavra; dicto absolvit negotium.",
+      "status": "consultada",
+      "url": "https://la.wikisource.org/wiki/Hexaemeron/I",
+      "sha256": "6ac793d928f8e5a57043cd3f3a0974070fcc9dcc312bec308191402501c5f3af",
+      "accessed_at": "2026-12-06T18:55:36.850914+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.872888+00:00"
+    },
+    {
+      "id": "augustine13",
+      "title": "Santo Agostinho · Confissões XIII",
+      "kind": "Primária em tradução inglesa de J. G. Pilkington, NPNF1887",
+      "locus": "XIII3 §4;10 §11;12 §13",
+      "supports": "Iluminação da criatura espiritual e aplicação à conversão humana; gratuidade e distinção dos tempos.",
+      "status": "consultada",
+      "url": "https://www.newadvent.org/fathers/110113.htm",
+      "sha256": "e887f0aa6d8b48e2eaf0aec4dc2a41c4c12840a08bca5f75cf8595fff17fd7f8",
+      "accessed_at": "2026-12-06T18:55:36.851287+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.873443+00:00"
+    },
+    {
+      "id": "bede16",
+      "title": "São Beda · In Genesim I, cols.15–16",
+      "kind": "Primária latina; imagem da PL91 examinada visualmente",
+      "locus": "Col.16C–D, início do comentário a Gn1,3",
+      "supports": "Luz material, distinção da luz eterna; dizer é fazer pelo Verbo, não ruído corporal.",
+      "status": "consultada",
+      "url": "https://archive.org/download/patrologiaecur91mign/page/n11.jpg",
+      "sha256": "2654216d6e080a9a788db5c2cfd8d8e258e3b9d8b3d865a0e0c8ef573a455789",
+      "accessed_at": "2026-12-06T18:55:37.821863+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.883071+00:00"
+    },
+    {
+      "id": "bede18",
+      "title": "São Beda · In Genesim I, cols.17–18",
+      "kind": "Primária latina; imagem da PL91 examinada visualmente",
+      "locus": "Col.17A, continuação de Gn1,3",
+      "supports": "Continuação da relação com o Verbo e hipótese da luz nas águas; quadro cosmológico histórico.",
+      "status": "consultada",
+      "url": "https://archive.org/download/patrologiaecur91mign/page/n12.jpg",
+      "sha256": "d889b29eaf561fcb598b9eb6ea08369349f18b2ea212e040c3bd11ee3d050fb3",
+      "accessed_at": "2026-12-07T22:01:59.905117+00:00"
+    },
+    {
+      "id": "isidore",
+      "title": "Santo Isidoro · Quaestiones",
+      "kind": "Primária latina em transcrição da PL83",
+      "locus": "In Genesin I §4, col.210A",
+      "supports": "Fiat lux como iluminação da fé; aplicação espiritual identificada.",
+      "status": "consultada",
+      "url": "https://la.wikisource.org/wiki/Quaestiones_in_Veterum_Testamentum",
+      "sha256": "99da3cda75ecdd4e8abc528c8bfdc9fca91f98f2a4e252bd7e1a32f7d938e78e",
+      "accessed_at": "2026-12-06T18:55:37.039655+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.874754+00:00"
+    },
+    {
+      "id": "alcuin",
+      "title": "Alcuíno · Interrogationes",
+      "kind": "Primária latina em transcrição da PL100",
+      "locus": "Perguntas31 e33, col.520A",
+      "supports": "Dixit pro fecit; rapidez/facilidade e luz temporal que permite ver o restante.",
+      "status": "consultada",
+      "url": "https://la.wikisource.org/wiki/Interrogationes_et_responsiones_in_Genesin",
+      "sha256": "604c601448d791eded6da7fbe2b0fdb5608e572ef9be4fbef8dd16eab2cd9ab7",
+      "accessed_at": "2026-12-06T18:55:37.083440+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.876077+00:00"
+    },
+    {
+      "id": "gloss",
+      "title": "Glossa ordinaria · Gloss-e",
+      "kind": "Edição eletrônica latina de Martin Morard; camadas distintas",
+      "locus": "Gn1,3, glosas interlineares e marginais",
+      "supports": "Alternativas corporal/angélica/fé, atribuições a Alcuíno e Agostinho e glosa lux a luendo.",
+      "status": "consultada",
+      "url": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?id=liber&numLivre=03&chapitre=03_1",
+      "sha256": "603234b4f359dc706ecc708732775218ff983f6166c51beb5680b73a3eff5795",
+      "accessed_at": "2026-12-06T18:55:37.385241+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.878945+00:00"
+    },
+    {
+      "id": "lyra",
+      "title": "Nicolau de Lira · Gloss-e",
+      "kind": "Edição eletrônica latina, postilla e outras camadas identificadas",
+      "locus": "Gn1,3 postilla §§1–2; differentia LYR3.1.3T; moraliter §1",
+      "supports": "Vontade e efeito, luz solar e distinção de sit/fuit e fiat/factum; não fundir postilla com adições de Burgensis.",
+      "status": "consultada",
+      "url": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?id=lyr&numLivre=03&chapitre=03_1",
+      "sha256": "e3e7270cee281855ef93fedbe75b8438d559e93134d5a146b3d33f14233f8c8c",
+      "accessed_at": "2026-12-06T18:55:37.385331+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.880067+00:00"
+    },
+    {
+      "id": "comestor",
+      "title": "Pedro Comestor · Historia scholastica",
+      "kind": "Primária latina em transcrição digital",
+      "locus": "Genesis cap.III, De opere primae diei",
+      "supports": "Fiat e realização; hipótese de nuvem luminosa e explicação lux/luere, registradas como históricas.",
+      "status": "consultada",
+      "url": "https://la.wikisource.org/wiki/Historia_Scholastica/Genesis",
+      "sha256": "14b1849e9ada937b45a39ad090d347c1c5318df6852dbe2e71d8bc33239e63cb",
+      "accessed_at": "2026-12-06T18:55:37.338813+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.877702+00:00"
+    },
+    {
+      "id": "aquinas67",
+      "title": "São Tomás de Aquino · Suma I q.67",
+      "kind": "Primária em tradução inglesa dominicana, revisão1920",
+      "locus": "Art.1 e art.4, corpo e respostas2–4",
+      "supports": "Sentido próprio/ampliado de luz, interpretações de Agostinho/outros e hipóteses sobre luz anterior aos luminares.",
+      "status": "consultada",
+      "url": "https://www.newadvent.org/summa/1067.htm",
+      "sha256": "2db800aeffa8d1d79f065c0727bb7e3704ae9b7b4282f5127d03d68a959064b2",
+      "accessed_at": "2026-12-07T22:01:59.905008+00:00"
+    },
+    {
+      "id": "ramban",
+      "title": "Ramban · comentário a Gn1,3",
+      "kind": "Tradição judaica; tradução inglesa de Charles B. Chavel, Shilo1971–1976, API Sefaria",
+      "locus": "Gn1,3, dois comentários; texto e notas distinguidos",
+      "supports": "Dizer como vontade/pensamento sem esforço; peculiaridade de houve luz em vez de assim foi.",
+      "status": "consultada",
+      "url": "https://www.sefaria.org/api/texts/Ramban_on_Genesis.1.3?context=0",
+      "sha256": "18117644eb12338a168fa61faac6c00a8aa513463300ee51639ecf135b43996b",
+      "accessed_at": "2026-12-07T22:03:48.698903+00:00"
+    },
+    {
+      "id": "hebrew",
+      "title": "Gn1,3 hebraico · Sefaria",
+      "kind": "Texto Miqra according to the Masorah, API",
+      "locus": "Gn1,3; hebraico e metadados",
+      "supports": "Yehi or / wayehi or; controle distinto da tradução inglesa JPS exibida.",
+      "status": "consultada",
+      "url": "https://www.sefaria.org/api/texts/Genesis.1.3?context=0",
+      "sha256": "a177cc32da1700f143b0b50daf861960d774d65998ccc09b9953939fde56a683",
+      "accessed_at": "2026-12-07T22:01:59.904898+00:00"
+    },
+    {
+      "id": "greek-wiki",
+      "title": "Gn1 grego · Wikisource",
+      "kind": "Transcrição digital; edição crítica não identificada",
+      "locus": "Gn1,3",
+      "supports": "Genēthētō phōs / egeneto phōs; não é colação crítica.",
+      "status": "consultada",
+      "url": "https://el.wikisource.org/wiki/%CE%93%CE%AD%CE%BD%CE%B5%CF%83%CE%B9%CF%82",
+      "sha256": "c33046524aa8f636b09b46edd033d0e1849c0e55c044926ae9ba77bf99f26ddc",
+      "accessed_at": "2026-12-06T18:57:30.118170+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.902564+00:00"
+    },
+    {
+      "id": "italian",
+      "title": "LaParola · três versões italianas",
+      "kind": "Transcrições digitais identificadas",
+      "locus": "Genesi1:3, Diodati/Martini/Volgare",
+      "supports": "Sia la luce / sia fatta la luce; fu / fu fatta / fatta è.",
+      "status": "consultada",
+      "url": "https://www.laparola.net/testo.php?riferimento=Genesi+1%3A3&versioni%5B%5D=Diodati&versioni%5B%5D=Martini&versioni%5B%5D=Volgare",
+      "sha256": "063438b3fa48ae0b6e591195d3b20f8c090530e697e83bbd7167869565c7f11c",
+      "accessed_at": "2026-12-07T22:01:59.904550+00:00"
+    },
+    {
+      "id": "figueiredo",
+      "title": "Figueiredo · Lisboa1885, p.1",
+      "kind": "Imagem examinada visualmente",
+      "locus": "Gênesis I,3; página digital n6",
+      "supports": "E disse Deos: Faça-se a luz; e foi feita a luz.; preservados grafia e ponto e vírgula.",
+      "status": "consultada",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n6.jpg",
+      "sha256": "2ee5b19d7a261719f8cc756eacd0d1c9341949a7b19caa4923291c8fd7e89bbf",
+      "accessed_at": "2026-12-06T18:55:42.836471+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.895165+00:00"
+    },
+    {
+      "id": "fig-title",
+      "title": "Figueiredo · folha de rosto",
+      "kind": "Imagem examinada visualmente",
+      "locus": "Página digital n2",
+      "supports": "Lisboa1885: data do exemplar, não da primeira tradução.",
+      "status": "consultada",
+      "url": "https://archive.org/download/india.history.resource.105919/page/n2.jpg",
+      "sha256": "a45208d0f60914cfa14738b235e2c8fa04eef8206a5ef795524879cb50592ae4",
+      "accessed_at": "2026-12-06T18:57:29.359057+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.896628+00:00"
+    },
+    {
+      "id": "nova",
+      "title": "Nova Vulgata · Gênesis",
+      "kind": "Texto latino institucional do Vaticano",
+      "locus": "Gn1,3",
+      "supports": "Dixitque Deus: “Fiat lux”. Et facta est lux.; pontuação institucional preservada.",
+      "status": "consultada",
+      "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_genesis_lt.html",
+      "sha256": "c7a864d143641f7cf530c3eed5d36c7ca7a233905a2113712a6e0025659a0221",
+      "accessed_at": "2026-12-06T18:55:37.864047+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.884348+00:00"
+    },
+    {
+      "id": "sacy",
+      "title": "Sacy · edição 1855",
+      "kind": "Transcrição francesa da edição indicada pelo Wikisource",
+      "locus": "Gn1,3",
+      "supports": "Que la lumière soit faite / fut faite; texto identificado como1855.",
+      "status": "consultada",
+      "url": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se",
+      "sha256": "480859baf7333dba9d1d77a19de1aff012de8fa5cdf43279f407ce9de6c1e763",
+      "accessed_at": "2026-12-06T18:55:38.099899+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.886528+00:00"
+    },
+    {
+      "id": "segond",
+      "title": "Segond · edição 1910",
+      "kind": "Transcrição francesa no Wikisource",
+      "locus": "Gn1,3",
+      "supports": "Que la lumière soit ! / fut; redação1910.",
+      "status": "consultada",
+      "url": "https://fr.wikisource.org/wiki/Bible_Segond_1910/Gen%C3%A8se",
+      "sha256": "a2bdeb9635123a37f91306368cb37a145442c39184c214d6cf65dd9bd14e5911",
+      "accessed_at": "2026-12-06T18:55:38.421648+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.888393+00:00"
+    },
+    {
+      "id": "cei",
+      "title": "CEI 2008 · Gênesis 1",
+      "kind": "Texto e nota da Conferenza Episcopale Italiana",
+      "locus": "Gn1,3",
+      "supports": "Dio disse: \"Sia la luce!\". E la luce fu.; CEI2008.",
+      "status": "consultada",
+      "url": "https://www.bibbiaedu.it/CEI2008/at/Gen/1/",
+      "sha256": "91c84e8c507340695dff51f3eee62d0975442edee97a940074b3fb63fd18a66a",
+      "accessed_at": "2026-12-06T18:55:38.988050+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.890141+00:00"
+    },
+    {
+      "id": "nabre",
+      "title": "NABRE · Gênesis 1",
+      "kind": "Texto e notas institucionais da USCCB",
+      "locus": "Gn1,3",
+      "supports": "Then God said: Let there be light, and there was light.; conclui a frase de1,1–3.",
+      "status": "consultada",
+      "url": "https://bible.usccb.org/bible/genesis/1",
+      "sha256": "97f3561cc617c493eb3368fa046855cf8f5f8212454c0bb0d0ff76bc1443cb80",
+      "accessed_at": "2026-12-06T18:55:40.401141+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.891297+00:00"
+    },
+    {
+      "id": "net",
+      "title": "NET Bible · BibleGateway",
+      "kind": "Texto inglês e notas de tradução do provedor",
+      "locus": "Gn1,3",
+      "supports": "God said / Let there be light / there was light!; redação e nota de comando.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=NET",
+      "sha256": "a49721d941e1c6b416857be73b0415eb6d727edf652b584389d47e2ca9ceb56e",
+      "accessed_at": "2026-12-07T22:01:59.905216+00:00"
+    },
+    {
+      "id": "kjv",
+      "title": "King James Version · Gn 1,2",
+      "kind": "Texto inglês no BibleGateway",
+      "locus": "Gn1,3",
+      "supports": "Let there be light / there was light; redação do provedor.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=KJV",
+      "sha256": "a3472d105ea209fd47dce132376ff56fc533d2c40be012f62ccb73e9bcca0b8f",
+      "accessed_at": "2026-12-07T22:02:00.361821+00:00"
+    },
+    {
+      "id": "kjv-version",
+      "title": "KJV · informação de versão",
+      "kind": "Metadados do provedor",
+      "locus": "Gn1,3; metadados editoriais",
+      "supports": "O provedor identifica impressão1987, não a primeira1611.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/",
+      "sha256": "1e12c4a8ae65f0cc8b352068f8db880913c7abf21e53ba0517cea68d4fc5fd84",
+      "accessed_at": "2026-12-06T18:57:29.359160+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.899161+00:00"
+    },
+    {
+      "id": "wycliffe",
+      "title": "Wycliffe · redação Noble",
+      "kind": "Texto inglês modernizado, BibleGateway; créditos ©2001 Terence P. Noble",
+      "locus": "Gn1,3",
+      "supports": "Light be made / the light was made; modernização Noble2001.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=WYC",
+      "sha256": "f7ba112d47e06021a0e02b754d3611161ed0531b5d8ddbad5661f881264774b4",
+      "accessed_at": "2026-12-07T22:02:00.451145+00:00"
+    },
+    {
+      "id": "douay",
+      "title": "Douay-Rheims · edição americana 1899",
+      "kind": "Texto inglês no BibleGateway",
+      "locus": "Gn1,3",
+      "supports": "Be light made / light was made; edição americana1899.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=DRA",
+      "sha256": "778b89a9e532d0f79a9b27527a5703c2f8058cef8913e98179e6635e83fd3905",
+      "accessed_at": "2026-12-07T22:02:00.454308+00:00"
+    },
+    {
+      "id": "nvi",
+      "title": "Nova Versão Internacional · português",
+      "kind": "Citação breve; texto e créditos Biblica ©1993, 2000 no BibleGateway",
+      "locus": "Gn1,3",
+      "supports": "Disse Deus: “Haja luz”, e houve luz.; créditos©1993/2000.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=NVI-PT",
+      "sha256": "98deafae06b9615d68ad105d3b782d0c0268872dd5186fedc26352e3e4da95da",
+      "accessed_at": "2026-12-07T22:02:00.612750+00:00"
+    },
+    {
+      "id": "arc",
+      "title": "Almeida Revista e Corrigida 2009",
+      "kind": "Citação breve; texto e créditos SBB ©2009 no BibleGateway",
+      "locus": "Gn1,3",
+      "supports": "E disse Deus: Haja luz. E houve luz.; ARC2009.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=ARC",
+      "sha256": "97ea477f349956cb8d84aef012467b9bfdba575805c84465caf80c26597c7b9f",
+      "accessed_at": "2026-12-07T22:02:00.776439+00:00"
+    },
+    {
+      "id": "rva",
+      "title": "Reina-Valera Antigua · digital",
+      "kind": "Texto espanhol no BibleGateway; impresso exato não certificado",
+      "locus": "Gn1,3",
+      "supports": "Y dijo Dios: Sea la luz: y fué la luz.; acento de fué preservado.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=RVA",
+      "sha256": "b44426ff78122360c6e300a0439fc5b33abdd54bd172665043c0735ebf8449ad",
+      "accessed_at": "2026-12-07T22:02:00.837547+00:00"
+    },
+    {
+      "id": "rvr60",
+      "title": "Reina-Valera 1960",
+      "kind": "Citação breve; créditos SBU 1960/1988, BibleGateway",
+      "locus": "Gn1,3",
+      "supports": "Y dijo Dios: Sea la luz; y fue la luz.; distinto da RVA.",
+      "status": "consultada",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201%3A3&version=RVR1960",
+      "sha256": "d72080b9bdab33fd57626e97b0b659da22b16725a26a410728ca6e9426a15aad",
+      "accessed_at": "2026-12-07T22:02:01.015229+00:00"
+    },
+    {
+      "id": "bci",
+      "title": "BCI · Gènesi 1",
+      "kind": "Citação breve do texto digital institucional catalão; revisão impressa não identificada",
+      "locus": "Gn1,3",
+      "supports": "Déu digué: —Que existeixi la llum. I la llum va existir.; passado perifrástico não é futuro.",
+      "status": "consultada",
+      "url": "https://www.bci.cat/biblia/capitol/2",
+      "sha256": "c70b7553d9b80f04844eb85a46d9c907b2243189f57e848486e1959e4e0594d9",
+      "accessed_at": "2026-12-06T18:55:42.079770+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.891895+00:00"
+    },
+    {
+      "id": "galego",
+      "title": "A Biblia Galega · Xénese 1",
+      "kind": "Citação breve do texto digital; edição/revisão impressa não identificada",
+      "locus": "Gn1,3",
+      "supports": "Mandou Deus que houbese luz, e houbo luz.; explicita ordem, não fala em creer/criar por semelhança.",
+      "status": "consultada",
+      "url": "https://www.abibliagalega.com/pentateuco/xenese/capitulos-1-5/",
+      "sha256": "5453f7e3f5336091444535d5a109bcc6207bac08ec809070877d1514a4685d38",
+      "accessed_at": "2026-12-06T18:55:42.116426+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.892551+00:00"
+    },
+    {
+      "id": "romeno",
+      "title": "BibliaOrtodoxa.ro · Facerea 1",
+      "kind": "Citação breve do texto digital; edição/revisão impressa não identificada",
+      "locus": "Gn1,3",
+      "supports": "Şi a zis Dumnezeu: \"Să fie lumină!\" Şi a fost lumină.; Ş/ş preservados.",
+      "status": "consultada",
+      "url": "https://www.bibliaortodoxa.ro/carte.php?id=25&cap=1",
+      "sha256": "9307841baba0505cf8998f8a4308e81a2b2a39e8384f9e1bc1d80fb57bb89441",
+      "accessed_at": "2026-12-06T18:55:42.172903+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.893109+00:00"
+    },
+    {
+      "id": "italian-info",
+      "title": "LaParola · informações das versões",
+      "kind": "Metadados editoriais do provedor, não um segundo testemunho textual",
+      "locus": "Gn1,3; metadados editoriais",
+      "supports": "Controle de1471/reimpressão1882–1887, Martini1781 e Diodati1607/revisão1821/edição1877.",
+      "status": "consultada",
+      "url": "https://www.laparola.net/versioni.php",
+      "sha256": "39a37202aab36f5377b873f5222757ea68e19eeea95e75fe6043e07fff0ad63f",
+      "accessed_at": "2026-12-06T18:57:29.358928+00:00",
+      "acquisition": "cache verificado; sem nova requisição HTTP",
+      "reused_at": "2026-12-07T22:01:59.897180+00:00"
+    },
+    {
+      "id": "local",
+      "title": "Latine Lege · corpus e lição Gn 1,3",
+      "kind": "Fontes locais do projeto",
+      "locus": "corpus/vulgate/Genesis.txt; data/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
+      "supports": "Versículo latino exato e breve citação já existente de Matos Soares; proveniência local, não glosas atribuídas ao tradutor.",
+      "url": "../../docs/PROVENIENCIA.md",
+      "status": "local"
+    }
+  ],
+  "pending": [
+    "Identificar a edição exata dos dois corpora locais. Matos Soares é apenas breve citação já presente na lição, não um corpus integral publicado.",
+    "Cotejar os textos patrísticos e medievais em edições críticas; PL, Wikisource e Gloss-e não equivalem à colação direta dos manuscritos.",
+    "Consultar diretamente Efrém e as homilias de Crisóstomo sobre Gênesis. Suas menções em Tomás ou em compilações não foram convertidas em consultas primárias.",
+    "Localizar redações antigas portuguesas e francesas e testemunhos catalães medievais, galegos da General Estoria e romenos de1582/1688. Não se transportou para Gn1,3 a evidência de outros versículos ou das Cantigas.",
+    "Identificar as revisões impressas dos portais BCI, galego e romeno e o exemplar da RVA digital; fué não certifica sozinho um impresso de1909.",
+    "A API consultada de Rashi1,3 retornou listas vazias. Outra edição ou acesso pode ser investigado; a lacuna não foi preenchida com uma atribuição inventada.",
+    "Revisão linguística externa, acessibilidade com leitores de tela humanos e avaliação de compreensão/transferência/retenção continuam pendentes."
+  ]
+}

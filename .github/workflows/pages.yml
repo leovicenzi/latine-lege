@@ -63,6 +63,8 @@ jobs:
           assert (site / 'assets/indices-data.js').is_file()
           assert (site / 'adendos/genesis-1-1/index.html').is_file()
           assert (site / 'adendos/genesis-1-2/index.html').is_file()
+          assert (site / 'adendos/genesis-1-3/index.html').is_file()
+          assert (site / 'data/adendos/genesis-1-3-etimologias.json').is_file()
           assert (site / 'data/adendos/genesis-1-1-flexoes-contagens.json').is_file()
           assert (site / 'docs/FLEXOES-GN-1-1.md').is_file()
           assert (site / 'pesquisa/indice-2-semantico/index.html').is_file()

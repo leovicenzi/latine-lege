@@ -12,6 +12,7 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 - **Lições estáticas:** https://leovicenzi.github.io/latine-lege/licoes.html
 - **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
 - **Biblioteca de Gn 1,2 — terra, trevas e Espírito:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-2/
+- **Biblioteca de Gn 1,3 — a palavra e a luz:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-3/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -74,7 +75,13 @@ No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.h
 
 Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `python3 scripts/construir.py`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
 
-## Etimologia nas duas bibliotecas
+## Biblioteca: Gn 1,3 — a palavra e a luz
+
+A [biblioteca de Gn 1,3](adendos/genesis-1-3/index.html) acrescenta **22 traduções em nove línguas, oito posições, 13 comentários, três fichas de transmissão e dez exercícios**. Separa `Fiat lux` da realização `facta est lux`, sujeito de agente, a conjunção `-que` de flexão e a tradução de aplicações espirituais. Figueiredo1885 e BedaPL91 cols.16–17 foram examinados em imagem. A ficha judaica é de Ramban; o endpoint vazio de Rashi não foi preenchido com uma atribuição inventada.
+
+São **36 fontes textuais/bibliográficas**, com **14 novas obtenções e 22 releituras de cache**, não 36 novas requisições. A extensão etimológica cobre as oito posições com sete lemas, reutiliza `deus/et/sum` e acrescenta quatro análises e **17 fontes lexicográficas** auditadas separadamente. O leitor aponta para a biblioteca correspondente ao selecionar Gn1,1–3, sempre em nova aba. Veja [consulta efetiva, arquivos e limites](docs/BIBLIOTECA-GN-1-3.md). O corpus, índices e lições permanecem intactos; o jogo continua em branch separada.
+
+## Etimologia inicial de Gn 1,1–2
 
 A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1–2**, com **18 análises de lemas**, formação, flexão, história dos sentidos e comparações classificadas entre português, espanhol, francês, italiano e inglês quando documentadas. Distingue herança, empréstimo, família, cognato distante e mera equivalência; a origem remota incerta de `inánis` e `cælum` permanece incerta.
 
