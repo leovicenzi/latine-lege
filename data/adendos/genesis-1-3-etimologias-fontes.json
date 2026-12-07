@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "gn13-en-fiat",
+      "url": "https://en.wiktionary.org/wiki/fiat",
+      "accessed_at": "2026-12-07T22:02:04.298783+00:00",
+      "sha256": "94ef5c1756638c6ec0ca43b0af680665582c608ac2d51f9f87642cc997731a98",
+      "title": "Wiktionary/Wikcionário · en-fiat",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-en-light",
+      "url": "https://en.wiktionary.org/wiki/light",
+      "accessed_at": "2026-12-07T22:02:04.224319+00:00",
+      "sha256": "c764631d6d5e13ff2c0a7f7d43f35c99a6371f4f07efa52cfbc8c9ae48338c6c",
+      "title": "Wiktionary/Wikcionário · en-light",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-es-luz",
+      "url": "https://en.wiktionary.org/wiki/luz",
+      "accessed_at": "2026-12-07T22:02:03.559079+00:00",
+      "sha256": "5b8ebe65aa8f19112c5271ffe795422ab1f9c8c71a10a8143078bb84be6ccc55",
+      "title": "Wiktionary/Wikcionário · es-luz",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-fr-lumiere",
+      "url": "https://www.cnrtl.fr/etymologie/lumi%C3%A8re",
+      "accessed_at": "2026-12-07T22:02:03.799715+00:00",
+      "sha256": "c0ba9fc4254a7c6781000a8cd2879146c8e53d02887d53ebb446d764869a7dea",
+      "title": "TLFi/CNRTL · lumière",
+      "kind": "Dicionário histórico institucional",
+      "supports": "Seção Étymologie et Histoire: luminaria/luminare e história dos sentidos."
+    },
+    {
+      "id": "gn13-it-luce",
+      "url": "https://en.wiktionary.org/wiki/luce",
+      "accessed_at": "2026-12-07T22:02:03.680041+00:00",
+      "sha256": "752eb66457bb1ce02fb2ee57c6ad67060087114f84a9d080323485648436c459",
+      "title": "Wiktionary/Wikcionário · it-luce",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-ls-dico",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=dico",
+      "accessed_at": "2026-12-07T22:02:01.236873+00:00",
+      "sha256": "d41d53721898cc39327fc407bc137df3c626c3e85f768c2c196609a34a348fc8",
+      "title": "Lewis & Short · dico",
+      "kind": "Léxico latino histórico, verbete e remissões",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-ls-facio",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=facio",
+      "accessed_at": "2026-12-07T22:02:01.457386+00:00",
+      "sha256": "40ad9bafb4c9883576b4a7b17860f6e1298f5d167d1b1dec928dd0f1c741ffa6",
+      "title": "Lewis & Short · facio",
+      "kind": "Léxico latino histórico, verbete e remissões",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-ls-fio",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=fio",
+      "accessed_at": "2026-12-07T22:02:01.305987+00:00",
+      "sha256": "51214a43ca7f8136058821f5fc57c0e52d4510dcd9e0ecba710c06955e64080a",
+      "title": "Lewis & Short · fio",
+      "kind": "Léxico latino histórico, verbete e remissões",
+      "supports": "Remissão lexical efetiva para facio, conferida no verbete correspondente; não é uma página vazia."
+    },
+    {
+      "id": "gn13-ls-lux",
+      "url": "https://alatius.com/ls/index.php?met=up&ord=lux",
+      "accessed_at": "2026-12-07T22:02:02.128141+00:00",
+      "sha256": "eac1a252c1ad4dd986a7cbf05f9443b066736701bb2c0be2d263763c3fc41bf4",
+      "title": "Lewis & Short · lux",
+      "kind": "Léxico latino histórico, verbete e remissões",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-pt-dizer",
+      "url": "https://pt.wiktionary.org/wiki/dizer",
+      "accessed_at": "2026-12-07T22:02:03.357757+00:00",
+      "sha256": "f3f05fbbc987857f6c216c3437569926d3c1bd26da59ca1f7ea294202b38daed",
+      "title": "Wiktionary/Wikcionário · pt-dizer",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-pt-fazer",
+      "url": "https://pt.wiktionary.org/wiki/fazer",
+      "accessed_at": "2026-12-07T22:02:03.378132+00:00",
+      "sha256": "de47cf7bcc0704cf84a606709a7f42641364460aeac5525337e81fffbad0016e",
+      "title": "Wiktionary/Wikcionário · pt-fazer",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-pt-luz",
+      "url": "https://pt.wiktionary.org/wiki/luz",
+      "accessed_at": "2026-12-07T22:02:03.383738+00:00",
+      "sha256": "db9b5a3897fcecf7de3a4758b5224f2b91d4d622dc0239cfb582992ad72b8c68",
+      "title": "Wiktionary/Wikcionário · pt-luz",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-w-dico",
+      "url": "https://en.wiktionary.org/wiki/dico",
+      "accessed_at": "2026-12-07T22:02:01.274118+00:00",
+      "sha256": "34b7e37b2d79eccfc2f47c5ff87369e989d61f7e1078ec2708544c72ba44b6a6",
+      "title": "Wiktionary/Wikcionário · w-dico",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-w-facio",
+      "url": "https://en.wiktionary.org/wiki/facio",
+      "accessed_at": "2026-12-07T22:02:02.072959+00:00",
+      "sha256": "edccb95f53676b9e10be418ece0a71820981d537538e208002b2d06c0026e48b",
+      "title": "Wiktionary/Wikcionário · w-facio",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-w-fio",
+      "url": "https://en.wiktionary.org/wiki/fio",
+      "accessed_at": "2026-12-07T22:02:01.350843+00:00",
+      "sha256": "e03e74b97a68dc3004730d451bef77e1f57c6f461def993394d1d7383d3ab1e0",
+      "title": "Wiktionary/Wikcionário · w-fio",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-w-lux",
+      "url": "https://en.wiktionary.org/wiki/lux",
+      "accessed_at": "2026-12-07T22:02:02.282266+00:00",
+      "sha256": "adbc7144cc1908555e0980df067fbd2ccfa49ad3c92cf916a01accdf976c7bd6",
+      "title": "Wiktionary/Wikcionário · w-lux",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    },
+    {
+      "id": "gn13-w-que",
+      "url": "https://en.wiktionary.org/wiki/-que",
+      "accessed_at": "2026-12-07T22:02:02.759081+00:00",
+      "sha256": "9c42fc6179883c0405365c9dc52a37efb7e732dfa6493a6a41e8c5b35bdb460e",
+      "title": "Wiktionary/Wikcionário · w-que",
+      "kind": "Fonte lexicográfica colaborativa; seção linguística identificada, não livro especializado diretamente consultado",
+      "supports": "Seções pertinentes do verbete: forma, sentido e/ou história explicitados na análise de Gn1,3."
+    }
+  ]
+}

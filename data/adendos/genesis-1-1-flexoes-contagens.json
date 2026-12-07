@@ -1,0 +1,4815 @@
+{
+  "schema_version": 1,
+  "id": "genesis-1-1-flexoes",
+  "verse": "In princípio creávit Deus cælum, et terram.",
+  "method": [
+    "Contamos tokens do corpus latino local de 73 livros, não de todas as Bíblias. As contagens não usam as traduções portuguesas nem um modelo de linguagem para classificar palavras.",
+    "Usamos o mesmo tokenizador de grafias exatas dos índices. Uma chave analítica separada remove acentos e expande ligaturas apenas para cotejar inventários explícitos de formas. As grafias de origem, seus subtotais e as referências ficam preservados. Isso não muda o índice 2, que continua aplicando somente minúsculas.",
+    "Cada token entra uma única vez em uma forma de um lema. Uma grafia que admite vários casos não recebe contagens duplicadas. Salvo a subdivisão revista dos 15 creáta, não apresentamos um censo por leitura sintática de cada ocorrência.",
+    "-Que é conjunção enclítica, não flexão nem variante de et. Registramos formas livres e formas acrescidas de -que separadamente, e mostramos a soma por flexão. Não se removem finais de palavras indiscriminadamente: somente as sete combinações declaradas no inventário são reconhecidas.",
+    "As contagens integrais incluem os trechos entre colchetes tal como distribuídos no corpus, inclusive notas editoriais, títulos e o prólogo de Eclesiástico. Informamos a parcela entre colchetes e a restante. Fora dos colchetes é um critério gráfico auxiliar, não garantia de texto bíblico criticamente depurado: não excluímos trechos deuterocanônicos por língua de origem nem alteramos uma linha do corpus.",
+    "Zero significa nenhuma ocorrência atribuída àquela forma deste lema neste corpus. Não significa inexistência da forma em latim. Zeros de formas homógrafas de outros lemas são acompanhados das exclusões por ocorrência.",
+    "Fontes morfológicas: seções latinas e tabelas de flexão dos verbetes Wiktionary já obtidos na pesquisa etimológica, confrontadas com Lewis & Short quando pertinente. O uso de cópias em cache não é contado como nova obtenção HTTP. Os links levam à bibliografia etimológica já auditada; não implicam consulta direta a livros citados pelos verbetes.",
+    "Esta é uma camada editorial específica para sete lemas, não uma lematização certificada de toda a Bíblia nem alteração das famílias provisórias dos índices. Sentidos, referentes e interpretações teológicas não são deduzidos dos totais."
+  ],
+  "editorial_sha256": "4e88f7426505eb12fa5068ae76c1fbd6fda0d171c4f13328a8a56cd4743f82b8",
+  "corpus": {
+    "books": 73,
+    "chapters": 1334,
+    "verses": 35809,
+    "tokens": 612431,
+    "bracket_tokens": 479,
+    "manifest": [
+      {
+        "book": "Genesis",
+        "sha256": "91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481",
+        "bytes": 183682
+      },
+      {
+        "book": "Exodus",
+        "sha256": "b1fbb4a65e645381ba5825efeafd99af0f5b36c4ff744dda6f9650458e461cb2",
+        "bytes": 150550
+      },
+      {
+        "book": "Leviticus",
+        "sha256": "0d3657192e0e0dfd847604310fa508685231bb9acf8c1159b28152b3263f7f5f",
+        "bytes": 104340
+      },
+      {
+        "book": "Numeri",
+        "sha256": "4859ab3543677d7e862ef66683a77948754c101ba462093cf8da63ba50f5d7e2",
+        "bytes": 149265
+      },
+      {
+        "book": "Deuteronomium",
+        "sha256": "44a67ccbb78701fd9215c5f7a1f43a113a0335f295797f5a379204fac981cccd",
+        "bytes": 132867
+      },
+      {
+        "book": "Josue",
+        "sha256": "0288054c570c12245028e2c5d69e118c098a4e4ddc5d71ffaaffec8f53ad5264",
+        "bytes": 90845
+      },
+      {
+        "book": "Judicum",
+        "sha256": "906e5d0fd4f7076bbfc7f0b3683d7762fca3d9b5ea6c175485f15461170d1ceb",
+        "bytes": 93408
+      },
+      {
+        "book": "Ruth",
+        "sha256": "66c8576d2abeaac2f91cd7022c7be0f711f8d6e723e530fc0618ba7ba29bbe87",
+        "bytes": 12648
+      },
+      {
+        "book": "Regum 1",
+        "sha256": "ad017420fc426950de5f39eaa1239e1c23ee20f09afcbacb1faab1a2d4ef7c9d",
+        "bytes": 127414
+      },
+      {
+        "book": "Regum 2",
+        "sha256": "50210b131566097b10b37a7504597933b41a350c8f891f91efb0774afc17930c",
+        "bytes": 102582
+      },
+      {
+        "book": "Regum 3",
+        "sha256": "1452bca1003e66edf5b035a30854307ad6ac7256d33f03a5ac30fd6764c04857",
+        "bytes": 122919
+      },
+      {
+        "book": "Regum 4",
+        "sha256": "a7983c34da2d9b8e48a691b8b5eb473046ffd58fe24cd2facbf3e6922d8427ea",
+        "bytes": 114448
+      },
+      {
+        "book": "Paralipomenon 1",
+        "sha256": "f1087efb58ca16adc5c1ecbd0c4dd7a84545689551620e6ad6e974be387097df",
+        "bytes": 106552
+      },
+      {
+        "book": "Paralipomenon 2",
+        "sha256": "d2249a8515a04e23cc0eb54ec7f7d6cb4f4b0d5b458b0d87cf1203da3aa9f012",
+        "bytes": 133474
+      },
+      {
+        "book": "Esdræ",
+        "sha256": "55671d4b476633821d55bbff47bbe1dc899217da974e50eeb1c95e987a452660",
+        "bytes": 37610
+      },
+      {
+        "book": "Nehemiæ",
+        "sha256": "8909b05447d8ccf5ffc2b5638b13049e4d090f40e6a9874bbe019ef6f4cd24c4",
+        "bytes": 53928
+      },
+      {
+        "book": "Tobiæ",
+        "sha256": "db13ef4f356378551eeb8b4925011ea09f6e3bb6e1a374647134d95962bc2dea",
+        "bytes": 36311
+      },
+      {
+        "book": "Judith",
+        "sha256": "0f2b74b1066914b4098a1a3a8bbea0aaf3835b0dc9dc2c9097b6101cadeac76c",
+        "bytes": 48859
+      },
+      {
+        "book": "Esther",
+        "sha256": "f22194e5a4358dddb6b41a6f71555a2f4b6dd6d4d177aba55736bb6bd1c55afa",
+        "bytes": 45477
+      },
+      {
+        "book": "Job",
+        "sha256": "481c9890c1eecfb180c60426e2d35b89f712ea9f7db92cf6d7d60d1401db7f22",
+        "bytes": 93180
+      },
+      {
+        "book": "Psalmi",
+        "sha256": "9548f1fd1ff0bd95a91992d5087548bcd85835dc5d1043b51c5e29427c668ab7",
+        "bytes": 228965
+      },
+      {
+        "book": "Proverbia",
+        "sha256": "d2c53cd37e7b696aba17534f51f306b11b199a531901014522836023a3f468be",
+        "bytes": 79266
+      },
+      {
+        "book": "Ecclesiastes",
+        "sha256": "f4368e0343a2fe5f84bff6eacf402ab5507205df43ac71b641a5cccdb3e8b602",
+        "bytes": 27193
+      },
+      {
+        "book": "Canticum Canticorum",
+        "sha256": "67b27ef6a97b408b4bca878faa0bede5489987c895459b886671776d30781b3e",
+        "bytes": 13220
+      },
+      {
+        "book": "Sapientia",
+        "sha256": "755ecadab70016cc9058587be2e714b0cb11e1c9b576f2bda73c6df22efbc197",
+        "bytes": 55982
+      },
+      {
+        "book": "Ecclesiasticus",
+        "sha256": "a6854082b0a4b00528ec13259ec5d1f64a58610960e4cc363437702a57697ce9",
+        "bytes": 156148
+      },
+      {
+        "book": "Isaias",
+        "sha256": "3bebbe9b20148f3c774a4fc903b5d732def0cb18eab6bdf077c2937426f974ef",
+        "bytes": 178425
+      },
+      {
+        "book": "Jeremias",
+        "sha256": "cd7829cbec0445be347d40e2fdc8060b36cd5bd375be0c94382bc948f59a6625",
+        "bytes": 209944
+      },
+      {
+        "book": "Lamentationes",
+        "sha256": "85be85c1e532d08bdb4d6031c682ca54b23a895f51dbdebcecade1f1767aea97",
+        "bytes": 18273
+      },
+      {
+        "book": "Baruch",
+        "sha256": "b14df06841f57a61035729ce4ef3ac168b9a51ef540f63bdefc1a468bbd050b9",
+        "bytes": 25963
+      },
+      {
+        "book": "Ezechiel",
+        "sha256": "2b6ed38e18b82f89fffe80a65d839ba4000333ad6fb49bc48ad8afb3d23e1b10",
+        "bytes": 191094
+      },
+      {
+        "book": "Daniel",
+        "sha256": "b330febb50f84b2ceeb5a7a0a9a7ef4d0bf9192f73b57956bab228a58306188b",
+        "bytes": 78824
+      },
+      {
+        "book": "Osee",
+        "sha256": "a90acb0151709fb573e1dfe011826b5f509ba3e22baf567485344b182c6c48e2",
+        "bytes": 25170
+      },
+      {
+        "book": "Joel",
+        "sha256": "e51e78aa44a95f3fea6b950f7ae3c27057a133d202b3428779a7d4cf64ad5be2",
+        "bytes": 9909
+      },
+      {
+        "book": "Amos",
+        "sha256": "2210f64720bb17eab4601ed3dbad707f1b83c966231def688e80d2ad17bf09c7",
+        "bytes": 20044
+      },
+      {
+        "book": "Abdias",
+        "sha256": "bbee623a49c39c81d77e2c321230347ce077cdfcb18a503e8ceecdf07a8ed202",
+        "bytes": 3033
+      },
+      {
+        "book": "Jonas",
+        "sha256": "f0c34d58f50fdbaff75be98a819f8095185572086248d2d48e666b853b2141ca",
+        "bytes": 6352
+      },
+      {
+        "book": "Michæa",
+        "sha256": "107924db46a8b7aed5eab13f2e52c08df7323f28baaba8a6e94250c2bfddb8c3",
+        "bytes": 14862
+      },
+      {
+        "book": "Nahum",
+        "sha256": "eb68547f0cc2f78949d39ec87f2745ff09ed298666383b8e10bdaef8a442da52",
+        "bytes": 6382
+      },
+      {
+        "book": "Habacuc",
+        "sha256": "c858fa7b707a074aabbc394ac49a0eead4f35e9a3f2a6b7e5ba6864dd39904ec",
+        "bytes": 7276
+      },
+      {
+        "book": "Sophonias",
+        "sha256": "10eb0d3349b2933c31294c3de887da4b50650aa14e18d93ff9db86a3d44cae2c",
+        "bytes": 7787
+      },
+      {
+        "book": "Aggæus",
+        "sha256": "6648aefbef384707ac23dedeb0e0923615c06becf78ca55c7eeef49f27c1c074",
+        "bytes": 5648
+      },
+      {
+        "book": "Zacharias",
+        "sha256": "e5b8fbe9a8a2f656afd97b2e675c8636973a4f2b2e8dbd73421188e99612b0b4",
+        "bytes": 30428
+      },
+      {
+        "book": "Malachias",
+        "sha256": "ff2c679bb23b3d884cf6e53b7533972744162cfe21fd4a0958609cfb0eb4417b",
+        "bytes": 8601
+      },
+      {
+        "book": "Machabæorum 1",
+        "sha256": "151ea2605409a77db88deb6a5c47c03fc4cf9d82a9e9e4170a89d4b7b49747ca",
+        "bytes": 119875
+      },
+      {
+        "book": "Machabæorum 2",
+        "sha256": "bb740f340b10205f96b8212716d35ac8223334a673c68b2524c7ccfb25441dbd",
+        "bytes": 82844
+      },
+      {
+        "book": "Matthæus",
+        "sha256": "c5cc5d3c1f5d72498a2e027eadc5af186856a77fc2ebedb12bbc78ed4cb6e28d",
+        "bytes": 119126
+      },
+      {
+        "book": "Marcus",
+        "sha256": "80af98e096fa1be93be827fe3f1bb1141afb97b12c24b061e0ab602af41f8dbe",
+        "bytes": 74250
+      },
+      {
+        "book": "Lucas",
+        "sha256": "d3082dcfd4d1ad8ab07b1cb35659a7654b8be735bd138b4aea04d5d485c61140",
+        "bytes": 128619
+      },
+      {
+        "book": "Joannes",
+        "sha256": "829248a4fb054023a417b9c5de0a6f568ed92107a8607ac9a8e6f73b94169a8f",
+        "bytes": 95282
+      },
+      {
+        "book": "Actus Apostolorum",
+        "sha256": "bc73178dc92f9340483edc2a024cc2b488bdee33252f99aa4a187197309a0791",
+        "bytes": 125426
+      },
+      {
+        "book": "Ad Romanos",
+        "sha256": "88c921d9d9ad1ccd735c9692724f75bfb740844f0b7cfda4fa21239c8fb03d79",
+        "bytes": 48224
+      },
+      {
+        "book": "Ad Corinthios 1",
+        "sha256": "713b807e612572b50d213a8b2fba286a9ea73d523af0653c97216ae99f87e415",
+        "bytes": 47091
+      },
+      {
+        "book": "Ad Corinthios 2",
+        "sha256": "8fb83c6e9b947e2f006077333e1a3950e3ddc34aaa584dd1c897c38214e786c3",
+        "bytes": 31267
+      },
+      {
+        "book": "Ad Galatas",
+        "sha256": "f2f4eddf6b83d4b10574c41668a02d5058afd216ff3090dcf8fe43fc96a4ddec",
+        "bytes": 15578
+      },
+      {
+        "book": "Ad Ephesios",
+        "sha256": "4b8f4f922502f610e86687b207f1b193dac0cec0e00e473d97244715206d64c6",
+        "bytes": 16113
+      },
+      {
+        "book": "Ad Philippenses",
+        "sha256": "a3dab6f2c5c48317857286b93e290ebbb220312b20ca706d8b535f499fb4c36a",
+        "bytes": 11276
+      },
+      {
+        "book": "Ad Colossenses",
+        "sha256": "af6e247cea95332d58bf2bf51074d21409087002904c86970df23d5af98d2a0e",
+        "bytes": 10746
+      },
+      {
+        "book": "Ad Thessalonicenses 1",
+        "sha256": "1564bdcf04c91e0d43809db5f3fbc8b4a92049cd3cfcea5556dbfa2ef3a6702b",
+        "bytes": 9917
+      },
+      {
+        "book": "Ad Thessalonicenses 2",
+        "sha256": "7b1cb1b0815964243b5ac18d8783606e87685378d199b2ceaada8c2ff7a641a9",
+        "bytes": 5339
+      },
+      {
+        "book": "Ad Timotheum 1",
+        "sha256": "c72b6dc92ea59868d97db41bd35b7e404fbf890d33f30ecb478e2283a3bfce66",
+        "bytes": 12265
+      },
+      {
+        "book": "Ad Timotheum 2",
+        "sha256": "60006be774ab7285aa1230ac432278c01ff5be74032f22d76f3629f9ce07d1ce",
+        "bytes": 8749
+      },
+      {
+        "book": "Ad Titum",
+        "sha256": "3dae0d1bb4e9a6b52b57fa6f07601ea520fbe22e568c9d4f131bd7b837628a88",
+        "bytes": 5094
+      },
+      {
+        "book": "Ad Philemonem",
+        "sha256": "52deba66627284b95142f987092eebad9ea26d4acb094896ce3dc80fe11c7535",
+        "bytes": 2188
+      },
+      {
+        "book": "Ad Hebræos",
+        "sha256": "6eb5f17d2d82a41eaba77dd679c2f63214d27b92c30f4598a856623c2d1d511e",
+        "bytes": 35707
+      },
+      {
+        "book": "Jacobi",
+        "sha256": "f465f8cbdec0b4f2048b6f693471ce2920b414c087b1c8cd54af9b5de2576199",
+        "bytes": 12360
+      },
+      {
+        "book": "Petri 1",
+        "sha256": "4da85c06372834317c6c4619e897403492aa127e1d806d53869fb9ed81fa9101",
+        "bytes": 12940
+      },
+      {
+        "book": "Petri 2",
+        "sha256": "358324dba0c92e7e1347f7ab4bb0e63143296ba3ac711e3637184e0fe29e98b0",
+        "bytes": 8255
+      },
+      {
+        "book": "Joannis 1",
+        "sha256": "2e65b2aba4c7790b2ad9987a064545e90e43cbb3d11819d654235ab2de22bc3e",
+        "bytes": 12442
+      },
+      {
+        "book": "Joannis 2",
+        "sha256": "5e2b6162b4197c8dfabb3f88ae9a4e077471f1ec9ecd67bdb4505bd6dae0ace5",
+        "bytes": 1499
+      },
+      {
+        "book": "Joannis 3",
+        "sha256": "195fa84f0b6f7170fe86a84cd0da8dc8a13c7ae602ce2defa0cf7b900be10fe5",
+        "bytes": 1576
+      },
+      {
+        "book": "Judæ",
+        "sha256": "470389fdd2bf6539ed911a951f43d76d5b36a150cfbfb7e23d29a0ee380d83c7",
+        "bytes": 3551
+      },
+      {
+        "book": "Apocalypsis",
+        "sha256": "8a7812c06e6e61f39eec9c2d4b0c1eaa4a5df9696fa24ccd5a75ba27cdaafcd0",
+        "bytes": 58415
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "in",
+      "word": 1,
+      "surface": "In",
+      "title": "A palavra permanece; a construção muda",
+      "paragraphs": [
+        "In é uma preposição invariável: não tem singular/plural, gênero, pessoa ou tempos verbais. In e in são diferenças de caixa, não flexões. A contagem reúne ambas, preservando as duas grafias na discriminação.",
+        "O que varia é a construção ao redor. In com ablativo pode situar em/no, no espaço ou no tempo; com acusativo pode apresentar direção para dentro de, finalidade ou outras relações. Isso é regência e sentido contextual, não uma conjugação da preposição.",
+        "In princípio, a expressão situa o começo do relato. Em Gn 1,9, in locum unum apresenta o lugar para o qual as águas se reúnem. A oposição não deve ser reduzida à regra de que todo acusativo significa movimento: a construção completa decide.",
+        "Estas são contagens da palavra escrita, não uma classificação das 22 mil ocorrências entre acusativo e ablativo. Prefixos in- dentro de outras palavras não foram contados como ocorrências da preposição."
+      ],
+      "forms": [
+        {
+          "key": "in",
+          "label": "in",
+          "analysis": "Preposição invariável; regência e função dependem da expressão.",
+          "count": 22662,
+          "free_count": 22662,
+          "enclitic_count": 0,
+          "bracket_count": 24,
+          "outside_brackets": 22638,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "In",
+              "count": 788,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 1,
+                "surface": "In",
+                "position": 1
+              }
+            },
+            {
+              "spelling": "in",
+              "count": 21874,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 6,
+                "word": 6,
+                "surface": "in",
+                "position": 64
+              }
+            }
+          ]
+        }
+      ],
+      "clitics": {},
+      "exclusions": [],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 1,
+          "surface": "In",
+          "explanation": "In princípio: no começo; o grupo inteiro tem valor temporal.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 1,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 9,
+          "word": 10,
+          "surface": "in",
+          "explanation": "In locum unum: para um só lugar; a preposição não mudou de forma.",
+          "text": "Dixit vero Deus: Congregéntur aquæ, quæ sub cælo sunt, in locum unum: et appáreat árida. Et factum est ita.",
+          "position": 113,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-in",
+        "ls-in"
+      ],
+      "count": 22662,
+      "free_count": 22662,
+      "enclitic_count": 0,
+      "bracket_count": 24,
+      "outside_brackets": 22638,
+      "excluded_count": 0,
+      "attested_forms": 1
+    },
+    {
+      "id": "principium",
+      "word": 2,
+      "surface": "princípio",
+      "title": "Um nome neutro: começo como circunstância, sujeito ou objeto",
+      "paragraphs": [
+        "Principium é um nome neutro da segunda declinação. Em Gn 1,1, princípio corresponde ao ablativo singular principiō, introduzido por in. Uma forma do lema não é um outro significado etimológico: o nome continua sendo começo/princípio, agora empregado numa relação temporal.",
+        "O nominativo e o acusativo singulares têm a mesma forma principium; no plural, ambos têm principia. O dativo e o ablativo singulares coincidem em principio; no plural, em principiis. Chama-se sincretismo a coincidência de formas. A mesma contagem gráfica não pode ser somada novamente para cada caso possível.",
+        "Princípium aparece, por exemplo, em Pr 9,10: o temor do Senhor é o princípio da sabedoria. Princípia, em Jó 28,1, é plural e designa origens/fontes de veios de prata. Não é o substantivo princeps, príncipe/chefe, nem as flexões príncipi ou príncipes.",
+        "O genitivo singular pode ter principii e, no latim antigo, a variante contraída principi. Foram revistos os 15 tokens príncipi/Príncipi do corpus: pertencem a princeps, não a principium. Por isso o genitivo contraído recebe zero ocorrências atribuídas a este lema, embora haja homografia após retirar acentos.",
+        "Uma das ocorrências de princípium está entre colchetes em Est 11,2, na observação Hoc quoque princípium erat in editióne vulgáta. A contagem integral a inclui; a coluna fora dos colchetes permite identificá-la sem apagar o original.",
+        "As contagens não escolhem entre leituras literais ou cristológicas. A discussão no Filho continua na seção etimológica e no comentário de Jerônimo, não como uma nova flexão."
+      ],
+      "forms": [
+        {
+          "key": "principium",
+          "label": "principium",
+          "analysis": "Nominativo/acusativo/vocativo singular neutro; forma sincrética.",
+          "count": 24,
+          "free_count": 24,
+          "enclitic_count": 0,
+          "bracket_count": 1,
+          "outside_brackets": 23,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "princípium",
+              "count": 18,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 10,
+                "verse": 10,
+                "word": 3,
+                "surface": "princípium",
+                "position": 4004
+              }
+            },
+            {
+              "spelling": "Princípium",
+              "count": 6,
+              "enclitic": false,
+              "first": {
+                "book": "Numeri",
+                "chapter": 24,
+                "verse": 20,
+                "word": 7,
+                "surface": "Princípium",
+                "position": 72978
+              }
+            }
+          ]
+        },
+        {
+          "key": "principii",
+          "label": "principiī",
+          "analysis": "Genitivo singular, forma não contraída.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "principi",
+          "label": "principī",
+          "analysis": "Variante contraída antiga do genitivo singular; os príncipi encontrados são de princeps e foram excluídos.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 15,
+          "spellings": []
+        },
+        {
+          "key": "principio",
+          "label": "principiō",
+          "analysis": "Dativo ou ablativo singular; em Gn 1,1, ablativo em expressão temporal.",
+          "count": 45,
+          "free_count": 45,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 45,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "princípio",
+              "count": 45,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 2,
+                "surface": "princípio",
+                "position": 2
+              }
+            }
+          ]
+        },
+        {
+          "key": "principia",
+          "label": "principia",
+          "analysis": "Nominativo/acusativo/vocativo plural neutro; em Jó 28,1, acusativo.",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "princípia",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Job",
+                "chapter": 28,
+                "verse": 1,
+                "word": 5,
+                "surface": "princípia:",
+                "position": 261036
+              }
+            }
+          ]
+        },
+        {
+          "key": "principiorum",
+          "label": "principiōrum",
+          "analysis": "Genitivo plural.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "principiis",
+          "label": "principiīs",
+          "analysis": "Dativo ou ablativo plural.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        }
+      ],
+      "clitics": {},
+      "exclusions": [
+        {
+          "key": "principi",
+          "reason": "Os 15 contextos príncipi/Príncipi são dativos de princeps, não genitivo contraído de principium.",
+          "references": [
+            {
+              "book": "Exodus",
+              "chapter": 22,
+              "verse": 28,
+              "word": 5,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Regum 4",
+              "chapter": 4,
+              "verse": 13,
+              "word": 28,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Esdræ",
+              "chapter": 1,
+              "verse": 8,
+              "word": 16,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Nehemiæ",
+              "chapter": 7,
+              "verse": 2,
+              "word": 7,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Judith",
+              "chapter": 5,
+              "verse": 1,
+              "word": 4,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Job",
+              "chapter": 31,
+              "verse": 37,
+              "word": 9,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 50,
+              "verse": 17,
+              "word": 8,
+              "surface": "príncipi."
+            },
+            {
+              "book": "Ezechiel",
+              "chapter": 28,
+              "verse": 2,
+              "word": 4,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Ezechiel",
+              "chapter": 44,
+              "verse": 3,
+              "word": 1,
+              "surface": "príncipi."
+            },
+            {
+              "book": "Ezechiel",
+              "chapter": 45,
+              "verse": 7,
+              "word": 1,
+              "surface": "Príncipi"
+            },
+            {
+              "book": "Ezechiel",
+              "chapter": 45,
+              "verse": 16,
+              "word": 7,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Machabæorum 1",
+              "chapter": 15,
+              "verse": 1,
+              "word": 14,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Machabæorum 1",
+              "chapter": 15,
+              "verse": 21,
+              "word": 14,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Machabæorum 1",
+              "chapter": 15,
+              "verse": 24,
+              "word": 6,
+              "surface": "príncipi"
+            },
+            {
+              "book": "Marcus",
+              "chapter": 1,
+              "verse": 44,
+              "word": 11,
+              "surface": "príncipi"
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 2,
+          "surface": "princípio",
+          "explanation": "In princípio: ablativo singular; quando se situa a ação.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 2,
+          "bracket": false
+        },
+        {
+          "book": "Proverbia",
+          "chapter": 9,
+          "verse": 10,
+          "word": 1,
+          "surface": "Princípium",
+          "explanation": "Princípium sapiéntiæ: nominativo singular na predicação; sapiéntiæ depende dele.",
+          "text": "Princípium sapiéntiæ timor Dómini, et sciéntia sanctórum prudéntia.",
+          "position": 299012,
+          "bracket": false
+        },
+        {
+          "book": "Job",
+          "chapter": 28,
+          "verse": 1,
+          "word": 5,
+          "surface": "princípia:",
+          "explanation": "Argéntum ... habet ... princípia: plural, objeto de habet; não é um príncipe.",
+          "text": "Habet argéntum venárum suárum princípia: et auro locus est, in quo conflátur.",
+          "position": 261036,
+          "bracket": false
+        },
+        {
+          "book": "Esther",
+          "chapter": 11,
+          "verse": 2,
+          "word": 3,
+          "surface": "princípium",
+          "explanation": "Ocorrência na nota entre colchetes, não escondida dentro do total.",
+          "text": "[Hoc quoque princípium erat in editióne vulgáta, quod nec in Hebrǽo, nec apud ullum fertur intérpretum.] Anno secúndo, regnánte Artaxérxe máximo, prima die mensis Nisan, vidit sómnium Mardochǽus fílius Jáiri, fílii Sémei, fílii Cis, de tribu Bénjamin:",
+          "position": 251577,
+          "bracket": true
+        }
+      ],
+      "sources": [
+        "lat-principium",
+        "ls-principium"
+      ],
+      "count": 70,
+      "free_count": 70,
+      "enclitic_count": 0,
+      "bracket_count": 1,
+      "outside_brackets": 69,
+      "excluded_count": 15,
+      "attested_forms": 3
+    },
+    {
+      "id": "creo",
+      "word": 3,
+      "surface": "creávit",
+      "title": "Pessoa, tempo, voz e particípios: nem toda criação escrita é uma flexão",
+      "paragraphs": [
+        "Creávit é a terceira pessoa singular do perfeito do indicativo ativo: ele criou. A base do perfeito creāv- ajuda a reconhecer creávi, eu criei. Creásti, tu criaste, é uma forma sincopada: a sequência de creāvistī foi reduzida; não se trata de outro verbo.",
+        "O presente creo, eu crio, também ocorre. Não seria encontrado por uma pesquisa restrita ao prefixo crea-. O presente pode participar de um anúncio profético em Is 65,17–18: o tempo gramatical e o alcance temporal no discurso não são uma única coisa.",
+        "Creábit é futuro ativo, ele criará; creábitur e creabúntur são futuros passivos, será criado e serão criados. Crearéntur é subjuntivo imperfeito passivo. O sentido da oração com ántequam em Eclo 23,29 depende do conjunto, não de uma tradução mecânica pelo subjuntivo português.",
+        "Crea é imperativo: cria! Em Sl 50,12, Cor mundum crea in me Deus é um pedido dirigido a Deus, não uma afirmação de que ele já criou. Creans é particípio presente ativo, aquele que cria/criando, e pode caracterizar o sujeito sem ser o verbo finito principal.",
+        "Creátus, creáta, creátum, creáti e creátam são flexões do particípio perfeito passivo. Podem integrar tempos compostos com esse, como creáti sunt, ou funcionar como qualificadores. A contagem registra o token do particípio; não soma sunt como outra ocorrência de creo nem confunde uma construção de duas palavras com um token.",
+        "Creáta é formalmente feminino singular ou neutro plural. Nos 15 contextos revistos, há cinco femininos singulares e dez neutros plurais: sapiéntia creáta est, em Eclo 1,4, não tem o mesmo número de creáta sunt, em Gn 2,4. A forma escrita sozinha não decide esse número.",
+        "Creavítque em Gn 1,21 contém creavit + a conjunção enclítica -que, e criou. Conta uma vez nesta família e aparece separado das 37 ocorrências livres de creávit/Creávit. A mudança do lugar do acento na grafia não cria outro tempo verbal.",
+        "Creátor, creatúra e creatiónis são substantivos derivados, não tempos ou casos de creavit. Há uma sutileza adicional: a tabela latina permite creātor como imperativo futuro passivo e creātūra como particípio futuro feminino. Nos contextos encontrados, porém, os homógrafos são substantivos: seis tokens creator e 40 tokens criatura nas três formas revisadas foram excluídos da contagem verbal.",
+        "A tabela principal contém todas as formas atribuídas a creo e efetivamente encontradas. A expansão de zeros oferece um paradigma de referência, inclusive variantes indicadas pela fonte. Não promete esgotar todas as contrações, grafias e construções perifrásticas de toda a história do latim. Formas compostas contam seus componentes, não recebem frequências independentes sem análise da sequência."
+      ],
+      "forms": [
+        {
+          "key": "creo",
+          "label": "creō",
+          "analysis": "Indicativo presente ativo, 1ª singular",
+          "count": 3,
+          "free_count": 3,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 3,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creo",
+              "count": 3,
+              "enclitic": false,
+              "first": {
+                "book": "Isaias",
+                "chapter": 65,
+                "verse": 17,
+                "word": 4,
+                "surface": "creo",
+                "position": 364120
+              }
+            }
+          ]
+        },
+        {
+          "key": "creas",
+          "label": "creās",
+          "analysis": "Indicativo presente ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creat",
+          "label": "creat",
+          "analysis": "Indicativo presente ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creamus",
+          "label": "creāmus",
+          "analysis": "Indicativo presente ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatis",
+          "label": "creātis",
+          "analysis": "Indicativo presente ativo, 2ª plural / Particípio perfeito passivo, dativo/ablativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creant",
+          "label": "creant",
+          "analysis": "Indicativo presente ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabam",
+          "label": "creābam",
+          "analysis": "Indicativo imperfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabas",
+          "label": "creābās",
+          "analysis": "Indicativo imperfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabat",
+          "label": "creābat",
+          "analysis": "Indicativo imperfeito ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabamus",
+          "label": "creābāmus",
+          "analysis": "Indicativo imperfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabatis",
+          "label": "creābātis",
+          "analysis": "Indicativo imperfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabant",
+          "label": "creābant",
+          "analysis": "Indicativo imperfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabo",
+          "label": "creābō",
+          "analysis": "Indicativo futuro ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabis",
+          "label": "creābis",
+          "analysis": "Indicativo futuro ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabit",
+          "label": "creābit",
+          "analysis": "Indicativo futuro ativo, 3ª singular",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creábit",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Isaias",
+                "chapter": 4,
+                "verse": 5,
+                "word": 2,
+                "surface": "creábit",
+                "position": 341545
+              }
+            }
+          ]
+        },
+        {
+          "key": "creabimus",
+          "label": "creābimus",
+          "analysis": "Indicativo futuro ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabitis",
+          "label": "creābitis",
+          "analysis": "Indicativo futuro ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabunt",
+          "label": "creābunt",
+          "analysis": "Indicativo futuro ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavi",
+          "label": "creāvī",
+          "analysis": "Indicativo perfeito ativo, 1ª singular",
+          "count": 8,
+          "free_count": 8,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 8,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creávi",
+              "count": 7,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 6,
+                "verse": 7,
+                "word": 5,
+                "surface": "creávi,",
+                "position": 2367
+              }
+            },
+            {
+              "spelling": "Creávi",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Isaias",
+                "chapter": 57,
+                "verse": 19,
+                "word": 1,
+                "surface": "Creávi",
+                "position": 361381
+              }
+            }
+          ]
+        },
+        {
+          "key": "creavisti",
+          "label": "creāvistī",
+          "analysis": "Indicativo perfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavit",
+          "label": "creāvit",
+          "analysis": "Indicativo perfeito ativo, 3ª singular",
+          "count": 38,
+          "free_count": 37,
+          "enclitic_count": 1,
+          "bracket_count": 0,
+          "outside_brackets": 38,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creávit",
+              "count": 34,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 3,
+                "surface": "creávit",
+                "position": 3
+              }
+            },
+            {
+              "spelling": "Creavítque",
+              "count": 1,
+              "enclitic": true,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 21,
+                "word": 1,
+                "surface": "Creavítque",
+                "position": 303
+              }
+            },
+            {
+              "spelling": "Creávit",
+              "count": 3,
+              "enclitic": false,
+              "first": {
+                "book": "Sapientia",
+                "chapter": 1,
+                "verse": 14,
+                "word": 1,
+                "surface": "Creávit",
+                "position": 312380
+              }
+            }
+          ]
+        },
+        {
+          "key": "creavimus",
+          "label": "creāvimus",
+          "analysis": "Indicativo perfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavistis",
+          "label": "creāvistis",
+          "analysis": "Indicativo perfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverunt",
+          "label": "creāvērunt",
+          "analysis": "Indicativo perfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavere",
+          "label": "creāvēre",
+          "analysis": "Indicativo perfeito ativo, 3ª plural, variante de creāvērunt",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveram",
+          "label": "creāveram",
+          "analysis": "Indicativo mais-que-perfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveras",
+          "label": "creāverās",
+          "analysis": "Indicativo mais-que-perfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverat",
+          "label": "creāverat",
+          "analysis": "Indicativo mais-que-perfeito ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveramus",
+          "label": "creāverāmus",
+          "analysis": "Indicativo mais-que-perfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveratis",
+          "label": "creāverātis",
+          "analysis": "Indicativo mais-que-perfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverant",
+          "label": "creāverant",
+          "analysis": "Indicativo mais-que-perfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavero",
+          "label": "creāverō",
+          "analysis": "Indicativo futuro perfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveris",
+          "label": "creāveris",
+          "analysis": "Indicativo futuro perfeito ativo, 2ª singular / Subjuntivo perfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverit",
+          "label": "creāverit",
+          "analysis": "Indicativo futuro perfeito ativo, 3ª singular / Subjuntivo perfeito ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverimus",
+          "label": "creāverimus",
+          "analysis": "Indicativo futuro perfeito ativo, 1ª plural / Subjuntivo perfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaveritis",
+          "label": "creāveritis",
+          "analysis": "Indicativo futuro perfeito ativo, 2ª plural / Subjuntivo perfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverint",
+          "label": "creāverint",
+          "analysis": "Indicativo futuro perfeito ativo, 3ª plural / Subjuntivo perfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creor",
+          "label": "creor",
+          "analysis": "Indicativo presente passivo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearis",
+          "label": "creāris",
+          "analysis": "Indicativo presente passivo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatur",
+          "label": "creātur",
+          "analysis": "Indicativo presente passivo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creamur",
+          "label": "creāmur",
+          "analysis": "Indicativo presente passivo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creamini",
+          "label": "creāminī",
+          "analysis": "Indicativo presente passivo, 2ª plural / Imperativo presente passivo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantur",
+          "label": "creantur",
+          "analysis": "Indicativo presente passivo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creare",
+          "label": "creāre",
+          "analysis": "Indicativo presente passivo, 2ª singular, alternativa em -re / Imperativo presente passivo, 2ª singular; também infinitivo presente ativo",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabar",
+          "label": "creābar",
+          "analysis": "Indicativo imperfeito passivo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabaris",
+          "label": "creābāris",
+          "analysis": "Indicativo imperfeito passivo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabatur",
+          "label": "creābātur",
+          "analysis": "Indicativo imperfeito passivo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabamur",
+          "label": "creābāmur",
+          "analysis": "Indicativo imperfeito passivo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabamini",
+          "label": "creābāminī",
+          "analysis": "Indicativo imperfeito passivo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabantur",
+          "label": "creābantur",
+          "analysis": "Indicativo imperfeito passivo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabare",
+          "label": "creābāre",
+          "analysis": "Indicativo imperfeito passivo, 2ª singular, alternativa em -re",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabor",
+          "label": "creābor",
+          "analysis": "Indicativo futuro passivo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaberis",
+          "label": "creāberis",
+          "analysis": "Indicativo futuro passivo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabitur",
+          "label": "creābitur",
+          "analysis": "Indicativo futuro passivo, 3ª singular",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creábitur",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Psalmi",
+                "chapter": 101,
+                "verse": 19,
+                "word": 9,
+                "surface": "creábitur,",
+                "position": 286758
+              }
+            }
+          ]
+        },
+        {
+          "key": "creabimur",
+          "label": "creābimur",
+          "analysis": "Indicativo futuro passivo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabimini",
+          "label": "creābiminī",
+          "analysis": "Indicativo futuro passivo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creabuntur",
+          "label": "creābuntur",
+          "analysis": "Indicativo futuro passivo, 3ª plural",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creabúntur",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Psalmi",
+                "chapter": 103,
+                "verse": 30,
+                "word": 5,
+                "surface": "creabúntur:",
+                "position": 287447
+              }
+            }
+          ]
+        },
+        {
+          "key": "creabere",
+          "label": "creābere",
+          "analysis": "Indicativo futuro passivo, 2ª singular, alternativa em -re",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creem",
+          "label": "creem",
+          "analysis": "Subjuntivo presente ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crees",
+          "label": "creēs",
+          "analysis": "Subjuntivo presente ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creet",
+          "label": "creet",
+          "analysis": "Subjuntivo presente ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creemus",
+          "label": "creēmus",
+          "analysis": "Subjuntivo presente ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creetis",
+          "label": "creētis",
+          "analysis": "Subjuntivo presente ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creent",
+          "label": "creent",
+          "analysis": "Subjuntivo presente ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearem",
+          "label": "creārem",
+          "analysis": "Subjuntivo imperfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creares",
+          "label": "creārēs",
+          "analysis": "Subjuntivo imperfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearet",
+          "label": "creāret",
+          "analysis": "Subjuntivo imperfeito ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearemus",
+          "label": "creārēmus",
+          "analysis": "Subjuntivo imperfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearetis",
+          "label": "creārētis",
+          "analysis": "Subjuntivo imperfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearent",
+          "label": "creārent",
+          "analysis": "Subjuntivo imperfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaverim",
+          "label": "creāverim",
+          "analysis": "Subjuntivo perfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavissem",
+          "label": "creāvissem",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavisses",
+          "label": "creāvissēs",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavisset",
+          "label": "creāvisset",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavissemus",
+          "label": "creāvissēmus",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavissetis",
+          "label": "creāvissētis",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavissent",
+          "label": "creāvissent",
+          "analysis": "Subjuntivo mais-que-perfeito ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creer",
+          "label": "creer",
+          "analysis": "Subjuntivo presente passivo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creeris",
+          "label": "creēris",
+          "analysis": "Subjuntivo presente passivo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creetur",
+          "label": "creētur",
+          "analysis": "Subjuntivo presente passivo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creemur",
+          "label": "creēmur",
+          "analysis": "Subjuntivo presente passivo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creemini",
+          "label": "creēminī",
+          "analysis": "Subjuntivo presente passivo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creentur",
+          "label": "creentur",
+          "analysis": "Subjuntivo presente passivo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creere",
+          "label": "creēre",
+          "analysis": "Subjuntivo presente passivo, 2ª singular, alternativa em -re",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearer",
+          "label": "creārer",
+          "analysis": "Subjuntivo imperfeito passivo, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creareris",
+          "label": "creārēris",
+          "analysis": "Subjuntivo imperfeito passivo, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearetur",
+          "label": "creārētur",
+          "analysis": "Subjuntivo imperfeito passivo, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearemur",
+          "label": "creārēmur",
+          "analysis": "Subjuntivo imperfeito passivo, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearemini",
+          "label": "creārēminī",
+          "analysis": "Subjuntivo imperfeito passivo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearentur",
+          "label": "creārentur",
+          "analysis": "Subjuntivo imperfeito passivo, 3ª plural",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "crearéntur",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Ecclesiasticus",
+                "chapter": 23,
+                "verse": 29,
+                "word": 5,
+                "surface": "crearéntur,",
+                "position": 328671
+              }
+            }
+          ]
+        },
+        {
+          "key": "crearere",
+          "label": "creārēre",
+          "analysis": "Subjuntivo imperfeito passivo, 2ª singular, alternativa em -re",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creasti",
+          "label": "creāstī",
+          "analysis": "Indicativo perfeito ativo, 2ª singular, forma sincopada de creāvistī",
+          "count": 2,
+          "free_count": 2,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 2,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creásti",
+              "count": 2,
+              "enclitic": false,
+              "first": {
+                "book": "Psalmi",
+                "chapter": 88,
+                "verse": 13,
+                "word": 5,
+                "surface": "creásti.",
+                "position": 284344
+              }
+            }
+          ]
+        },
+        {
+          "key": "creastis",
+          "label": "creāstis",
+          "analysis": "Indicativo perfeito ativo, 2ª plural, forma sincopada",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crearunt",
+          "label": "creārunt",
+          "analysis": "Indicativo perfeito ativo, 3ª plural, forma sincopada",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "crea",
+          "label": "creā",
+          "analysis": "Imperativo presente ativo, 2ª singular",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "crea",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Psalmi",
+                "chapter": 50,
+                "verse": 12,
+                "word": 3,
+                "surface": "crea",
+                "position": 276201
+              }
+            }
+          ]
+        },
+        {
+          "key": "create",
+          "label": "creāte",
+          "analysis": "Imperativo presente ativo, 2ª plural / Particípio perfeito passivo, masculino vocativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creato",
+          "label": "creātō",
+          "analysis": "Imperativo futuro ativo, 2ª/3ª singular / Particípio perfeito passivo, masculino/neutro dativo/ablativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatote",
+          "label": "creātōte",
+          "analysis": "Imperativo futuro ativo, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creanto",
+          "label": "creantō",
+          "analysis": "Imperativo futuro ativo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creator",
+          "label": "creātor",
+          "analysis": "Imperativo futuro passivo, 2ª/3ª singular; homógrafo do nome de agente creātor",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 6,
+          "spellings": []
+        },
+        {
+          "key": "creantor",
+          "label": "creantor",
+          "analysis": "Imperativo futuro passivo, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creari",
+          "label": "creārī",
+          "analysis": "Infinitivo presente passivo",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creavisse",
+          "label": "creāvisse",
+          "analysis": "Infinitivo perfeito ativo",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creasse",
+          "label": "creāsse",
+          "analysis": "Infinitivo perfeito ativo, forma sincopada",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandi",
+          "label": "creandī",
+          "analysis": "Gerúndio, genitivo / Gerundivo, masculino/neutro genitivo singular ou masculino nominativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creando",
+          "label": "creandō",
+          "analysis": "Gerúndio, dativo/ablativo; também formas do gerundivo / Gerundivo, masculino/neutro dativo/ablativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandum",
+          "label": "creandum",
+          "analysis": "Gerúndio, acusativo; também forma do gerundivo / Gerundivo, masculino acusativo singular ou neutro nominativo/acusativo/vocativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatu",
+          "label": "creātū",
+          "analysis": "Supino em -ū",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatus",
+          "label": "creātus",
+          "analysis": "Particípio perfeito passivo, masculino nominativo singular",
+          "count": 5,
+          "free_count": 5,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 5,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creátus",
+              "count": 5,
+              "enclitic": false,
+              "first": {
+                "book": "Sapientia",
+                "chapter": 10,
+                "verse": 1,
+                "word": 15,
+                "surface": "creátus,",
+                "position": 315279
+              }
+            }
+          ]
+        },
+        {
+          "key": "creata",
+          "label": "creāta/ā",
+          "analysis": "Particípio perfeito passivo, feminino nominativo/vocativo/ablativo singular ou neutro nominativo/acusativo/vocativo plural",
+          "count": 15,
+          "free_count": 15,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 15,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creáta",
+              "count": 15,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 2,
+                "verse": 4,
+                "word": 8,
+                "surface": "creáta",
+                "position": 593
+              }
+            }
+          ]
+        },
+        {
+          "key": "creatum",
+          "label": "creātum",
+          "analysis": "Particípio perfeito passivo, masculino acusativo singular ou neutro nominativo/acusativo/vocativo singular / Também supino em -um ou componente de infinitivos compostos, conforme a construção",
+          "count": 2,
+          "free_count": 2,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 2,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creátum",
+              "count": 2,
+              "enclitic": false,
+              "first": {
+                "book": "Ecclesiasticus",
+                "chapter": 31,
+                "verse": 15,
+                "word": 4,
+                "surface": "creátum",
+                "position": 331811
+              }
+            }
+          ]
+        },
+        {
+          "key": "creati",
+          "label": "creātī",
+          "analysis": "Particípio perfeito passivo, masculino/neutro genitivo singular ou masculino nominativo/vocativo plural",
+          "count": 3,
+          "free_count": 3,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 3,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creáti",
+              "count": 3,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 5,
+                "verse": 2,
+                "word": 17,
+                "surface": "creáti",
+                "position": 1896
+              }
+            }
+          ]
+        },
+        {
+          "key": "creatae",
+          "label": "creātae",
+          "analysis": "Particípio perfeito passivo, feminino genitivo/dativo singular ou nominativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatam",
+          "label": "creātam",
+          "analysis": "Particípio perfeito passivo, feminino acusativo singular",
+          "count": 1,
+          "free_count": 1,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creátam",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Ecclesiasticus",
+                "chapter": 7,
+                "verse": 16,
+                "word": 7,
+                "surface": "creátam",
+                "position": 322286
+              }
+            }
+          ]
+        },
+        {
+          "key": "creatos",
+          "label": "creātōs",
+          "analysis": "Particípio perfeito passivo, masculino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatas",
+          "label": "creātās",
+          "analysis": "Particípio perfeito passivo, feminino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatorum",
+          "label": "creātōrum",
+          "analysis": "Particípio perfeito passivo, masculino/neutro genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatarum",
+          "label": "creātārum",
+          "analysis": "Particípio perfeito passivo, feminino genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturus",
+          "label": "creātūrus",
+          "analysis": "Particípio futuro ativo, masculino nominativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creatura",
+          "label": "creātūra/ā",
+          "analysis": "Particípio futuro ativo, feminino nominativo/vocativo/ablativo singular ou neutro nominativo/acusativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 17,
+          "spellings": []
+        },
+        {
+          "key": "creaturum",
+          "label": "creātūrum",
+          "analysis": "Particípio futuro ativo, masculino acusativo singular ou neutro nominativo/acusativo/vocativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturi",
+          "label": "creātūrī",
+          "analysis": "Particípio futuro ativo, masculino/neutro genitivo singular ou masculino nominativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturo",
+          "label": "creātūrō",
+          "analysis": "Particípio futuro ativo, masculino/neutro dativo/ablativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creature",
+          "label": "creātūre",
+          "analysis": "Particípio futuro ativo, masculino vocativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturae",
+          "label": "creātūrae",
+          "analysis": "Particípio futuro ativo, feminino genitivo/dativo singular ou nominativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 18,
+          "spellings": []
+        },
+        {
+          "key": "creaturam",
+          "label": "creātūram",
+          "analysis": "Particípio futuro ativo, feminino acusativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 5,
+          "spellings": []
+        },
+        {
+          "key": "creaturos",
+          "label": "creātūrōs",
+          "analysis": "Particípio futuro ativo, masculino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturas",
+          "label": "creātūrās",
+          "analysis": "Particípio futuro ativo, feminino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturorum",
+          "label": "creātūrōrum",
+          "analysis": "Particípio futuro ativo, masculino/neutro genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturarum",
+          "label": "creātūrārum",
+          "analysis": "Particípio futuro ativo, feminino genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creaturis",
+          "label": "creātūrīs",
+          "analysis": "Particípio futuro ativo, dativo/ablativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandus",
+          "label": "creandus",
+          "analysis": "Gerundivo, masculino nominativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creanda",
+          "label": "creanda/ā",
+          "analysis": "Gerundivo, feminino nominativo/vocativo/ablativo singular ou neutro nominativo/acusativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creande",
+          "label": "creande",
+          "analysis": "Gerundivo, masculino vocativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandae",
+          "label": "creandae",
+          "analysis": "Gerundivo, feminino genitivo/dativo singular ou nominativo/vocativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandam",
+          "label": "creandam",
+          "analysis": "Gerundivo, feminino acusativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandos",
+          "label": "creandōs",
+          "analysis": "Gerundivo, masculino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandas",
+          "label": "creandās",
+          "analysis": "Gerundivo, feminino acusativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandorum",
+          "label": "creandōrum",
+          "analysis": "Gerundivo, masculino/neutro genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandarum",
+          "label": "creandārum",
+          "analysis": "Gerundivo, feminino genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creandis",
+          "label": "creandīs",
+          "analysis": "Gerundivo, dativo/ablativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creans",
+          "label": "creāns",
+          "analysis": "Particípio presente ativo, nominativo/vocativo singular; também acusativo neutro singular",
+          "count": 7,
+          "free_count": 7,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 7,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "creans",
+              "count": 7,
+              "enclitic": false,
+              "first": {
+                "book": "Isaias",
+                "chapter": 42,
+                "verse": 5,
+                "word": 5,
+                "surface": "creans",
+                "position": 355420
+              }
+            }
+          ]
+        },
+        {
+          "key": "creantis",
+          "label": "creantis",
+          "analysis": "Particípio presente ativo, genitivo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creanti",
+          "label": "creantī",
+          "analysis": "Particípio presente ativo, dativo singular; também ablativo em certos usos adjetivais",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantem",
+          "label": "creantem",
+          "analysis": "Particípio presente ativo, acusativo singular masculino/feminino",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creante",
+          "label": "creante",
+          "analysis": "Particípio presente ativo, ablativo singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantes",
+          "label": "creantēs",
+          "analysis": "Particípio presente ativo, nominativo/acusativo/vocativo plural masculino/feminino",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantia",
+          "label": "creantia",
+          "analysis": "Particípio presente ativo, nominativo/acusativo/vocativo plural neutro",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantium",
+          "label": "creantium",
+          "analysis": "Particípio presente ativo, genitivo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creantibus",
+          "label": "creantibus",
+          "analysis": "Particípio presente ativo, dativo/ablativo plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creasso",
+          "label": "creāssō",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassis",
+          "label": "creāssis",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 2ª singular / Aoristo sigmático arcaico ativo, paradigma de referência, 2ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassit",
+          "label": "creāssit",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 3ª singular / Aoristo sigmático arcaico ativo, paradigma de referência, 3ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassimus",
+          "label": "creāssimus",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 1ª plural / Aoristo sigmático arcaico ativo, paradigma de referência, 1ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassitis",
+          "label": "creāssitis",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 2ª plural / Aoristo sigmático arcaico ativo, paradigma de referência, 2ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassint",
+          "label": "creāssint",
+          "analysis": "Futuro sigmático arcaico ativo, paradigma de referência, 3ª plural / Aoristo sigmático arcaico ativo, paradigma de referência, 3ª plural",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "creassim",
+          "label": "creāssim",
+          "analysis": "Aoristo sigmático arcaico ativo, paradigma de referência, 1ª singular",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        }
+      ],
+      "clitics": {
+        "creavitque": "creavit"
+      },
+      "exclusions": [
+        {
+          "key": "creator",
+          "reason": "Todos os contextos encontrados são do substantivo derivado creator, não desta forma verbal homógrafa.",
+          "references": [
+            {
+              "book": "Judith",
+              "chapter": 9,
+              "verse": 17,
+              "word": 3,
+              "surface": "creátor"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 13,
+              "verse": 5,
+              "word": 9,
+              "surface": "creátor"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 1,
+              "verse": 8,
+              "word": 4,
+              "surface": "Creátor"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 24,
+              "verse": 12,
+              "word": 6,
+              "surface": "Creátor"
+            },
+            {
+              "book": "Machabæorum 2",
+              "chapter": 1,
+              "verse": 24,
+              "word": 11,
+              "surface": "creátor,"
+            },
+            {
+              "book": "Machabæorum 2",
+              "chapter": 7,
+              "verse": 23,
+              "word": 4,
+              "surface": "Creátor,"
+            }
+          ]
+        },
+        {
+          "key": "creatura",
+          "reason": "Todos os contextos encontrados são do substantivo derivado creatura, não desta forma verbal homógrafa.",
+          "references": [
+            {
+              "book": "Judith",
+              "chapter": 16,
+              "verse": 17,
+              "word": 4,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 2,
+              "verse": 6,
+              "word": 10,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 3,
+              "verse": 13,
+              "word": 2,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 16,
+              "verse": 24,
+              "word": 1,
+              "surface": "Creatúra"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 19,
+              "verse": 6,
+              "word": 3,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 16,
+              "verse": 17,
+              "word": 14,
+              "surface": "creatúra?"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 43,
+              "verse": 27,
+              "word": 13,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 1,
+              "verse": 20,
+              "word": 5,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 8,
+              "verse": 20,
+              "word": 3,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 8,
+              "verse": 21,
+              "word": 4,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 8,
+              "verse": 22,
+              "word": 5,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 8,
+              "verse": 39,
+              "word": 6,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Corinthios 2",
+              "chapter": 5,
+              "verse": 17,
+              "word": 7,
+              "surface": "creatúra,"
+            },
+            {
+              "book": "Ad Galatas",
+              "chapter": 6,
+              "verse": 15,
+              "word": 13,
+              "surface": "creatúra."
+            },
+            {
+              "book": "Ad Colossenses",
+              "chapter": 1,
+              "verse": 23,
+              "word": 21,
+              "surface": "creatúra,"
+            },
+            {
+              "book": "Ad Timotheum 1",
+              "chapter": 4,
+              "verse": 4,
+              "word": 3,
+              "surface": "creatúra"
+            },
+            {
+              "book": "Ad Hebræos",
+              "chapter": 4,
+              "verse": 13,
+              "word": 5,
+              "surface": "creatúra"
+            }
+          ]
+        },
+        {
+          "key": "creaturae",
+          "reason": "Todos os contextos encontrados são do substantivo derivado creatura, não desta forma verbal homógrafa.",
+          "references": [
+            {
+              "book": "Tobiæ",
+              "chapter": 8,
+              "verse": 7,
+              "word": 19,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Judith",
+              "chapter": 9,
+              "verse": 17,
+              "word": 8,
+              "surface": "creatúræ,"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 9,
+              "verse": 2,
+              "word": 8,
+              "surface": "creatúræ,"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 13,
+              "verse": 5,
+              "word": 6,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 14,
+              "verse": 11,
+              "word": 11,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 4,
+              "verse": 17,
+              "word": 10,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 36,
+              "verse": 17,
+              "word": 7,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Marcus",
+              "chapter": 10,
+              "verse": 6,
+              "word": 4,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Marcus",
+              "chapter": 13,
+              "verse": 19,
+              "word": 12,
+              "surface": "creatúræ,"
+            },
+            {
+              "book": "Marcus",
+              "chapter": 16,
+              "verse": 15,
+              "word": 11,
+              "surface": "creatúræ."
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 1,
+              "verse": 25,
+              "word": 11,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Ad Romanos",
+              "chapter": 8,
+              "verse": 19,
+              "word": 3,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Ad Colossenses",
+              "chapter": 1,
+              "verse": 15,
+              "word": 8,
+              "surface": "creatúræ:"
+            },
+            {
+              "book": "Jacobi",
+              "chapter": 1,
+              "verse": 18,
+              "word": 11,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Petri 1",
+              "chapter": 2,
+              "verse": 13,
+              "word": 6,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Petri 2",
+              "chapter": 3,
+              "verse": 4,
+              "word": 18,
+              "surface": "creatúræ."
+            },
+            {
+              "book": "Apocalypsis",
+              "chapter": 3,
+              "verse": 14,
+              "word": 16,
+              "surface": "creatúræ"
+            },
+            {
+              "book": "Apocalypsis",
+              "chapter": 8,
+              "verse": 9,
+              "word": 6,
+              "surface": "creatúræ"
+            }
+          ]
+        },
+        {
+          "key": "creaturam",
+          "reason": "Todos os contextos encontrados são do substantivo derivado creatura, não desta forma verbal homógrafa.",
+          "references": [
+            {
+              "book": "Sapientia",
+              "chapter": 5,
+              "verse": 18,
+              "word": 7,
+              "surface": "creatúram"
+            },
+            {
+              "book": "Sapientia",
+              "chapter": 19,
+              "verse": 11,
+              "word": 5,
+              "surface": "creatúram"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 24,
+              "verse": 5,
+              "word": 9,
+              "surface": "creatúram:"
+            },
+            {
+              "book": "Ecclesiasticus",
+              "chapter": 38,
+              "verse": 39,
+              "word": 2,
+              "surface": "creatúram"
+            },
+            {
+              "book": "Apocalypsis",
+              "chapter": 5,
+              "verse": 13,
+              "word": 3,
+              "surface": "creatúram,"
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 3,
+          "surface": "creávit",
+          "explanation": "Perfeito ativo, 3ª singular: Deus criou.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 3,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 21,
+          "word": 1,
+          "surface": "Creavítque",
+          "explanation": "A mesma flexão de perfeito, acrescida de -que: e criou.",
+          "text": "Creavítque Deus Cete grándia, et omnem ánimam vivéntem atque motábilem, quam prodúxerant aquæ in spécies suas, et omne volátile secúndum genus suum. Et vidit Deus quod esset bonum.",
+          "position": 303,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 7,
+          "word": 5,
+          "surface": "creávi,",
+          "explanation": "Creávi: perfeito, agora na 1ª pessoa singular.",
+          "text": "Delébo, inquit, hóminem, quem creávi, a fácie terræ, ab hómine usque ad animántia, a réptili usque ad vólucres cæli: pœ́nitet enim me fecísse eos.",
+          "position": 2367,
+          "bracket": false
+        },
+        {
+          "book": "Isaias",
+          "chapter": 65,
+          "verse": 17,
+          "word": 4,
+          "surface": "creo",
+          "explanation": "Ego creo: presente ativo, 1ª singular, num anúncio profético.",
+          "text": "Ecce enim ego creo cælos novos, et terram novam: et non erunt in memória prióra, et non ascéndent super cor.",
+          "position": 364120,
+          "bracket": false
+        },
+        {
+          "book": "Psalmi",
+          "chapter": 88,
+          "verse": 13,
+          "word": 5,
+          "surface": "creásti.",
+          "explanation": "Tu creásti: perfeito sincopado, 2ª singular.",
+          "text": "aquilónem et mare tu creásti. Thabor et Hermon in nómine tuo exsultábunt:",
+          "position": 284344,
+          "bracket": false
+        },
+        {
+          "book": "Psalmi",
+          "chapter": 50,
+          "verse": 12,
+          "word": 3,
+          "surface": "crea",
+          "explanation": "Cor mundum crea in me Deus: pedido, imperativo; Deus é vocativo aqui.",
+          "text": "Cor mundum crea in me Deus: et spíritum rectum ínnova in viscéribus meis.",
+          "position": 276201,
+          "bracket": false
+        },
+        {
+          "book": "Psalmi",
+          "chapter": 103,
+          "verse": 30,
+          "word": 5,
+          "surface": "creabúntur:",
+          "explanation": "Creabúntur: futuro passivo, 3ª plural.",
+          "text": "Emíttes spíritum tuum, et creabúntur: et renovábis fáciem terræ.",
+          "position": 287447,
+          "bracket": false
+        },
+        {
+          "book": "Ecclesiasticus",
+          "chapter": 23,
+          "verse": 29,
+          "word": 5,
+          "surface": "crearéntur,",
+          "explanation": "Ántequam crearéntur: subjuntivo imperfeito passivo, 3ª plural.",
+          "text": "Dómino enim Deo ántequam crearéntur, ómnia sunt ágnita: sic et post perféctum réspicit ómnia.",
+          "position": 328671,
+          "bracket": false
+        },
+        {
+          "book": "Ecclesiasticus",
+          "chapter": 1,
+          "verse": 4,
+          "word": 3,
+          "surface": "creáta",
+          "explanation": "Creáta est sapiéntia: particípio feminino singular.",
+          "text": "Prior ómnium creáta est sapiéntia, et intelléctus prudéntiæ ab ævo.",
+          "position": 319732,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 2,
+          "verse": 4,
+          "word": 8,
+          "surface": "creáta",
+          "explanation": "Creáta sunt: particípio neutro plural; a concordância não deve ser deduzida apenas da última palavra cæli ou terræ.",
+          "text": "Istæ sunt generatiónes cæli et terræ, quando creáta sunt, in die quo fecit Dóminus Deus cælum et terram:",
+          "position": 593,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-creo",
+        "ls-creo"
+      ],
+      "count": 89,
+      "free_count": 88,
+      "enclitic_count": 1,
+      "bracket_count": 0,
+      "outside_brackets": 89,
+      "excluded_count": 46,
+      "attested_forms": 15
+    },
+    {
+      "id": "deus",
+      "word": 4,
+      "surface": "Deus",
+      "title": "O mesmo nome em relações diferentes — e também no plural",
+      "paragraphs": [
+        "Deus é nome masculino da segunda declinação, com irregularidades importantes no plural. Em Gn 1,1, é nominativo singular e sujeito de creávit. Isso não faz de toda ocorrência escrita Deus um sujeito: em Sl 50,12, Deus é vocativo, o destinatário do pedido.",
+        "Dei é genitivo singular em Spíritus Dei, o Espírito de Deus. Deum normalmente marca acusativo singular, por exemplo apud Deum em Jo 1,1. Deo pode ser dativo ou ablativo; o contexto permite reconhecer a quem, por quem, de quem ou outra relação pertinente, sem atribuir uma única preposição portuguesa à terminação.",
+        "No paradigma plural, encontram-se as alternativas dei/dii/di para nominativo e vocativo e deis/diis/dis para dativo e ablativo. O corpus atesta dii e diis; as formas de um só i não devem ser inventadas na citação. Dei é uma forma sincrética: seu total não se transforma automaticamente num número de plurais.",
+        "No plural, deos é acusativo e deorum é genitivo. Deum também pode ser genitivo plural contraído em latim; esse valor teórico não recebe uma segunda contagem sobre os mesmos tokens deum. Não foi realizada uma classificação sintática integral de cada ocorrência por caso.",
+        "A contagem é lexical, não um censo de referências ao Deus bíblico. Inclui deuses de outros povos e usos predicativos do mesmo nome. Minúscula, maiúscula, singular, plural, identidade do referente e aprovação religiosa não são critérios equivalentes.",
+        "Deósque em Jz 2,12 é deos + -que, não outro caso. Dea, deusa, é nome relacionado, não uma terminação feminina acrescentada a esta contagem. Divinus e deitas são derivados, não flexões de Deus."
+      ],
+      "forms": [
+        {
+          "key": "deus",
+          "label": "deus",
+          "analysis": "Nominativo ou vocativo singular; em Gn 1,1, nominativo.",
+          "count": 2098,
+          "free_count": 2098,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 2098,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "Deus",
+              "count": 2082,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 4,
+                "surface": "Deus",
+                "position": 4
+              }
+            },
+            {
+              "spelling": "deus",
+              "count": 16,
+              "enclitic": false,
+              "first": {
+                "book": "Deuteronomium",
+                "chapter": 32,
+                "verse": 12,
+                "word": 11,
+                "surface": "deus",
+                "position": 96063
+              }
+            }
+          ]
+        },
+        {
+          "key": "dei",
+          "label": "deī",
+          "analysis": "Genitivo singular ou nominativo/vocativo plural; frequência gráfica não desambiguada por caso.",
+          "count": 1473,
+          "free_count": 1473,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 1473,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "Dei",
+              "count": 1461,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 2,
+                "word": 15,
+                "surface": "Dei",
+                "position": 22
+              }
+            },
+            {
+              "spelling": "dei",
+              "count": 12,
+              "enclitic": false,
+              "first": {
+                "book": "Judicum",
+                "chapter": 9,
+                "verse": 27,
+                "word": 16,
+                "surface": "dei",
+                "position": 115035
+              }
+            }
+          ]
+        },
+        {
+          "key": "deo",
+          "label": "deō",
+          "analysis": "Dativo ou ablativo singular.",
+          "count": 689,
+          "free_count": 689,
+          "enclitic_count": 0,
+          "bracket_count": 1,
+          "outside_brackets": 688,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "Deo",
+              "count": 684,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 5,
+                "verse": 22,
+                "word": 5,
+                "surface": "Deo:",
+                "position": 2124
+              }
+            },
+            {
+              "spelling": "deo",
+              "count": 5,
+              "enclitic": false,
+              "first": {
+                "book": "Judicum",
+                "chapter": 16,
+                "verse": 23,
+                "word": 12,
+                "surface": "deo",
+                "position": 119030
+              }
+            }
+          ]
+        },
+        {
+          "key": "deum",
+          "label": "deum",
+          "analysis": "Acusativo singular; também possível genitivo plural contraído no paradigma latino.",
+          "count": 651,
+          "free_count": 651,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 651,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "Deum",
+              "count": 623,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 4,
+                "verse": 1,
+                "word": 16,
+                "surface": "Deum.",
+                "position": 1437
+              }
+            },
+            {
+              "spelling": "deum",
+              "count": 28,
+              "enclitic": false,
+              "first": {
+                "book": "Exodus",
+                "chapter": 34,
+                "verse": 14,
+                "word": 3,
+                "surface": "deum",
+                "position": 42417
+              }
+            }
+          ]
+        },
+        {
+          "key": "dii",
+          "label": "diī",
+          "analysis": "Nominativo ou vocativo plural.",
+          "count": 63,
+          "free_count": 63,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 63,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "dii",
+              "count": 57,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 3,
+                "verse": 5,
+                "word": 17,
+                "surface": "dii,",
+                "position": 1048
+              }
+            },
+            {
+              "spelling": "Dii",
+              "count": 6,
+              "enclitic": false,
+              "first": {
+                "book": "Regum 3",
+                "chapter": 20,
+                "verse": 23,
+                "word": 7,
+                "surface": "Dii",
+                "position": 172349
+              }
+            }
+          ]
+        },
+        {
+          "key": "di",
+          "label": "dī",
+          "analysis": "Variante de nominativo/vocativo plural.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "deos",
+          "label": "deōs",
+          "analysis": "Acusativo plural.",
+          "count": 111,
+          "free_count": 110,
+          "enclitic_count": 1,
+          "bracket_count": 0,
+          "outside_brackets": 111,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "deos",
+              "count": 107,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 31,
+                "verse": 30,
+                "word": 16,
+                "surface": "deos",
+                "position": 14974
+              }
+            },
+            {
+              "spelling": "Deos",
+              "count": 3,
+              "enclitic": false,
+              "first": {
+                "book": "Exodus",
+                "chapter": 34,
+                "verse": 17,
+                "word": 1,
+                "surface": "Deos",
+                "position": 42472
+              }
+            },
+            {
+              "spelling": "deósque",
+              "count": 1,
+              "enclitic": true,
+              "first": {
+                "book": "Judicum",
+                "chapter": 2,
+                "verse": 12,
+                "word": 18,
+                "surface": "deósque",
+                "position": 110546
+              }
+            }
+          ]
+        },
+        {
+          "key": "deorum",
+          "label": "deōrum",
+          "analysis": "Genitivo plural.",
+          "count": 28,
+          "free_count": 28,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 28,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "deórum",
+              "count": 28,
+              "enclitic": false,
+              "first": {
+                "book": "Exodus",
+                "chapter": 23,
+                "verse": 13,
+                "word": 10,
+                "surface": "deórum",
+                "position": 36669
+              }
+            }
+          ]
+        },
+        {
+          "key": "diis",
+          "label": "diīs",
+          "analysis": "Dativo ou ablativo plural.",
+          "count": 64,
+          "free_count": 64,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 64,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "diis",
+              "count": 63,
+              "enclitic": false,
+              "first": {
+                "book": "Exodus",
+                "chapter": 12,
+                "verse": 12,
+                "word": 22,
+                "surface": "diis",
+                "position": 30885
+              }
+            },
+            {
+              "spelling": "Diis",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Exodus",
+                "chapter": 22,
+                "verse": 28,
+                "word": 1,
+                "surface": "Diis",
+                "position": 36446
+              }
+            }
+          ]
+        },
+        {
+          "key": "deis",
+          "label": "deīs",
+          "analysis": "Variante de dativo/ablativo plural.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "dis",
+          "label": "dīs",
+          "analysis": "Variante de dativo/ablativo plural.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        },
+        {
+          "key": "dee",
+          "label": "dee",
+          "analysis": "Vocativo singular tardio de referência; o corpus emprega Deus no chamamento dos exemplos.",
+          "count": 0,
+          "free_count": 0,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 0,
+          "excluded_count": 0,
+          "spellings": []
+        }
+      ],
+      "clitics": {
+        "deosque": "deos"
+      },
+      "exclusions": [],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 4,
+          "surface": "Deus",
+          "explanation": "Deus cria: sujeito, nominativo singular.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 4,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 2,
+          "word": 15,
+          "surface": "Dei",
+          "explanation": "Spíritus Dei: genitivo singular dependente de Spíritus.",
+          "text": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+          "position": 22,
+          "bracket": false
+        },
+        {
+          "book": "Joannes",
+          "chapter": 1,
+          "verse": 1,
+          "word": 9,
+          "surface": "Deum,",
+          "explanation": "Apud Deum: acusativo singular depois de apud.",
+          "text": "In princípio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum.",
+          "position": 530806,
+          "bracket": false
+        },
+        {
+          "book": "Psalmi",
+          "chapter": 50,
+          "verse": 12,
+          "word": 6,
+          "surface": "Deus:",
+          "explanation": "Deus é invocado no pedido crea: vocativo, não sujeito de uma afirmação em 3ª pessoa.",
+          "text": "Cor mundum crea in me Deus: et spíritum rectum ínnova in viscéribus meis.",
+          "position": 276204,
+          "bracket": false
+        },
+        {
+          "book": "Exodus",
+          "chapter": 22,
+          "verse": 28,
+          "word": 1,
+          "surface": "Diis",
+          "explanation": "Diis non détrahes: dativo plural; a interpretação do referente é questão distinta da flexão.",
+          "text": "Diis non détrahes, et príncipi pópuli tui non maledíces.",
+          "position": 36446,
+          "bracket": false
+        },
+        {
+          "book": "Judicum",
+          "chapter": 2,
+          "verse": 12,
+          "word": 18,
+          "surface": "deósque",
+          "explanation": "Deósque acrescenta -que ao acusativo plural deos.",
+          "text": "Ac dimisérunt Dóminum Deum patrum suórum, qui edúxerat eos de terra Ægýpti, et secúti sunt deos aliénos, deósque populórum, qui habitábant in circúitu eórum, et adoravérunt eos: et ad iracúndiam concitavérunt Dóminum,",
+          "position": 110546,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-deus",
+        "ls-deus"
+      ],
+      "count": 5177,
+      "free_count": 5176,
+      "enclitic_count": 1,
+      "bracket_count": 1,
+      "outside_brackets": 5176,
+      "excluded_count": 0,
+      "attested_forms": 8
+    },
+    {
+      "id": "caelum",
+      "word": 5,
+      "surface": "cælum,",
+      "title": "Singular neutro e plural masculino; cæli não tem um único caso",
+      "paragraphs": [
+        "Cælum é neutro no singular. Em Gn 1,1, é acusativo e objeto de creávit; a mesma escrita pode funcionar como nominativo em outra oração. O plural usual céu/céus deste nome é heterogêneo: cæli, masculino, não uma suposta obrigação de usar cæla porque o singular é neutro.",
+        "Cæli pode ser genitivo singular, como em firmaménto cæli, ou nominativo/vocativo plural, como em perfécti sunt cæli e nas invocações aos céus. São flexões morfossintáticas distintas com a mesma forma gráfica. O total de cæli não foi dividido artificialmente entre elas.",
+        "Cælo pode ser dativo ou ablativo singular; cælis, dativo ou ablativo plural. In cælo e in cælis não mudam a preposição, mas mudam o número do nome. De cælo apresenta origem; o -o sozinho não significa sempre de.",
+        "Cælos marca acusativo plural; cælórum, genitivo plural, como em regnum cælórum. Nem o singular nem o plural devem ser trocados na citação porque uma versão moderna preferiu outra expressão.",
+        "Cælíque conserva a forma plural cæli e acrescenta -que. Os dois contextos, Dt 33,28 e Jz 5,4, são sujeitos plurais. O quadro distingue os 255 cæli/Cæli livres dos dois cælíque.",
+        "Foram examinadas as concordâncias das seis formas nominais e dos dois cælíque para evitar confusão com caelum, cinzel, e com caelo, gravar. Cælábo, cæláre e cælávit pertencem ao verbo de gravar, e cæléstis é derivado: nenhum deles entra nesta contagem de céu."
+      ],
+      "forms": [
+        {
+          "key": "caelum",
+          "label": "caelum",
+          "analysis": "Nominativo/acusativo/vocativo singular neutro; em Gn 1,1, acusativo.",
+          "count": 180,
+          "free_count": 180,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 180,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cælum",
+              "count": 172,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 5,
+                "surface": "cælum,",
+                "position": 5
+              }
+            },
+            {
+              "spelling": "Cælum",
+              "count": 8,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 8,
+                "word": 4,
+                "surface": "Cælum:",
+                "position": 95
+              }
+            }
+          ]
+        },
+        {
+          "key": "caeli",
+          "label": "caelī",
+          "analysis": "Genitivo singular ou nominativo/vocativo plural masculino.",
+          "count": 257,
+          "free_count": 255,
+          "enclitic_count": 2,
+          "bracket_count": 0,
+          "outside_brackets": 257,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cæli",
+              "count": 253,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 14,
+                "word": 8,
+                "surface": "cæli,",
+                "position": 208
+              }
+            },
+            {
+              "spelling": "cælíque",
+              "count": 2,
+              "enclitic": true,
+              "first": {
+                "book": "Deuteronomium",
+                "chapter": 33,
+                "verse": 28,
+                "word": 13,
+                "surface": "cælíque",
+                "position": 97210
+              }
+            },
+            {
+              "spelling": "Cæli",
+              "count": 2,
+              "enclitic": false,
+              "first": {
+                "book": "Psalmi",
+                "chapter": 18,
+                "verse": 2,
+                "word": 1,
+                "surface": "Cæli",
+                "position": 269166
+              }
+            }
+          ]
+        },
+        {
+          "key": "caelo",
+          "label": "caelō",
+          "analysis": "Dativo ou ablativo singular.",
+          "count": 249,
+          "free_count": 249,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 249,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cælo",
+              "count": 249,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 9,
+                "word": 8,
+                "surface": "cælo",
+                "position": 111
+              }
+            }
+          ]
+        },
+        {
+          "key": "caelos",
+          "label": "caelōs",
+          "analysis": "Acusativo plural masculino.",
+          "count": 48,
+          "free_count": 48,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 48,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cælos",
+              "count": 48,
+              "enclitic": false,
+              "first": {
+                "book": "Regum 2",
+                "chapter": 22,
+                "verse": 10,
+                "word": 2,
+                "surface": "cælos,",
+                "position": 155666
+              }
+            }
+          ]
+        },
+        {
+          "key": "caelorum",
+          "label": "caelōrum",
+          "analysis": "Genitivo plural.",
+          "count": 50,
+          "free_count": 50,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 50,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cælórum",
+              "count": 50,
+              "enclitic": false,
+              "first": {
+                "book": "Deuteronomium",
+                "chapter": 26,
+                "verse": 15,
+                "word": 8,
+                "surface": "cælórum",
+                "position": 92290
+              }
+            }
+          ]
+        },
+        {
+          "key": "caelis",
+          "label": "caelīs",
+          "analysis": "Dativo ou ablativo plural.",
+          "count": 52,
+          "free_count": 52,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 52,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "cælis",
+              "count": 52,
+              "enclitic": false,
+              "first": {
+                "book": "Regum 1",
+                "chapter": 2,
+                "verse": 10,
+                "word": 9,
+                "surface": "cælis",
+                "position": 124948
+              }
+            }
+          ]
+        }
+      ],
+      "clitics": {
+        "caelique": "caeli"
+      },
+      "exclusions": [],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 5,
+          "surface": "cælum,",
+          "explanation": "Cælum é objeto de creávit: acusativo singular.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 5,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 14,
+          "word": 8,
+          "surface": "cæli,",
+          "explanation": "Firmaménto cæli: do céu, genitivo singular.",
+          "text": "Dixit autem Deus: Fiant luminária in firmaménto cæli, et dívidant diem ac noctem, et sint in signa et témpora, et dies et annos:",
+          "position": 208,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 2,
+          "verse": 1,
+          "word": 4,
+          "surface": "cæli",
+          "explanation": "Perfécti sunt cæli: os céus, nominativo plural; não é do céu.",
+          "text": "Igitur perfécti sunt cæli et terra, et omnis ornátus eórum.",
+          "position": 542,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 9,
+          "word": 8,
+          "surface": "cælo",
+          "explanation": "Sub cælo: ablativo singular, situação sob o céu.",
+          "text": "Dixit vero Deus: Congregéntur aquæ, quæ sub cælo sunt, in locum unum: et appáreat árida. Et factum est ita.",
+          "position": 111,
+          "bracket": false
+        },
+        {
+          "book": "Matthæus",
+          "chapter": 6,
+          "verse": 9,
+          "word": 10,
+          "surface": "cælis,",
+          "explanation": "In cælis: ablativo plural na oração do Pai-Nosso.",
+          "text": "Sic ergo vos orábitis: Pater noster, qui es in cælis, sanctificétur nomen tuum.",
+          "position": 488238,
+          "bracket": false
+        },
+        {
+          "book": "Matthæus",
+          "chapter": 3,
+          "verse": 2,
+          "word": 8,
+          "surface": "cælórum.",
+          "explanation": "Regnum cælórum: genitivo plural.",
+          "text": "et dicens: Pœniténtiam ágite: appropinquávit enim regnum cælórum.",
+          "position": 486673,
+          "bracket": false
+        },
+        {
+          "book": "Isaias",
+          "chapter": 65,
+          "verse": 17,
+          "word": 5,
+          "surface": "cælos",
+          "explanation": "Creo cælos novos: acusativo plural.",
+          "text": "Ecce enim ego creo cælos novos, et terram novam: et non erunt in memória prióra, et non ascéndent super cor.",
+          "position": 364121,
+          "bracket": false
+        },
+        {
+          "book": "Deuteronomium",
+          "chapter": 33,
+          "verse": 28,
+          "word": 13,
+          "surface": "cælíque",
+          "explanation": "Cælíque caligábunt: os céus, sujeito plural, com a conjunção enclítica.",
+          "text": "Habitábit Israël confidénter, et solus. Oculus Jacob in terra fruménti et vini, cælíque caligábunt rore.",
+          "position": 97210,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-caelum",
+        "ls-caelum"
+      ],
+      "count": 836,
+      "free_count": 834,
+      "enclitic_count": 2,
+      "bracket_count": 0,
+      "outside_brackets": 836,
+      "excluded_count": 0,
+      "attested_forms": 6
+    },
+    {
+      "id": "et",
+      "word": 6,
+      "surface": "et",
+      "title": "Muitas ocorrências, nenhuma declinação",
+      "paragraphs": [
+        "Et é invariável: não ganha marcas de pessoa, tempo, gênero ou número. Et e et não são duas flexões; são grafias com caixa diferente, ambas discriminadas na contagem.",
+        "Em Gn 1,1, liga cælum e terram, dois objetos do mesmo verbo. Em Gn 1,2, liga primeiro as qualidades inánis e vácua e depois orações da descrição. Muda a função da ligação, não a forma da conjunção.",
+        "Em estruturas et ... et, cada token é contado uma vez. A coordenação de duas ações não cria um plural de et, e a ligação com duas palavras no plural não faz a conjunção concordar com elas.",
+        "A conjunção -que pode expressar uma ligação semelhante, mas não é flexão de et. Os -que encontrados nos outros lemas são anotados ali, sem aumentar também o total da palavra et. Etiam e atque tampouco entram como flexões de et."
+      ],
+      "forms": [
+        {
+          "key": "et",
+          "label": "et",
+          "analysis": "Conjunção/partícula invariável; as funções de coordenação não são flexões.",
+          "count": 51038,
+          "free_count": 51038,
+          "enclitic_count": 0,
+          "bracket_count": 34,
+          "outside_brackets": 51004,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "et",
+              "count": 44453,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 6,
+                "surface": "et",
+                "position": 6
+              }
+            },
+            {
+              "spelling": "Et",
+              "count": 6585,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 3,
+                "word": 5,
+                "surface": "Et",
+                "position": 30
+              }
+            }
+          ]
+        }
+      ],
+      "clitics": {},
+      "exclusions": [],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 6,
+          "surface": "et",
+          "explanation": "Cælum et terram: liga dois objetos.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 6,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 2,
+          "word": 5,
+          "surface": "et",
+          "explanation": "Inánis et vácua: liga características; as outras duas ocorrências ligam orações.",
+          "text": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+          "position": 12,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-et",
+        "ls-et"
+      ],
+      "count": 51038,
+      "free_count": 51038,
+      "enclitic_count": 0,
+      "bracket_count": 34,
+      "outside_brackets": 51004,
+      "excluded_count": 0,
+      "attested_forms": 1
+    },
+    {
+      "id": "terra",
+      "word": 7,
+      "surface": "terram.",
+      "title": "De objeto a sujeito, de terra a das terras",
+      "paragraphs": [
+        "Terra é um nome feminino da primeira declinação. Terram, em Gn 1,1, é acusativo singular, objeto de creávit; Terra, em Gn 1,2, é nominativo singular, sujeito de erat. O que a terra é na frase mudou, não seu lema.",
+        "A grafia terra reúne nominativo/vocativo singular e ablativo singular, que a notação com macron distingue como terrā. O corpus usa acentos de tonicidade, não marca sistematicamente essa quantidade: não há fundamento para distribuir as ocorrências entre os casos apenas contando letras.",
+        "Terræ tem ainda mais possibilidades: genitivo singular, dativo singular e nominativo/vocativo plural. O grupo fácie terræ em Gn 6,7 contém genitivo singular; já terræ em Tb 8,7 está entre os sujeitos plurais de benedícant. A mesma escrita não equivale sempre a da terra.",
+        "Terrárum é genitivo plural; terras, acusativo plural; terris, dativo ou ablativo plural. A expressão orbis terrárum tem plural latino mesmo quando uma tradução portuguesa diz o mundo. A tradução não deve alterar a contagem morfológica do original.",
+        "Onze tokens apresentam -que: três terráque, seis terrámque/Terrámque, um terrǽque e um terrísque. A ligatura acentuada ǽ de terrǽque é preservada. A soma por flexão acrescenta esses tokens à base correspondente sem trocar sua grafia no texto.",
+        "Os três terráque mostram um bom limite das pistas gráficas: em Js 13,1 e Ez 12,20 a terra é sujeito; em 1Mc 8,32, mari terráque significa por mar e por terra, com ablativo. A enclítica não decide o caso.",
+        "Terrébit, terríbilis e terror pertencem a outra rede lexical, ligada a causar medo; terrénus e terréstris são derivados relacionados a terra, mas não casos do nome. Todos ficam fora deste total. Nenhum grupo provisório dos índices foi redefinido para produzir estes números."
+      ],
+      "forms": [
+        {
+          "key": "terra",
+          "label": "terra/terrā",
+          "analysis": "Nominativo/vocativo singular ou ablativo singular; a grafia do corpus não separa quantidade vocálica.",
+          "count": 1241,
+          "free_count": 1238,
+          "enclitic_count": 3,
+          "bracket_count": 0,
+          "outside_brackets": 1241,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "Terra",
+              "count": 22,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 2,
+                "word": 1,
+                "surface": "Terra",
+                "position": 8
+              }
+            },
+            {
+              "spelling": "terra",
+              "count": 1216,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 11,
+                "word": 4,
+                "surface": "terra",
+                "position": 141
+              }
+            },
+            {
+              "spelling": "terráque",
+              "count": 3,
+              "enclitic": true,
+              "first": {
+                "book": "Josue",
+                "chapter": 13,
+                "verse": 1,
+                "word": 15,
+                "surface": "terráque",
+                "position": 103607
+              }
+            }
+          ]
+        },
+        {
+          "key": "terrae",
+          "label": "terrae",
+          "analysis": "Genitivo/dativo singular ou nominativo/vocativo plural; também há discussão histórica de locativo, sem frequência própria atribuída aqui.",
+          "count": 678,
+          "free_count": 677,
+          "enclitic_count": 1,
+          "bracket_count": 0,
+          "outside_brackets": 678,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "terræ",
+              "count": 676,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 24,
+                "word": 16,
+                "surface": "terræ",
+                "position": 368
+              }
+            },
+            {
+              "spelling": "Terræ",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Leviticus",
+                "chapter": 26,
+                "verse": 42,
+                "word": 13,
+                "surface": "Terræ",
+                "position": 58835
+              }
+            },
+            {
+              "spelling": "terrǽque",
+              "count": 1,
+              "enclitic": true,
+              "first": {
+                "book": "Ezechiel",
+                "chapter": 23,
+                "verse": 15,
+                "word": 17,
+                "surface": "terrǽque",
+                "position": 412257
+              }
+            }
+          ]
+        },
+        {
+          "key": "terram",
+          "label": "terram",
+          "analysis": "Acusativo singular.",
+          "count": 1136,
+          "free_count": 1130,
+          "enclitic_count": 6,
+          "bracket_count": 0,
+          "outside_brackets": 1136,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "terram",
+              "count": 1128,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 1,
+                "word": 7,
+                "surface": "terram.",
+                "position": 7
+              }
+            },
+            {
+              "spelling": "Terram",
+              "count": 2,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 1,
+                "verse": 10,
+                "word": 5,
+                "surface": "Terram,",
+                "position": 127
+              }
+            },
+            {
+              "spelling": "terrámque",
+              "count": 5,
+              "enclitic": true,
+              "first": {
+                "book": "Genesis",
+                "chapter": 35,
+                "verse": 12,
+                "word": 1,
+                "surface": "terrámque",
+                "position": 17026
+              }
+            },
+            {
+              "spelling": "Terrámque",
+              "count": 1,
+              "enclitic": true,
+              "first": {
+                "book": "Deuteronomium",
+                "chapter": 3,
+                "verse": 12,
+                "word": 1,
+                "surface": "Terrámque",
+                "position": 80608
+              }
+            }
+          ]
+        },
+        {
+          "key": "terrarum",
+          "label": "terrārum",
+          "analysis": "Genitivo plural.",
+          "count": 51,
+          "free_count": 51,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 51,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "terrárum",
+              "count": 51,
+              "enclitic": false,
+              "first": {
+                "book": "Deuteronomium",
+                "chapter": 28,
+                "verse": 10,
+                "word": 3,
+                "surface": "terrárum",
+                "position": 92939
+              }
+            }
+          ]
+        },
+        {
+          "key": "terras",
+          "label": "terrās",
+          "analysis": "Acusativo plural.",
+          "count": 20,
+          "free_count": 20,
+          "enclitic_count": 0,
+          "bracket_count": 0,
+          "outside_brackets": 20,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "terras",
+              "count": 19,
+              "enclitic": false,
+              "first": {
+                "book": "Genesis",
+                "chapter": 11,
+                "verse": 4,
+                "word": 22,
+                "surface": "terras.",
+                "position": 4321
+              }
+            },
+            {
+              "spelling": "Terras",
+              "count": 1,
+              "enclitic": false,
+              "first": {
+                "book": "Ecclesiasticus",
+                "chapter": 10,
+                "verse": 19,
+                "word": 1,
+                "surface": "Terras",
+                "position": 323410
+              }
+            }
+          ]
+        },
+        {
+          "key": "terris",
+          "label": "terrīs",
+          "analysis": "Dativo ou ablativo plural.",
+          "count": 27,
+          "free_count": 26,
+          "enclitic_count": 1,
+          "bracket_count": 0,
+          "outside_brackets": 27,
+          "excluded_count": 0,
+          "spellings": [
+            {
+              "spelling": "terrísque",
+              "count": 1,
+              "enclitic": true,
+              "first": {
+                "book": "Genesis",
+                "chapter": 10,
+                "verse": 20,
+                "word": 11,
+                "surface": "terrísque",
+                "position": 4121
+              }
+            },
+            {
+              "spelling": "terris",
+              "count": 26,
+              "enclitic": false,
+              "first": {
+                "book": "Regum 4",
+                "chapter": 19,
+                "verse": 11,
+                "word": 10,
+                "surface": "terris,",
+                "position": 186671
+              }
+            }
+          ]
+        }
+      ],
+      "clitics": {
+        "terraque": "terra",
+        "terraeque": "terrae",
+        "terramque": "terram",
+        "terrisque": "terris"
+      },
+      "exclusions": [],
+      "examples": [
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "word": 7,
+          "surface": "terram.",
+          "explanation": "Terram é objeto de creávit.",
+          "text": "In princípio creávit Deus cælum, et terram.",
+          "position": 7,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 2,
+          "word": 1,
+          "surface": "Terra",
+          "explanation": "Terra é sujeito de erat; não é agente de uma ação.",
+          "text": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+          "position": 8,
+          "bracket": false
+        },
+        {
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 7,
+          "word": 8,
+          "surface": "terræ,",
+          "explanation": "A fácie terræ: terræ depende de fácie, genitivo singular.",
+          "text": "Delébo, inquit, hóminem, quem creávi, a fácie terræ, ab hómine usque ad animántia, a réptili usque ad vólucres cæli: pœ́nitet enim me fecísse eos.",
+          "position": 2370,
+          "bracket": false
+        },
+        {
+          "book": "Tobiæ",
+          "chapter": 8,
+          "verse": 7,
+          "word": 11,
+          "surface": "terræ,",
+          "explanation": "Benedícant te cæli et terræ: plural na coordenação dos sujeitos.",
+          "text": "Dixítque Tobías: Dómine Deus patrum nostrórum, benedícant te cæli et terræ, maréque et fontes, et flúmina, et omnes creatúræ tuæ, quæ in eis sunt.",
+          "position": 238495,
+          "bracket": false
+        },
+        {
+          "book": "Sapientia",
+          "chapter": 1,
+          "verse": 14,
+          "word": 11,
+          "surface": "terrárum:",
+          "explanation": "Orbis terrárum: genitivo plural, sem obrigar uma tradução artificial terras do mundo.",
+          "text": "Creávit enim ut essent ómnia, et sanábiles fecit natiónes orbis terrárum: et non est in illis medicaméntum extermínii, nec inferórum regnum in terra.",
+          "position": 312390,
+          "bracket": false
+        },
+        {
+          "book": "Machabæorum 1",
+          "chapter": 8,
+          "verse": 32,
+          "word": 15,
+          "surface": "terráque.",
+          "explanation": "Mari terráque: ablativo singular, por mar e por terra.",
+          "text": "Si ergo íterum adíerint nos, advérsum te faciémus illis judícium, et pugnábimus tecum mari terráque.",
+          "position": 466900,
+          "bracket": false
+        },
+        {
+          "book": "Ezechiel",
+          "chapter": 23,
+          "verse": 15,
+          "word": 17,
+          "surface": "terrǽque",
+          "explanation": "Terrǽque conserva ligatura e acento; a conjunção não é outra flexão do nome.",
+          "text": "et accínctos bálteis renes, et tiáras tinctas in capítibus eórum, formam ducum ómnium, similitúdinem filiórum Babylónis, terrǽque Chaldæórum, in qua orti sunt,",
+          "position": 412257,
+          "bracket": false
+        }
+      ],
+      "sources": [
+        "lat-terra",
+        "ls-terra"
+      ],
+      "count": 3153,
+      "free_count": 3142,
+      "enclitic_count": 11,
+      "bracket_count": 0,
+      "outside_brackets": 3153,
+      "excluded_count": 0,
+      "attested_forms": 6
+    }
+  ],
+  "context_reviews": {
+    "creata": [
+      {
+        "book": "Genesis",
+        "chapter": 2,
+        "verse": 4,
+        "word": 8,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Judith",
+        "chapter": 16,
+        "verse": 17,
+        "word": 15,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Psalmi",
+        "chapter": 32,
+        "verse": 9,
+        "word": 10,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Psalmi",
+        "chapter": 148,
+        "verse": 5,
+        "word": 13,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 1,
+        "verse": 4,
+        "word": 3,
+        "surface": "creáta",
+        "analysis": "feminino singular"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 10,
+        "verse": 22,
+        "word": 3,
+        "surface": "creáta",
+        "analysis": "feminino singular"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 24,
+        "verse": 14,
+        "word": 6,
+        "surface": "creáta",
+        "analysis": "feminino singular"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 37,
+        "verse": 3,
+        "word": 5,
+        "surface": "creáta",
+        "analysis": "feminino singular"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 39,
+        "verse": 30,
+        "word": 3,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 39,
+        "verse": 35,
+        "word": 10,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 40,
+        "verse": 1,
+        "word": 3,
+        "surface": "creáta",
+        "analysis": "feminino singular"
+      },
+      {
+        "book": "Ecclesiasticus",
+        "chapter": 40,
+        "verse": 10,
+        "word": 3,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Isaias",
+        "chapter": 48,
+        "verse": 7,
+        "word": 2,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Ad Colossenses",
+        "chapter": 1,
+        "verse": 16,
+        "word": 29,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      },
+      {
+        "book": "Apocalypsis",
+        "chapter": 4,
+        "verse": 11,
+        "word": 22,
+        "surface": "creáta",
+        "analysis": "neutro plural"
+      }
+    ],
+    "creata_counts": {
+      "neutro plural": 10,
+      "feminino singular": 5
+    }
+  },
+  "total": 83025
+}

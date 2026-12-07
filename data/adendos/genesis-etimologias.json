@@ -1,0 +1,1224 @@
+{
+  "schema_version": 1,
+  "title": "Etimologia palavra por palavra",
+  "method": [
+    "Primeiro distinguimos a forma flexionada do lema; depois, a formação latina e a história de transmissão. O sentido atual no versículo não é substituído por uma tradução da raiz.",
+    "Herança é a continuação histórica de uma palavra; empréstimo é a adoção de outra língua; família próxima reúne derivados; cognato distante tem ancestral anterior comum; contraste registra apenas equivalência ou falsa semelhança.",
+    "Acentos agudos do corpus indicam tonicidade; macrons na explicação indicam quantidade vocálica. Reconstruções com asterisco não são palavras diretamente atestadas. Nenhuma grafia do corpus é alterada por essas notações.",
+    "Fontes colaborativas são lidas criticamente e confrontadas quando possível com léxicos e dicionários históricos. Não afirmamos ter lido De Vaan, Kroonen ou outros livros apenas citados por um verbete.",
+    "As repetições têm a mesma história lexical, mas função contextual própria. Por isso os dois super e os três et recebem posição e retorno à leitura individualizados; o mesmo vale para erat/erant e Deus/Dei."
+  ],
+  "entries": [
+    {
+      "id": "in",
+      "lemma": "in",
+      "formation": [
+        "In é uma preposição antiga, não uma palavra fabricada dentro do latim a partir de um prefixo menor. A comparação histórica remonta a uma base indo-europeia reconstruída *h₁en; o asterisco indica reconstrução, não uma inscrição conservada.",
+        "Na expressão In princípio, as duas palavras trabalham juntas: in situa o relato no começo. O latim distingue construções com in conforme a relação expressa; não existe uma única tradução válida para todo in."
+      ],
+      "history": [
+        "A relação espacial de interioridade também se aplica ao tempo: estar em um período, no começo. Isso explica a passagem de em para no em português: no reúne em + o, não é descendente de uma suposta palavra latina no.",
+        "O português em e o francês en continuam a preposição latina. O inglês in é parente por ancestral comum, não palavra tomada do latim apesar da grafia igual."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "em",
+          "relation": "herança",
+          "via": "Latim in → português em; no é contração portuguesa de em + o.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-em"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "en",
+          "relation": "herança",
+          "via": "Continuação românica de in; não confundir todos os homônimos en.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-in"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "in",
+          "relation": "cognato distante",
+          "via": "Ramo germânico e latim partilham uma base anterior; não há transmissão latim → inglês.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-in",
+            "ls-in"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não confundir a preposição in com todos os prefixos in-: o prefixo de negação tem outra história. A semelhança gráfica não autoriza decompor inánis por esta preposição."
+      ],
+      "sources": [
+        "ls-in",
+        "lat-in",
+        "wpt-em"
+      ]
+    },
+    {
+      "id": "principium",
+      "lemma": "principium",
+      "formation": [
+        "Principium é um nome abstrato formado sobre princeps, com o sufixo -ium. O radical princip- aparece em formas como principis. O núcleo da família é a ideia de primeiro, de precedência, não a de filiação.",
+        "Princeps reúne historicamente prīmus, primeiro, e um elemento -ceps ligado a capere, tomar/ocupar: aquele que toma a primeira posição. É uma explicação da formação histórica, não uma tradução palavra por palavra obrigatória de princeps. O -ceps de princeps não deve ser confundido com todo composto de caput, cabeça.",
+        "Em princípio, a base principi- recebe -ō: é a forma usada depois de in nesta expressão. O acento agudo do corpus orienta a sílaba tônica; o macron de principiō, usado em notação gramatical, marca quantidade vocálica. Não são a mesma informação."
+      ],
+      "history": [
+        "Os sentidos latinos incluem começo, origem, fundamento e, no plural, elementos ou primeiros princípios. A ponte semântica é o que vem primeiro, no tempo ou na explicação: o começo de um relato e o fundamento de uma demonstração não são sentidos desconectados.",
+        "Princípio e príncipe são da mesma família, mas não são sinônimos. O título príncipe especializou a ideia de primeiro/chefe; a acepção corrente de filho de um rei é uma etapa da história desse título, não a definição etimológica de principium.",
+        "Por que então alguns cristãos leem no Filho? Trata-se de interpretação teológica: identificam Cristo como princípio e como aquele por meio de quem tudo foi feito, relacionando Gênesis ao prólogo de João. Jerônimo admite essa leitura segundo o sentido, mas rejeita dizer que o hebraico de Gn 1,1 contenha literalmente no Filho. Ele distingue BRESITH de BABEN. Não há uma mudança etimológica principium → filho.",
+        "Jerônimo formula o limite: “Magis itaque secundum sensum quam secundum verbi translationem de Christo accipi potest”. Tradução própria: pode, portanto, ser entendido de Cristo mais segundo o sentido do que segundo a tradução da palavra. A ligação com João 1,3 — tudo foi feito por meio dele — é intertextual, não uma raiz oculta de principium.",
+        "Assim, três perguntas têm respostas diferentes: de onde vem principium? Da família de princeps/primeiro. O que In princípio diz na leitura inicial? No começo. Por que no Filho aparece nos comentários? Por uma leitura cristológica, não porque príncipe signifique filho de rei e daí se deduza a tradução."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "princípio / príncipe",
+          "relation": "família próxima",
+          "via": "Os vocábulos portugueses remetem a principium e princeps, respectivamente; não há derivação de princípio a partir do título português príncipe.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-principio",
+            "wpt-principe",
+            "ls-princeps"
+          ]
+        },
+        {
+          "language": "es",
+          "term": "principio",
+          "relation": "empréstimo erudito",
+          "via": "Latinismo a partir de principium; não é uma tradução espanhola da palavra filho.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-principio"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "principio",
+          "relation": "empréstimo",
+          "via": "A fonte italiana consultada remete a principium; a preferência moderna por inizio em certos contextos é outra questão.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-principio"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "principe",
+          "relation": "empréstimo",
+          "via": "O TLFi registra empréstimo de principium e a extensão de começo a fundamento e regra.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-principe"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "principle / prince",
+          "relation": "empréstimo por intermediário",
+          "via": "Principle chega pelo francês antigo; prince, pelo anglo-normando, remonta a princeps. São duas ramificações da família latina.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-principle",
+            "w-prince"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não traduzir princípio por filho, príncipe ou cabeça só pela genealogia da palavra. A interpretação espiritual precisa de argumento próprio.",
+        "As reconstruções remotas e a quantidade da primeira vogal de princeps são discutidas nas fontes; não dependemos delas para explicar o parentesco latino."
+      ],
+      "sources": [
+        "ls-principium",
+        "lat-principium",
+        "ls-princeps",
+        "lat-princeps",
+        "lat-capio",
+        "w--ceps",
+        "jerome",
+        "wpt-principio",
+        "wpt-principe",
+        "w-principio",
+        "fr-principe",
+        "w-principle",
+        "w-prince"
+      ]
+    },
+    {
+      "id": "creo",
+      "lemma": "creō · creāre",
+      "formation": [
+        "Creávit pertence a creō, cujo infinitivo é creāre. A forma pode ser reconhecida pela base do perfeito creāv- e pela terminação -it: ele criou. O -v- não é parte de um nome ou prefixo independente.",
+        "A família latina inclui formas como creātus e derivados de criação. O verbo não foi formado a partir do português criar: o percurso histórico vai do latim às palavras modernas."
+      ],
+      "history": [
+        "No uso latino, criar convive com produzir, gerar e até eleger alguém para um cargo. No latim cristão, o verbo é empregado para a ação divina que dá existência. A amplitude lexical anterior não apaga esse sentido no versículo.",
+        "A ideia teológica de criação do nada não está contida em uma suposta tradução literal de cada pedaço de creāv-it. O verbo e a doutrina precisam ser distinguidos; a redação made of nought de Wycliffe explicita o que outras traduções não escrevem com essas palavras.",
+        "Há proposta de parentesco remoto com crēscō, crescer, em verbete colaborativo que ainda pede fonte para sua reconstrução. Não a promovemos aqui a conclusão certificada; o Lewis & Short apresenta outra aproximação antiga. A formação latina e as transmissões modernas abaixo são a parte mais firme."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "criar",
+          "relation": "continuação latina",
+          "via": "A fonte portuguesa remete ao verbo latino creō/creāre; criar filhos é um desenvolvimento de criar/produzir/cuidar, não a tradução obrigatória de Gn 1,1.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-criar"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "créer",
+          "relation": "empréstimo",
+          "via": "O TLFi identifica empréstimo do latim creare.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-creer"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "create",
+          "relation": "empréstimo",
+          "via": "Do inglês médio createn, a partir de creātus, particípio de creō; não é uma forma inglesa herdada do ancestral comum ao latim.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-create"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não confundir criar, produzir e crescer como se fossem o mesmo verbo latino. A hipótese da raiz mais antiga não decide a exegese da criação."
+      ],
+      "sources": [
+        "ls-creo",
+        "lat-creo",
+        "wpt-criar",
+        "fr-creer",
+        "w-create"
+      ]
+    },
+    {
+      "id": "deus",
+      "lemma": "deus · deī",
+      "formation": [
+        "Deus e Dei pertencem ao mesmo nome latino. Deus é a forma que funciona como sujeito em Gn 1,1; Deī é a forma que relaciona o Espírito a Deus em Gn 1,2. Dei não é outra divindade nem um segundo sujeito.",
+        "A história documenta o latim antigo deivos. A comparação remonta a *deiwos/*deywós e à família do céu luminoso; trata-se de reconstrução histórica do vocábulo, não de definição teológica do Deus bíblico."
+      ],
+      "history": [
+        "Um nome comum para divindade é empregado na tradição judaico-cristã para designar Deus. A especialização de referência não exige inventar uma nova origem lexical nem identificar o referente bíblico com uma divindade de outra cultura.",
+        "O parentesco com Zeus e com o sânscrito deva é histórico-linguístico. O grego theós é equivalente de tradução em muitas frases, mas não se deve certificá-lo como parente de deus pela aparência e pelo sentido."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "Deus",
+          "relation": "continuação latina",
+          "via": "Latim deus → português Deus; Deos é grafia histórica do testemunho de Figueiredo, não outra raiz.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-Deus"
+          ]
+        },
+        {
+          "language": "es",
+          "term": "Dios",
+          "relation": "herança",
+          "via": "Pelo espanhol antigo, a partir de Deus.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-Dios"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "Dio",
+          "relation": "continuação latina",
+          "via": "Deus → Dio na tradição italiana; a mudança de forma não significa mudança automática do referente.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-Dio"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "deity",
+          "relation": "empréstimo por intermediário",
+          "via": "Francês deité → inglês deity; a base latina é deitās, da família de deus. God é equivalente de outra linhagem germânica, não descendente de deus.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-deity",
+            "w-God"
+          ]
+        },
+        {
+          "language": "grc",
+          "term": "Zeus",
+          "relation": "cognato distante",
+          "via": "Parentesco anterior ao latim; o nome grego não descende do nome latino.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-deus",
+            "ls-deus"
+          ]
+        }
+      ],
+      "warnings": [
+        "Etimologia não prova identidade religiosa entre os referentes. Não substituir Deus por céu luminoso na tradução."
+      ],
+      "sources": [
+        "ls-deus",
+        "lat-deus",
+        "wpt-Deus",
+        "w-Dios",
+        "w-Dio",
+        "w-deity",
+        "w-God"
+      ]
+    },
+    {
+      "id": "caelum",
+      "lemma": "caelum · cælum",
+      "formation": [
+        "Cælum é a grafia com ligatura æ de caelum. O grupo cael- pertence ao vocábulo; não é formado pela preposição ou pelo verbo português cair. A forma do versículo é neutra e está ligada a creávit como o que foi criado.",
+        "Coelum/cœlum e cēlum aparecem em tradições gráficas posteriores; não se deve usar cada variante como prova de uma nova palavra ou origem. O corpus mantém cælum."
+      ],
+      "history": [
+        "O nome latino designa céu, abóbada celeste e, em usos religiosos, morada divina. As línguas românicas preservaram a palavra com transformações diferentes, como céu, ciel e cielo.",
+        "A origem anterior ao latim é controversa. O Lewis & Short registra uma explicação antiga ligada a cavus; a fonte moderna consultada discute outra proposta ligada a totalidade e registra objeções. Não certificamos a associação a whole/holy nem uma tradução etimológica única de caelum."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "céu",
+          "relation": "herança",
+          "via": "Do latim caelum; a aparência abreviada moderna não constitui perda do referente da frase.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-ceu"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "ciel",
+          "relation": "herança",
+          "via": "O TLFi documenta a continuação do latim caelum e usos medievais.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-ciel"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "cielo",
+          "relation": "continuação latina",
+          "via": "A fonte italiana remete a caelum; a origem pré-latina proposta ali não é assumida como certeza nesta ficha.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-cielo"
+          ]
+        }
+      ],
+      "warnings": [
+        "Céu/sky/heaven são equivalentes contextuais, não uma família etimológica única. A ligatura æ não é acento de quantidade."
+      ],
+      "sources": [
+        "ls-caelum",
+        "lat-caelum",
+        "wpt-ceu",
+        "fr-ciel",
+        "w-cielo"
+      ]
+    },
+    {
+      "id": "et",
+      "lemma": "et",
+      "formation": [
+        "Et é uma conjunção, sem terminação de gênero, número ou caso a decompor neste uso. A comparação histórica remonta a uma antiga partícula de adição, reconstruída como *(h₁)eti.",
+        "O grego éti, ainda/além disso, ajuda a enxergar a antiga relação de acréscimo, mas não obriga a traduzir o et bíblico por ainda."
+      ],
+      "history": [
+        "A função de acrescentar liga tanto palavras quanto orações inteiras. Em Gn 1,1 liga céu e terra; em Gn 1,2 liga primeiro duas qualidades e depois novas descrições da cena.",
+        "O português e e o francês et continuam a conjunção latina. A estabilidade de forma em francês e a redução em português são caminhos históricos distintos da mesma família."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "e",
+          "relation": "herança",
+          "via": "Latim et → português e, conjunção de adição.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-e"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "et",
+          "relation": "herança",
+          "via": "O TLFi documenta et já em textos franceses do século IX; não é necessário supor empréstimo recente só porque a escrita coincide.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-et"
+          ]
+        },
+        {
+          "language": "la",
+          "term": "etiam",
+          "relation": "família próxima",
+          "via": "A partícula et aparece na família de etiam, também/ainda; não se exige que etiam esteja presente no versículo.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-et",
+            "ls-et"
+          ]
+        }
+      ],
+      "warnings": [
+        "O inglês and e o romeno şi podem traduzir a relação sem descender de et. Uma equivalência de função não é uma etimologia."
+      ],
+      "sources": [
+        "ls-et",
+        "lat-et",
+        "wpt-e",
+        "fr-et"
+      ]
+    },
+    {
+      "id": "terra",
+      "lemma": "terra",
+      "formation": [
+        "Terram e Terra são formas do mesmo nome. Em terram, a terminação -am acompanha a função de objeto de creávit; em Terra, a forma usada é a de sujeito de erat. Não houve mudança de raiz entre um versículo e outro.",
+        "A comparação histórica liga terra a uma base de secura, reconstruída como *ters-: a terra firme em contraste com a água. Isso não significa que toda ocorrência de terra descreva algo já seco."
+      ],
+      "history": [
+        "O nome designa solo, terra firme, região e o âmbito terrestre contraposto ao céu. Esses sentidos se relacionam, mas a leitura deve decidir qual é pertinente no relato.",
+        "O português terra preserva de perto a forma latina. O inglês earth é uma palavra germânica de outra família: traduz terra, mas não é seu descendente. Thirst, sede, é o parente remoto apontado na comparação histórica, não earth."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "terra",
+          "relation": "herança",
+          "via": "Latim terra → galego-português medieval terra → português terra.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-terra"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "earth",
+          "relation": "contraste",
+          "via": "Inglês antigo eorþe, ramo germânico: equivalente de tradução, não descendente de terra.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-earth"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "thirst",
+          "relation": "cognato distante",
+          "via": "Comparação pela família histórica da secura, apontada por fontes antigas e modernas; não transmissão do latim ao inglês.",
+          "certainty": "Comparação em fontes secundárias; não houve consulta direta à bibliografia especializada moderna.",
+          "sources": [
+            "lat-terra",
+            "ls-terra"
+          ]
+        }
+      ],
+      "warnings": [
+        "A história da raiz não autoriza traduzir terra de Gn 1,2 por terra seca quando o próprio relato ainda a apresenta em relação às águas."
+      ],
+      "sources": [
+        "ls-terra",
+        "lat-terra",
+        "wpt-terra",
+        "w-earth"
+      ]
+    },
+    {
+      "id": "autem",
+      "lemma": "autem",
+      "formation": [
+        "Autem é uma partícula de ligação; não é a sequência portuguesa auto + em. Os léxicos aproximam-na de aut e de uma antiga família que marca alternativa ou mudança de perspectiva.",
+        "A formação exata de cada elemento mais remoto não foi resolvida por esta pesquisa. Não apresentamos uma divisão au-tem ou aut-em como se suas partes fossem palavras latinas independentes atestadas com esses sentidos."
+      ],
+      "history": [
+        "Na história de uso, o valor não se limita a uma oposição forte: pode significar por outro lado, porém, ora e até acrescentar uma ideia. Sua posição habitual depois do primeiro termo ajuda a entender Terra autem, sem reorganizar mentalmente para um português palavra por palavra.",
+        "Porém é uma boa tradução contextual nesta lição, mas não descende de autem. A inexistência de um descendente moderno muito visível não torna a partícula dispensável."
+      ],
+      "relatives": [
+        {
+          "language": "la",
+          "term": "aut",
+          "relation": "família próxima",
+          "via": "Aut marca alternativa, ou; a relação histórica com autem não torna as duas partículas intercambiáveis.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-autem",
+            "w-aut"
+          ]
+        },
+        {
+          "language": "pt",
+          "term": "porém / ora",
+          "relation": "contraste",
+          "via": "Equivalentes contextuais, não descendentes latinos de autem certificados por esta análise.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "ls-autem"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não classificar porém como cognato de autem só por traduzir a mesma ligação. Não forçar uma lista de descendentes modernos sem testemunhos."
+      ],
+      "sources": [
+        "ls-autem",
+        "lat-autem",
+        "w-aut"
+      ]
+    },
+    {
+      "id": "sum",
+      "lemma": "sum · esse",
+      "formation": [
+        "Erat e erant são formas do imperfeito de sum, esse. Para reconhecer a construção, compare era-t, singular, com era-nt, plural: é uma análise morfológica de função, não duas etimologias diferentes.",
+        "A família histórica do verbo reúne bases distintas: es-/s- e formas em fu-. Esse fenômeno chama-se supleção. Não é necessário inventar uma transformação fonética regular de sum em fui para explicar que pertencem ao mesmo verbo.",
+        "A base es- remonta a uma antiga raiz de ser/existir. As formas eram, erat e erant pertencem ao mesmo paradigma, embora a aparência não repita sum. Reconhecer esse conjunto é mais seguro do que fabricar uma etimologia isolada para cada forma."
+      ],
+      "history": [
+        "O latim usa o verbo para existência e para ligar um sujeito a uma condição ou qualidade. O português pode preferir era ou estava conforme o contexto: isso não divide o verbo latino em dois lemas nesta passagem.",
+        "O português ser também tem história composta, envolvendo esse e sedere. Já o verbo inglês be reúne origens diversas: a comparação com o latim deve ser feita entre bases específicas, não como se todo o paradigma inglês viesse de esse."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "ser / era / eram",
+          "relation": "herança e fusão de paradigmas",
+          "via": "A história de ser reúne material latino de esse e sedere; era/eram permitem reconhecer as formas deste versículo.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-ser",
+            "lat-sum"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "is",
+          "relation": "cognato distante",
+          "via": "A base es- da família inglesa de be e a latina de esse remontam a um ancestral comum; is não foi tomado do latim.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-be",
+            "lat-sum"
+          ]
+        }
+      ],
+      "warnings": [
+        "Was traduz erat em muitas frases, mas não é descendente de erat. Singular/plural dependem dos sujeitos Terra e ténebræ, não do simples fato de os verbos estarem perto um do outro."
+      ],
+      "sources": [
+        "ls-sum",
+        "lat-sum",
+        "wpt-ser",
+        "w-be"
+      ]
+    },
+    {
+      "id": "inanis",
+      "lemma": "inānis",
+      "formation": [
+        "Inánis é um adjetivo que concorda com Terra. A forma pode servir ao masculino ou ao feminino; a terminação -is não a torna automaticamente um nome plural.",
+        "A etimologia remota é incerta. O léxico antigo já assinala etym. dub.; a fonte moderna sugere, apenas como possibilidade, um elemento negativo in- e uma base reconstruída *ānis. Não se conhece daí uma palavra latina independente com tradução segura para completar uma decomposição."
+      ],
+      "history": [
+        "Os sentidos latinos incluem vazio, oco e, em extensão, inútil ou sem valor. No relato, a tradição de tradução emprega informe/sem forma para caracterizar a terra ainda não ordenada.",
+        "A leitura informe não faz de inánis um derivado de forma. É uma escolha de tradução contextual. Vazio também não é um descendente de inānis: sua história portuguesa remete a vacīvus, da outra família de vacuidade."
+      ],
+      "relatives": [
+        {
+          "language": "la",
+          "term": "ināniter",
+          "relation": "família próxima",
+          "via": "Advérbio latino: de modo vazio, em vão; deriva do adjetivo, não explica por si a origem mais antiga dele.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-inanis"
+          ]
+        },
+        {
+          "language": "pt",
+          "term": "vazio",
+          "relation": "contraste",
+          "via": "Equivalente em parte dos contextos, mas de vacīvus, não de inānis.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-vazio"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não apresentar in- + uma suposta palavra anis como fato. A incerteza da raiz não impede conhecer os usos e a concordância do adjetivo."
+      ],
+      "sources": [
+        "ls-inanis",
+        "lat-inanis",
+        "wpt-vazio"
+      ]
+    },
+    {
+      "id": "vacuus",
+      "lemma": "vacuus · vacua",
+      "formation": [
+        "Vácua é o feminino de vacuus, concordando com Terra. A base vac- pertence à família de vacāre, estar vazio/desocupado; -a é aqui flexão do adjetivo, não a origem de outra palavra.",
+        "A análise latina aproxima vacuus de vacō e de uma formação adjetival em -uus. A reconstrução itálica apresentada pela fonte não deve ser confundida com uma palavra escrita em manuscrito."
+      ],
+      "history": [
+        "De vazio e desocupado desenvolvem-se valores como livre de alguma coisa ou sem ocupação. Isso ajuda a entender a relação com a família de vacância, sem traduzir vácua nesta frase por estar de férias.",
+        "Vácuo conserva uma feição culta próxima do latim; vazio remonta a vacīvus. O francês vide é da mesma família, mas o TLFi explica seu percurso por uma forma reconstruída *vocitus, ligada a vocuus/vacuus. Não basta apagar letras de vacuus para obter vide."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "vácuo",
+          "relation": "latinismo de feição culta",
+          "via": "Do latim vacuus; a fonte remete também a vacō.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-vacuo"
+          ]
+        },
+        {
+          "language": "pt",
+          "term": "vazio",
+          "relation": "herança de derivado latino",
+          "via": "De vacīvus, não simples mudança de gênero de vacuus.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-vazio"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "vide",
+          "relation": "família histórica por intermediário",
+          "via": "O TLFi postula *vocitus da família vocuus/vacuus; asterisco e incertezas do percurso são preservados.",
+          "certainty": "Percurso proposto com intermediário reconstruído, não diretamente atestado.",
+          "sources": [
+            "fr-vide"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não confundir inánis e vácua como se tivessem a mesma raiz só porque se aproximam no sentido."
+      ],
+      "sources": [
+        "ls-vacuus",
+        "lat-vacuus",
+        "wpt-vacuo",
+        "wpt-vazio",
+        "fr-vide"
+      ]
+    },
+    {
+      "id": "tenebrae",
+      "lemma": "tenebrae · ténebræ",
+      "formation": [
+        "Ténebræ escreve com ligatura æ o final de tenebrae, um nome normalmente usado no plural para trevas. O plural não precisa designar várias entidades contáveis: é um modo latino de nomear a escuridão.",
+        "A comparação histórica remete a uma família antiga de escuro/escuridão, com formas reconstruídas que explicam a sucessão de sons do latim. A fonte moderna não analisa a palavra como o verbo tenēre, segurar, mais um suposto brae."
+      ],
+      "history": [
+        "O latim admite tanto escuridão física quanto usos figurados de ignorância, aflição e morte. Os usos cristãos ampliam e especializam essa rede sem que toda ocorrência se torne automaticamente uma referência ao mal moral.",
+        "O português treva mostra uma forma bastante reduzida; tenebroso conserva a base tenebr- por um derivado latino. O francês ténèbres é classificado pelo TLFi como empréstimo latino, especialmente transmitido pela tradição textual; não foi rotulado aqui como simples evolução popular só pela aparência antiga."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "treva / tenebroso",
+          "relation": "continuação latina por vias distintas",
+          "via": "Treva é relacionada ao latim tenebra; tenebroso vem de tenebrōsus. A forma reduzida e a forma longa não são duas raízes independentes.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-treva",
+            "wpt-tenebroso"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "ténèbres",
+          "relation": "empréstimo",
+          "via": "TLFi: empréstimo do plural latino tenebrae, com história de sentidos físicos e cristãos.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-tenebres"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "tenebre",
+          "relation": "continuação latina",
+          "via": "Plural italiano relacionado a tenebrae; a proximidade gráfica não torna idênticos todos os usos.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-tenebre"
+          ]
+        }
+      ],
+      "warnings": [
+        "A ligatura æ não é sinal de feminino por si só. Erant é plural porque seu sujeito é ténebræ; darkness pode aparecer no singular em uma tradução inglesa."
+      ],
+      "sources": [
+        "ls-tenebrae",
+        "lat-tenebrae",
+        "wpt-treva",
+        "wpt-tenebroso",
+        "fr-tenebres",
+        "w-tenebre"
+      ]
+    },
+    {
+      "id": "super",
+      "lemma": "super",
+      "formation": [
+        "Super é uma preposição e também tem usos adverbiais no latim. Não recebe aqui terminações de gênero ou número; super fáciem e super aquas são construções, não palavras compostas.",
+        "A comparação histórica aponta *uper, sobre/acima; o latim e outros ramos desenvolveram formas distintas dessa antiga base. O s inicial latino não autoriza derivar todas as palavras modernas de aspecto semelhante diretamente de super."
+      ],
+      "history": [
+        "A relação de estar acima/sobre estende-se a superioridade, acréscimo e excesso. O prefixo moderno super- explora parte dessa rede, mas não é a análise morfológica das duas preposições livres no versículo.",
+        "O português sobre é continuação do latim super, apesar da alteração consonantal. O grego hypér pertence ao parentesco remoto, não é filho do latim nem simples grafia alternativa."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "sobre",
+          "relation": "herança",
+          "via": "Latim super → português sobre; compare o uso livre da preposição, não apenas o prefixo super-.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-sobre"
+          ]
+        },
+        {
+          "language": "grc",
+          "term": "hypér",
+          "relation": "cognato distante",
+          "via": "Base histórica comum, reconhecida na comparação entre grego e latim; não empréstimo latino.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-super",
+            "ls-super"
+          ]
+        }
+      ],
+      "warnings": [
+        "Super com os termos deste versículo não exige deslocamento para cima. A raiz histórica não transforma a explicação teológica do Espírito em física corporal."
+      ],
+      "sources": [
+        "ls-super",
+        "lat-super",
+        "wpt-sobre"
+      ]
+    },
+    {
+      "id": "facies",
+      "lemma": "faciēs",
+      "formation": [
+        "Fáciem pertence ao nome faciēs, face/aparência. O -em marca a forma empregada depois de super; não faz parte do radical nem é o equivalente da preposição portuguesa em.",
+        "A análise moderna consultada relaciona faciēs a faciō, fazer/formar, com formação nominal em -iēs: aspecto ou configuração de algo. Trata-se de explicação secundária documentada no verbete, não de consulta direta ao tratado especializado que ele cita.",
+        "O Lewis & Short traz uma aproximação etimológica antiga diferente no cabeçalho. Usamos seus exemplos para os sentidos, não como confirmação independente da formação moderna. Não ocultamos a diferença entre as fontes."
+      ],
+      "history": [
+        "Os sentidos latinos abrangem forma, aparência, aspecto e rosto. Daí o emprego metafórico para a superfície de uma realidade que não tem rosto humano: a face do abismo.",
+        "O português face e o francês face remetem a faciēs. Isso ajuda a reconhecer a palavra, mas a etimologia de fazer/formar não é uma ordem para traduzir fáciem como a fabricação."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "face",
+          "relation": "continuação latina",
+          "via": "Do latim faciēs; a forma do versículo é faciem, não o lema terminado em -s.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-face"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "face",
+          "relation": "herança",
+          "via": "O TLFi remete ao latim facies e documenta extensões a aspectos/superfícies.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-face"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não confundir o nome faciēs com uma forma homógrafa do verbo faciō em outros contextos. Aqui super fáciem abýssi delimita a construção nominal."
+      ],
+      "sources": [
+        "ls-facies",
+        "lat-facies",
+        "wpt-face",
+        "fr-face"
+      ]
+    },
+    {
+      "id": "abyssus",
+      "lemma": "abyssus · abyssī",
+      "formation": [
+        "Abýssi é a forma de abyssus que depende de fáciem: a face do abismo. O -ī final indica a relação nesta construção; não transforma o nome em outro referente.",
+        "Abyssus é empréstimo latino do grego ábyssos. A análise grega consultada aproxima ἀ- privativo, sem/não, de bythós, profundidade: a ideia é de profundidade sem fundo alcançável. Essa formação pertence ao grego, não à preposição latina ab somada a um suposto yssus."
+      ],
+      "history": [
+        "Na tradição bíblica, o nome designa a profundidade aquosa. Em outros contextos pode designar o mundo dos mortos ou o lugar de punição; a lista de sentidos não autoriza traduzir cada abyssus por inferno.",
+        "Português abismo e francês abîme não resultam apenas de retirar -us de abyssus: há formas intermediárias com -m-. O verbete português indica abyssimus; o TLFi discute *abismus e uma possível formação ligada ao superlativo. A genealogia do detalhe é controversa e não deve ser disfarçada como uma mudança totalmente resolvida."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "abismo",
+          "relation": "família por intermediário latino",
+          "via": "A fonte portuguesa indica abyssimus; a relação de família é segura, mas a reconstrução exata do intermediário deve ser comparada às hipóteses românicas.",
+          "certainty": "Família documentada; forma e formação do intermediário discutidas.",
+          "sources": [
+            "wpt-abismo",
+            "fr-abime"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "abîme",
+          "relation": "transmissão latina com intermediário discutido",
+          "via": "TLFi: de abyssus cristão, com alteração *abismus; a origem dessa alteração é controversa.",
+          "certainty": "Família documentada; intermediário reconstruído e de formação controversa.",
+          "sources": [
+            "fr-abime"
+          ]
+        },
+        {
+          "language": "grc",
+          "term": "ábyssos",
+          "relation": "fonte de empréstimo",
+          "via": "O latim recebeu a palavra grega; não se trata de duas palavras latinas cognatas.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-abyssos",
+            "lat-abyssus"
+          ]
+        }
+      ],
+      "warnings": [
+        "A aparência ab- não basta para encontrar um prefixo latino. A imagem de profundidade não decide sozinha a cosmologia ou o sentido espiritual do comentário."
+      ],
+      "sources": [
+        "ls-abyssus",
+        "lat-abyssus",
+        "lat-abyssos",
+        "wpt-abismo",
+        "fr-abime"
+      ]
+    },
+    {
+      "id": "spiritus",
+      "lemma": "spīritus",
+      "formation": [
+        "Spíritus pertence à família de spīrāre, respirar/soprar. A formação em -tus dá um nome de ação/resultado: sopro, respiração. A terminação -us deste nome não deve ser confundida com toda palavra latina de outro paradigma que também termine assim.",
+        "A origem mais remota de spīrāre é discutida. A fonte consultada relata proposta de origem onomatopaica e comparações germânicas contestadas; não usamos uma raiz indo-europeia única como conclusão firme."
+      ],
+      "history": [
+        "O próprio latim já emprega spīritus para ar, sopro, respiração, vigor, disposição e espírito. A transmissão cristã especializa sentidos religiosos e torna a palavra importante nos textos que circulam entre línguas.",
+        "Essa rede semântica ajuda a entender por que sopro, vento e Espírito entram na discussão, mas não resolve automaticamente o hebraico ruach. A história de uma palavra latina e a tradução de uma palavra hebraica são investigações relacionadas, não idênticas.",
+        "Em Spíritus Dei, a lição lê o Espírito de Deus. A origem ligada à respiração não autoriza trocar toda referência ao Espírito por simples ar nem atribuir às versões que dizem vento uma redação que não têm."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "espírito",
+          "relation": "transmissão latina",
+          "via": "A fonte portuguesa remete a spiritu; a via e o grau exato de transmissão culta não são determinados só por essa indicação.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-espirito"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "esprit",
+          "relation": "empréstimo em tradição textual",
+          "via": "TLFi: empréstimo de spiritus, introduzido principalmente por textos religiosos cristãos.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-esprit"
+          ]
+        },
+        {
+          "language": "es",
+          "term": "espíritu",
+          "relation": "empréstimo erudito",
+          "via": "A fonte espanhola distingue o latinismo de formas antigas espirto/espirtu.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-espiritu"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "spirito",
+          "relation": "continuação latina",
+          "via": "Do latim spiritus, da família de spiro; sentidos modernos não cabem todos na mesma ocorrência bíblica.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-spirito"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não confundir spīrāre com spērāre, esperar, só pela frase Dum spiro, spero. Maiúscula e etimologia não bastam para demonstrar a interpretação trinitária."
+      ],
+      "sources": [
+        "ls-spiritus",
+        "lat-spiritus",
+        "lat-spiro",
+        "wpt-espirito",
+        "fr-esprit",
+        "w-espiritu",
+        "w-spirito"
+      ]
+    },
+    {
+      "id": "fero",
+      "lemma": "ferō · ferre",
+      "formation": [
+        "Ferebátur vem de ferō, infinitivo ferre, levar/carregar. A leitura morfológica reconhece fer- + -ēbā- de imperfeito + -tur de terceira pessoa singular passiva. Os sinais de quantidade usados na explicação não alteram a citação acentuada do corpus.",
+        "O verbo reúne bases historicamente diferentes: fer-, tul- no perfeito e lat- em lātum. É supleção, não uma série de sons que se tenham de transformar regularmente fer → tul → lat. Isso importa para reconhecer outras ocorrências da família."
+      ],
+      "history": [
+        "A rede de sentidos inclui carregar, trazer, suportar e, em construção passiva, ser levado ou mover-se. Na cena de Gn 1,2, movia-se, era levado e pairava representam escolhas de tradução e interpretação; a forma passiva não nomeia por si um agente que carregue o Espírito.",
+        "A comparação com o inglês bear, carregar/suportar, é parentesco distante por ancestral comum, não empréstimo. É especialmente útil porque borne, encontrado em traduções e comentários ingleses, pertence a esse verbo. O substantivo bear, urso, é outra história.",
+        "Em português, ferir vem de ferīre, golpear: não deve ser ligado a ferre pela sequência fer-. A diferença impede uma pista mnemônica que distorceria completamente o versículo."
+      ],
+      "relatives": [
+        {
+          "language": "en",
+          "term": "bear / borne",
+          "relation": "cognato distante",
+          "via": "Inglês antigo beran e latim ferō remontam à base reconstruída *bʰer-, carregar. O inglês não foi tomado do latim; bear = urso não é esta entrada.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-bear",
+            "lat-fero",
+            "ls-fero"
+          ]
+        },
+        {
+          "language": "pt",
+          "term": "ferir",
+          "relation": "contraste",
+          "via": "Do latim ferīre, não de ferre; semelhança inicial não comprova identidade de raiz.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-ferir"
+          ]
+        },
+        {
+          "language": "la",
+          "term": "tulī / lātum",
+          "relation": "supleção",
+          "via": "Formas do mesmo paradigma de ferō, mas de outra base histórica; não são descendentes fonéticos diretos de fer-.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "lat-fero",
+            "ls-fero"
+          ]
+        }
+      ],
+      "warnings": [
+        "Incubar e aquecer os ovos são explicações dos comentadores, não os componentes morfológicos de ferebátur. Não substituir o verbo do corpus por superferebatur encontrado em outras citações."
+      ],
+      "sources": [
+        "ls-fero",
+        "lat-fero",
+        "w-bear",
+        "wpt-ferir"
+      ]
+    },
+    {
+      "id": "aqua",
+      "lemma": "aqua",
+      "formation": [
+        "Aquas é o plural na forma usada depois de super. A base aqu- recebe a terminação -ās: as águas. A presença de qu faz parte do vocábulo e de sua história, não é uma conjunção ou abreviação dentro da palavra.",
+        "A comparação histórica remonta a uma base itálica e indo-europeia reconstruída com consoante labiovelar, indicada por *kʷ. Isso ajuda a descrever a família, mas não permite deduzir cada evolução românica por uma regra improvisada."
+      ],
+      "history": [
+        "O latim usa aqua para água e também, no plural, para águas, cursos e massas aquáticas; o uso bíblico não exige imaginar vários tipos químicos de água. O singular water em inglês pode traduzir o plural latino sem preservar sua divisão morfológica.",
+        "Água, agua, acqua e eau pertencem à mesma família latina, embora eau pareça distante. O TLFi documenta formas antigas como ewes e eaue no percurso francês: a história deixa rastros que a semelhança moderna sozinha não mostra.",
+        "Water é equivalente de tradução de linhagem germânica, ligado a outra base antiga para água. Não o classificamos como descendente ou cognato imediato de aqua apenas porque ambas as palavras nomeiam a mesma realidade."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "água",
+          "relation": "herança",
+          "via": "Do latim aqua; agoas na citação de Figueiredo é grafia do exemplar, não uma raiz diferente.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "wpt-agua"
+          ]
+        },
+        {
+          "language": "es",
+          "term": "agua",
+          "relation": "herança",
+          "via": "Continuação românica do latim aqua.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-agua"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "acqua",
+          "relation": "herança",
+          "via": "A fonte italiana identifica herança de aqua; plural acque.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-acqua"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "eau",
+          "relation": "herança",
+          "via": "TLFi: do latim aqua; testemunhos ewes/eaue mostram etapas medievais.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "fr-eau"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "water",
+          "relation": "contraste",
+          "via": "Ramo germânico, com base histórica distinta da de aqua: tradução, não descendência latina.",
+          "certainty": "Documentado nas fontes indicadas",
+          "sources": [
+            "w-water",
+            "lat-aqua"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não concluir que francês eau é sem parentesco com aqua pela aparência. A prova é histórica, não uma votação pela semelhança das letras."
+      ],
+      "sources": [
+        "ls-aqua",
+        "lat-aqua",
+        "wpt-agua",
+        "w-agua",
+        "w-acqua",
+        "fr-eau",
+        "w-water"
+      ]
+    }
+  ],
+  "verses": {
+    "genesis-1-1": {
+      "verse": "In princípio creávit Deus cælum, et terram.",
+      "words": [
+        {
+          "word": 1,
+          "surface": "In",
+          "entry": "in",
+          "form": "Preposição em uma expressão temporal.",
+          "return_to": "No começo; In depende da expressão que introduz."
+        },
+        {
+          "word": 2,
+          "surface": "princípio",
+          "entry": "principium",
+          "form": "Principi- + -ō; forma singular introduzida por in. O acento do corpus é tônico, não macron de quantidade.",
+          "return_to": "No começo: a interpretação no Filho não é a tradução etimológica de principium."
+        },
+        {
+          "word": 3,
+          "surface": "creávit",
+          "entry": "creo",
+          "form": "Creāv- + -it: terceira pessoa singular do perfeito ativo.",
+          "return_to": "Deus criou; o verbo apresenta a ação, sem que a etimologia sozinha resolva toda a doutrina da criação."
+        },
+        {
+          "word": 4,
+          "surface": "Deus",
+          "entry": "deus",
+          "form": "Deus é a forma singular que funciona como sujeito de creávit.",
+          "return_to": "Quem cria é Deus; não substituir o nome por uma paráfrase da raiz remota."
+        },
+        {
+          "word": 5,
+          "surface": "cælum,",
+          "entry": "caelum",
+          "form": "Neutro singular; forma de objeto de creávit, graficamente com æ.",
+          "return_to": "O céu é o que foi criado; a incerteza pré-latina não impede compreender a frase."
+        },
+        {
+          "word": 6,
+          "surface": "et",
+          "entry": "et",
+          "form": "Conjunção sem flexão; une os dois objetos.",
+          "return_to": "Céu e terra, não uma nova ação."
+        },
+        {
+          "word": 7,
+          "surface": "terram.",
+          "entry": "terra",
+          "form": "Terr- + -am: singular, objeto de creávit.",
+          "return_to": "A terra é criada; compare a mesma palavra como sujeito no versículo seguinte."
+        }
+      ]
+    },
+    "genesis-1-2": {
+      "verse": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+      "words": [
+        {
+          "word": 1,
+          "surface": "Terra",
+          "entry": "terra",
+          "form": "Terr- + -a: singular, sujeito de erat.",
+          "return_to": "A terra estava assim; sujeito de estado não precisa ser agente de uma ação."
+        },
+        {
+          "word": 2,
+          "surface": "autem",
+          "entry": "autem",
+          "form": "Partícula pós-positiva; não se divide como a palavra portuguesa auto.",
+          "return_to": "A terra, porém/ora, estava: retomada do relato."
+        },
+        {
+          "word": 3,
+          "surface": "erat",
+          "entry": "sum",
+          "form": "Era-t: terceira pessoa singular do imperfeito.",
+          "return_to": "Terra é singular: a terra estava."
+        },
+        {
+          "word": 4,
+          "surface": "inánis",
+          "entry": "inanis",
+          "form": "Adjetivo singular feminino ligado a Terra; a forma -is não é plural aqui.",
+          "return_to": "A terra é descrita como informe/sem forma; não invente uma decomposição para substituir esse sentido."
+        },
+        {
+          "word": 5,
+          "surface": "et",
+          "entry": "et",
+          "form": "Conjunção: une as duas características de Terra.",
+          "return_to": "Inánis e vácua descrevem o mesmo sujeito."
+        },
+        {
+          "word": 6,
+          "surface": "vácua,",
+          "entry": "vacuus",
+          "form": "Vacu- + -a: feminino singular de vacuus, em concordância com Terra.",
+          "return_to": "Vazia: a rede de vacuidade ajuda a reconhecer o adjetivo, não o confunde com inánis."
+        },
+        {
+          "word": 7,
+          "surface": "et",
+          "entry": "et",
+          "form": "Conjunção: liga a descrição anterior à oração sobre as trevas.",
+          "return_to": "O relato acrescenta outra parte da cena."
+        },
+        {
+          "word": 8,
+          "surface": "ténebræ",
+          "entry": "tenebrae",
+          "form": "Nome feminino normalmente plural; æ representa ae.",
+          "return_to": "As trevas: por isso o verbo seguinte é erant."
+        },
+        {
+          "word": 9,
+          "surface": "erant",
+          "entry": "sum",
+          "form": "Era-nt: terceira pessoa plural do imperfeito.",
+          "return_to": "Agora o sujeito é ténebræ, não Terra; estava → estavam."
+        },
+        {
+          "word": 10,
+          "surface": "super",
+          "entry": "super",
+          "form": "Preposição livre introduzindo fáciem abýssi.",
+          "return_to": "Sobre a face do abismo: leia o grupo inteiro."
+        },
+        {
+          "word": 11,
+          "surface": "fáciem",
+          "entry": "facies",
+          "form": "Forma singular de faciēs, com final flexional -em, introduzida por super; não é um verbo nesta frase.",
+          "return_to": "Face significa superfície na cena, não exige um rosto humano."
+        },
+        {
+          "word": 12,
+          "surface": "abýssi:",
+          "entry": "abyssus",
+          "form": "Abyss- + -ī: singular, ligado a fáciem, de que é a face.",
+          "return_to": "Do abismo; a história grega não torna inferno a tradução de toda ocorrência."
+        },
+        {
+          "word": 13,
+          "surface": "et",
+          "entry": "et",
+          "form": "Conjunção: liga a terceira oração às descrições anteriores.",
+          "return_to": "Aparece o grupo Spíritus Dei e o que se diz dele."
+        },
+        {
+          "word": 14,
+          "surface": "Spíritus",
+          "entry": "spiritus",
+          "form": "Spīritus é singular e sujeito de ferebátur; -us não deve ser lido como uma regra universal de paradigma.",
+          "return_to": "O Espírito de Deus: a história de sopro/respiração ilumina a discussão, sem apagar a escolha da tradução."
+        },
+        {
+          "word": 15,
+          "surface": "Dei",
+          "entry": "deus",
+          "form": "Deī é forma singular de deus que depende de Spíritus; não é a preposição portuguesa de nem outro sujeito.",
+          "return_to": "De Deus: reconheça a relação com o Deus de Gn 1,1."
+        },
+        {
+          "word": 16,
+          "surface": "ferebátur",
+          "entry": "fero",
+          "form": "Fer- + -ēbā- + -tur: imperfeito, terceira pessoa singular, forma passiva.",
+          "return_to": "Movia-se sobre as águas; não tem relação com o português ferir."
+        },
+        {
+          "word": 17,
+          "surface": "super",
+          "entry": "super",
+          "form": "A mesma preposição, agora introduzindo aquas.",
+          "return_to": "Sobre as águas: mesma palavra, outro complemento nesta oração."
+        },
+        {
+          "word": 18,
+          "surface": "aquas.",
+          "entry": "aqua",
+          "form": "Aqu- + -ās: plural, termo introduzido por super.",
+          "return_to": "As águas não são o sujeito de ferebátur; esse lugar é de Spíritus Dei."
+        }
+      ]
+    }
+  }
+}

@@ -13,6 +13,8 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 - **Leitor e Estatísticas:** https://leovicenzi.github.io/latine-lege/
 - **Lições estáticas:** https://leovicenzi.github.io/latine-lege/licoes.html
 - **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
+- **Biblioteca de Gn 1,2 — terra, trevas e Espírito:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-2/
+- **Biblioteca de Gn 1,3 — a palavra e a luz:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-3/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -63,13 +65,39 @@ O material editorial da primeira tentativa permanece em `data/estudo-guiado.json
 
 O link **Biblioteca de Gn 1,1** aparece na tela principal e abre outra aba, preservando as marcações da sessão no leitor. A biblioteca também pode ser aberta pelo apoio de Gn 1,1 e por `licoes.html`. Para preservar a sessão, volte à aba original; o link da biblioteca para o leitor abre outra página, não recupera marcações de outra aba.
 
-A amostra reúne **20 testemunhos de tradução**, em latim, português, espanhol, francês, italiano e inglês; **12 comentários**, priorizando **seis santos** (Basílio, Ambrósio, Jerônimo, Agostinho, João Crisóstomo e Tomás de Aquino); **57 fontes utilizadas** e **114 tentativas de obtenção registradas**, incluindo falhas e descartes. Hebraico e grego entram como controles, não como traduções da Vulgata. Há cronologia, fichas de edições, comparação das sete palavras e sete desafios opcionais, sem pontos.
+A amostra reúne **25 testemunhos de tradução**, em latim, português, espanhol, francês, italiano, inglês, catalão, galego e romeno; **18 comentários**, incluindo oito santos e uma ponte medieval por Isidoro, Beda, Alcuíno, Glossa ordinaria, Pedro Comestor e Nicolau de Lira; **seis fichas de recepção e transmissão**, **93 fontes utilizadas** e **264 tentativas de obtenção registradas**, incluindo falhas e descartes. Hebraico e grego entram como controles, não como traduções da Vulgata. Há cronologia, fichas de edições, comparação das sete palavras e sete desafios opcionais, sem pontos.
 
 A pesquisa separa data da tradição e data do exemplar. Figueiredo foi conferido visualmente num impresso de **1885** (`Deos`, `Ceo`); a KJV do portal corresponde à impressão de **1987**, não à tipografia de 1611; Wycliffe é citada em edição modernizada de **2001**. Não apresentamos revisões recentes como testemunhos literais das primeiras traduções. A divergência `crió / creó` entre páginas associadas à tradição Reina-Valera fica registrada, sem harmonização silenciosa.
 
 Os comentários distinguem tradução literal, interpretação teológica, sentido espiritual e discussão do hebraico. As sínteses em português são próprias e os loci estão identificados; não são citações portuguesas atribuídas aos santos. Isso é uma **amostra ampliável**, não levantamento exaustivo de todos os comentários ou todas as traduções.
 
-Edite `data/adendos/genesis-1-1.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; o registro de acessos está em `data/adendos/genesis-1-1-consultas.json`. `scripts/adendo_genesis.py`, integrado ao gerador principal, produz a página estática. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
+Edite `data/adendos/genesis-1-1.json`, a camada adicional `genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `genesis-1-1-medieval-fontes.json`. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). `scripts/adendo_genesis.py`, integrado ao gerador principal, produz a página estática. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
+
+## Biblioteca: Gn 1,2 — terra, trevas e Espírito
+
+No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.html) reúne **22 testemunhos em nove línguas**, **18 fichas de palavras**, **13 comentários**, **três fichas de transmissão/comparação**, **dez exercícios com respostas ocultas**, **37 fontes utilizadas** e **42 tentativas de obtenção auditadas**. Inclui Beda em imagem da PL91 cols.15–16 e Figueiredo1885 em imagem, sem confundir Espírito/vento/sopro, `ferebátur/superferebatur`, presença/ausência de `erant`, tradução atribuída e comentário próprio.
+
+Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `python3 scripts/construir.py`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
+
+## Biblioteca: Gn 1,3 — a palavra e a luz
+
+A [biblioteca de Gn 1,3](adendos/genesis-1-3/index.html) acrescenta **22 traduções em nove línguas, oito posições, 13 comentários, três fichas de transmissão e dez exercícios**. Separa `Fiat lux` da realização `facta est lux`, sujeito de agente, a conjunção `-que` de flexão e a tradução de aplicações espirituais. Figueiredo1885 e BedaPL91 cols.16–17 foram examinados em imagem. A ficha judaica é de Ramban; o endpoint vazio de Rashi não foi preenchido com uma atribuição inventada.
+
+São **36 fontes textuais/bibliográficas**, com **14 novas obtenções e 22 releituras de cache**, não 36 novas requisições. A extensão etimológica cobre as oito posições com sete lemas, reutiliza `deus/et/sum` e acrescenta quatro análises e **17 fontes lexicográficas** auditadas separadamente. O leitor aponta para a biblioteca correspondente ao selecionar Gn1,1–3, sempre em nova aba. Veja [consulta efetiva, arquivos e limites](docs/BIBLIOTECA-GN-1-3.md). O corpus, índices e lições permanecem intactos; o jogo continua em branch separada.
+
+## Etimologia inicial de Gn 1,1–2
+
+A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1–2**, com **18 análises de lemas**, formação, flexão, história dos sentidos e comparações classificadas entre português, espanhol, francês, italiano e inglês quando documentadas. Distingue herança, empréstimo, família, cognato distante e mera equivalência; a origem remota incerta de `inánis` e `cælum` permanece incerta.
+
+`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o renderizador `scripts/etimologias_genesis.py`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
+
+## Flexões e contagens das sete palavras de Gn 1,1
+
+A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **sete fichas e 40 formas de referência atestadas**, com análise gramatical, grafias exatas, exemplos comentados e ocorrências no corpus completo. Os totais por lema/palavra são: **in: 22.662; principium: 70; creo: 89; deus: 5.177; caelum: 836; et: 51.038; terra: 3.153**. `in` e `et` são invariáveis, não paradigmas flexionais.
+
+Formas livres e formas com a conjunção enclítica `-que` ficam separadas. Grafias sincréticas não recebem uma contagem duplicada para cada caso. Há revisão contextual dos 15 `creáta` (cinco femininos singulares/dez neutros plurais) e exclusões dos homógrafos de outros lemas. As contagens integrais incluem notas e outros trechos entre colchetes do corpus; cada ficha mostra essa parcela e a restante. Por exemplo, `princípium` tem 24 ocorrências integrais, mas 23 fora dos colchetes. O recorte fora de colchetes não é apresentado como edição crítica depurada.
+
+Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py`, integrado ao gerador principal, produz o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
 
 ## Camadas de apoio
 

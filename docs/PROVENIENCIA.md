@@ -22,13 +22,43 @@ Não reintroduza o corpus completo sem verificar a edição e uma autorização 
 
 ## Adendo histórico a Gn 1,1
 
-`data/adendos/genesis-1-1.json` identifica as citações breves de vinte testemunhos, os comentários e suas fontes. `genesis-1-1-consultas.json` conserva URLs, datas de acesso, estados HTTP, hashes do conteúdo obtido e avaliação de uso/descarte. Não contém corpora completos de traduções nem as páginas externas integrais.
+`data/adendos/genesis-1-1.json` preserva a base inicial; `genesis-1-1-medieval.json` acrescenta traduções, comentários e fichas de recepção, compondo 25 testemunhos, 18 comentários e seis fichas de transmissão. `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json` conservam URLs, datas de acesso, estados HTTP, hashes do conteúdo obtido e avaliação de uso/descarte; as fontes novas estão em `genesis-1-1-medieval-fontes.json`. Não contêm corpora completos de traduções nem as páginas externas integrais. O relatório `BIBLIOTECA-MEDIEVAL.md` distingue os trechos examinados, metadados, imagens e pendências.
 
 A citação de Figueiredo vem de um exemplar de Lisboa, 1885, no Internet Archive (`india.history.resource.105919`), conferido visualmente na página impressa 1 (folha digital n6) e no frontispício (n2). O OCR foi apenas auxiliar: reuniu-se a capitular N ao o inicial, declaradamente. A data histórica de publicação do AT de Figueiredo não foi usada para retrodatá-la. A capitular inicial de Sacy também foi reunida, preservando AU. Índices de versículos e notas não são parte das citações corridas.
 
 Os textos patrísticos foram consultados em transcrições latinas (Ambrósio/Jerônimo) ou traduções inglesas identificadas (Basílio/Agostinho/Crisóstomo), além da tradução dominicana inglesa da Suma. As sínteses portuguesas são novas e próprias, não traduções atribuídas a edições portuguesas desses autores. Não afirmamos ter consultado diretamente monografias citadas por dicionários colaborativos.
 
+A ampliação medieval inclui Beda pela imagem da PL 91, col. 13; Isidoro, Alcuíno e Comestor por transcrições latinas identificadas; Glossa e Lira por edição eletrônica de Martin Morard em Gloss-e. As frases francesas medievais vêm da transcrição de Berger 1884, com pp. 100, 101 e 121 conferidas visualmente, não dos manuscritos. As Cantigas 172 e 307 são alusões devocionais em grafia editorial moderna de Andrew Casson, não traduções de Gênesis nem transcrições diplomáticas. A filiação da Bíblia de Lamego a Comestor é apoiada pela ficha do museu, mas nenhuma abertura portuguesa antiga foi reconstruída. As citações catalã BCI, galega e romena são modernas; suas revisões impressas exatas não foram certificadas. Notícias secundárias de tradições antigas não retrodatam essas frases.
+
 As versões modernas continuam restritas a citações breves de Gn 1,1 e paráfrases para estudo, com atribuição. A citação já existente de Matos Soares foi reutilizada sem ampliar o corpus público nem certificar a edição local como impresso de 1932. Não há parecer jurídico nem autorização inferida para redistribuir traduções integrais. As fontes bibliográficas específicas do adendo não validam retroativamente todas as etimologias preliminares das lições anteriores.
+
+## Flexões de Gn 1,1: contagem no corpus e limites
+
+`data/adendos/genesis-1-1-flexoes.json` registra os inventários morfológicos, explicações próprias, exemplos e exclusões por ocorrência. `scripts/flexoes_genesis.py` gera a contagem dos 73 arquivos sem alterá-los e sem redefinir os grupos provisórios dos índices. O JSON gerado conserva o hash de cada livro, grafias exatas e subtotais; o relatório é `FLEXOES-GN-1-1.md`.
+
+As 40 formas de referência atestadas não equivalem a 40 casos ou tempos sintaticamente desambiguados. Formas sincréticas contam uma vez; -que é conjunção, não terminação flexional. Todos os 15 creáta foram revistos em contexto, assim como os 15 príncipi de princeps, os seis creator e os 40 tokens nas três formas de creatura homógrafas de formas verbais teóricas. Os inventários de referência se apoiam nas tabelas latinas dos verbetes Wiktionary já recebidos na pesquisa etimológica, relidos em cache, e em Lewis & Short; isso não é uma nova consulta HTTP nem leitura direta dos livros que esses verbetes citam.
+
+O corpus contém 479 tokens dentro de colchetes, incluindo notas editoriais, títulos e o prólogo de Eclesiástico. As contagens integrais conservam esses trechos; a nova camada mostra a parcela selecionada dentro/fora deles, sem chamar todo conteúdo entre colchetes de não bíblico nem apresentar o restante como edição crítica. Uma das 24 ocorrências de princípium vem da nota de Est 11,2. Essa distinção não altera retrospectivamente os números dos índices gráficos existentes.
+
+## Etimologia contextual de Gn 1,1–2
+
+As duas bibliotecas incluem análises editoriais das 25 posições, com 18 lemas compartilhados. Formação latina, flexão, história semântica, transmissão moderna e leitura espiritual são camadas distintas: principium pertence à família de princeps/primeiro; no Filho é interpretação cristológica com limite expresso em Jerônimo, não etimologia nem redação hebraica literal.
+
+A pesquisa utilizou 91 fontes e registrou 126 tentativas separadamente da pesquisa de traduções/comentários. Foram lidas seções pertinentes de Lewis & Short em Alatius, TLFi via CNRTL, Wiktionary e Jerônimo em transcrição digital. Obras especializadas apenas citadas por esses verbetes não são apresentadas como consultas diretas. Páginas Priberam/Logeion sem o verbete pretendido, mensagens de ausência de conteúdo e bloqueios Etymonline não serviram de evidência. Os dados guardam URLs, datas e hashes, não cópias integrais dos dicionários. Veja [relatório e limites](ETIMOLOGIA-GN-1-1-2.md).
+
+## Biblioteca de Gn 1,2
+
+`data/adendos/genesis-1-2.json` contém 22 citações de tradução, 18 fichas contextuais, 13 comentários, três fichas de transmissão/comparação e dez exercícios. `genesis-1-2-consultas.json` registra 42 obtenções: 36 consultadas/utilizadas, cinco obtidas sem uso como evidência e uma resposta inadequada, todas com HTTP200. A bibliografia tem essas 36 fontes externas e a proveniência local. Os hashes foram conferidos com os corpos recebidos; não certificam qualidade filológica.
+
+Figueiredo1885 foi conferido visualmente em Gn I,2, reunindo apenas `tré-vas` em `trévas`, sem retirar o acento; Beda foi lido em imagem da PL91 cols.15–16. Basílio e Agostinho foram consultados em traduções inglesas identificadas, Tomás na tradução dominicana e outros autores em latim digital. As sínteses portuguesas são próprias. A página distingue `erant` / ausência de verbo expresso, `ferebátur` / `superferebatur`, a escolha de vento poderoso na NABRE e no galego, e a exegese judaica de Rashi da leitura trinitária cristã. Nenhuma redação portuguesa medieval ou alusão específica das Cantigas a Gn1,2 foi inventada.
+
+As versões modernas são citadas apenas neste versículo e com atribuição; a breve citação de Matos Soares é a da lição já existente. Não se publicou seu corpus integral nem se certificaram edições locais ainda não identificadas. A implementação não altera o corpus, as anotações das lições ou o jogo experimental. Veja [relatório de consulta e limites](BIBLIOTECA-GN-1-2.md).
+
+## Biblioteca de Gn1,3
+
+A biblioteca em `data/adendos/genesis-1-3.json` reúne 22 traduções breves, oito posições, 13 comentários, três fichas de transmissão e dez exercícios. Há 36 fontes textuais/bibliográficas, incluindo a proveniência local; sua auditoria distingue 14 novas obtenções HTTP (13 usadas e uma resposta vazia descartada) de 22 releituras de cache com hashes verificados. Releituras não são novas obtenções nem testemunhos independentes. A resposta de Rashi1,3 não forneceu comentário; a ficha judaica efetivamente utilizada é de Ramban, na tradução inglesa Chavel1971–1976, com notas separadas do texto do autor.
+
+Figueiredo1885 em GnI,3 e BedaPL91 cols.16–17 foram examinados visualmente; outros loci e traduções consultadas estão identificados no [relatório](BIBLIOTECA-GN-1-3.md). A breve citação de Matos Soares é a já existente na lição, não ampliação de seu corpus público. `genesis-1-3-etimologias*.json` acrescenta quatro análises e 17 fontes lexicográficas auditadas, reutilizando deus/et/sum da base anterior. A origem antiga conjectural de facio e a glosa medieval lux a luendo não são certificadas como etimologia moderna. Corpus, índices e lições anteriores permanecem intactos; revisão filológica externa continua pendente.
 
 ## Material de contexto
 

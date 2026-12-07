@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "scope": "Extensão de Gn1,3; reutiliza deus, et e sum da base anterior sem duplicar a pesquisa.",
+  "entries": [
+    {
+      "id": "dico",
+      "lemma": "dico / dicere; dixi, dictum; -que",
+      "formation": [
+        "Dixítque reúne dixit, disse, e a conjunção enclítica -que, e. Dixit é terceira pessoa singular do perfeito do indicativo ativo: dix- é o tema de perfeito e -it marca esta forma. A conjunção não é flexão e não acrescenta um token de et.",
+        "Dico/dicere, dixi e dictum são partes do paradigma do verbo dizer. A alternância dic-/dix-/dict- não deve ser substituída por uma regra inventada de retirar letras. O homógrafo dicare, dedicar, é outro verbo e outra conjugação."
+      ],
+      "history": [
+        "Lewis & Short registra dizer, falar, declarar e relatar. O verbete moderno remete a uma base indo-europeia reconstruída associada a mostrar/apontar. Essa história é uma explicação de desenvolvimento semântico, não licença para traduzir dixit de Gn1,3 por apontou.",
+        "Português dizer continua dicere por estágios antigos documentados como dizer/dicer. A palavra latina que parece menos com o infinitivo português, dixit, ainda pertence ao mesmo paradigma. O inglês dictum é um empréstimo de uma forma latina, não descendente popular de dizer."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "dizer",
+          "relation": "herança",
+          "via": "Latim dicere → português antigo dizer/dicer → dizer. O português disse ajuda a lembrar o passado, mas não se propõe aqui uma correspondência fonética isolada dixit → disse.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-pt-dizer"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "dictum",
+          "relation": "empréstimo",
+          "via": "O verbete latino registra dictum entre os empréstimos ingleses: uma formulação/dizer. Não é o verbo inglês say nem uma flexão de dixit.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-w-dico"
+          ]
+        },
+        {
+          "language": "la",
+          "term": "-que / et",
+          "relation": "contraste",
+          "via": "São conjunções de sentido próximo nesta narrativa, mas palavras e histórias distintas. -que se apoia na palavra anterior; et é independente.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-w-que"
+          ]
+        }
+      ],
+      "warnings": [
+        "Dixit não significa fez em todo contexto: dixit pro fecit em Alcuíno é explicação da eficácia divina nesta passagem, não identidade etimológica de dico e facio.",
+        "Os macrons dos dicionários indicam quantidade vocálica; o agudo de Dixítque pertence à grafia acentuada do corpus. Não substituir um pelo outro."
+      ],
+      "sources": [
+        "gn13-ls-dico",
+        "gn13-w-dico",
+        "gn13-pt-dizer",
+        "gn13-w-que"
+      ]
+    },
+    {
+      "id": "fio",
+      "lemma": "fio / fieri; fiat",
+      "formation": [
+        "Fiat é terceira pessoa singular do presente do subjuntivo de fio/fieri, aqui com valor jussivo: seja feita / venha a existir. Não é o infinitivo, nem uma ordem de segunda pessoa, nem futuro do indicativo.",
+        "Fio funciona como passivo de facio e também possui usos de tornar-se/acontecer. O paradigma é supletivo: formas historicamente diferentes cooperam. Fiat e facta est não se relacionam por simples troca regular de letras; facta provém de facio e est de sum."
+      ],
+      "history": [
+        "O verbete moderno liga fio a uma base reconstruída de crescer/tornar-se; compara fui, hoje integrado a sum. Lewis & Short remete de fio a facio e registra essa cooperação no paradigma passivo. A origem remota não substitui o valor sintático local.",
+        "O inglês fiat adotou a forma latina como nome de decreto ou ordem. Isso pode lembrar o caráter jussivo do trecho, mas o sentido político de ordem arbitrária em inglês não deve ser projetado na tradução bíblica."
+      ],
+      "relatives": [
+        {
+          "language": "la",
+          "term": "facio / factus",
+          "relation": "supleção",
+          "via": "Fio fornece formas do passivo de facio; o particípio factus/facta tem a base de facio. A relação de paradigma não exige a mesma origem etimológica.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-w-fio",
+            "gn13-ls-facio"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "fiat",
+          "relation": "empréstimo",
+          "via": "Empréstimo da forma latina fiat, seja feito. No latim do versículo ainda é verbo, não o substantivo inglês decreto.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-en-fiat"
+          ]
+        }
+      ],
+      "warnings": [
+        "Não deduzir que toda forma com fi- é de fio, nem que o parentesco funcional funde automaticamente as contagens dos lemas fio e facio.",
+        "A interpretação de uma criação instantânea não significa que todo uso de fieri em latim careça de duração."
+      ],
+      "sources": [
+        "gn13-w-fio",
+        "gn13-ls-fio",
+        "gn13-ls-facio",
+        "gn13-en-fiat"
+      ]
+    },
+    {
+      "id": "facio",
+      "lemma": "facio / facere; feci, factum",
+      "formation": [
+        "Facta é particípio perfeito passivo de facio, aqui feminino singular em concordância com lux. Unido a est, forma o perfeito passivo: foi feita / veio a existir. Est é auxiliar, não o presente independente é.",
+        "Fac-/fec-/fact- pertencem ao paradigma facio, feci, factum. Aqui reconhecemos fact- e a concordância em -a. Não tomamos toda palavra terminada em -a por feminino singular; facta também pode ter outras análises em outros contextos."
+      ],
+      "history": [
+        "Facio tem uma ampla família de sentidos: fazer, produzir, realizar e causar. Português fazer é continuação de facere. Essa ponte ajuda a reconhecer feita sem equiparar fazer e criar em todos os usos.",
+        "O verbete moderno remete a uma base indo-europeia reconstruída de pôr/colocar. Lewis & Short apresenta hipóteses etimológicas antigas concorrentes, inclusive uma associação à luz; não se adotou a conjectura antiga como etimologia moderna certificada."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "fazer",
+          "relation": "herança",
+          "via": "Latim facere → galego-português fazer → português fazer. É a família de fazer, não o verbo crer.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-pt-fazer"
+          ]
+        },
+        {
+          "language": "la",
+          "term": "fio / fiat",
+          "relation": "supleção",
+          "via": "A expressão passiva recorre ao paradigma supletivo de fio/facio. A ponte é gramatical; não se inventa uma raiz única a partir da aparência.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-w-facio",
+            "gn13-w-fio"
+          ]
+        }
+      ],
+      "warnings": [
+        "Facta est deve ser interpretado como conjunto, sem forçar a tradução feita é.",
+        "Nesta frase a luz é sujeito de uma construção passiva, não agente de uma ação de fazer. Não atribuir ao acerto gramatical uma posição específica sobre luz corporal ou espiritual."
+      ],
+      "sources": [
+        "gn13-ls-facio",
+        "gn13-w-facio",
+        "gn13-pt-fazer",
+        "gn13-w-fio"
+      ]
+    },
+    {
+      "id": "lux",
+      "lemma": "lux / lucis",
+      "formation": [
+        "Lux é nome feminino, nominativo singular nas duas posições de Gn1,3. O paradigma mostra alternância lux-/luc-: lucem aparecerá já em Gn1,4 como aquilo que Deus viu. Não é outra raiz nem um plural de lux.",
+        "A comparação histórica reconstrói uma base *lewk-, brilhar/ser claro, anterior ao latim. O asterisco marca reconstrução. A forma lux não foi segmentada em sílabas com significados inventados."
+      ],
+      "history": [
+        "O sentido concreto é luz que torna visível; também há usos figurados de clareza e manifestação. Luz corporal, graça e conhecimento são planos que cada comentarista deve justificar no contexto, não significados escondidos em uma terminação.",
+        "Português luz, espanhol luz e italiano luce continuam a família nominal latina; verbetes que apresentam o lema lux e os que especificam o acusativo lucem não estão citando novas raízes. O francês lumière vem de luminaria, não diretamente de lux, embora pertença à família latina da luz.",
+        "O inglês light no sentido de luz continua o inglês antigo lēoht pelo ramo germânico: é cognato distante, não empréstimo de lux. O homógrafo light no sentido de leve tem outra história, ligada à família de levis."
+      ],
+      "relatives": [
+        {
+          "language": "pt",
+          "term": "luz",
+          "relation": "herança",
+          "via": "Continuação de lux/lucem pelo galego-português; o verbete português cita o lema lux e o comparativo especifica lucem.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-pt-luz",
+            "gn13-es-luz"
+          ]
+        },
+        {
+          "language": "es",
+          "term": "luz",
+          "relation": "herança",
+          "via": "Continuação românica do nome latino, com espanhol antigo luz. A mesma grafia portuguesa não apaga a história de cada língua.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-es-luz"
+          ]
+        },
+        {
+          "language": "it",
+          "term": "luce",
+          "relation": "herança",
+          "via": "Latim lucem → italiano luce; a base luc- ajuda a reconhecer o próximo lucem bíblico.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-it-luce"
+          ]
+        },
+        {
+          "language": "fr",
+          "term": "lumière",
+          "relation": "família por intermediário latino",
+          "via": "TLFi remete a luminaria, plural neutro de luminare reanalisado como feminino. Não derivação direta de lux nem prova de que todas as Bíblias francesas descendem da Vulgata.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-fr-lumiere"
+          ]
+        },
+        {
+          "language": "en",
+          "term": "light / Old English lēoht",
+          "relation": "cognato distante",
+          "via": "Ramo germânico e latim remontam à base reconstruída *lewk-. Light/luz são parentes distantes, não tradução recebida do latim.",
+          "certainty": "Documentado nos verbetes indicados; fontes secundárias, não leitura direta das obras especializadas citadas",
+          "sources": [
+            "gn13-en-light",
+            "gn13-w-lux"
+          ]
+        }
+      ],
+      "warnings": [
+        "Lux a luendo é explicação verbal medieval presente na Glossa e em Comestor; foi identificada na biblioteca histórica, não adotada como derivação moderna.",
+        "Não confundir o inglês light, luz, com light, leve; nem concluir que o aparecimento de lux mencione explicitamente o sol."
+      ],
+      "sources": [
+        "gn13-ls-lux",
+        "gn13-w-lux",
+        "gn13-pt-luz",
+        "gn13-es-luz",
+        "gn13-it-luce",
+        "gn13-fr-lumiere",
+        "gn13-en-light"
+      ]
+    }
+  ],
+  "verses": {
+    "genesis-1-3": {
+      "verse": "Dixítque Deus: Fiat lux. Et facta est lux.",
+      "words": [
+        {
+          "word": 1,
+          "surface": "Dixítque",
+          "entry": "dico",
+          "form": "Terceira pessoa singular do perfeito ativo de dico, acrescida da conjunção -que.",
+          "return_to": "Deus disse; o e está em -que, não numa palavra et adicionada ao corpus."
+        },
+        {
+          "word": 2,
+          "surface": "Deus:",
+          "entry": "deus",
+          "form": "Nominativo singular de deus, sujeito de dixit.",
+          "return_to": "Deus é quem fala, ao contrário da relação de Deus expressa por Dei em Gn1,2."
+        },
+        {
+          "word": 3,
+          "surface": "Fiat",
+          "entry": "fio",
+          "form": "Presente do subjuntivo, terceira pessoa singular, de fio, com valor de ordem; funciona como passivo de facio.",
+          "return_to": "Fiat lux exprime o que Deus ordena: que a luz venha a existir."
+        },
+        {
+          "word": 4,
+          "surface": "lux.",
+          "entry": "lux",
+          "form": "Nominativo feminino singular de lux; sujeito de fiat.",
+          "return_to": "A luz é aquilo cuja existência se ordena, não um objeto acusativo por estar depois do verbo."
+        },
+        {
+          "word": 5,
+          "surface": "Et",
+          "entry": "et",
+          "form": "Conjunção coordenativa invariável.",
+          "return_to": "Et liga a realização à ordem anterior, sem introduzir outra flexão de fio."
+        },
+        {
+          "word": 6,
+          "surface": "facta",
+          "entry": "facio",
+          "form": "Particípio perfeito passivo feminino singular de facio, concordando com lux e combinado com est.",
+          "return_to": "Facta faz parte de foi feita; a luz não pratica uma ação de fazer."
+        },
+        {
+          "word": 7,
+          "surface": "est",
+          "entry": "sum",
+          "form": "Terceira pessoa singular do presente de sum, aqui auxiliar do perfeito passivo facta est.",
+          "return_to": "Ler o conjunto: foi feita, não é feita; é o mesmo lema de erat/erant com outra função."
+        },
+        {
+          "word": 8,
+          "surface": "lux.",
+          "entry": "lux",
+          "form": "Nominativo feminino singular; sujeito de facta est, com a mesma forma da posição4.",
+          "return_to": "A luz que se ordenou existir agora aparece como realização narrada; a repetição não é uma nova raiz."
+        }
+      ]
+    }
+  }
+}
