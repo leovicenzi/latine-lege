@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "title": "Allen & Greenough / edição digital Meagan Ayer, Dickinson College Commentaries (2014)",
+  "attempts": [
+    {
+      "id": "declension-nouns",
+      "url": "https://dcc.dickinson.edu/grammar/latin/declension-nouns",
+      "accessed_at": "2026-12-08T09:19:01.742872+00:00",
+      "status": 404,
+      "error": "HTTP Error 404: Not Found",
+      "assessment": "falha de acesso",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "case",
+      "url": "https://dcc.dickinson.edu/grammar/latin/case",
+      "accessed_at": "2026-12-08T09:19:02.806210+00:00",
+      "status": 404,
+      "error": "HTTP Error 404: Not Found",
+      "assessment": "falha de acesso",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "conjugations",
+      "url": "https://dcc.dickinson.edu/grammar/latin/conjugations",
+      "accessed_at": "2026-12-08T09:19:03.546209+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/conjugations",
+      "sha256": "c252919bef15a387d627e0470092a03d698af290e1b8ffeb0a9d32754f501f46",
+      "bytes": 124786,
+      "assessment": "obtida sem uso",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "tenses",
+      "url": "https://dcc.dickinson.edu/grammar/latin/tenses",
+      "accessed_at": "2026-12-08T09:19:04.961189+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/tenses",
+      "sha256": "c190b925eaf5dbb41b5fd619e96e7c913ae1c6a9a2d6bbeaea079598f35c20dc",
+      "bytes": 133002,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "personal-endings",
+      "url": "https://dcc.dickinson.edu/grammar/latin/personal-endings",
+      "accessed_at": "2026-12-08T09:19:06.137174+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/personal-endings",
+      "sha256": "d23222c66b16c1d9e2143f8c896ba14df39d2ab996481d746fd0e0578e00c89f",
+      "bytes": 135347,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "number-and-case",
+      "url": "https://dcc.dickinson.edu/grammar/latin/number-and-case",
+      "accessed_at": "2026-12-08T09:20:14.217133+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/number-and-case",
+      "sha256": "68eca3e450a19205eac6e22d3d9845c2f6837c1457455ff9cc851e173da5c86c",
+      "bytes": 132192,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "rules-noun-declension",
+      "url": "https://dcc.dickinson.edu/grammar/latin/rules-noun-declension",
+      "accessed_at": "2026-12-08T09:20:15.533570+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/rules-noun-declension",
+      "sha256": "cb13a14ad378483108eacdfdb54e55265a7343085db2c1ab1dea8e7e8493e064",
+      "bytes": 136531,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "case-endings-five-declensions",
+      "url": "https://dcc.dickinson.edu/grammar/latin/case-endings-five-declensions",
+      "accessed_at": "2026-12-08T09:20:16.924121+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/case-endings-five-declensions",
+      "sha256": "94ca0a95bb23bcf9b90848203f9de9b5f2e347c87424a0b336f3cd9dc6ce537c",
+      "bytes": 131302,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "four-conjugations",
+      "url": "https://dcc.dickinson.edu/grammar/latin/four-conjugations",
+      "accessed_at": "2026-12-08T09:20:18.121046+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/four-conjugations",
+      "sha256": "1ffbd6a5bdd2257b1a9e76a2a85c9690c530246690de18d5173f4db815edc1e5",
+      "bytes": 141938,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "sum",
+      "url": "https://dcc.dickinson.edu/grammar/latin/sum",
+      "accessed_at": "2026-12-08T09:20:19.181936+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/sum",
+      "sha256": "f346c631da3191f0d87d36ef4483a86523e0aa43d57f7512ce3b55573f838d31",
+      "bytes": 143585,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "construction-cases",
+      "url": "https://dcc.dickinson.edu/grammar/latin/construction-cases",
+      "accessed_at": "2026-12-08T09:20:20.453925+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/construction-cases",
+      "sha256": "ded3f6feead2cd076c15ef83fc99061db7831e7a1227de2a34ed858fab09e26d",
+      "bytes": 137756,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "periphrastic-conjugations",
+      "url": "https://dcc.dickinson.edu/grammar/latin/periphrastic-conjugations",
+      "accessed_at": "2026-12-08T09:20:22.017730+00:00",
+      "status": 200,
+      "final_url": "https://dcc.dickinson.edu/grammar/latin/periphrastic-conjugations",
+      "sha256": "bdba374099d35c44f8101dd0aea4eeabf50de448b6b25256ba1f15cefb97e810",
+      "bytes": 139471,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "Case_endings_5_decl_1_0.jpg",
+      "url": "https://dcc.dickinson.edu/sites/default/files/inline-images/Case_endings_5_decl_1_0.jpg",
+      "final_url": "https://dcc.dickinson.edu/sites/default/files/inline-images/Case_endings_5_decl_1_0.jpg",
+      "status": 200,
+      "accessed_at": "2026-12-08T09:21:01.815074+00:00",
+      "sha256": "b916fa1b4e588a88ad1a4ebaf2c079706c68e1312dccae3801ae2d245a6bed6b",
+      "bytes": 432324,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    },
+    {
+      "id": "Case_endings_5_decl_2.jpg",
+      "url": "https://dcc.dickinson.edu/sites/default/files/inline-images/Case_endings_5_decl_2.jpg",
+      "final_url": "https://dcc.dickinson.edu/sites/default/files/inline-images/Case_endings_5_decl_2.jpg",
+      "status": 200,
+      "accessed_at": "2026-12-08T09:21:03.042481+00:00",
+      "sha256": "c342406ebef72f54c42d9bba92284637579372a45f1513996c1bbff7b6050c9b",
+      "bytes": 279135,
+      "assessment": "consultada e utilizada",
+      "purpose": "Gramática de referência: classificação e restrições, não contagens de frequência da Bíblia."
+    }
+  ],
+  "reused": [
+    "docs/FLEXOES-GN-1-1.md",
+    "docs/BIBLIOTECA-GN-1-2.md",
+    "docs/BIBLIOTECA-GN-1-3.md",
+    "data/licoes/Genesis-1-1.json",
+    "data/licoes/Genesis-1-2.json",
+    "data/licoes/Genesis-1-3.json",
+    "data/licoes/Genesis-1-4.json",
+    "data/licoes/Genesis-1-5.json",
+    "data/licoes/Genesis-1-6.json",
+    "data/licoes/Genesis-1-7.json"
+  ]
+}

@@ -60,6 +60,12 @@ A biblioteca em `data/adendos/genesis-1-3.json` reúne 22 traduções breves, oi
 
 Figueiredo1885 em GnI,3 e BedaPL91 cols.16–17 foram examinados visualmente; outros loci e traduções consultadas estão identificados no [relatório](BIBLIOTECA-GN-1-3.md). A breve citação de Matos Soares é a já existente na lição, não ampliação de seu corpus público. `genesis-1-3-etimologias*.json` acrescenta quatro análises e 17 fontes lexicográficas auditadas, reutilizando deus/et/sum da base anterior. A origem antiga conjectural de facio e a glosa medieval lux a luendo não são certificadas como etimologia moderna. Corpus, índices e lições anteriores permanecem intactos; revisão filológica externa continua pendente.
 
+## Padrões gramaticais em Estatísticas
+
+`data/gramatica-contextual.json` registra a revisão de 33 substantivos e 20 construções em Gn1,1–7, três exemplos externos de casos, paradigmas e um inventário parcial de 175 grafias de 13 verbos. `scripts/gramatica.py` gera os mapas e as contagens sem alterar corpus, índices ou lições. Distingue finais gráficos integrais de casos/tempos contextuais e de perfis verbais compatíveis. Não há censo morfossintático integral nem ranking certificado de todos os verbos da Bíblia. Construções com auxiliar contam uma vez; sincretismos não duplicam contagens; ambiguidades não são decididas por grafia.
+
+`data/gramatica-fontes.json` registra 14 tentativas/obtenções: 11 corpos efetivamente utilizados (nove páginas de Allen & Greenough/Dickinson College Commentaries e duas imagens de tabelas, examinadas visualmente), uma página de categoria obtida sem uso e duas falhas404. São referência de gramática, não fonte para frequências bíblicas. Bibliotecas, etimologias, inventários e lições locais foram relidos sem novas requisições. Não são alegadas consultas a PDFs ou livros apenas vinculados. Os resumos portugueses são próprios; não se publicam os corpos integrais recebidos. Os 479 tokens entre colchetes são preservados e os subconjuntos declarados; o restante não é edição crítica depurada. Veja [método, cobertura e limites](GRAMATICA-ESTATISTICAS.md).
+
 ## Material de contexto
 
 De `jgabc/estudo-latim`, foram selecionados README, levantamento etimológico, baralho, etimologias e origens. Estão em `contexto/estudo-latim/`; são um retrato de referência, não módulos executados nesta página. A raiz do projeto de origem contém Unlicense. Isso não foi tratado como liberação de direitos de terceiros sobre traduções citadas. As notas não constituem uma edição integral da Bíblia portuguesa.

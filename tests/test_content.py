@@ -147,7 +147,7 @@ class ContentTests(unittest.TestCase):
                 if link.startswith('#'):
                     self.assertIn(link[1:], page.ids)
                 elif link and not link.startswith(('http:', 'https:')):
-                    self.assertTrue((ROOT / link).is_file(), link)
+                    self.assertTrue((ROOT / urlsplit(link).path).is_file(), link)
         self.assertNotIn('Texto, autoria e limites', self.html)
         self.assertEqual(self.page.ids['frequency-scope']['tag'], 'select')
         self.assertIn('licoes.html', self.html)

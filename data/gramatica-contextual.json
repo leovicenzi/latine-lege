@@ -1,0 +1,1585 @@
+{
+  "schema_version": 1,
+  "scope": "Análise exploratória do corpus local; morfossintaxe revista em Gn1,1–7, não anotação integral da Bíblia.",
+  "cases": [
+    [
+      "nom",
+      "Nominativo",
+      "Sujeito ou predicativo; sujeito não significa agente."
+    ],
+    [
+      "gen",
+      "Genitivo",
+      "Relação entre nomes: de quem/de quê, entre outros usos."
+    ],
+    [
+      "dat",
+      "Dativo",
+      "Destinatário/interesse, entre outros usos; não um para obrigatório."
+    ],
+    [
+      "acc",
+      "Acusativo",
+      "Objeto, certas preposições e outras construções."
+    ],
+    [
+      "abl",
+      "Ablativo",
+      "Relações diversas, com ou sem preposição: separação, meio, localização…"
+    ],
+    [
+      "voc",
+      "Vocativo",
+      "Interpelação direta."
+    ],
+    [
+      "loc",
+      "Locativo",
+      "Localização em certos nomes; categoria residual, não preposição universal."
+    ]
+  ],
+  "declensions": [
+    {
+      "id": "1",
+      "label": "1ª · tema em ā",
+      "genitive": "-ae",
+      "models": "terra, terrae; aqua, aquae; tenebrae (plural)",
+      "singular": [
+        "-a",
+        "-ae",
+        "-ae",
+        "-am",
+        "-ā",
+        "-a"
+      ],
+      "plural": [
+        "-ae",
+        "-ārum",
+        "-īs",
+        "-ās",
+        "-īs",
+        "-ae"
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2ª · tema em o",
+      "genitive": "-ī",
+      "models": "deus, dei; caelum, caeli; principium, principii",
+      "singular": [
+        "-us / -er / -um",
+        "-ī",
+        "-ō",
+        "-um",
+        "-ō",
+        "-e / como nom."
+      ],
+      "plural": [
+        "-ī / -a",
+        "-ōrum",
+        "-īs",
+        "-ōs / -a",
+        "-īs",
+        "como nom."
+      ]
+    },
+    {
+      "id": "3",
+      "label": "3ª · consoante / i",
+      "genitive": "-is",
+      "models": "lux, lucis; nox, noctis; princeps, principis",
+      "singular": [
+        "variável",
+        "-is",
+        "-ī",
+        "-em / -im / neutro=nom.",
+        "-e / -ī",
+        "como nom."
+      ],
+      "plural": [
+        "-ēs / -a / -ia",
+        "-um / -ium",
+        "-ibus",
+        "-ēs / -īs / -a / -ia",
+        "-ibus",
+        "como nom."
+      ]
+    },
+    {
+      "id": "4",
+      "label": "4ª · tema em u",
+      "genitive": "-ūs",
+      "models": "spiritus, spiritus; manus, manus",
+      "singular": [
+        "-us / -ū",
+        "-ūs",
+        "-uī / -ū",
+        "-um / -ū",
+        "-ū",
+        "como nom."
+      ],
+      "plural": [
+        "-ūs / -ua",
+        "-uum",
+        "-ibus / -ubus",
+        "-ūs / -ua",
+        "-ibus / -ubus",
+        "como nom."
+      ]
+    },
+    {
+      "id": "5",
+      "label": "5ª · tema em e",
+      "genitive": "-eī",
+      "models": "dies, diei; facies, faciei; res, rei",
+      "singular": [
+        "-ēs",
+        "-eī",
+        "-eī",
+        "-em",
+        "-ē",
+        "como nom."
+      ],
+      "plural": [
+        "-ēs",
+        "-ērum",
+        "-ēbus",
+        "-ēs",
+        "-ēbus",
+        "como nom."
+      ]
+    }
+  ],
+  "nouns": [
+    {
+      "ref": "Genesis:1:1",
+      "word": 2,
+      "surface": "princípio",
+      "lemma": "principium",
+      "declension": "2",
+      "case": "abl",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:1",
+      "word": 4,
+      "surface": "Deus",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:1",
+      "word": 5,
+      "surface": "cælum,",
+      "lemma": "caelum",
+      "declension": "2",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:1",
+      "word": 7,
+      "surface": "terram.",
+      "lemma": "terra",
+      "declension": "1",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 1,
+      "surface": "Terra",
+      "lemma": "terra",
+      "declension": "1",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 8,
+      "surface": "ténebræ",
+      "lemma": "tenebrae",
+      "declension": "1",
+      "case": "nom",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 11,
+      "surface": "fáciem",
+      "lemma": "facies",
+      "declension": "5",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 12,
+      "surface": "abýssi:",
+      "lemma": "abyssus",
+      "declension": "2",
+      "case": "gen",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 14,
+      "surface": "Spíritus",
+      "lemma": "spiritus",
+      "declension": "4",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 15,
+      "surface": "Dei",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "gen",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "word": 18,
+      "surface": "aquas.",
+      "lemma": "aqua",
+      "declension": "1",
+      "case": "acc",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "word": 2,
+      "surface": "Deus:",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "word": 4,
+      "surface": "lux.",
+      "lemma": "lux",
+      "declension": "3",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "word": 8,
+      "surface": "lux.",
+      "lemma": "lux",
+      "declension": "3",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "word": 3,
+      "surface": "Deus",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "word": 4,
+      "surface": "lucem",
+      "lemma": "lux",
+      "declension": "3",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "word": 10,
+      "surface": "lucem",
+      "lemma": "lux",
+      "declension": "3",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "word": 12,
+      "surface": "ténebris.",
+      "lemma": "tenebrae",
+      "declension": "1",
+      "case": "abl",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "word": 2,
+      "surface": "lucem",
+      "lemma": "lux",
+      "declension": "3",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "word": 3,
+      "surface": "Diem,",
+      "lemma": "dies",
+      "declension": "5",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "word": 5,
+      "surface": "ténebras",
+      "lemma": "tenebrae",
+      "declension": "1",
+      "case": "acc",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "word": 6,
+      "surface": "Noctem:",
+      "lemma": "nox",
+      "declension": "3",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "word": 12,
+      "surface": "dies",
+      "lemma": "dies",
+      "declension": "5",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "word": 3,
+      "surface": "Deus:",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "word": 5,
+      "surface": "firmaméntum",
+      "lemma": "firmamentum",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "word": 8,
+      "surface": "aquárum:",
+      "lemma": "aqua",
+      "declension": "1",
+      "case": "gen",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "word": 11,
+      "surface": "aquas",
+      "lemma": "aqua",
+      "declension": "1",
+      "case": "acc",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "word": 13,
+      "surface": "aquis.",
+      "lemma": "aqua",
+      "declension": "1",
+      "case": "abl",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "word": 3,
+      "surface": "Deus",
+      "lemma": "deus",
+      "declension": "2",
+      "case": "nom",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "word": 4,
+      "surface": "firmaméntum,",
+      "lemma": "firmamentum",
+      "declension": "2",
+      "case": "acc",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "word": 6,
+      "surface": "aquas,",
+      "lemma": "aqua",
+      "declension": "1",
+      "case": "acc",
+      "number": "pl"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "word": 10,
+      "surface": "firmaménto,",
+      "lemma": "firmamentum",
+      "declension": "2",
+      "case": "abl",
+      "number": "sg"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "word": 16,
+      "surface": "firmaméntum.",
+      "lemma": "firmamentum",
+      "declension": "2",
+      "case": "acc",
+      "number": "sg"
+    }
+  ],
+  "units": [
+    {
+      "ref": "Genesis:1:1",
+      "span": [
+        3,
+        3
+      ],
+      "surface": "creávit",
+      "lemma": "creo",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "span": [
+        3,
+        3
+      ],
+      "surface": "erat",
+      "lemma": "sum",
+      "tense": "imperfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "span": [
+        9,
+        9
+      ],
+      "surface": "erant",
+      "lemma": "sum",
+      "tense": "imperfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:2",
+      "span": [
+        16,
+        16
+      ],
+      "surface": "ferebátur",
+      "lemma": "fero",
+      "tense": "imperfect",
+      "mood": "indicative",
+      "voice": "passive"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "span": [
+        1,
+        1
+      ],
+      "surface": "Dixítque",
+      "lemma": "dico",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "span": [
+        3,
+        3
+      ],
+      "surface": "Fiat",
+      "lemma": "fio",
+      "tense": "present",
+      "mood": "subjunctive",
+      "voice": "passive"
+    },
+    {
+      "ref": "Genesis:1:3",
+      "span": [
+        6,
+        7
+      ],
+      "surface": "facta est",
+      "lemma": "facio",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "passive"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "span": [
+        2,
+        2
+      ],
+      "surface": "vidit",
+      "lemma": "video",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "span": [
+        6,
+        6
+      ],
+      "surface": "esset",
+      "lemma": "sum",
+      "tense": "imperfect",
+      "mood": "subjunctive",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:4",
+      "span": [
+        9,
+        9
+      ],
+      "surface": "divísit",
+      "lemma": "divido",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "span": [
+        1,
+        1
+      ],
+      "surface": "Appellavítque",
+      "lemma": "appello",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:5",
+      "span": [
+        7,
+        8
+      ],
+      "surface": "factúmque est",
+      "lemma": "facio",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "passive"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "span": [
+        1,
+        1
+      ],
+      "surface": "Dixit",
+      "lemma": "dico",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "span": [
+        4,
+        4
+      ],
+      "surface": "Fiat",
+      "lemma": "fio",
+      "tense": "present",
+      "mood": "subjunctive",
+      "voice": "passive"
+    },
+    {
+      "ref": "Genesis:1:6",
+      "span": [
+        10,
+        10
+      ],
+      "surface": "dívidat",
+      "lemma": "divido",
+      "tense": "present",
+      "mood": "subjunctive",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "span": [
+        2,
+        2
+      ],
+      "surface": "fecit",
+      "lemma": "facio",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "span": [
+        5,
+        5
+      ],
+      "surface": "divisítque",
+      "lemma": "divido",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "span": [
+        8,
+        8
+      ],
+      "surface": "erant",
+      "lemma": "sum",
+      "tense": "imperfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "span": [
+        14,
+        14
+      ],
+      "surface": "erant",
+      "lemma": "sum",
+      "tense": "imperfect",
+      "mood": "indicative",
+      "voice": "active"
+    },
+    {
+      "ref": "Genesis:1:7",
+      "span": [
+        18,
+        19
+      ],
+      "surface": "factum est",
+      "lemma": "facio",
+      "tense": "perfect",
+      "mood": "indicative",
+      "voice": "passive"
+    }
+  ],
+  "examples": [
+    {
+      "ref": "Genesis:3:21",
+      "word": 7,
+      "case": "dat",
+      "declension": "3",
+      "surface": "uxóri",
+      "note": "Uxóri: destinatária na construção com fecit; túnicas são feitas para Adão e sua mulher."
+    },
+    {
+      "ref": "Genesis:15:2",
+      "word": 3,
+      "case": "voc",
+      "declension": "2",
+      "surface": "Dómine",
+      "note": "Dómine: Abraão dirige-se ao Senhor."
+    },
+    {
+      "ref": "Genesis:27:15",
+      "word": 10,
+      "case": "loc",
+      "declension": "4",
+      "surface": "domi,",
+      "note": "Domi: em casa; forma locativa de domus, nome de flexão mista, não paradigma regular da 4ª."
+    }
+  ],
+  "verbs": [
+    {
+      "lemma": "sum",
+      "group": "irregular",
+      "infinitive": "esse",
+      "forms": [
+        {
+          "form": "est",
+          "signature": "present"
+        },
+        {
+          "form": "sunt",
+          "signature": "present"
+        },
+        {
+          "form": "erat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "erant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "fuit",
+          "signature": "perfect"
+        },
+        {
+          "form": "fuerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "fuere",
+          "signature": "perfect"
+        },
+        {
+          "form": "erit",
+          "signature": "future"
+        },
+        {
+          "form": "erunt",
+          "signature": "future"
+        },
+        {
+          "form": "sit",
+          "signature": "subj_present"
+        },
+        {
+          "form": "sint",
+          "signature": "subj_present"
+        },
+        {
+          "form": "esset",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "essent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "dico",
+      "group": "3",
+      "infinitive": "dicĕre",
+      "forms": [
+        {
+          "form": "dicit",
+          "signature": "present"
+        },
+        {
+          "form": "dicunt",
+          "signature": "present"
+        },
+        {
+          "form": "dicebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "dicebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "dixit",
+          "signature": "perfect"
+        },
+        {
+          "form": "dixerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "dixere",
+          "signature": "perfect"
+        },
+        {
+          "form": "dixitque",
+          "signature": "perfect"
+        },
+        {
+          "form": "dicet",
+          "signature": "future"
+        },
+        {
+          "form": "dicent",
+          "signature": "future"
+        },
+        {
+          "form": "dicat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "dicant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "diceret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "dicerent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "facio",
+      "group": "3-io",
+      "infinitive": "facĕre",
+      "forms": [
+        {
+          "form": "facit",
+          "signature": "present"
+        },
+        {
+          "form": "faciunt",
+          "signature": "present"
+        },
+        {
+          "form": "faciebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "faciebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "fecit",
+          "signature": "perfect"
+        },
+        {
+          "form": "fecerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "fecere",
+          "signature": "perfect"
+        },
+        {
+          "form": "fecitque",
+          "signature": "perfect"
+        },
+        {
+          "form": "faciet",
+          "signature": "future"
+        },
+        {
+          "form": "facient",
+          "signature": "future"
+        },
+        {
+          "form": "faciat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "faciant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "faceret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "facerent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "habeo",
+      "group": "2",
+      "infinitive": "habēre",
+      "forms": [
+        {
+          "form": "habet",
+          "signature": "present"
+        },
+        {
+          "form": "habent",
+          "signature": "present"
+        },
+        {
+          "form": "habebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "habebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "habuit",
+          "signature": "perfect"
+        },
+        {
+          "form": "habuerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "habuere",
+          "signature": "perfect"
+        },
+        {
+          "form": "habebit",
+          "signature": "future"
+        },
+        {
+          "form": "habebunt",
+          "signature": "future"
+        },
+        {
+          "form": "habeat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "habeant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "haberet",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "haberent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "video",
+      "group": "2",
+      "infinitive": "vidēre",
+      "forms": [
+        {
+          "form": "videt",
+          "signature": "present"
+        },
+        {
+          "form": "vident",
+          "signature": "present"
+        },
+        {
+          "form": "videbat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "videbant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "vidit",
+          "signature": "perfect"
+        },
+        {
+          "form": "viderunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "videbit",
+          "signature": "future"
+        },
+        {
+          "form": "videbunt",
+          "signature": "future"
+        },
+        {
+          "form": "videat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "videant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "videret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "viderent",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "videre",
+          "signature": "ambiguous",
+          "note": "Infinitivo presente ou variante de 3ª plural do perfeito; não entra num tempo decidido."
+        }
+      ]
+    },
+    {
+      "lemma": "audio",
+      "group": "4",
+      "infinitive": "audīre",
+      "forms": [
+        {
+          "form": "audit",
+          "signature": "present"
+        },
+        {
+          "form": "audiunt",
+          "signature": "present"
+        },
+        {
+          "form": "audiebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "audiebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "audivit",
+          "signature": "perfect"
+        },
+        {
+          "form": "audiverunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "audivere",
+          "signature": "perfect"
+        },
+        {
+          "form": "audiit",
+          "signature": "perfect"
+        },
+        {
+          "form": "audierunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "audiet",
+          "signature": "future"
+        },
+        {
+          "form": "audient",
+          "signature": "future"
+        },
+        {
+          "form": "audiat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "audiant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "audiret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "audirent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "venio",
+      "group": "4",
+      "infinitive": "venīre",
+      "forms": [
+        {
+          "form": "veniunt",
+          "signature": "present"
+        },
+        {
+          "form": "veniebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "veniebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "venerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "venere",
+          "signature": "perfect"
+        },
+        {
+          "form": "veniet",
+          "signature": "future"
+        },
+        {
+          "form": "venient",
+          "signature": "future"
+        },
+        {
+          "form": "veniat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "veniant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "veniret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "venirent",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "venit",
+          "signature": "ambiguous",
+          "note": "Presente ou perfeito sem distinção de quantidade vocálica; não atribuímos um tempo por grafia."
+        }
+      ]
+    },
+    {
+      "lemma": "do",
+      "group": "1-irregular",
+      "infinitive": "dare",
+      "forms": [
+        {
+          "form": "dat",
+          "signature": "present"
+        },
+        {
+          "form": "dant",
+          "signature": "present"
+        },
+        {
+          "form": "dabat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "dabant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "dedit",
+          "signature": "perfect"
+        },
+        {
+          "form": "dederunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "dedere",
+          "signature": "perfect"
+        },
+        {
+          "form": "dabit",
+          "signature": "future"
+        },
+        {
+          "form": "dabunt",
+          "signature": "future"
+        },
+        {
+          "form": "det",
+          "signature": "subj_present"
+        },
+        {
+          "form": "dent",
+          "signature": "subj_present"
+        },
+        {
+          "form": "daret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "darent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "creo",
+      "group": "1",
+      "infinitive": "creāre",
+      "forms": [
+        {
+          "form": "creat",
+          "signature": "present"
+        },
+        {
+          "form": "creant",
+          "signature": "present"
+        },
+        {
+          "form": "creo",
+          "signature": "present"
+        },
+        {
+          "form": "creabat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "creabant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "creavit",
+          "signature": "perfect"
+        },
+        {
+          "form": "creaverunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "creavere",
+          "signature": "perfect"
+        },
+        {
+          "form": "creavitque",
+          "signature": "perfect"
+        },
+        {
+          "form": "creabit",
+          "signature": "future"
+        },
+        {
+          "form": "creabunt",
+          "signature": "future"
+        },
+        {
+          "form": "creet",
+          "signature": "subj_present"
+        },
+        {
+          "form": "creent",
+          "signature": "subj_present"
+        },
+        {
+          "form": "crearet",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "crearent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "fero",
+      "group": "irregular",
+      "infinitive": "ferre",
+      "forms": [
+        {
+          "form": "fert",
+          "signature": "present"
+        },
+        {
+          "form": "ferunt",
+          "signature": "present"
+        },
+        {
+          "form": "ferebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "ferebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "ferebatur",
+          "signature": "imperfect"
+        },
+        {
+          "form": "ferebantur",
+          "signature": "imperfect"
+        },
+        {
+          "form": "tulit",
+          "signature": "perfect"
+        },
+        {
+          "form": "tulerunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "tulere",
+          "signature": "perfect"
+        },
+        {
+          "form": "feret",
+          "signature": "future"
+        },
+        {
+          "form": "ferent",
+          "signature": "future"
+        },
+        {
+          "form": "ferat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "ferant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "ferret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "ferrent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "fio",
+      "group": "irregular",
+      "infinitive": "fierī",
+      "forms": [
+        {
+          "form": "fit",
+          "signature": "present"
+        },
+        {
+          "form": "fiunt",
+          "signature": "present"
+        },
+        {
+          "form": "fiebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "fiebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "fiet",
+          "signature": "future"
+        },
+        {
+          "form": "fient",
+          "signature": "future"
+        },
+        {
+          "form": "fiat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "fiant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "fieret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "fierent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "divido",
+      "group": "3",
+      "infinitive": "dividĕre",
+      "forms": [
+        {
+          "form": "dividit",
+          "signature": "present"
+        },
+        {
+          "form": "dividunt",
+          "signature": "present"
+        },
+        {
+          "form": "dividebat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "dividebant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "divisit",
+          "signature": "perfect"
+        },
+        {
+          "form": "diviserunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "divisere",
+          "signature": "perfect"
+        },
+        {
+          "form": "divisitque",
+          "signature": "perfect"
+        },
+        {
+          "form": "dividet",
+          "signature": "future"
+        },
+        {
+          "form": "divident",
+          "signature": "future"
+        },
+        {
+          "form": "dividat",
+          "signature": "subj_present"
+        },
+        {
+          "form": "dividant",
+          "signature": "subj_present"
+        },
+        {
+          "form": "divideret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "dividerent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    },
+    {
+      "lemma": "appello",
+      "group": "1",
+      "infinitive": "appellāre",
+      "forms": [
+        {
+          "form": "appellat",
+          "signature": "present"
+        },
+        {
+          "form": "appellant",
+          "signature": "present"
+        },
+        {
+          "form": "appellabat",
+          "signature": "imperfect"
+        },
+        {
+          "form": "appellabant",
+          "signature": "imperfect"
+        },
+        {
+          "form": "appellavit",
+          "signature": "perfect"
+        },
+        {
+          "form": "appellaverunt",
+          "signature": "perfect"
+        },
+        {
+          "form": "appellavere",
+          "signature": "perfect"
+        },
+        {
+          "form": "appellavitque",
+          "signature": "perfect"
+        },
+        {
+          "form": "appellabit",
+          "signature": "future"
+        },
+        {
+          "form": "appellabunt",
+          "signature": "future"
+        },
+        {
+          "form": "appellet",
+          "signature": "subj_present"
+        },
+        {
+          "form": "appellent",
+          "signature": "subj_present"
+        },
+        {
+          "form": "appellaret",
+          "signature": "subj_imperfect"
+        },
+        {
+          "form": "appellarent",
+          "signature": "subj_imperfect"
+        }
+      ]
+    }
+  ],
+  "priorities": [
+    [
+      "Relações antes dos rótulos",
+      "Deus cria / Spíritus Dei; terram recebe a ação / Terra é descrita.",
+      "Há mudanças úteis já no versículo seguinte. As frequências de grafias reforçam a escolha; não substituem o contexto."
+    ],
+    [
+      "Número e concordância",
+      "Terra erat / ténebræ erant; Fiat lux / Fiant luminária.",
+      "Compare sujeito e verbo. Fiat exprime uma ordem por subjuntivo, não é morfologicamente imperativo."
+    ],
+    [
+      "Passado narrativo e estado",
+      "creávit, dixit, vidit / erat, erant.",
+      "No recorte inicial o perfeito narra acontecimentos, o imperfeito apresenta estados. O perfil desse começo não representa todos os gêneros da Bíblia."
+    ],
+    [
+      "Construção verbal inteira",
+      "facta est lux; factum est.",
+      "Est não torna presente uma construção no perfeito passivo. Contar auxiliares isolados distorceria a frequência dos tempos."
+    ],
+    [
+      "Reconhecimento de famílias e supleção",
+      "dico/dixit; facio/fecit; fio/fiat; fero/ferebátur.",
+      "Conjugação do presente não prediz sozinha o perfeito. Introduza outras bases quando uma leitura concreta pedir."
+    ],
+    [
+      "Adiar uma ordem global por casos",
+      "Dativo, vocativo, locativo; futuros e mais-que-perfeitos.",
+      "Ausência em sete versículos não significa raridade bíblica. Falta anotação integral para ordenar todos os casos e tempos pelas escrituras."
+    ]
+  ],
+  "signatures": [
+    [
+      "present",
+      "Presente · indicativo"
+    ],
+    [
+      "imperfect",
+      "Imperfeito · indicativo"
+    ],
+    [
+      "perfect",
+      "Perfeito · indicativo"
+    ],
+    [
+      "future",
+      "Futuro · indicativo"
+    ],
+    [
+      "subj_present",
+      "Presente · subjuntivo"
+    ],
+    [
+      "subj_imperfect",
+      "Imperfeito · subjuntivo"
+    ],
+    [
+      "ambiguous",
+      "Forma ambígua"
+    ]
+  ],
+  "limits": [
+    "Não existe anotação morfossintática integral destes 612.431 tokens. Não se conhece a distribuição global confirmada de casos, declinações, lemas verbais ou tempos de construções.",
+    "O mapa contextual inclui somente os substantivos e construções verbais explicitamente revistos em Gn1,1–7. Não inclui adjetivos, pronomes nem os usos limítrofes vespere/mane. Exemplos adicionais de dativo/vocativo/locativo não entram no mapa.",
+    "O inventário verbal global é deliberadamente parcial: sobretudo 3ª singular/plural, com variantes declaradas. Suas somas não são totais por lema nem uma comparação balanceada entre verbos. Faltam outros verbos, pessoas, vozes, contrações, tempos compostos e formas nominais.",
+    "Venit e videre exemplificam ambiguidades preservadas. Mesmo est inequívoco como forma presente de sum pode auxiliar perfeito passivo. Perfis de grafias compatíveis não são frequência de tempos em orações.",
+    "Não removemos -que: apenas combinações explicitamente inventariadas são cotejadas. Terminações gráficas contam a palavra escrita inteira, inclusive enclítico. Macron marca quantidade, acento agudo do corpus marca tonicidade; a camada de cotejo não permite recuperar quantidade perdida.",
+    "As contagens integrais incluem colchetes, títulos e notas. Mostramos a parcela entre colchetes; o restante não é edição crítica depurada. Nada é inferido do índice de famílias provisórias."
+  ]
+}

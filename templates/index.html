@@ -9,6 +9,7 @@
     try { const t = localStorage.getItem('latine-lege-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
   </script>
   <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/grammar.css">
 </head>
 <body>
 <a class="skip" href="#reader-text">Ir ao texto</a>
@@ -24,7 +25,7 @@
 </nav>
 <main>
   <p id="app-status" role="status" class="status"></p>
-  <noscript><style>.support-panel { display:none; }</style><p>O texto de Gênesis 1 e o tema do sistema funcionam sem JavaScript. Para consultar as lições completas, traduções e perguntas, abra a <a href="licoes.html">versão estática das lições</a>. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript, sem servidor ou rede externa.</p></noscript>
+  <noscript><style>.support-panel { display:none; }</style><p>O texto de Gênesis 1 e o tema do sistema funcionam sem JavaScript. Para consultar as lições completas, traduções e perguntas, abra a <a href="licoes.html">versão estática das lições</a> ou o <a href="estatisticas/gramatica/index.html" target="_blank" rel="noopener">painel estático de padrões gramaticais</a>. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript, sem servidor ou rede externa.</p></noscript>
   <section id="view-reader" role="tabpanel" aria-labelledby="tab-reader">
     <p class="static-link"><a id="biblioteca-link" href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e comentários dos santos (nova aba)</a></p>
     <div class="reader-toolbar" id="reader-controls" hidden>
@@ -73,11 +74,12 @@
     <details><summary>Sessão de estudo</summary><p>Marcações de leitura, seleções de revisão e respostas ficam apenas na memória desta página. Recarregar limpa tudo isso. Só a preferência de tema é salva no navegador; não há conta nem envio de dados. A referência atual aparece no endereço e pode ser guardada como favorito.</p><button id="clear-study" class="secondary">Limpar marcações desta sessão</button></details>
   </section>
   <section id="view-statistics" role="tabpanel" aria-labelledby="tab-statistics" hidden>
-    <h1>Grafias e frequências da Bíblia.</h1>
+    <h1>Frequências, formas e gramática.</h1>
     <p>Os números dos índices seguem a <strong>primeira aparição</strong> na ordem dos 73 livros, não a frequência. Uma repetição reutiliza o número original.</p>
     <details><summary>O que distingue os três índices?</summary><p><strong>Índice 1 · grafias exatas:</strong> preserva caixa, acentos, ligaturas e sequência Unicode. Retira só delimitadores: <span lang="la">Deus:</span> e <span lang="la">Deus</span> são a mesma grafia; <span lang="la">In</span> e <span lang="la">in</span> são distintas.</p><p><strong>Índice 2 · grafias sem distinção de caixa:</strong> compara apenas após converter para minúsculas, sem remover acentos, expandir ligaturas, normalizar Unicode ou agrupar flexões. Um exemplo real é <span lang="la">cælum / Cælum</span>: duas grafias exatas, uma entrada no índice 2. Isso não resolve sentidos diferentes de uma mesma grafia.</p><p><strong>Índice 3 · agrupamentos lexicais provisórios:</strong> é o antigo índice 2, preservado com os mesmos IDs e regras. Reúne variantes gráficas normalizadas e poucas famílias flexionais propostas, como <span lang="la">terra / terram</span>. A maior parte é apenas gráfica: <strong>não é lematização completa, inventário de sentidos ou índice de conceitos</strong>. Homógrafos exigem revisão contextual; não inferimos raízes por terminação.</p><p><strong>Camadas futuras:</strong> lexemas, sentidos e conceitos precisam de decisões por ocorrência e evidências. Grafias iguais podem representar itens distintos; lexemas diferentes podem compartilhar um sentido contextual. Não publicamos atribuições semânticas automáticas como fatos.</p><p><a href="docs/INDICES.md">Método, ordem e limites</a> · <a href="data/estatisticas-indices.json">Resumo reproduzível (JSON)</a> · <a href="data/familias.json">Regras editoriais</a> · <a href="https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/">Pesquisa e próximos passos</a></p></details>
     <p id="statistics-status" role="status">Abra esta aba para carregar os índices locais.</p><button id="statistics-retry" hidden>Tentar carregar novamente</button>
     <div id="statistics-summary" class="statistics-grid"></div>
+    {{GRAMMAR_DASHBOARD}}
     <section id="statistics-mean" aria-labelledby="mean-title">
       <h2 id="mean-title">Quantas ocorrências tem uma palavra, em média?</h2>
       <p>Dividimos todas as ocorrências do texto pelas grafias exatas distintas do <strong>índice 1</strong>. Aqui, “palavra” significa uma grafia: maiúsculas, acentos e ligaturas continuam distintos; não estamos contando lemas ou conceitos.</p>
@@ -145,5 +147,6 @@
 <script src="assets/indices.js" defer></script>
 <script src="assets/ranking.js" defer></script>
 <script src="assets/distribution.js" defer></script>
+<script src="assets/grammar.js" defer></script>
 </body>
 </html>

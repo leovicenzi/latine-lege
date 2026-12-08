@@ -35,6 +35,8 @@ Visite `http://localhost:8080`. Os arquivos necessários estão no repositório:
 
 - **Estatísticas:** três índices numerados pela primeira aparição, concordância integral, busca por palavra ou número, filtros de frequência e comparação dos 73 livros. O índice 1 distingue grafias exatas; o índice 2 reúne **somente diferenças de caixa**, sem retirar acentos ou expandir ligaturas; o índice 3 conserva os agrupamentos provisórios e seus IDs anteriores, distinguindo famílias propostas de grupos apenas gráficos.
 
+Em **Estatísticas**, o novo laboratório **A forma se repete. A relação precisa de contexto** apresenta mapas de calor separados para substantivos e construções verbais, paradigmas de casos/declinações/conjugações e barras de terminações gráficas. **Escopos separados:** grafias dos 612.431 tokens; 33 substantivos e 20 construções revistas em Gn1,1–7; inventário parcial de 175 formas de 13 verbos cotejado no corpus inteiro. Não existe censo morfossintático global: esses mapas não são frequências confirmadas dos casos ou tempos de toda a Bíblia. Ambiguidades e lacunas permanecem visíveis. [Painel independente, também sem JS](estatisticas/gramatica/index.html) · [Método e fontes](docs/GRAMATICA-ESTATISTICAS.md).
+
 Em **Estatísticas**, a seção **Quantas entradas dividem cada posição?** apresenta o ranking denso em um gráfico de barras interativo: **461 níveis** de grafias exatas, **465** sem distinção de caixa e **461** de grupos provisórios. A altura indica quantas grafias ou grupos estão empatados. Alterne entre escala logarítmica e linear, selecione uma posição e consulte a lista de palavras ou a tabela acessível. A comparação entre parcela do vocabulário e parcela do texto destaca, por exemplo, que as 24.942 grafias de ocorrência única representam 48,65% das grafias, mas apenas 4,07% das ocorrências.
 
 Em **Estatísticas**, a média **612.431 ÷ 51.272 ≈ 11,94475** significa cerca de 12 ocorrências por grafia exata distinta, não que toda palavra apareça 12 vezes. **5.217 grafias** estão acima da média (12 ou mais ocorrências) e **46.055** abaixo (11 ou menos). Como a lista acima da média é extensa, um painel expansível permite consultá-la integralmente, com busca, páginas de 40 e links para a primeira aparição. Os totais permanecem globais, independentemente dos filtros.
@@ -170,6 +172,7 @@ Testes de navegador opcionais, com Playwright já disponível no ambiente de des
 node tests/theme-browser.cjs
 node tests/reader-browser.cjs
 node tests/indices-browser.cjs
+node tests/grammar-browser.cjs
 node tests/ranking-browser.cjs
 node tests/distribution-browser.cjs
 node tests/addendum-browser.cjs
