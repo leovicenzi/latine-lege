@@ -67,6 +67,11 @@ class GrammarTests(unittest.TestCase):
         text=render(self.report);self.assertIn('não corpus inteiro',text);self.assertIn('não frequência global de tempos',text)
         self.assertIn('gm-na',text);self.assertNotIn('fetch(',text)
         self.assertEqual(heat(None,100),'gm-na');self.assertEqual(heat(0,100),'gm-h0');self.assertEqual(heat(100,100),'gm-h5')
+    def test_heat_boundaries_are_exact_across_platforms(self):
+        # Log boundaries lie exactly at integer powers: never depend on libm rounding.
+        for value,maximum,level in [(1,15,2),(2,8,3),(3,15,3),(7,15,4),(15,15,5)]:
+            self.assertEqual(heat(value,maximum),'gm-h'+str(level))
+
     def test_audit_distinguishes_failures_unused_and_images(self):
         a=json.loads((ROOT/'data/gramatica-fontes.json').read_text())['attempts']
         self.assertEqual(len(a),14);self.assertEqual(Counter(x['assessment'] for x in a),Counter({'consultada e utilizada':11,'falha de acesso':2,'obtida sem uso':1}))

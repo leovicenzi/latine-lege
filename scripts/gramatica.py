@@ -3,7 +3,6 @@ from collections import Counter
 from html import escape
 import hashlib
 import json
-import math
 from pathlib import Path
 import re
 from urllib.parse import quote
@@ -112,7 +111,11 @@ def build(root=ROOT, flexions=None, editorial=None):
 def heat(value,maximum):
     if value is None:return 'gm-na'
     if not value:return 'gm-h0'
-    return 'gm-h'+str(1+min(4,int(4*math.log1p(value)/math.log1p(maximum))))
+    # floor(4*log(1+value)/log(1+maximum)) com potências inteiras.
+    # Evita diferenças libm macOS/Linux exatamente nos limites das faixas.
+    power=(1+value)**4
+    level=max(k for k in range(5) if power >= (1+maximum)**k)
+    return 'gm-h'+str(1+level)
 def count_cell(value,maximum):
     return f'<td class="{heat(value,maximum)}">{n(value) if value is not None else "—"}</td>'
 def example(row,prefix=''):
