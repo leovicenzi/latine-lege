@@ -13,6 +13,7 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 - **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
 - **Biblioteca de Gn 1,2 — terra, trevas e Espírito:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-2/
 - **Biblioteca de Gn 1,3 — a palavra e a luz:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-3/
+- **Atlas etimológico — antes e depois de Jerônimo:** https://leovicenzi.github.io/latine-lege/atlas/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -52,6 +53,12 @@ Em **Ler**, passe o ponteiro sobre uma palavra para ver seu número nos três í
 A navegação não marca leitura automaticamente. Marcações e respostas ficam **somente na memória da página**, desaparecendo ao recarregar; não há histórico pessoal persistido. Só o tema é salvo. A referência atual fica no endereço, por exemplo `index.html#Genesis/1/6`, e pode ser guardada como favorito.
 
 O texto latino completo pode ser lido independentemente das lições. Onde o apoio ainda não foi preparado, isso é indicado explicitamente: uma glosa de outro contexto não é transplantada automaticamente. Não há tradução portuguesa integral.
+
+## Atlas das palavras
+
+O [atlas etimológico](atlas/index.html) é uma consulta opcional em outra aba: mapa físico da Europa, norte da África e Levante, com dial temporal antes/depois do trabalho de Jerônimo em Belém. Quatro famílias inaugurais — **aqua, abyssus, spiritus e lux** — mostram heranças românicas, empréstimos, usos bíblicos e intermediários discutidos. Água inclui sete línguas românicas e rastros medievais selecionados; outras famílias têm cobertura menor, explicitamente parcial.
+
+Biografia não é genealogia lexical; a Vulgata não é a origem das línguas românicas. Pontos são representativos, datas têm tipos explícitos e raízes reconstruídas não recebem uma localização fictícia. Funciona offline por `file://`, com catálogo completo sem JS, temas e impressão; apenas o tema pode persistir. [Método, pesquisa e limites](docs/ATLAS-ETIMOLOGICO.md).
 
 ## Leitor principal e experimentação separada
 

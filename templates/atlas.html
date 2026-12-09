@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas das palavras · Latine Lege</title>
+  <script>try { const t=localStorage.getItem('latine-lege-theme'); if(t==='light'||t==='dark')document.documentElement.dataset.theme=t; } catch (_) {}</script>
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/atlas.css">
+  <script src="../assets/atlas.js" defer></script>
+</head>
+<body class="atlas-page">
+<a class="skip" href="#atlas-workspace">Ir ao mapa e ao tempo</a>
+<header class="site-header"><a class="brand" href="../index.html" target="_blank" rel="noopener">Latine Lege</a><span class="tagline">Palavras, lugares e testemunhos</span><div id="theme-controls" hidden><label for="theme-select">Tema</label> <select id="theme-select"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div></header>
+<main>
+  <div class="at-intro"><p class="at-eyebrow">Atlas etimológico · quatro famílias inaugurais</p><h1>Antes e depois de Jerônimo.</h1><p>Volte do texto às palavras que já existiam. Avance do latim às línguas românicas. <strong>Belém é o marco; não a origem de todas as palavras.</strong></p><p class="at-small">Europa, norte da África e Levante · mapa de relações, não de migrações comprovadas. <a href="#atlas-catalogue">Catálogo textual</a> · <a href="#atlas-method">Como ler as evidências</a></p></div>
+  <section id="atlas-workspace" aria-label="Mapa e dial temporal">
+    <fieldset id="atlas-controls" class="at-toolbar" hidden><legend>Explorar uma família de palavras</legend><label for="atlas-family">Palavra no texto <select id="atlas-family">{{FAMILIES}}</select></label><label class="at-check"><input id="atlas-history" type="checkbox" checked> Contexto histórico de Jerônimo e da recepção</label></fieldset>
+    <div id="atlas-time" class="at-time" hidden>
+      <div class="at-dial" aria-hidden="true"><span class="at-dial-hand" id="atlas-hand"></span><strong id="atlas-dial-year">400</strong><small id="atlas-dial-era">d.C.</small></div>
+      <div class="at-time-controls"><label for="atlas-year">Dial temporal · corte de visualização <output id="atlas-year-output" for="atlas-year">400 d.C.</output></label><input id="atlas-year" type="range" min="-500" max="2026" value="400" step="1" aria-describedby="atlas-time-help"><div class="at-time-ends"><span>500 a.C.</span><span>Jerônimo · c. 400</span><span>Atual · 2026</span></div><div class="at-time-buttons"><button id="atlas-back" class="secondary" type="button">← Marco anterior</button><button id="atlas-next" class="secondary" type="button">Próximo marco →</button><button class="secondary" type="button" data-preset="400">Voltar a Jerônimo</button></div><p id="atlas-time-help">O dial revela apenas etapas cadastradas: não inventa uma forma a cada ano. Datas aproximadas e anos editoriais são identificados na ficha; 2026 é comparação atual, não nascimento das palavras.</p></div>
+      <div class="at-presets" aria-label="Atalhos temporais">{{PRESETS}}</div>
+    </div>
+    <div class="at-workspace">
+      <div class="at-map-card"><div class="at-map-heading"><h2>Um mar, muitas histórias</h2><span id="atlas-map-period">Marco · c. 400</span></div><div class="at-map-scroll" tabindex="0" role="region" aria-label="Mapa com rolagem lateral em telas estreitas">{{MAP}}</div><p class="at-map-help">Selecione um ponto para ler a evidência. Em telas estreitas, deslize o mapa lateralmente ou consulte a lista textual.</p>
+        <ul class="at-legend" aria-label="Legenda das relações"><li class="at-heritage">Herança / continuidade</li><li class="at-borrowing">Empréstimo</li><li class="at-textual">Uso bíblico</li><li class="at-hypothesis">Intermediário discutido</li><li class="at-transmission">Transmissão · via não fixada</li><li class="at-biography">Biografia de Jerônimo</li></ul>
+      </div>
+      <aside id="atlas-detail" class="at-detail" aria-label="Evidência da etapa selecionada">{{INITIAL_CARD}}</aside>
+    </div>
+    <p id="atlas-status" class="at-small" role="status"></p><div id="atlas-visible" class="at-visible" aria-label="Etapas no corte temporal" hidden></div>
+    <noscript><p>Sem JavaScript: o mapa mostra o marco de Jerônimo, c. 400. Todos os percursos, tipos de data, relações e evidências estão no catálogo abaixo. Não é preciso rede.</p></noscript>
+    <details id="atlas-prehistory"><summary>Antes do latim e fora do mapa: raízes não têm um alfinete certo</summary><div id="atlas-prehistory-content"><p>Reconstruções e origens discutidas aparecem no catálogo de cada família. Não atribuímos local exato nem data única a uma raiz reconstruída.</p></div></details>
+    <p class="at-caution"><strong>O livro não é a mãe das línguas.</strong> Português, espanhol, francês, italiano e outros romances desenvolveram-se de variedades do latim. A tradição bíblica também transmitiu vocabulário e sentidos; isso não torna toda herança latina um empréstimo da Vulgata.</p>
+  </section>
+  <details id="atlas-catalogue"><summary>Catálogo completo · todas as etapas, também sem JavaScript</summary>{{CATALOGUE}}</details>
+  <details id="atlas-method"><summary>Método, datas e limites do mapa</summary><ul>{{METHOD}}</ul><p>Cartografia física simplificada: Natural Earth 1:110m, domínio público. Projeção equiretangular de consulta, sem fronteiras políticas nem reconstituição da linha de costa antiga. Coordenadas representativas escolhidas editorialmente, não geolocalização de primeiras atestações. As curvas são disposição gráfica, não estradas ou rotas marítimas.</p><p>Não há animação automática, velocidade de leitura, perfil ou histórico salvo. Apenas o tema pode persistir. <a href="../docs/ATLAS-ETIMOLOGICO.md">Documentação editorial e técnica</a>.</p></details>
+  <details id="atlas-sources"><summary>Fontes e auditoria de consulta</summary><p>{{AUDIT}}</p><p>Foram consultadas seções pertinentes, não necessariamente páginas inteiras. Dicionários são mediação secundária: obras e manuscritos apenas citados por eles não foram lidos diretamente. Hashes identificam bytes, não certificam verdade filológica. Revisão especializada externa permanece pendente.</p><ol class="at-sources">{{SOURCES}}</ol><p><a href="../data/atlas-etimologico.json">Curadoria (JSON)</a> · <a href="../data/atlas-fontes.json">Fontes, consultas, releituras e material sem uso (JSON)</a> · <a href="../data/cartografia/README.md">Procedência cartográfica</a></p></details>
+</main>
+<footer>Atlas opcional de Latine Lege · <a href="../index.html" target="_blank" rel="noopener">Abrir o leitor em outra aba</a>. Para preservar as marcações de leitura, retorne à aba original.</footer>
+<script id="atlas-data" type="application/json">{{DATA}}</script>
+</body></html>

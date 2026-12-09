@@ -66,6 +66,12 @@ Figueiredo1885 em GnI,3 e BedaPL91 cols.16–17 foram examinados visualmente; ou
 
 `data/gramatica-fontes.json` registra 14 tentativas/obtenções: 11 corpos efetivamente utilizados (nove páginas de Allen & Greenough/Dickinson College Commentaries e duas imagens de tabelas, examinadas visualmente), uma página de categoria obtida sem uso e duas falhas404. São referência de gramática, não fonte para frequências bíblicas. Bibliotecas, etimologias, inventários e lições locais foram relidos sem novas requisições. Não são alegadas consultas a PDFs ou livros apenas vinculados. Os resumos portugueses são próprios; não se publicam os corpos integrais recebidos. Os 479 tokens entre colchetes são preservados e os subconjuntos declarados; o restante não é edição crítica depurada. Veja [método, cobertura e limites](GRAMATICA-ESTATISTICAS.md).
 
+## Atlas etimológico e cartografia
+
+O atlas opcional (`atlas/index.html`) inicia quatro famílias e33 etapas lexicais de Gn1,2–3, separando relações linguísticas, presença no texto e biografia de Jerônimo. As datas são tipadas: janelas didáticas, atestações referidas por dicionários, composição de carta, edição citada e comparação atual não se confundem. Não se inventaram coordenadas para raízes reconstruídas ou se tomou nosso corpus clementino por autógrafo do séculoIV. As coordenadas de línguas são referências aproximadas editoriais, não lugares certificados de nascimento ou fronteiras.
+
+`data/atlas-fontes.json` distingue12 novas obtenções HTTP (dez utilizadas, duas sem uso) de24 releituras de cache com hashes verificados;34 fontes utilizadas. Foram consultadas seções pertinentes, não livros/edições/manuscritos meramente citados por verbetes. A carta71 de Agostinho foi lida em tradução inglesa:403 data a carta, não fixa o episódio de Oea. Natural Earth fornece o fundo físico em domínio público, com corpo/hash/termos registrados em `data/cartografia/README.md`. Não se publicam corpos integrais dos dicionários. [Método, afirmações e limites](ATLAS-ETIMOLOGICO.md).
+
 ## Material de contexto
 
 De `jgabc/estudo-latim`, foram selecionados README, levantamento etimológico, baralho, etimologias e origens. Estão em `contexto/estudo-latim/`; são um retrato de referência, não módulos executados nesta página. A raiz do projeto de origem contém Unlicense. Isso não foi tratado como liberação de direitos de terceiros sobre traduções citadas. As notas não constituem uma edição integral da Bíblia portuguesa.

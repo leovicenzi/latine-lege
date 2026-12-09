@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "title": "Atlas das palavras · antes e depois de Jerônimo",
+  "as_of": 2026,
+  "bounds": [
+    -18,
+    20,
+    50,
+    70
+  ],
+  "width": 1000,
+  "height": 700,
+  "default_year": 400,
+  "min_year": -500,
+  "places": {
+    "latin": {
+      "label": "Itália central · ponto representativo do latim",
+      "lon": 12.5,
+      "lat": 42,
+      "dx": -110,
+      "dy": 15
+    },
+    "bible": {
+      "label": "Belém · marco do trabalho de Jerônimo",
+      "lon": 35.205,
+      "lat": 31.705,
+      "dx": -135,
+      "dy": 25
+    },
+    "greek": {
+      "label": "Egeu · ponto representativo do grego antigo",
+      "lon": 24,
+      "lat": 38,
+      "dx": 20,
+      "dy": -15
+    },
+    "pt": {
+      "label": "Português · ponto de referência em Portugal",
+      "lon": -8.5,
+      "lat": 39,
+      "dx": -30,
+      "dy": 73
+    },
+    "es": {
+      "label": "Espanhol · ponto representativo na Península Ibérica",
+      "lon": -3.5,
+      "lat": 40.5,
+      "dx": 20,
+      "dy": 27
+    },
+    "it": {
+      "label": "Italiano · ponto representativo na Itália",
+      "lon": 12,
+      "lat": 44.2,
+      "dx": 40,
+      "dy": -16
+    },
+    "fr": {
+      "label": "Francês · ponto representativo na França",
+      "lon": 2.5,
+      "lat": 48,
+      "dx": -28,
+      "dy": -24
+    },
+    "gl": {
+      "label": "Galego · ponto representativo na Galícia",
+      "lon": -8,
+      "lat": 43,
+      "dx": -60,
+      "dy": -30
+    },
+    "gp": {
+      "label": "Galego-português · região representativa, sem fronteira exata",
+      "lon": -8,
+      "lat": 42,
+      "dx": -90,
+      "dy": -25
+    },
+    "ca": {
+      "label": "Catalão · ponto representativo no nordeste ibérico",
+      "lon": 2,
+      "lat": 41.5,
+      "dx": 10,
+      "dy": -45
+    },
+    "ro": {
+      "label": "Romeno · ponto representativo na Romênia",
+      "lon": 25,
+      "lat": 46,
+      "dx": 40,
+      "dy": 0
+    },
+    "rome": {
+      "label": "Roma",
+      "lon": 12.5,
+      "lat": 41.9,
+      "dx": 20,
+      "dy": 50
+    },
+    "alexandria": {
+      "label": "Alexandria",
+      "lon": 29.9,
+      "lat": 31.2,
+      "dx": -110,
+      "dy": 55
+    },
+    "oea": {
+      "label": "Oea · litoral norte-africano",
+      "lon": 13.2,
+      "lat": 32.9,
+      "dx": -125,
+      "dy": 25
+    },
+    "tours": {
+      "label": "Tours",
+      "lon": 0.68,
+      "lat": 47.4,
+      "dx": -100,
+      "dy": -30
+    }
+  },
+  "families": [
+    {
+      "id": "aqua",
+      "title": "Água",
+      "lemma": "aqua",
+      "context": {
+        "book": "Genesis",
+        "chapter": 1,
+        "verse": 2,
+        "word": 18,
+        "surface": "aquas.",
+        "quote": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+        "reading": "As águas são aquilo sobre o qual se descreve o movimento de Spíritus Dei. Aqua é o lema; aquas é a forma plural nesta frase.",
+        "library": "adendos/genesis-1-2/index.html#etimologia-18"
+      },
+      "prehistory": {
+        "title": "Antes do latim · reconstrução sem ponto geográfico",
+        "forms": "*akʷā; *h₂ékʷeh₂",
+        "note": "O verbete latino remonta ao protoitálico e a uma base indo-europeia reconstruída. Asteriscos não são testemunhos escritos. Não fixamos local de origem, data exata ou rota de migração. Water traduz água, mas não descende de aqua.",
+        "sources": [
+          "lat-aqua"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "aqua-latin",
+          "term": "aqua",
+          "language": "la",
+          "year": -50,
+          "date_label": "Latim anterior a Jerônimo · janela clássica",
+          "time_kind": "janela didática, não primeira atestação",
+          "place": "latin",
+          "sources": [
+            "ls-aqua",
+            "lat-aqua"
+          ],
+          "note": "Léxicos apresentam usos clássicos. 50 a.C. é posição editorial de comparação, não data de criação da palavra nem primeira atestação. O ponto na Itália não delimita todos os lugares onde se falava latim."
+        },
+        {
+          "id": "aqua-bible",
+          "term": "aquas.",
+          "language": "la",
+          "year": 400,
+          "date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+          "time_kind": "marco biográfico-textual aproximado",
+          "place": "bible",
+          "sources": [
+            "jerome-vatican",
+            "jerome-ce",
+            "vulgate"
+          ],
+          "note": "As águas são aquilo sobre o qual se descreve o movimento de Spíritus Dei. Aqua é o lema; aquas é a forma plural nesta frase. A forma exibida é a de nosso corpus clementino posterior, não um autógrafo de Jerônimo. O marco 400 não data este versículo individualmente."
+        },
+        {
+          "id": "aqua-egua",
+          "term": "egua",
+          "language": "fro",
+          "year": 1050,
+          "date_label": "c. 1050 · Alexis, segundo TLFi",
+          "time_kind": "atestação aproximada referida pelo dicionário",
+          "place": "fr",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Forma citada pelo TLFi na edição de Alexis. Consultamos o dicionário, não o manuscrito nem a edição de Chr. Storey."
+        },
+        {
+          "id": "aqua-ewe",
+          "term": "ewe / ewes",
+          "language": "fro",
+          "year": 1100,
+          "date_label": "c. 1100 · Roland, segundo TLFi",
+          "time_kind": "atestação aproximada referida pelo dicionário",
+          "place": "fr",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "O TLFi dá ewe e cita ewes no verso. Não são grafias inventadas pela retirada de terminações."
+        },
+        {
+          "id": "aqua-eaue",
+          "term": "eaue",
+          "language": "fro",
+          "year": 1185,
+          "date_label": "1185 · data atribuída pelo TLFi",
+          "time_kind": "atestação referida pelo dicionário",
+          "place": "fr",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Forma em Foulque de Candie, segundo o verbete. A data é a do testemunho referido, não a de toda a língua francesa."
+        },
+        {
+          "id": "aqua-eau1490",
+          "term": "eau",
+          "language": "frm",
+          "year": 1490,
+          "date_label": "1490 · edição citada pelo TLFi",
+          "time_kind": "data de edição indicada pelo dicionário",
+          "place": "fr",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "O próprio TLFi marca [éd.]. Não confundimos a data de impressão citada com invenção da palavra."
+        },
+        {
+          "id": "aqua-gp",
+          "label_replaced_by": ["aqua-pt", "aqua-gl"],
+          "term": "auga / agoa",
+          "language": "roa",
+          "year": 1250,
+          "date_label": "Séc. XIII · janela galego-portuguesa",
+          "time_kind": "janela didática a partir de informação secundária",
+          "place": "gp",
+          "sources": [
+            "gl-auga"
+          ],
+          "note": "O verbete galego relaciona auga, augua e agoa e menciona o século XIII/Cantigas. Não examinamos manuscritos nem certificamos uma primeira ocorrência com estas grafias."
+        },
+        {
+          "id": "aqua-ca-old",
+          "term": "aygua / ayga",
+          "language": "ca",
+          "year": 1200,
+          "date_label": "Catalão antigo · janela sécs. XII–XIII",
+          "time_kind": "janela didática, não grafia de documento datado",
+          "place": "ca",
+          "sources": [
+            "ca-aigua"
+          ],
+          "note": "O verbete registra as formas antigas aygua/ayga e informa atestação do lema em 1169. Não examinamos o documento de 1169 para certificar sua grafia; 1200 é apenas posição editorial."
+        },
+        {
+          "id": "aqua-pt",
+          "term": "água",
+          "language": "pt",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "pt",
+          "sources": [
+            "wpt-agua"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-es",
+          "term": "agua",
+          "language": "es",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "es",
+          "sources": [
+            "w-agua"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-it",
+          "term": "acqua",
+          "language": "it",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "it",
+          "sources": [
+            "w-acqua"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-fr",
+          "term": "eau",
+          "language": "fr",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "fr",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-gl",
+          "term": "auga",
+          "language": "gl",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "gl",
+          "sources": [
+            "gl-auga"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-ca",
+          "term": "aigua",
+          "language": "ca",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "ca",
+          "sources": [
+            "ca-aigua"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        },
+        {
+          "id": "aqua-ro",
+          "term": "apă",
+          "language": "ro",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "ro",
+          "sources": [
+            "ro-apa"
+          ],
+          "note": "Continuação da família de aqua. O ponto é representativo desta língua na Europa, não local de nascimento nem limite de sua distribuição atual; faltam várias etapas intermediárias."
+        }
+      ],
+      "edges": [
+        {
+          "source": "aqua-latin",
+          "target": "aqua-bible",
+          "kind": "textual",
+          "sources": [
+            "ls-aqua",
+            "lat-aqua"
+          ],
+          "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-egua",
+          "kind": "heritage",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-egua",
+          "target": "aqua-ewe",
+          "kind": "heritage",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-ewe",
+          "target": "aqua-eaue",
+          "kind": "heritage",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-eaue",
+          "target": "aqua-eau1490",
+          "kind": "heritage",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-eau1490",
+          "target": "aqua-fr",
+          "kind": "heritage",
+          "sources": [
+            "fr-eau"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-gp",
+          "kind": "heritage",
+          "sources": [
+            "gl-auga"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-gp",
+          "target": "aqua-pt",
+          "kind": "heritage",
+          "sources": [
+            "wpt-agua"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-gp",
+          "target": "aqua-gl",
+          "kind": "heritage",
+          "sources": [
+            "gl-auga"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-ca-old",
+          "kind": "heritage",
+          "sources": [
+            "ca-aigua"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-ca-old",
+          "target": "aqua-ca",
+          "kind": "heritage",
+          "sources": [
+            "ca-aigua"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-es",
+          "kind": "heritage",
+          "sources": [
+            "w-agua"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-it",
+          "kind": "heritage",
+          "sources": [
+            "w-acqua"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        },
+        {
+          "source": "aqua-latin",
+          "target": "aqua-ro",
+          "kind": "heritage",
+          "sources": [
+            "ro-apa"
+          ],
+          "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada."
+        }
+      ],
+      "limits": [
+        "Não concluir que francês eau é sem parentesco com aqua pela aparência. A prova é histórica, não uma votação pela semelhança das letras."
+      ]
+    },
+    {
+      "id": "abyssus",
+      "title": "Abismo",
+      "lemma": "abyssus · abyssī",
+      "context": {
+        "book": "Genesis",
+        "chapter": 1,
+        "verse": 2,
+        "word": 12,
+        "surface": "abýssi:",
+        "quote": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+        "reading": "Abýssi depende de fáciem: a face do abismo. Aqui a profundidade aquosa não deve ser trocada automaticamente por inferno.",
+        "library": "adendos/genesis-1-2/index.html#etimologia-12"
+      },
+      "prehistory": {
+        "title": "Formação grega · não prefixo latino ab-",
+        "forms": "ἄβυσσος ← ἀ- + βυθός",
+        "note": "O empréstimo grego é distinguido da transmissão românica. *Abismus, utilizado na discussão do francês abîme, é intermediário reconstruído e de formação controversa: não recebe alfinete no mapa.",
+        "sources": [
+          "lat-abyssos",
+          "lat-abyssus",
+          "fr-abime"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "abyssus-greek",
+          "term": "ἄβυσσος",
+          "language": "grc",
+          "year": -300,
+          "date_label": "Grego antigo · janela anterior ao latim cristão",
+          "time_kind": "janela de língua; não data de atestação",
+          "place": "greek",
+          "sources": [
+            "lat-abyssos",
+            "lat-abyssus"
+          ],
+          "note": "Empréstimo grego no latim. 300 a.C. e o Egeu são posições representativas, não data/lugar verificados da criação da palavra."
+        },
+        {
+          "id": "abyssus-latin",
+          "term": "abyssus",
+          "language": "la",
+          "year": 250,
+          "date_label": "Latim cristão · janela sécs. II–IV",
+          "time_kind": "janela didática, não primeira atestação",
+          "place": "latin",
+          "sources": [
+            "ls-abyssus",
+            "lat-abyssus",
+            "fr-abime"
+          ],
+          "note": "O TLFi remete o uso cristão a Tertuliano. 250 é apenas posição editorial dentro de uma janela: não data do empréstimo nem primeira atestação verificada."
+        },
+        {
+          "id": "abyssus-bible",
+          "term": "abýssi:",
+          "language": "la",
+          "year": 400,
+          "date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+          "time_kind": "marco biográfico-textual aproximado",
+          "place": "bible",
+          "sources": [
+            "jerome-vatican",
+            "jerome-ce",
+            "vulgate"
+          ],
+          "note": "Abýssi depende de fáciem: a face do abismo. Aqui a profundidade aquosa não deve ser trocada automaticamente por inferno. A forma exibida é a de nosso corpus clementino posterior, não um autógrafo de Jerônimo. O marco 400 não data este versículo individualmente."
+        },
+        {
+          "id": "abyssus-abisme",
+          "term": "abisme / abysmes",
+          "language": "fro",
+          "year": 1120,
+          "date_label": "Início do séc. XII · segundo TLFi",
+          "time_kind": "atestação referida; ano editorial aproximado",
+          "place": "fr",
+          "sources": [
+            "fr-abime"
+          ],
+          "note": "Grafias citadas pelo TLFi em textos antigos; 1120 representa o início do século, não data exata de um manuscrito."
+        },
+        {
+          "id": "abyssus-pt",
+          "term": "abismo",
+          "language": "pt",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "pt",
+          "sources": [
+            "wpt-abismo",
+            "fr-abime"
+          ],
+          "note": "Família latina por intermediário com -m-. A fonte portuguesa indica abyssimus; o TLFi discute *abismus. Não resolvemos a controvérsia por uma seta."
+        },
+        {
+          "id": "abyssus-fr",
+          "term": "abîme",
+          "language": "fr",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "fr",
+          "sources": [
+            "fr-abime"
+          ],
+          "note": "Continuação francesa com perda de s e mudanças gráficas; a etapa latina intermediária é discutida no verbete."
+        }
+      ],
+      "edges": [
+        {
+          "source": "abyssus-latin",
+          "target": "abyssus-bible",
+          "kind": "textual",
+          "sources": [
+            "ls-abyssus",
+            "lat-abyssus",
+            "fr-abime"
+          ],
+          "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém."
+        },
+        {
+          "source": "abyssus-greek",
+          "target": "abyssus-latin",
+          "kind": "borrowing",
+          "sources": [
+            "lat-abyssus",
+            "lat-abyssos"
+          ],
+          "note": "Empréstimo lexical do grego no latim; via espacial precisa e data do ato não fixadas."
+        },
+        {
+          "source": "abyssus-latin",
+          "target": "abyssus-abisme",
+          "kind": "hypothesis",
+          "sources": [
+            "fr-abime"
+          ],
+          "note": "Família conhecida, mas intermediário *abismus e sua formação são discutidos."
+        },
+        {
+          "source": "abyssus-abisme",
+          "target": "abyssus-fr",
+          "kind": "heritage",
+          "sources": [
+            "fr-abime"
+          ],
+          "note": "Continuidade francesa; não implica uma transformação em uma data única."
+        },
+        {
+          "source": "abyssus-latin",
+          "target": "abyssus-pt",
+          "kind": "hypothesis",
+          "sources": [
+            "wpt-abismo",
+            "fr-abime"
+          ],
+          "note": "Família latina por intermediário controverso; não uma derivação direta sem etapas."
+        }
+      ],
+      "limits": [
+        "A aparência ab- não basta para encontrar um prefixo latino. A imagem de profundidade não decide sozinha a cosmologia ou o sentido espiritual do comentário."
+      ]
+    },
+    {
+      "id": "spiritus",
+      "title": "Espírito e sopro",
+      "lemma": "spīritus",
+      "context": {
+        "book": "Genesis",
+        "chapter": 1,
+        "verse": 2,
+        "word": 14,
+        "surface": "Spíritus",
+        "quote": "Terra autem erat inánis et vácua, et ténebræ erant super fáciem abýssi: et Spíritus Dei ferebátur super aquas.",
+        "reading": "Spíritus Dei é o sujeito de ferebátur. A história de sopro/respiração não decide sozinha entre as interpretações Espírito e vento.",
+        "library": "adendos/genesis-1-2/index.html#etimologia-14"
+      },
+      "prehistory": {
+        "title": "Dentro do latim · origem remota discutida",
+        "forms": "spīrāre → spīritus",
+        "note": "A família de respirar/soprar é latina; as propostas de uma raiz indo-europeia mais remota divergem. Não desenhamos uma origem antiga como se fosse estabelecida.",
+        "sources": [
+          "lat-spiritus",
+          "lat-spiro"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "spiritus-latin",
+          "term": "spīritus",
+          "language": "la",
+          "year": -50,
+          "date_label": "Latim anterior a Jerônimo · janela clássica",
+          "time_kind": "janela didática, não primeira atestação",
+          "place": "latin",
+          "sources": [
+            "ls-spiritus",
+            "lat-spiritus",
+            "lat-spiro"
+          ],
+          "note": "Léxicos apresentam usos clássicos. 50 a.C. é posição editorial de comparação, não data de criação da palavra nem primeira atestação. O ponto na Itália não delimita todos os lugares onde se falava latim."
+        },
+        {
+          "id": "spiritus-bible",
+          "term": "Spíritus",
+          "language": "la",
+          "year": 400,
+          "date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+          "time_kind": "marco biográfico-textual aproximado",
+          "place": "bible",
+          "sources": [
+            "jerome-vatican",
+            "jerome-ce",
+            "vulgate"
+          ],
+          "note": "Spíritus Dei é o sujeito de ferebátur. A história de sopro/respiração não decide sozinha entre as interpretações Espírito e vento. A forma exibida é a de nosso corpus clementino posterior, não um autógrafo de Jerônimo. O marco 400 não data este versículo individualmente."
+        },
+        {
+          "id": "spiritus-espirit",
+          "term": "espirit",
+          "language": "fro",
+          "year": 1120,
+          "date_label": "Início do séc. XII · segundo TLFi",
+          "time_kind": "atestação referida; ano editorial aproximado",
+          "place": "fr",
+          "sources": [
+            "fr-esprit"
+          ],
+          "note": "O TLFi registra espirit no Psautier d’Oxford e caracteriza a entrada como empréstimo latino difundido principalmente por textos religiosos cristãos. Não lemos a edição de F. Michel diretamente."
+        },
+        {
+          "id": "spiritus-pt",
+          "term": "espírito",
+          "language": "pt",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "pt",
+          "sources": [
+            "wpt-espirito"
+          ],
+          "note": "Transmissão latina; a indicação do étimo não basta para certificar aqui o grau de transmissão culta/patrimonial."
+        },
+        {
+          "id": "spiritus-es",
+          "term": "espíritu",
+          "language": "es",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "es",
+          "sources": [
+            "w-espiritu"
+          ],
+          "note": "Empréstimo erudito do latim, distinguido de formas antigas espirto/espirtu pelo verbete espanhol."
+        },
+        {
+          "id": "spiritus-it",
+          "term": "spirito",
+          "language": "it",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "it",
+          "sources": [
+            "w-spirito"
+          ],
+          "note": "Transmissão latina; a indicação do étimo não basta para certificar aqui o grau de transmissão culta/patrimonial."
+        },
+        {
+          "id": "spiritus-fr",
+          "term": "esprit",
+          "language": "fr",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "fr",
+          "sources": [
+            "fr-esprit"
+          ],
+          "note": "Empréstimo latino em tradição religiosa, segundo TLFi."
+        }
+      ],
+      "edges": [
+        {
+          "source": "spiritus-latin",
+          "target": "spiritus-bible",
+          "kind": "textual",
+          "sources": [
+            "ls-spiritus",
+            "lat-spiritus",
+            "lat-spiro"
+          ],
+          "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém."
+        },
+        {
+          "source": "spiritus-latin",
+          "target": "spiritus-espirit",
+          "kind": "borrowing",
+          "sources": [
+            "fr-esprit"
+          ],
+          "note": "Empréstimo, principalmente via textos religiosos cristãos; não atribuído exclusivamente à Vulgata."
+        },
+        {
+          "source": "spiritus-espirit",
+          "target": "spiritus-fr",
+          "kind": "heritage",
+          "sources": [
+            "fr-esprit"
+          ],
+          "note": "Continuidade dentro do francês depois da entrada latina."
+        },
+        {
+          "source": "spiritus-latin",
+          "target": "spiritus-es",
+          "kind": "borrowing",
+          "sources": [
+            "w-espiritu"
+          ],
+          "note": "Latinismo erudito; data do empréstimo não fixada neste atlas."
+        },
+        {
+          "source": "spiritus-latin",
+          "target": "spiritus-pt",
+          "kind": "transmission",
+          "sources": [
+            "wpt-espirito"
+          ],
+          "note": "Transmissão latina; via e grau de transmissão culta/patrimonial não certificados aqui."
+        },
+        {
+          "source": "spiritus-latin",
+          "target": "spiritus-it",
+          "kind": "transmission",
+          "sources": [
+            "w-spirito"
+          ],
+          "note": "Transmissão latina; via e grau de transmissão culta/patrimonial não certificados aqui."
+        }
+      ],
+      "limits": [
+        "Não confundir spīrāre com spērāre, esperar, só pela frase Dum spiro, spero. Maiúscula e etimologia não bastam para demonstrar a interpretação trinitária."
+      ]
+    },
+    {
+      "id": "lux",
+      "title": "Luz",
+      "lemma": "lux / lucis",
+      "context": {
+        "book": "Genesis",
+        "chapter": 1,
+        "verse": 3,
+        "word": 4,
+        "surface": "lux.",
+        "quote": "Dixítque Deus: Fiat lux. Et facta est lux.",
+        "reading": "Em Fiat lux, a luz é aquilo cuja existência é ordenada. Lux volta como sujeito em facta est lux; sujeito não significa agente.",
+        "library": "adendos/genesis-1-3/index.html#etimologia-4"
+      },
+      "prehistory": {
+        "title": "Antes do latim · parentesco, não viagem",
+        "forms": "*lewk- · brilhar",
+        "note": "A raiz comparativa é reconstruída, sem localização neste atlas. Inglês light, luz, vem pelo ramo germânico: cognato distante, não filho de lux. Não confundir com light, leve.",
+        "sources": [
+          "gn13-w-lux",
+          "gn13-en-light"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "lux-latin",
+          "term": "lux / lucem",
+          "language": "la",
+          "year": -50,
+          "date_label": "Latim anterior a Jerônimo · janela clássica",
+          "time_kind": "janela didática, não primeira atestação",
+          "place": "latin",
+          "sources": [
+            "gn13-ls-lux",
+            "gn13-w-lux"
+          ],
+          "note": "Léxicos apresentam usos clássicos. 50 a.C. é posição editorial de comparação, não data de criação da palavra nem primeira atestação. O ponto na Itália não delimita todos os lugares onde se falava latim."
+        },
+        {
+          "id": "lux-bible",
+          "term": "lux.",
+          "language": "la",
+          "year": 400,
+          "date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+          "time_kind": "marco biográfico-textual aproximado",
+          "place": "bible",
+          "sources": [
+            "jerome-vatican",
+            "jerome-ce",
+            "vulgate"
+          ],
+          "note": "Em Fiat lux, a luz é aquilo cuja existência é ordenada. Lux volta como sujeito em facta est lux; sujeito não significa agente. A forma exibida é a de nosso corpus clementino posterior, não um autógrafo de Jerônimo. O marco 400 não data este versículo individualmente."
+        },
+        {
+          "id": "lux-pt",
+          "term": "luz",
+          "language": "pt",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "pt",
+          "sources": [
+            "gn13-pt-luz"
+          ],
+          "note": "Continuidade da família nominal lux/lucem. A forma portuguesa e espanhola coincide, sem tornar as duas línguas uma única história."
+        },
+        {
+          "id": "lux-es",
+          "term": "luz",
+          "language": "es",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "es",
+          "sources": [
+            "gn13-es-luz"
+          ],
+          "note": "Continuidade da família nominal lux/lucem. A forma portuguesa e espanhola coincide, sem tornar as duas línguas uma única história."
+        },
+        {
+          "id": "lux-it",
+          "term": "luce",
+          "language": "it",
+          "year": 2026,
+          "date_label": "Comparação atual · 2026 (não data de nascimento)",
+          "time_kind": "estado moderno de comparação",
+          "place": "it",
+          "sources": [
+            "gn13-it-luce"
+          ],
+          "note": "Continuidade da família nominal lux/lucem. A forma portuguesa e espanhola coincide, sem tornar as duas línguas uma única história."
+        }
+      ],
+      "edges": [
+        {
+          "source": "lux-latin",
+          "target": "lux-bible",
+          "kind": "textual",
+          "sources": [
+            "gn13-ls-lux",
+            "gn13-w-lux"
+          ],
+          "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém."
+        },
+        {
+          "source": "lux-latin",
+          "target": "lux-pt",
+          "kind": "heritage",
+          "sources": [
+            "gn13-pt-luz"
+          ],
+          "note": "Herança românica do nome latino; não derivação da Bíblia como livro."
+        },
+        {
+          "source": "lux-latin",
+          "target": "lux-es",
+          "kind": "heritage",
+          "sources": [
+            "gn13-es-luz"
+          ],
+          "note": "Herança românica do nome latino; não derivação da Bíblia como livro."
+        },
+        {
+          "source": "lux-latin",
+          "target": "lux-it",
+          "kind": "heritage",
+          "sources": [
+            "gn13-it-luce"
+          ],
+          "note": "Herança românica do nome latino; não derivação da Bíblia como livro."
+        }
+      ],
+      "limits": [
+        "Lux a luendo é explicação verbal medieval presente na Glossa e em Comestor; foi identificada na biblioteca histórica, não adotada como derivação moderna.",
+        "Não confundir o inglês light, luz, com light, leve; nem concluir que o aparecimento de lux mencione explicitamente o sol."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "jerome-rome",
+      "term": "Jerônimo · Roma",
+      "language": "pt",
+      "year": 382,
+      "date_label": "382–385 · Roma",
+      "time_kind": "intervalo biográfico documentado",
+      "place": "rome",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce"
+      ],
+      "note": "Revisão dos Evangelhos a pedido de Dâmaso. A revisão latina não começou toda em Belém nem foi uma tradução única de todos os livros."
+    },
+    {
+      "id": "jerome-alexandria",
+      "term": "Jerônimo · Alexandria",
+      "language": "pt",
+      "year": 386,
+      "date_label": "c. 385–386 · passagem pelo Egito",
+      "time_kind": "percurso biográfico; data aproximada",
+      "place": "alexandria",
+      "sources": [
+        "jerome-ce"
+      ],
+      "note": "Passagem por Alexandria antes da instalação em Belém. A linha cinza é biografia, não percurso de cada palavra."
+    },
+    {
+      "id": "jerome-bethlehem",
+      "term": "Jerônimo · Belém",
+      "language": "pt",
+      "year": 386,
+      "date_label": "Desde 386 · Belém",
+      "time_kind": "marco biográfico documentado",
+      "place": "bible",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce"
+      ],
+      "note": "Belém é o marco geográfico do trabalho bíblico. O período de tradução/revisão se estende pelo fim do século IV e início do V; não datamos um versículo por interpolação."
+    },
+    {
+      "id": "oea403",
+      "term": "Recepção · Oea",
+      "language": "pt",
+      "year": 403,
+      "date_label": "403 · data da carta, não do episódio",
+      "time_kind": "data de composição da carta relatante",
+      "place": "oea",
+      "sources": [
+        "augustine71"
+      ],
+      "note": "Na carta 71 a Jerônimo, Agostinho relata tumulto em Oea diante de uma tradução de Jonas diferente da grega familiar aos ouvintes. 403 data a carta; não fixa o dia do episódio. Síntese própria da tradução inglesa consultada, não citação portuguesa de Agostinho."
+    },
+    {
+      "id": "tours813",
+      "term": "Romances · Tours",
+      "language": "pt",
+      "year": 813,
+      "date_label": "813 · concílio referido por síntese histórica",
+      "time_kind": "data de evento segundo fonte secundária",
+      "place": "tours",
+      "sources": [
+        "romance"
+      ],
+      "note": "A orientação sobre pregação em rustica romana lingua é um indício de reconhecimento de diferenças linguísticas, não certidão de nascimento simultâneo do português, francês ou das outras línguas. Não cotejamos as atas originais."
+    }
+  ],
+  "biography_edges": [
+    [
+      "jerome-rome",
+      "jerome-alexandria"
+    ],
+    [
+      "jerome-alexandria",
+      "jerome-bethlehem"
+    ]
+  ],
+  "presets": [
+    [
+      -500,
+      "Antes do latim"
+    ],
+    [
+      -50,
+      "Latim clássico"
+    ],
+    [
+      400,
+      "Jerônimo · c. 400"
+    ],
+    [
+      813,
+      "Romances · 813"
+    ],
+    [
+      1120,
+      "Textos medievais"
+    ],
+    [
+      1250,
+      "Séc. XIII"
+    ],
+    [
+      2026,
+      "Palavras atuais"
+    ]
+  ],
+  "method": [
+    "As setas indicam relações linguísticas ou usos textuais, não itinerários físicos rastreados. A linha biográfica de Jerônimo é outra camada.",
+    "Datas de primeira atestação, composição, edição, período de língua e comparação atual não são intercambiáveis. Cada ponto explicita seu tipo de data; anos editoriais não criam precisão documental.",
+    "Os pontos de línguas são referências espaciais aproximadas, não lugares comprovados de nascimento, fronteiras ou mapas de falantes. A amostra europeia não representa toda a distribuição mundial atual.",
+    "Reconstruções ficam fora do mapa: não atribuímos uma pátria exata a uma raiz indo-europeia nem um trajeto arqueológico a parentescos linguísticos.",
+    "A Vulgata reúne traduções, revisões e transmissão de diferentes origens. As línguas românicas continuam variedades do latim, não descendem do livro de Jerônimo.",
+    "Nosso corpus clementino é posterior. Grafias, acentos e pontuação exibidos não são autógrafos do século IV; preservamos o corpus sem harmonizá-lo.",
+    "Quatro famílias inaugurais, não atlas completo de todos os lemas da Vulgata ou de todas as línguas românicas. Fontes secundárias e revisão filológica externa pendente."
+  ]
+}
