@@ -15,7 +15,7 @@ O marco de comparação é **c. 400, Belém**, na atividade bíblica de Jerônim
 - **Transmissão latina, via não fixada:** o étimo está indicado, mas não certificamos aqui o grau culto/patrimonial (espírito/spirito).
 - **Biografia de Jerônimo:** camada cinza independente. Não é uma rota de palavras.
 
-As curvas são disposição gráfica, não estradas ou rotas marítimas. Nas tabelas, cada relação repete sua classificação e fontes; a cor não é o único portador de informação. A direção é explicitada por origem → destino no catálogo. O mapa retém relações já alcançadas pelo corte temporal; no mesmo ponto linguístico, mostra o rótulo mais recente registrado, para evitar sobreposição de formas. As etapas anteriores continuam no catálogo.
+As curvas são disposição gráfica, não estradas ou rotas marítimas. Nas tabelas, cada relação repete sua classificação e fontes; a cor não é o único portador de informação. A direção é explicitada por origem → destino no catálogo. O mapa retém relações já alcançadas pelo corte temporal; no mesmo ponto linguístico, mostra o rótulo mais recente registrado, para evitar sobreposição de formas. As etapas anteriores continuam no catálogo. O rótulo regional galego-português dá lugar aos rótulos português/galego no corte atual, sem apagar sua etapa ou relações.
 
 ## Datas que não se confundem
 

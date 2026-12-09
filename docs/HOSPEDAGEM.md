@@ -4,6 +4,8 @@
 
 - Leitor, revisão, exploração e estatísticas: https://leovicenzi.github.io/latine-lege/
 - Lições estáticas: https://leovicenzi.github.io/latine-lege/licoes.html
+- Atlas etimológico: https://leovicenzi.github.io/latine-lege/atlas/
+- Painéis gramaticais independentes: https://leovicenzi.github.io/latine-lege/estatisticas/gramatica/
 - Relatório de pesquisa: https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 Os endereços podem ser abertos em computador ou celular, compartilhados e guardados como favoritos. Não é necessário ter conta no GitHub. A hospedagem usa HTTPS, sem backend ou execução de modelos.
@@ -13,9 +15,9 @@ Os endereços podem ser abertos em computador ou celular, compartilhados e guard
 O repositório está configurado para publicar pelo **GitHub Actions**, no GitHub Pages. O workflow é `.github/workflows/pages.yml`.
 
 1. Um push em `main` ou uma execução manual do workflow inicia a publicação.
-2. O workflow obtém a `main`, confere os arquivos gerados e executa os testes Python.
+2. O workflow obtém a `main`, confere os arquivos gerados, executa os testes Python/modelo dos índices e verifica gramática/atlas com Playwright (dependência somente de desenvolvimento, não da aplicação).
 3. Obtém separadamente a pasta `pesquisa/indice-2-semantico/` da branch de pesquisa.
-4. Monta um artefato estático com o leitor, assets, dados, documentação, corpus público e relatório.
+4. Monta um artefato estático com o leitor, bibliotecas, painéis gramaticais, atlas, assets, dados, documentação, corpus público e relatório.
 5. Publica o artefato no ambiente `github-pages`.
 
 A pesquisa continua tendo sua própria branch de origem. O empacotamento não faz merge dessa branch nem altera os índices do leitor. Um push somente na branch de pesquisa não aciona o workflow da `main`: depois de atualizar a pesquisa, execute manualmente **Actions → Publicar páginas no GitHub Pages → Run workflow**, usando a `main`, ou aguarde a próxima publicação decorrente de um push na `main`.

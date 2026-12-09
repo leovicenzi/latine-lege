@@ -43,6 +43,8 @@ def build(root=ROOT):
             if nodes[edge['source']]['year'] > nodes[edge['target']]['year']:
                 raise ValueError('Relação cronológica invertida')
         for n in family['nodes']:
+            if not set(n.get('label_replaced_by', [])) <= nodes.keys():
+                raise ValueError('Substituição de rótulo sem etapa no atlas')
             validate_node(n, data, all_ids, refs)
     for n in data['history']:
         validate_node(n, data, all_ids, refs)
