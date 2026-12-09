@@ -7,7 +7,7 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from gramatica import build,outputs,render,heat
+from gramatica import build,outputs,render,heat,verb_cell
 
 class GrammarTests(unittest.TestCase):
     @classmethod
@@ -67,6 +67,14 @@ class GrammarTests(unittest.TestCase):
         text=render(self.report);self.assertIn('não corpus inteiro',text);self.assertIn('não frequência global de tempos',text)
         self.assertIn('gm-na',text);self.assertNotIn('fetch(',text)
         self.assertEqual(heat(None,100),'gm-na');self.assertEqual(heat(0,100),'gm-h0');self.assertEqual(heat(100,100),'gm-h5')
+    def test_verbs_show_conjugated_forms_without_changing_counts(self):
+        html=render(self.report)
+        self.assertIn('gm-context-verbs',html)
+        for unit in self.report['units']:self.assertIn('lang="la">'+unit['surface']+'</span>',html)
+        self.assertIn('Sem formas inventariadas',verb_cell(None,10,[]))
+        self.assertIn('(0)',verb_cell(0,10,[('creabant',False)]))
+        self.assertNotIn('(0)',verb_cell(3,10,[('creo',True)]))
+
     def test_heat_boundaries_are_exact_across_platforms(self):
         # Log boundaries lie exactly at integer powers: never depend on libm rounding.
         for value,maximum,level in [(1,15,2),(2,8,3),(3,15,3),(7,15,4),(15,15,5)]:

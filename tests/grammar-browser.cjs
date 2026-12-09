@@ -12,6 +12,9 @@ const{chromium}=require('playwright');
   assert.equal(await page.locator('.gm-pair .gm-heat').count(),2);assert.equal(await page.locator('.gm-pair .gm-heat').first().locator('tbody tr').count(),7);
   assert.match(await page.locator('.gm-kpis').innerText(),/612.431/);assert.match(await page.locator('.gm-kpis').innerText(),/33 substantivos · 20 construções/);
   assert.equal(await page.locator('.gm-verb-profile tbody tr:visible').count(),13);assert.equal(await page.locator('.gm-verb-profile .gm-na').count(),12); // Eleven ambiguity cells and fio perfect: missing inventory, not zero.
+  assert.match(await page.locator('.gm-context-verbs').innerText(),/creávit/);assert.match(await page.locator('.gm-context-verbs').innerText(),/facta est/);
+  assert.equal(await page.locator('.gm-verb-profile .gm-cell-form').count(),175);
+  assert.match(await page.locator('.gm-verb-profile').innerText(),/creaverunt\s*\(0\)/);
   await page.selectOption('#gm-verb-group','4');assert.equal(await page.locator('.gm-verb-profile tbody tr:visible').count(),2);assert.match(await page.locator('.gm-control + p').innerText(),/2 inventários visíveis/);
   await page.selectOption('#gm-verb-group','3');assert.equal(await page.locator('.gm-verb-profile tbody tr:visible').count(),3);await page.selectOption('#gm-verb-group','all');
   await page.locator('.gm-pair details').first().locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.gm-occurrences').first().isVisible(),true);

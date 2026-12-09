@@ -37,6 +37,7 @@ Nas construções verbais revistas há **11 perfeitos, seis imperfeitos e três 
 ## Decisões de representação gráfica
 
 - **Dois mapas pequenos lado a lado:** casos×declinações e tempos×modo/voz, com denominadores próprios e população indicada acima de cada tabela.
+- **Formas conjugadas visíveis em cada célula verbal:** no mapa contextual aparecem as construções exatas (inclusive facta est); no inventário global, uma grafia do primeiro encontro de cada forma, preservando acentos e sem pontuação. Variantes não encontradas são marcadas (0), não apresentadas como atestadas. Células sem inventário não recebem formas fabricadas. As contagens não mudam; formas repetidas no recorte são listadas uma vez e continuam contadas em todas as ocorrências.
 - **Mapa separado de assinaturas verbais:** corpus inteiro, porém inventário parcial. Coluna ambígua; célula hachurada com traço quando não há forma inventariada. Não se fabrica um zero.
 - **Intensidade log(1+n)** dentro de cada mapa: mantém células menores visíveis; os números exatos sempre aparecem. Tons de mapas diferentes não são comparáveis em valor absoluto.
 - **Barras lineares** para os finais gráficos: comparação direta de tamanhos. Os 12 mais frequentes são exibidos, os outros são somados em nota; o JSON conserva todas as categorias, inclusive palavras curtas. Há tabela numérica equivalente, com parcela entre colchetes.
