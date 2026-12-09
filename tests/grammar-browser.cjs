@@ -36,7 +36,8 @@ const{chromium}=require('playwright');
   for(const width of [320,375]){
    await page.setViewportSize({width,height:850});
    await page.locator('#grammar-dashboard details').evaluateAll(ds=>ds.forEach(d=>d.open=true));
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile'+width);
+   const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('#grammar-dashboard *')].filter(e=>!e.closest('.gm-scroll')&&e.getBoundingClientRect().right>innerWidth).slice(0,12).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,100)}))}));
+   assert.ok(layout.scroll<=width,'mobile'+width+' '+JSON.stringify(layout));
   }
   await page.locator('#grammar-dashboard').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/ll-gramatica-mobile.png'});
   for(const theme of ['light','dark']){
