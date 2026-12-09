@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITORIAL = 'data/gramatica-contextual.json'
 REPORT = 'data/gramatica-contagens.json'
 TENSES = [('present','Presente'),('imperfect','Imperfeito'),('perfect','Perfeito'),('pluperfect','Mais-que-perfeito'),('future','Futuro'),('future_perfect','Futuro perfeito')]
-COLUMNS = [('indicative','active','Ind. ativa'),('indicative','passive','Ind. passiva'),('subjunctive','active','Subj. ativa'),('subjunctive','passive','Subj. passiva')]
+COLUMNS = [('indicative','active','Ind. ativa'),('indicative','passive','Ind. passiva'),('subjunctive','active','Subj. ativa'),('subjunctive','passive','Subj. passiva'),('imperative','active','Imper. ativa'),('imperative','passive','Imper. passiva'),('imperative','deponent','Imper. deponente')]
 
 def n(value): return f'{value:,}'.replace(',', '.')
 def pct(count,total): return f'{100*count/total:.2f}%'.replace('.', ',') if total else '—'
@@ -30,6 +30,10 @@ def build(root=ROOT, flexions=None, editorial=None):
     cases=[r[0] for r in data['cases']];decls=[r['id'] for r in data['declensions']];sigs=[r[0] for r in data['signatures']]
     if cases!=['nom','gen','dat','acc','abl','voc','loc'] or decls!=list('12345'):raise ValueError('Eixos gramaticais inválidos')
     if len(sigs)!=len(set(sigs)):raise ValueError('Assinaturas duplicadas')
+    scope=data['reviewed_scope'];scope_refs=scope['refs'];scope_set=set(scope_refs)
+    if not scope_refs or len(scope_refs)!=len(scope_set) or not scope.get('label'):raise ValueError('Recorte contextual vazio/duplicado')
+    contextual_lemmas=set(data['contextual_lemmas'])
+    if len(contextual_lemmas)!=len(data['contextual_lemmas']):raise ValueError('Lema contextual duplicado')
     lexicon={};forms=set()
     for verb in data['verbs']:
         if verb['lemma'] in lexicon or not verb['forms']:raise ValueError('Inventário verbal duplicado/vazio')
@@ -66,27 +70,51 @@ def build(root=ROOT, flexions=None, editorial=None):
         actual=corpus[row['ref']][matches[start-1].start():matches[end-1].end()]
         if actual!=row['surface']:raise ValueError('Forma gramatical diverge do corpus')
         row['text']=corpus[row['ref']]
-    seen=set()
-    for row in data['nouns']:
+    if not scope_set <= corpus.keys():raise ValueError('Recorte ausente no corpus')
+    seen=set();excluded=set()
+    for row in data['exclusions']:
+        if row['ref'] not in scope_set:raise ValueError('Exclusão fora do recorte')
+        for category,items in row.items():
+            if category=='ref':continue
+            if category not in data['exclusion_policy']:raise ValueError('Categoria de exclusão inválida')
+            for word,surface in items:
+                occurrence=dict(ref=row['ref'],word=word,surface=surface);context(occurrence)
+                key=(row['ref'],word)
+                if key in excluded:raise ValueError('Exclusão duplicada')
+                excluded.add(key)
+    for decision in data['lexical_decisions']:
+        if not decision.get('note') or not decision.get('sources'):raise ValueError('Decisão lexical sem fonte')
+    for row,pending in [(x,False) for x in data['nouns']]+[(x,True) for x in data['pending_nouns']]:
         context(row)
-        if row['ref'] not in {f'Genesis:1:{i}' for i in range(1,8)} or row['case'] not in cases or row['declension'] not in decls or row['number'] not in ['sg','pl']:raise ValueError('Substantivo fora do recorte/eixos')
+        if row['ref'] not in scope_set or row['declension'] not in decls or row['number'] not in ['sg','pl']:raise ValueError('Substantivo fora do recorte/eixos')
+        if pending:
+            options=row.get('case_options',[])
+            if len(options)<2 or len(set(options))!=len(options) or not set(options)<=set(cases) or not row.get('note') or 'case' in row:raise ValueError('Caso pendente sem alternativas/nota')
+        elif row.get('case') not in cases or 'case_options' in row:raise ValueError('Caso inválido')
         key=(row['ref'],row['word'])
-        if key in seen:raise ValueError('Substantivo contado duas vezes')
+        if key in seen or key in excluded:raise ValueError('Substantivo contado duas vezes ou excluído')
         seen.add(key)
     occupied=set()
-    for row in data['units']:
+    for row,pending in [(x,False) for x in data['units']]+[(x,True) for x in data['pending_units']]:
         context(row,True)
-        if row['ref'] not in {f'Genesis:1:{i}' for i in range(1,8)} or row['lemma'] not in lexicon or row['tense'] not in dict(TENSES) or (row['mood'],row['voice']) not in {(m,v) for m,v,_ in COLUMNS}:raise ValueError('Unidade fora do recorte/eixos')
+        if row['ref'] not in scope_set or row['lemma'] not in contextual_lemmas or (row['mood'],row['voice']) not in {(m,v) for m,v,_ in COLUMNS}:raise ValueError('Unidade fora do recorte/eixos')
+        if pending:
+            options=row.get('tense_options',[])
+            if len(options)<2 or len(set(options))!=len(options) or not set(options)<=dict(TENSES).keys() or not row.get('note') or 'tense' in row:raise ValueError('Tempo pendente sem alternativas/nota')
+        elif row.get('tense') not in dict(TENSES) or 'tense_options' in row:raise ValueError('Tempo inválido')
         positions={(row['ref'],i) for i in range(row['span'][0],row['span'][1]+1)}
-        if positions&occupied or positions&seen:raise ValueError('Unidades sobrepostas')
+        if positions&occupied or positions&seen or positions&excluded:raise ValueError('Unidades sobrepostas/excluídas')
         occupied.update(positions)
     for row in data['examples']:context(row)
     sources=read_json(root/'data/gramatica-fontes.json')
     for attempt in sources['attempts']:
         if attempt['assessment']=='consultada e utilizada' and (attempt.get('status')!=200 or not re.fullmatch('[0-9a-f]{64}',attempt.get('sha256',''))):raise ValueError('Fonte usada sem evidência de obtenção')
+    source_ids={s['id'] for s in sources['attempts'] if s['assessment']=='consultada e utilizada'}
+    for decision in data['lexical_decisions']:
+        if not set(decision['sources'])<=source_ids:raise ValueError('Decisão lexical com fonte não utilizada')
     for path in sources['reused']:
         if not (root/path).is_file():raise ValueError('Referência local ausente')
-    report=dict(schema_version=1,editorial_sha256=hashlib.sha256((root/EDITORIAL).read_bytes()).hexdigest(),sources_sha256=hashlib.sha256((root/'data/gramatica-fontes.json').read_bytes()).hexdigest(),tokens=tokens,bracket_tokens=brackets,books=manifest,scope=data['scope'],limits=data['limits'],cases=data['cases'],declensions=data['declensions'],signatures=data['signatures'],priorities=data['priorities'],nouns=data['nouns'],units=data['units'],examples=data['examples'],reviewed_tokens=sum(len(corpus[f'Genesis:1:{i}'].split()) for i in range(1,8)),unit_tokens=len(occupied),suffixes={},verbs=[],noun_inventory=[])
+    report=dict(schema_version=1,editorial_sha256=hashlib.sha256((root/EDITORIAL).read_bytes()).hexdigest(),sources_sha256=hashlib.sha256((root/'data/gramatica-fontes.json').read_bytes()).hexdigest(),tokens=tokens,bracket_tokens=brackets,books=manifest,scope=data['scope'],limits=data['limits'],cases=data['cases'],declensions=data['declensions'],signatures=data['signatures'],priorities=data['priorities'],nouns=data['nouns'],units=data['units'],examples=data['examples'],reviewed_scope=scope,contextual_lemmas=data['contextual_lemmas'],lexical_decisions=data['lexical_decisions'],exclusion_policy=data['exclusion_policy'],exclusions=data['exclusions'],pending_nouns=data['pending_nouns'],pending_units=data['pending_units'],reviewed_tokens=sum(len(corpus[address].split()) for address in scope_refs),unit_tokens=sum(row['span'][1]-row['span'][0]+1 for row in data['units']),reviewed_unit_tokens=len(occupied),suffixes={},verbs=[],noun_inventory=[])
     for length in (1,2,3):
         report['suffixes'][str(length)]=[dict(ending=f,count=c,bracket_count=suffix_brackets[length][f]) for f,c in sorted(suffixes[length].items(),key=lambda x:(-x[1],x[0]))]
         if sum(suffixes[length].values())!=tokens:raise ValueError('Partição de terminações inconsistente')
@@ -130,15 +158,15 @@ def example(row,prefix=''):
 def legend():return '<p class="gm-legend"><span>Menor</span>'+''.join(f'<i class="gm-h{i}" aria-hidden="true"></i>' for i in range(1,6))+'<span>Maior · log(1+n) por mapa; números exatos nas células.</span></p>'
 
 def render(r,prefix=''):
-    e=escape;parts=['<section id="grammar-dashboard" class="gm" aria-labelledby="grammar-title"><p class="gm-eyebrow">Laboratório de padrões · decisões para ensinar</p><h2 id="grammar-title">A forma se repete. A relação precisa de contexto.</h2><p class="gm-lead">Nomes e verbos em painéis separados, sem converter automaticamente uma terminação em um caso ou tempo.</p>']
-    parts += [f'<div class="gm-kpis"><article><span class="gm-badge">Corpus inteiro</span><strong>{n(r["tokens"])}</strong><span>tokens cotejados · 73 livros</span></article><article><span class="gm-badge gm-sample">Amostra contextual</span><strong>{r["reviewed_tokens"]} tokens</strong><span>{len(r["nouns"])} substantivos · {len(r["units"])} construções verbais</span></article><article><span class="gm-badge gm-pending">Lacuna explícita</span><strong>Sem censo global</strong><span>de casos e tempos em contexto</span></article></div><p class="gm-warning"><strong>Não são três estimativas da mesma coisa.</strong> Grafias: contagem integral. Casos e tempos das construções: apenas revisão de Gn 1,1–7. Inventário verbal: formas compatíveis em todo o corpus, não lematização completa. Nenhum mapa parcial representa a distribuição gramatical de toda a Bíblia.</p>']
-    parts.append('<div class="gm-pair"><article class="gm-panel"><span class="gm-badge gm-sample">Substantivos revistos · Gn 1,1–7</span><h3>Casos × declinações</h3><p>Uma ocorrência por substantivo. Não inclui adjetivos, pronomes ou os usos limítrofes <span lang="la">vespere/mane</span>.</p>')
+    e=escape;scope=e(r['reviewed_scope']['label']);moods={'indicative':'indicativo','subjunctive':'subjuntivo','imperative':'imperativo'};voices={'active':'ativa','passive':'passiva (forma)','deponent':'deponente · sentido ativo'};parts=['<section id="grammar-dashboard" class="gm" aria-labelledby="grammar-title"><p class="gm-eyebrow">Laboratório de padrões · decisões para ensinar</p><h2 id="grammar-title">A forma se repete. A relação precisa de contexto.</h2><p class="gm-lead">Nomes e verbos em painéis separados, sem converter automaticamente uma terminação em um caso ou tempo.</p>']
+    parts += [f'<div class="gm-kpis"><article><span class="gm-badge">Corpus inteiro</span><strong>{n(r["tokens"])}</strong><span>tokens cotejados · 73 livros</span></article><article><span class="gm-badge gm-sample">Amostra contextual</span><strong>{r["reviewed_tokens"]} tokens</strong><span>{len(r["nouns"])} substantivos · {len(r["units"])} construções decididas; +{len(r["pending_nouns"])} casos / +{len(r["pending_units"])} tempos pendentes</span></article><article><span class="gm-badge gm-pending">Lacuna explícita</span><strong>Sem censo global</strong><span>de casos e tempos em contexto</span></article></div><p class="gm-warning"><strong>Não são três estimativas da mesma coisa.</strong> Grafias: contagem integral. Casos e tempos das construções: apenas revisão de {scope}. Inventário verbal: formas compatíveis em todo o corpus, não lematização completa. Nenhum mapa parcial representa a distribuição gramatical de toda a Bíblia.</p>']
+    parts.append(f'<div class="gm-pair"><article class="gm-panel"><span class="gm-badge gm-sample">Substantivos revistos · {scope}</span><h3>Casos × declinações</h3><p>Uma ocorrência por substantivo com caso decidido. Não inclui adjetivos, pronomes ou usos limítrofes; inclui usos substantivos lexicalizados documentados. {len(r["pending_nouns"])} casos pendentes ficam fora deste mapa.</p>')
     counts=Counter((row['case'],row['declension']) for row in r['nouns']);maximum=max(counts.values(),default=1)
     parts.append('<div class="gm-scroll"><table class="gm-heat"><caption>Frequência contextual · '+str(len(r['nouns']))+' substantivos revistos, não corpus inteiro</caption><thead><tr><th scope="col">Caso</th>'+''.join(f'<th scope="col">{i}ª</th>' for i in range(1,6))+'<th scope="col"><abbr title="Total por caso">Σ</abbr></th></tr></thead><tbody>')
     for case,label,_ in r['cases']:parts.append(f'<tr><th scope="row">{e(label)}</th>'+''.join(count_cell(counts[(case,str(i))],maximum) for i in range(1,6))+f'<td class="gm-total">{sum(counts[(case,str(i))] for i in range(1,6))}</td></tr>')
-    parts.append('</tbody><tfoot><tr><th scope="row">Total</th>'+''.join(f'<td class="gm-total">{sum(counts[(case,str(i))] for case,_,_ in r["cases"])}</td>' for i in range(1,6))+f'<td class="gm-total">{len(r["nouns"])}</td></tr></tfoot></table></div>'+legend()+'<p class="gm-note">Zero = não encontrado nos substantivos revistos destes sete versículos. Não significa ausência ou raridade na Bíblia.</p><details><summary>Ver cada substantivo e sua leitura</summary><ul class="gm-occurrences">')
-    for row in r['nouns']:parts.append(f'<li>{example(row,prefix)} — {e(dict((k,v) for k,v,_ in r["cases"])[row["case"]])}, {row["declension"]}ª, {row["number"]}</li>')
-    parts.append('</ul></details></article><article class="gm-panel"><span class="gm-badge gm-sample">Construções revistas · Gn 1,1–7</span><h3>Tempo × modo e voz</h3><p>O conjunto <span lang="la">facta est</span> conta uma vez como perfeito passivo, não como um presente adicional.</p>')
+    parts.append('</tbody><tfoot><tr><th scope="row">Total</th>'+''.join(f'<td class="gm-total">{sum(counts[(case,str(i))] for case,_,_ in r["cases"])}</td>' for i in range(1,6))+f'<td class="gm-total">{len(r["nouns"])}</td></tr></tfoot></table></div>'+legend()+'<p class="gm-note">Zero = não encontrado nos substantivos revistos do recorte declarado. Não significa ausência ou raridade na Bíblia.</p><details><summary>Ver cada substantivo e sua leitura</summary><ul class="gm-occurrences">')
+    for row in r['nouns']:parts.append(f'<li>{example(row,prefix)} — {e(dict((k,v) for k,v,_ in r["cases"])[row["case"]])}, {row["declension"]}ª, {row["number"]}. {e(row.get("note",""))}</li>')
+    parts.append(f'</ul></details></article><article class="gm-panel"><span class="gm-badge gm-sample">Construções revistas · {scope}</span><h3>Tempo × modo e voz</h3><p>O conjunto <span lang="la">facta est</span> conta uma vez como perfeito passivo, não como um presente adicional. {len(r["pending_units"])} construções com tempo pendente ficam fora deste mapa.</p>')
     counts=Counter((row['tense'],row['mood'],row['voice']) for row in r['units']);maximum=max(counts.values(),default=1)
     parts.append('<div class="gm-scroll"><table class="gm-heat gm-context-verbs"><caption>'+str(len(r['units']))+' construções em '+str(r['unit_tokens'])+' tokens verbais · amostra contextual</caption><thead><tr><th scope="col">Tempo</th>'+''.join(f'<th scope="col">{label}</th>' for _,_,label in COLUMNS)+'<th scope="col"><abbr title="Total por tempo">Σ</abbr></th></tr></thead><tbody>')
     for tense,label in TENSES:
@@ -147,9 +175,21 @@ def render(r,prefix=''):
             forms=list(dict.fromkeys(row['surface'] for row in r['units'] if (row['tense'],row['mood'],row['voice'])==(tense,mood,voice)))
             cells.append(verb_cell(counts[(tense,mood,voice)],maximum,[(form,True) for form in forms]))
         parts.append(f'<tr><th scope="row">{e(label)}</th>'+''.join(cells)+f'<td class="gm-total">{sum(counts[(tense,mood,voice)] for mood,voice,_ in COLUMNS)}</td></tr>')
-    parts.append('</tbody><tfoot><tr><th scope="row">Total</th>'+''.join(f'<td class="gm-total">{sum(counts[(tense,mood,voice)] for tense,_ in TENSES)}</td>' for mood,voice,_ in COLUMNS)+f'<td class="gm-total">{len(r["units"])}</td></tr></tfoot></table></div>'+legend()+'<p class="gm-note">As formas conjugadas aparecem dentro das células, sem repetir grafias idênticas; o número continua contando todas as ocorrências da construção. Fiat é subjuntivo com valor de ordem. Voz passiva aqui é o valor gramatical, inclusive a supleção fio/facio. A seleção narrativa do início de Gênesis favorece passado: não extrapole para salmos, profetas ou epístolas.</p><details><summary>Ver as construções completas e conferir</summary><ul class="gm-occurrences">')
-    for row in r['units']:parts.append(f'<li>{example(row,prefix)} — {e(row["lemma"])}, {e(dict(TENSES)[row["tense"]])}, '+('indicativo' if row['mood']=='indicative' else 'subjuntivo')+', '+('ativa' if row['voice']=='active' else 'passiva')+'</li>')
+    parts.append('</tbody><tfoot><tr><th scope="row">Total</th>'+''.join(f'<td class="gm-total">{sum(counts[(tense,mood,voice)] for tense,_ in TENSES)}</td>' for mood,voice,_ in COLUMNS)+f'<td class="gm-total">{len(r["units"])}</td></tr></tfoot></table></div>'+legend()+'<p class="gm-note">As formas conjugadas aparecem dentro das células, sem repetir grafias idênticas; o número continua contando todas as ocorrências da construção. Fiat/Fiant são subjuntivos jussivos, não imperativos morfológicos. Voz indica forma gramatical, não agente ou sentido: multiplicámini tem forma passiva e sentido reflexivo; dominámini é deponente com sentido ativo. Ait permanece pendente fora do mapa temporal. Não extrapole o capítulo para outros gêneros bíblicos.</p><details><summary>Ver as construções completas e conferir</summary><ul class="gm-occurrences">')
+    for row in r['units']:parts.append(f'<li>{example(row,prefix)} — {e(row["lemma"])}, {e(dict(TENSES)[row["tense"]])}, '+moods[row['mood']]+', '+voices[row['voice']]+'. '+e(row.get('note',''))+'</li>')
     parts.append('</ul></details></article></div>')
+    parts.append('<details class="gm-block"><summary>Decisões lexicais, exclusões e revisão pendente</summary><p>O recorte não é anotação de todas as classes. As pendências contam uma ocorrência/construção cada, mas não entram em dois casos/tempos no mapa.</p><h3>Decisões lexicais e de construção</h3><ul>')
+    for row in r['lexical_decisions']:parts.append(f'<li><strong lang="la">{e(row["lemma"])}</strong> — {e(row["note"])} <small>{e(", ".join(row["sources"]))}</small></li>')
+    parts.append('</ul><h3>Pendências fora dos mapas decididos</h3><ul>')
+    for row in r['pending_nouns']+r['pending_units']:parts.append(f'<li>{example(row,prefix)} — {e(" / ".join(row.get("case_options",row.get("tense_options",[]))))}: {e(row["note"])}</li>')
+    parts.append('</ul><h3>Exclusões por posição</h3><ul>')
+    for category,note in r['exclusion_policy'].items():parts.append(f'<li>{e(category)}: {e(note)}</li>')
+    parts.append('</ul><ul class="gm-occurrences">')
+    for row in r['exclusions']:
+        for category,items in row.items():
+            if category!='ref':
+                for word,surface in items:parts.append(f'<li>{example(dict(ref=row["ref"],word=word,surface=surface),prefix)} — posição {word}: {e(category)}</li>')
+    parts.append('</ul></details>')
     parts.append('<details class="gm-block"><summary>Guia contextual · sete casos, cinco declinações e padrões que se confundem</summary><h3>Primeiro a relação, depois o nome do caso</h3><div class="gm-scroll"><table><thead><tr><th>Caso</th><th>Relação possível, não tradução automática</th><th>Exemplo revisto</th></tr></thead><tbody>')
     for case,label,description in r['cases']:
         row=next((x for x in r['nouns'] if x['case']==case),None) or next((x for x in r['examples'] if x['case']==case),None)
@@ -193,7 +233,7 @@ def render(r,prefix=''):
     for title,contrast,why in r['priorities']:parts.append(f'<li><h3>{e(title)}</h3><p>{e(contrast)}</p><p class="gm-note">{e(why)}</p></li>')
     parts.append('</ol><p>Frequência e proximidade favorecem exemplos úteis, mas não são regras absolutas. Estes mapas não medem dificuldade nem aprendizagem.</p></details><details class="gm-block"><summary>Cobertura, limites, fontes e reprodução</summary><ul>')
     for text in r['limits']:parts.append(f'<li>{e(text)}</li>')
-    parts.append(f'</ul><p>{n(r["bracket_tokens"])} tokens do corpus estão entre colchetes. Hashes identificam bytes, não verdade filológica. A revisão desta amostra é editorial; validação filológica externa e estudos humanos continuam pendentes.</p><p><a target="_blank" rel="noopener" href="{prefix}data/gramatica-contagens.json">Contagens e manifestos JSON ↗</a> · <a target="_blank" rel="noopener" href="{prefix}data/gramatica-contextual.json">Anotações e inventários ↗</a> · <a target="_blank" rel="noopener" href="{prefix}docs/GRAMATICA-ESTATISTICAS.md">Método completo ↗</a> · <a target="_blank" rel="noopener" href="{prefix}estatisticas/gramatica/index.html">Painel independente, inclusive sem JavaScript ↗</a></p><p>Allen &amp; Greenough, edição digital Meagan Ayer / Dickinson College Commentaries (2014): definições e paradigmas, não frequências bíblicas. Imagens de tabelas de declinações conferidas visualmente. Bibliotecas e inventários locais foram relidos, não recebidos novamente por HTTP.</p><ul>')
+    parts.append(f'</ul><p>{n(r["bracket_tokens"])} tokens do corpus estão entre colchetes. Hashes identificam bytes, não verdade filológica. A revisão desta amostra é editorial; validação filológica externa e estudos humanos continuam pendentes.</p><p><a target="_blank" rel="noopener" href="{prefix}data/gramatica-contagens.json">Contagens e manifestos JSON ↗</a> · <a target="_blank" rel="noopener" href="{prefix}data/gramatica-contextual.json">Anotações e inventários ↗</a> · <a target="_blank" rel="noopener" href="{prefix}docs/GRAMATICA-ESTATISTICAS.md">Método completo ↗</a> · <a target="_blank" rel="noopener" href="{prefix}estatisticas/gramatica/index.html">Painel independente, inclusive sem JavaScript ↗</a></p><p>Allen &amp; Greenough, edição digital Meagan Ayer / Dickinson College Commentaries (2014): definições e paradigmas, não frequências bíblicas. Imagens de tabelas de declinações conferidas visualmente na pesquisa original. Lewis &amp; Short em Alatius sustenta as decisões lexicais: oito releituras locais de bytes previamente obtidos e duas novas obtenções HTTP (aio/volucris), com seções e datas distintas na auditoria. Bibliotecas e inventários locais foram relidos, não recebidos novamente por HTTP.</p><ul>')
     for source in r['sources']:parts.append(f'<li><a target="_blank" rel="noopener" href="{e(source["url"])}">{e(source["id"])}</a></li>')
     parts.append('</ul></details></section>')
     return ''.join(parts)
