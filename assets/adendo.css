@@ -2,7 +2,7 @@
 .ad-header { display:block; border:0; }.ad-header h1 { max-width:22ch; }.ad-header blockquote { font:1.5rem/1.7 Georgia,serif; margin:1.2rem 0; border-left:4px solid var(--green); padding-left:1rem; }
 .ad-nav { display:flex; flex-wrap:wrap; gap:.6rem 1.3rem; max-width:1000px; margin:auto; padding:1rem 1.4rem; border-block:1px solid var(--line); }
 .ad-main section { margin:1rem 0 3rem; }.ad-main section,.ad-main article,.ad-main details,.ad-sources li { scroll-margin-top:1rem; }
-.ad-main a,.ad-header a { overflow-wrap:anywhere; }.ad-main p,.ad-main li { line-height:1.7; }
+.ad-main a,.ad-header a { overflow-wrap:anywhere; }.ad-main p,.ad-main li { line-height:1.7; overflow-wrap:anywhere; }
 .ad-tag { display:inline-block; background:var(--verse); border-radius:5px; padding:.1rem .45rem; font-size:.9rem; }
 .ad-timeline { padding-left:1.4rem; }.ad-timeline>li { margin:1rem 0 2rem; padding-left:.6rem; border-left:3px solid var(--line); }.ad-timeline h3 { margin:.3rem 0; }
 .ad-refs { color:var(--muted); font-size:.9rem; }.ad-refs a { color:var(--green); }

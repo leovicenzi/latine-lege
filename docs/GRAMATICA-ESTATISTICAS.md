@@ -48,7 +48,8 @@ Nas 98 construções temporalmente decididas há **46 perfeitos, 33 presentes, 1
 
 ## Decisões de representação gráfica
 
-- **Dois mapas pequenos lado a lado:** casos×declinações e tempos×modo/voz, com denominadores próprios e população indicada acima de cada tabela.
+- **Dois mapas separados e empilhados:** casos×declinações e tempos×modo/voz, com denominadores próprios e população indicada acima de cada tabela. Cada painel pode usar a largura disponível; o mapa verbal não é espremido na metade da tela.
+- **Colunas dimensionadas pelo conteúdo, sem sobreposição:** os mapas verbais usam largura intrínseca e espaço mínimo por coluna, não a divisão fixa que fazia palavras longas invadirem a célula vizinha. As formas ficam inteiras na tela; a rolagem é local à tabela, com região focável, instrução visível e navegação por setas. Na impressão, os painéis ficam empilhados e permitem quebra de linha para caber no papel, sem recortar ou ocultar formas.
 - **Formas conjugadas visíveis em cada célula verbal:** no mapa contextual aparecem as construções exatas (inclusive facta est); no inventário global, uma grafia do primeiro encontro de cada forma, preservando acentos e sem pontuação. Variantes não encontradas são marcadas (0), não apresentadas como atestadas. Células sem inventário não recebem formas fabricadas. As contagens não mudam; formas repetidas no recorte são listadas uma vez e continuam contadas em todas as ocorrências.
 - **Mapa separado de assinaturas verbais:** corpus inteiro, porém inventário parcial. Coluna ambígua; célula hachurada com traço quando não há forma inventariada. Não se fabrica um zero.
 - **Intensidade log(1+n)** dentro de cada mapa: mantém células menores visíveis; os números exatos sempre aparecem. Tons de mapas diferentes não são comparáveis em valor absoluto.
@@ -89,5 +90,7 @@ python3 -m unittest discover -s tests -q
 node tests/vocabulary-model.cjs
 PLAYWRIGHT_CHANNEL=chrome node tests/grammar-browser.cjs
 ```
+
+O teste `tests/layout-browser.cjs` mede cada linha de texto em relação aos limites de sua própria célula, além da largura da página. Confere Estatísticas, painel independente, três bibliotecas e atlas em320/375/768/1280px, com detalhes abertos. A suíte gramatical também cobre1024/1600px, fontes alternativas, temas, impressão em largura A4 e ausência de JavaScript. Assim, um texto que invade a coluna vizinha não passa só porque a página inteira ainda cabe na tela.
 
 O corpus inclui479 tokens entre colchetes. As contagens mantêm esses tokens e revelam os subconjuntos; fora dos colchetes não é garantia de texto bíblico criticamente depurado. A única preferência persistida continua sendo o tema. Não há rede obrigatória, serviço, rastreamento ou modelo. Revisão filológica externa, leitores de tela reais, Safari/Firefox e pesquisa humana de aprendizagem continuam pendentes.
