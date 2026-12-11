@@ -55,7 +55,7 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 
 ## Atlas das palavras
 
-**Retirado da publicação a pedido do usuário.** O protótipo confundia datas de comparação, atestações, janelas editoriais e eventos históricos num único dial. O acervo permanece no Git para auditoria, mas não é carregado pelo leitor, gerado pela construção principal ou empacotado no site. Não republicar sem revisão do modelo de dados e aprovação. A documentação antiga descreve um experimento rejeitado, não uma funcionalidade recomendada.
+**Retirado da publicação a pedido do usuário.** O protótipo confundia datas de comparação, atestações, janelas editoriais e eventos históricos num único dial. O acervo permanece no Git para auditoria, mas não é carregado pelo leitor, gerado pela construção principal ou empacotado no site. Não republicar sem revisão do modelo de dados e aprovação. A documentação antiga descreve um experimento rejeitado, não uma funcionalidade recomendada. A análise registro a registro e a proposta de tipos estão em `pesquisa/atlas-revisao/` no acervo Git; não há nova interface implementada.
 
 ## Leitor principal e experimentação separada
 

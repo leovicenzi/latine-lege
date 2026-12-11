@@ -1,0 +1,1196 @@
+{
+  "status": "prototipo_retirado_nao_migrado",
+  "method": "Contagens reproduzíveis dos campos existentes + triagem editorial explícita. Não é nova pesquisa de atestações nem certificação das relações.",
+  "input_sha256": "3db76abbe0b491c27eb80d704fcee9a40c283ab6c7f4c472304c1fd22e01b2f2",
+  "summary": {
+    "families": 4,
+    "lexical_records": 33,
+    "lexical_categories": {
+      "ano_representativo_de_periodo": 7,
+      "marco_editorial_biblico": 4,
+      "atestacao_reportada_por_dicionario": 5,
+      "data_reportada_com_marca_de_edicao": 1,
+      "comparacao_moderna": 16
+    },
+    "history_records": 5,
+    "representative_places": 15,
+    "lexical_relations": 29,
+    "relation_kinds": {
+      "textual": 4,
+      "heritage": 18,
+      "borrowing": 3,
+      "hypothesis": 2,
+      "transmission": 2
+    },
+    "bibliography_sources": 34,
+    "original_consultation_records": 36
+  },
+  "structural_findings": [
+    "year é obrigatório para entidades semanticamente diferentes; time_kind é texto livre.",
+    "latestNodes usa year <= year e conserva o registro mais recente por place; time_kind não controla elegibilidade temporal.",
+    "O aparecimento de uma observação moderna é tratado como aparecimento histórico.",
+    "Substituir rótulos por data e lugar simula desaparecimento de variantes sem evidência.",
+    "historyNodes aplica todos os eventos a todas as famílias, sem vínculo de relevância.",
+    "A cronologia de atestações não prova cadeia de mudanças nem rota espacial.",
+    "IDs de fontes e hashes não substituem locus, papel da data e evidência específica por afirmação.",
+    "Testes anteriores preservavam as contagens e os comportamentos errados; não verificavam a inferência histórica comunicada."
+  ],
+  "lexical_records": [
+    {
+      "id": "aqua-latin",
+      "family": "aqua",
+      "original_term": "aqua",
+      "original_year": -50,
+      "original_time_kind": "janela didática, não primeira atestação",
+      "original_date_label": "Latim anterior a Jerônimo · janela clássica",
+      "original_place": "latin",
+      "sources": [
+        "ls-aqua",
+        "lat-aqua"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "aqua-bible",
+      "family": "aqua",
+      "original_term": "aquas.",
+      "original_year": 400,
+      "original_time_kind": "marco biográfico-textual aproximado",
+      "original_date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+      "original_place": "bible",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce",
+        "vulgate"
+      ],
+      "review_category": "marco_editorial_biblico",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "local_de_trabalho_nao_data_o_testemunho_clementino"
+      ],
+      "disposition": "Separar ocorrência do corpus, versão textual e trabalho de Jerônimo; retirar 400 como data desta forma."
+    },
+    {
+      "id": "aqua-egua",
+      "family": "aqua",
+      "original_term": "egua",
+      "original_year": 1050,
+      "original_time_kind": "atestação aproximada referida pelo dicionário",
+      "original_date_label": "c. 1050 · Alexis, segundo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-eau"
+      ],
+      "review_category": "atestacao_reportada_por_dicionario",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus"
+      ],
+      "disposition": "Criar alegação de atestação secundária com locus, sentido e expressão temporal da fonte; não certificar manuscrito nem primeira ocorrência absoluta."
+    },
+    {
+      "id": "aqua-ewe",
+      "family": "aqua",
+      "original_term": "ewe / ewes",
+      "original_year": 1100,
+      "original_time_kind": "atestação aproximada referida pelo dicionário",
+      "original_date_label": "c. 1100 · Roland, segundo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-eau"
+      ],
+      "review_category": "atestacao_reportada_por_dicionario",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "rotulo_agrega_formas_que_precisam_identidades_separadas"
+      ],
+      "disposition": "Criar alegação de atestação secundária com locus, sentido e expressão temporal da fonte; não certificar manuscrito nem primeira ocorrência absoluta."
+    },
+    {
+      "id": "aqua-eaue",
+      "family": "aqua",
+      "original_term": "eaue",
+      "original_year": 1185,
+      "original_time_kind": "atestação referida pelo dicionário",
+      "original_date_label": "1185 · data atribuída pelo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-eau"
+      ],
+      "review_category": "atestacao_reportada_por_dicionario",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus"
+      ],
+      "disposition": "Criar alegação de atestação secundária com locus, sentido e expressão temporal da fonte; não certificar manuscrito nem primeira ocorrência absoluta."
+    },
+    {
+      "id": "aqua-eau1490",
+      "family": "aqua",
+      "original_term": "eau",
+      "original_year": 1490,
+      "original_time_kind": "data de edição indicada pelo dicionário",
+      "original_date_label": "1490 · edição citada pelo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-eau"
+      ],
+      "review_category": "data_reportada_com_marca_de_edicao",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus"
+      ],
+      "disposition": "Conservar a notícia do TLFi com a marca [éd.]; identificar o testemunho/edição e o sentido antes de normalizar seu papel temporal."
+    },
+    {
+      "id": "aqua-gp",
+      "family": "aqua",
+      "original_term": "auga / agoa",
+      "original_year": 1250,
+      "original_time_kind": "janela didática a partir de informação secundária",
+      "original_date_label": "Séc. XIII · janela galego-portuguesa",
+      "original_place": "gp",
+      "sources": [
+        "gl-auga"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "rotulo_agrega_formas_que_precisam_identidades_separadas"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "aqua-ca-old",
+      "family": "aqua",
+      "original_term": "aygua / ayga",
+      "original_year": 1200,
+      "original_time_kind": "janela didática, não grafia de documento datado",
+      "original_date_label": "Catalão antigo · janela sécs. XII–XIII",
+      "original_place": "ca",
+      "sources": [
+        "ca-aigua"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "rotulo_agrega_formas_que_precisam_identidades_separadas"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "aqua-pt",
+      "family": "aqua",
+      "original_term": "água",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "pt",
+      "sources": [
+        "wpt-agua"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-es",
+      "family": "aqua",
+      "original_term": "agua",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "es",
+      "sources": [
+        "w-agua"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-it",
+      "family": "aqua",
+      "original_term": "acqua",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "it",
+      "sources": [
+        "w-acqua"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-fr",
+      "family": "aqua",
+      "original_term": "eau",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "fr",
+      "sources": [
+        "fr-eau"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-gl",
+      "family": "aqua",
+      "original_term": "auga",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "gl",
+      "sources": [
+        "gl-auga"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-ca",
+      "family": "aqua",
+      "original_term": "aigua",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "ca",
+      "sources": [
+        "ca-aigua"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "aqua-ro",
+      "family": "aqua",
+      "original_term": "apă",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "ro",
+      "sources": [
+        "ro-apa"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "abyssus-greek",
+      "family": "abyssus",
+      "original_term": "ἄβυσσος",
+      "original_year": -300,
+      "original_time_kind": "janela de língua; não data de atestação",
+      "original_date_label": "Grego antigo · janela anterior ao latim cristão",
+      "original_place": "greek",
+      "sources": [
+        "lat-abyssos",
+        "lat-abyssus"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "abyssus-latin",
+      "family": "abyssus",
+      "original_term": "abyssus",
+      "original_year": 250,
+      "original_time_kind": "janela didática, não primeira atestação",
+      "original_date_label": "Latim cristão · janela sécs. II–IV",
+      "original_place": "latin",
+      "sources": [
+        "ls-abyssus",
+        "lat-abyssus",
+        "fr-abime"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "abyssus-bible",
+      "family": "abyssus",
+      "original_term": "abýssi:",
+      "original_year": 400,
+      "original_time_kind": "marco biográfico-textual aproximado",
+      "original_date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+      "original_place": "bible",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce",
+        "vulgate"
+      ],
+      "review_category": "marco_editorial_biblico",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "local_de_trabalho_nao_data_o_testemunho_clementino"
+      ],
+      "disposition": "Separar ocorrência do corpus, versão textual e trabalho de Jerônimo; retirar 400 como data desta forma."
+    },
+    {
+      "id": "abyssus-abisme",
+      "family": "abyssus",
+      "original_term": "abisme / abysmes",
+      "original_year": 1120,
+      "original_time_kind": "atestação referida; ano editorial aproximado",
+      "original_date_label": "Início do séc. XII · segundo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-abime"
+      ],
+      "review_category": "atestacao_reportada_por_dicionario",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "inicio_do_seculo_convertido_em_1120",
+        "rotulo_agrega_formas_que_precisam_identidades_separadas"
+      ],
+      "disposition": "Criar alegação de atestação secundária com locus, sentido e expressão temporal da fonte; não certificar manuscrito nem primeira ocorrência absoluta."
+    },
+    {
+      "id": "abyssus-pt",
+      "family": "abyssus",
+      "original_term": "abismo",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "pt",
+      "sources": [
+        "wpt-abismo",
+        "fr-abime"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "abyssus-fr",
+      "family": "abyssus",
+      "original_term": "abîme",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "fr",
+      "sources": [
+        "fr-abime"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "spiritus-latin",
+      "family": "spiritus",
+      "original_term": "spīritus",
+      "original_year": -50,
+      "original_time_kind": "janela didática, não primeira atestação",
+      "original_date_label": "Latim anterior a Jerônimo · janela clássica",
+      "original_place": "latin",
+      "sources": [
+        "ls-spiritus",
+        "lat-spiritus",
+        "lat-spiro"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "spiritus-bible",
+      "family": "spiritus",
+      "original_term": "Spíritus",
+      "original_year": 400,
+      "original_time_kind": "marco biográfico-textual aproximado",
+      "original_date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+      "original_place": "bible",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce",
+        "vulgate"
+      ],
+      "review_category": "marco_editorial_biblico",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "local_de_trabalho_nao_data_o_testemunho_clementino"
+      ],
+      "disposition": "Separar ocorrência do corpus, versão textual e trabalho de Jerônimo; retirar 400 como data desta forma."
+    },
+    {
+      "id": "spiritus-espirit",
+      "family": "spiritus",
+      "original_term": "espirit",
+      "original_year": 1120,
+      "original_time_kind": "atestação referida; ano editorial aproximado",
+      "original_date_label": "Início do séc. XII · segundo TLFi",
+      "original_place": "fr",
+      "sources": [
+        "fr-esprit"
+      ],
+      "review_category": "atestacao_reportada_por_dicionario",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "inicio_do_seculo_convertido_em_1120"
+      ],
+      "disposition": "Criar alegação de atestação secundária com locus, sentido e expressão temporal da fonte; não certificar manuscrito nem primeira ocorrência absoluta."
+    },
+    {
+      "id": "spiritus-pt",
+      "family": "spiritus",
+      "original_term": "espírito",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "pt",
+      "sources": [
+        "wpt-espirito"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "spiritus-es",
+      "family": "spiritus",
+      "original_term": "espíritu",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "es",
+      "sources": [
+        "w-espiritu"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "spiritus-it",
+      "family": "spiritus",
+      "original_term": "spirito",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "it",
+      "sources": [
+        "w-spirito"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "spiritus-fr",
+      "family": "spiritus",
+      "original_term": "esprit",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "fr",
+      "sources": [
+        "fr-esprit"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "lux-latin",
+      "family": "lux",
+      "original_term": "lux / lucem",
+      "original_year": -50,
+      "original_time_kind": "janela didática, não primeira atestação",
+      "original_date_label": "Latim anterior a Jerônimo · janela clássica",
+      "original_place": "latin",
+      "sources": [
+        "gn13-ls-lux",
+        "gn13-w-lux"
+      ],
+      "review_category": "ano_representativo_de_periodo",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "rotulo_agrega_formas_que_precisam_identidades_separadas"
+      ],
+      "disposition": "Retirar o ponto anual editorial; recuperar período/expressão da fonte ou manter data desconhecida."
+    },
+    {
+      "id": "lux-bible",
+      "family": "lux",
+      "original_term": "lux.",
+      "original_year": 400,
+      "original_time_kind": "marco biográfico-textual aproximado",
+      "original_date_label": "Belém · trabalho bíblico, fim do IV / início do V",
+      "original_place": "bible",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce",
+        "vulgate"
+      ],
+      "review_category": "marco_editorial_biblico",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "ano_editorial_nao_e_data_do_vocabulo",
+        "local_de_trabalho_nao_data_o_testemunho_clementino"
+      ],
+      "disposition": "Separar ocorrência do corpus, versão textual e trabalho de Jerônimo; retirar 400 como data desta forma."
+    },
+    {
+      "id": "lux-pt",
+      "family": "lux",
+      "original_term": "luz",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "pt",
+      "sources": [
+        "gn13-pt-luz"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "lux-es",
+      "family": "lux",
+      "original_term": "luz",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "es",
+      "sources": [
+        "gn13-es-luz"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    },
+    {
+      "id": "lux-it",
+      "family": "lux",
+      "original_term": "luce",
+      "original_year": 2026,
+      "original_time_kind": "estado moderno de comparação",
+      "original_date_label": "Comparação atual · 2026 (não data de nascimento)",
+      "original_place": "it",
+      "sources": [
+        "gn13-it-luce"
+      ],
+      "review_category": "comparacao_moderna",
+      "flags": [
+        "local_representativo_nao_e_local_de_origem",
+        "faltam_alegacoes_atomicas_com_locus",
+        "data_de_comparacao_usada_como_aparecimento"
+      ],
+      "disposition": "Conservar como comparação lexical, sem ano de surgimento nem gatilho no dial histórico."
+    }
+  ],
+  "relations": [
+    {
+      "source": "aqua-latin",
+      "target": "aqua-bible",
+      "kind": "textual",
+      "sources": [
+        "ls-aqua",
+        "lat-aqua"
+      ],
+      "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-egua",
+      "kind": "heritage",
+      "sources": [
+        "fr-eau"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-egua",
+      "target": "aqua-ewe",
+      "kind": "heritage",
+      "sources": [
+        "fr-eau"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao",
+        "lista_cronologica_de_variantes_nao_prova_derivacao_direta_entre_elas"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-ewe",
+      "target": "aqua-eaue",
+      "kind": "heritage",
+      "sources": [
+        "fr-eau"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao",
+        "lista_cronologica_de_variantes_nao_prova_derivacao_direta_entre_elas"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-eaue",
+      "target": "aqua-eau1490",
+      "kind": "heritage",
+      "sources": [
+        "fr-eau"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao",
+        "lista_cronologica_de_variantes_nao_prova_derivacao_direta_entre_elas"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-eau1490",
+      "target": "aqua-fr",
+      "kind": "heritage",
+      "sources": [
+        "fr-eau"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao",
+        "lista_cronologica_de_variantes_nao_prova_derivacao_direta_entre_elas"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-gp",
+      "kind": "heritage",
+      "sources": [
+        "gl-auga"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-gp",
+      "target": "aqua-pt",
+      "kind": "heritage",
+      "sources": [
+        "wpt-agua"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-gp",
+      "target": "aqua-gl",
+      "kind": "heritage",
+      "sources": [
+        "gl-auga"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-ca-old",
+      "kind": "heritage",
+      "sources": [
+        "ca-aigua"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-ca-old",
+      "target": "aqua-ca",
+      "kind": "heritage",
+      "sources": [
+        "ca-aigua"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-es",
+      "kind": "heritage",
+      "sources": [
+        "w-agua"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-it",
+      "kind": "heritage",
+      "sources": [
+        "w-acqua"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "aqua-latin",
+      "target": "aqua-ro",
+      "kind": "heritage",
+      "sources": [
+        "ro-apa"
+      ],
+      "note": "Relação de continuidade lexical; etapas documentais selecionadas não formam uma cadeia completa nem uma rota física comprovada.",
+      "family": "aqua",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "abyssus-latin",
+      "target": "abyssus-bible",
+      "kind": "textual",
+      "sources": [
+        "ls-abyssus",
+        "lat-abyssus",
+        "fr-abime"
+      ],
+      "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém.",
+      "family": "abyssus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "abyssus-greek",
+      "target": "abyssus-latin",
+      "kind": "borrowing",
+      "sources": [
+        "lat-abyssus",
+        "lat-abyssos"
+      ],
+      "note": "Empréstimo lexical do grego no latim; via espacial precisa e data do ato não fixadas.",
+      "family": "abyssus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "abyssus-latin",
+      "target": "abyssus-abisme",
+      "kind": "hypothesis",
+      "sources": [
+        "fr-abime"
+      ],
+      "note": "Família conhecida, mas intermediário *abismus e sua formação são discutidos.",
+      "family": "abyssus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "abyssus-abisme",
+      "target": "abyssus-fr",
+      "kind": "heritage",
+      "sources": [
+        "fr-abime"
+      ],
+      "note": "Continuidade francesa; não implica uma transformação em uma data única.",
+      "family": "abyssus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "abyssus-latin",
+      "target": "abyssus-pt",
+      "kind": "hypothesis",
+      "sources": [
+        "wpt-abismo",
+        "fr-abime"
+      ],
+      "note": "Família latina por intermediário controverso; não uma derivação direta sem etapas.",
+      "family": "abyssus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-latin",
+      "target": "spiritus-bible",
+      "kind": "textual",
+      "sources": [
+        "ls-spiritus",
+        "lat-spiritus",
+        "lat-spiro"
+      ],
+      "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-latin",
+      "target": "spiritus-espirit",
+      "kind": "borrowing",
+      "sources": [
+        "fr-esprit"
+      ],
+      "note": "Empréstimo, principalmente via textos religiosos cristãos; não atribuído exclusivamente à Vulgata.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-espirit",
+      "target": "spiritus-fr",
+      "kind": "heritage",
+      "sources": [
+        "fr-esprit"
+      ],
+      "note": "Continuidade dentro do francês depois da entrada latina.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-latin",
+      "target": "spiritus-es",
+      "kind": "borrowing",
+      "sources": [
+        "w-espiritu"
+      ],
+      "note": "Latinismo erudito; data do empréstimo não fixada neste atlas.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-latin",
+      "target": "spiritus-pt",
+      "kind": "transmission",
+      "sources": [
+        "wpt-espirito"
+      ],
+      "note": "Transmissão latina; via e grau de transmissão culta/patrimonial não certificados aqui.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "spiritus-latin",
+      "target": "spiritus-it",
+      "kind": "transmission",
+      "sources": [
+        "w-spirito"
+      ],
+      "note": "Transmissão latina; via e grau de transmissão culta/patrimonial não certificados aqui.",
+      "family": "spiritus",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "lux-latin",
+      "target": "lux-bible",
+      "kind": "textual",
+      "sources": [
+        "gn13-ls-lux",
+        "gn13-w-lux"
+      ],
+      "note": "Presença da família lexical no texto bíblico. Não é uma viagem comprovada desta palavra da Itália a Belém.",
+      "family": "lux",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "lux-latin",
+      "target": "lux-pt",
+      "kind": "heritage",
+      "sources": [
+        "gn13-pt-luz"
+      ],
+      "note": "Herança românica do nome latino; não derivação da Bíblia como livro.",
+      "family": "lux",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "lux-latin",
+      "target": "lux-es",
+      "kind": "heritage",
+      "sources": [
+        "gn13-es-luz"
+      ],
+      "note": "Herança românica do nome latino; não derivação da Bíblia como livro.",
+      "family": "lux",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    },
+    {
+      "source": "lux-latin",
+      "target": "lux-it",
+      "kind": "heritage",
+      "sources": [
+        "gn13-it-luce"
+      ],
+      "note": "Herança românica do nome latino; não derivação da Bíblia como livro.",
+      "family": "lux",
+      "review_flags": [
+        "fontes_sem_locus_por_alegacao",
+        "datas_dos_nos_nao_datam_a_relacao"
+      ],
+      "decision": "Reavaliar no nível de lexema/forma/sentido; não migrar automaticamente como rota ou evento."
+    }
+  ],
+  "history_records": [
+    {
+      "id": "jerome-rome",
+      "original_year": 382,
+      "original_place": "rome",
+      "original_note": "Revisão dos Evangelhos a pedido de Dâmaso. A revisão latina não começou toda em Belém nem foi uma tradução única de todos os livros.",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce"
+      ],
+      "disposition": "Modelar como evento biográfico de pessoa, não etapa lexical. Datas/locais exigem alegações próprias."
+    },
+    {
+      "id": "jerome-alexandria",
+      "original_year": 386,
+      "original_place": "alexandria",
+      "original_note": "Passagem por Alexandria antes da instalação em Belém. A linha cinza é biografia, não percurso de cada palavra.",
+      "sources": [
+        "jerome-ce"
+      ],
+      "disposition": "Modelar como evento biográfico de pessoa, não etapa lexical. Datas/locais exigem alegações próprias."
+    },
+    {
+      "id": "jerome-bethlehem",
+      "original_year": 386,
+      "original_place": "bible",
+      "original_note": "Belém é o marco geográfico do trabalho bíblico. O período de tradução/revisão se estende pelo fim do século IV e início do V; não datamos um versículo por interpolação.",
+      "sources": [
+        "jerome-vatican",
+        "jerome-ce"
+      ],
+      "disposition": "Modelar como evento biográfico de pessoa, não etapa lexical. Datas/locais exigem alegações próprias."
+    },
+    {
+      "id": "oea403",
+      "original_year": 403,
+      "original_place": "oea",
+      "original_note": "Na carta 71 a Jerônimo, Agostinho relata tumulto em Oea diante de uma tradução de Jonas diferente da grega familiar aos ouvintes. 403 data a carta; não fixa o dia do episódio. Síntese própria da tradução inglesa consultada, não citação portuguesa de Agostinho.",
+      "sources": [
+        "augustine71"
+      ],
+      "disposition": "Separar data da carta e data do episódio; a recepção de Jonas não é evidência da trajetória destas palavras de Gênesis."
+    },
+    {
+      "id": "tours813",
+      "original_year": 813,
+      "original_place": "tours",
+      "original_note": "A orientação sobre pregação em rustica romana lingua é um indício de reconhecimento de diferenças linguísticas, não certidão de nascimento simultâneo do português, francês ou das outras línguas. Não cotejamos as atas originais.",
+      "sources": [
+        "romance"
+      ],
+      "disposition": "Contexto sociolinguístico geral, não atestação de uma das quatro palavras nem nascimento dos romances. Fora da cena lexical por padrão."
+    }
+  ],
+  "not_performed": [
+    "Não se datou a origem de água.",
+    "Não se inspecionaram novos manuscritos/edições antigas.",
+    "Não se implementou um novo atlas nem migração automática."
+  ]
+}

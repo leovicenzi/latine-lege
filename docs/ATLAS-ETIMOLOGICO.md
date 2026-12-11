@@ -1,6 +1,6 @@
 # Atlas das palavras: registro histórico de protótipo retirado
 
-**RETIRADO DA PUBLICAÇÃO.** O usuário rejeitou o atlas por comunicar uma cronologia falsa (por exemplo, água aparecendo em 2026) e eventos desconectados (Tours813). As ressalvas abaixo não resolveram o erro estrutural. Este texto descreve o protótipo anterior, não certifica seu modelo nem autoriza republicação. Arquivos preservados para auditoria; construção principal e Pages não o incluem.
+**RETIRADO DA PUBLICAÇÃO.** O usuário rejeitou o atlas por comunicar uma cronologia falsa (por exemplo, água aparecendo em 2026) e eventos desconectados (Tours813). As ressalvas abaixo não resolveram o erro estrutural. Este texto descreve o protótipo anterior, não certifica seu modelo nem autoriza republicação. Arquivos preservados para auditoria; construção principal e Pages não o incluem. A [revisão dos metadados e proposta de tipos](../pesquisa/atlas-revisao/README.md) substitui este texto como orientação para o trabalho futuro.
 
 ## Escopo
 

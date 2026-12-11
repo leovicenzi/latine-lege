@@ -71,6 +71,6 @@ const {chromium} = require('playwright');
   await denied.selectOption('#theme-select','dark'); await denied.selectOption('#atlas-family','spiritus');
   await denied.locator('[data-preset="2026"]').click(); assert.match(await denied.locator('#atlas-detail').innerText(),/espírito/);
   assert.deepEqual(external,[]); assert.deepEqual(errors,[]);
-  console.log('Atlas: tempo/etapas sem interpolação, famílias, evidência, hipótese, teclado, referências em nova aba, sessão preservada, AA/temas/print, mobile320/375, offline/file, noJS e armazenamento bloqueado: OK.');
+  console.log('Protótipo de atlas ARQUIVADO: integridade de execução local conferida; sem validação histórica ou autorização de publicação.');
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

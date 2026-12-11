@@ -1,0 +1,63 @@
+{
+  "status": "proposta_conceitual_parcial_nao_migrada",
+  "warning": "Estes exemplos explicam separações de dados; não constituem um conjunto histórico completo nem uma primeira atestação certificada.",
+  "cases": [
+    {
+      "question": "Como representar a palavra portuguesa água?",
+      "lexeme": {"label": "água", "variety": "português"},
+      "forbidden_field": "Lexeme.birthYear",
+      "modern_comparison": {"display_form": "água", "evidence_source_ids": ["wpt-agua"], "historical_onset": null},
+      "historical_attestation_gap": "Nenhum documento português antigo foi identificado e inspecionado nesta revisão.",
+      "secondary_report": {
+        "source_id": "wpt-agua",
+        "locator": "Etimologia",
+        "brief_source_expression": "Datação: 973",
+        "reported_date": {"kind": "year", "year": {"era": "CE", "value": 973}, "qualifier": "as_stated"},
+        "date_role": "unresolved",
+        "reported_historical_spelling": null,
+        "reported_witness": null,
+        "primary_checked": false,
+        "limitation": "Não atribuir a grafia moderna ao ano indicado; localizar documento, testemunho, edição e critério linguístico. Não é nascimento da palavra."
+      },
+      "consultation": {"historical_impact": "Nenhum: a data de leitura do dicionário não data a palavra."},
+      "ui_rule": "Comparação moderna fora do dial; informação histórica desconhecida ou ainda apenas reportada permanece explícita."
+    },
+    {
+      "question": "O que fazer com início do século XII?",
+      "source_expression": "início do século XII",
+      "temporal_expression": {"kind": "century", "century": 12, "era": "CE", "part": "early"},
+      "forbidden_conversion": {"year": 1120, "reason": "Ano editorial inventado para posicionar um ponto."},
+      "ui_rule": "Mostrar o período e seu qualificador; não fabricar ponto médio ou fronteira numérica de início."
+    },
+    {
+      "question": "Como tratar a notícia eau, 1490 [éd.], no TLFi?",
+      "source_id": "fr-eau",
+      "source_locator": "Historique, item 2",
+      "source_expression": "1490 [éd.] eau",
+      "date_role": "unresolved",
+      "temporal_expression": {"kind": "unresolved_source_expression", "verbatim": "1490 [éd.]", "reason": "Falta identificar o objeto bibliográfico e seu papel antes da normalização."},
+      "semantic_context": "O item 2 trata de secreção líquida do corpo; não transferir automaticamente esta notícia à primeira documentação da acepção água em geral.",
+      "forbidden_inference": "A palavra ou a grafia eau nasceu em 1490.",
+      "ui_rule": "Notícia secundária com locus e limites, não ponto de origem na árvore."
+    },
+    {
+      "question": "O que significa Tours 813 para a trajetória de água?",
+      "entity_type": "HistoricalEvent",
+      "kind": "sociolinguistic",
+      "dating": {"role": "event_occurrence", "value": {"kind": "year", "year": {"era": "CE", "value": 813}, "qualifier": "as_stated"}, "evidence_mode": "secondary_report"},
+      "original_acts_checked": false,
+      "lexical_attestation_of_agua": null,
+      "documented_causal_link_to_agua": null,
+      "ui_rule": "Não entra por padrão na cena desta palavra. Pode ser discutido em contexto sociolinguístico separado, com relevância e limites explícitos. Não inventar uma seta."
+    },
+    {
+      "question": "Como usar a forma aquas do corpus local?",
+      "local_occurrence": {"book": "Genesis", "chapter": 1, "verse": 2, "word": 18, "surface": "aquas."},
+      "witness_kind": "digital_transcription",
+      "tradition": "Vulgata Clementina; exemplar de origem ainda não estabelecido",
+      "specific_witness_date": {"kind": "unknown", "reason": "A edição exata que originou a transcrição local não foi identificada."},
+      "contextual_relation": "A obra/tradição pode ser estudada em relação ao trabalho de Jerônimo, por alegações próprias.",
+      "forbidden_inference": "Esta grafia e pontuação foram escritas por Jerônimo em Belém no ano 400."
+    }
+  ]
+}

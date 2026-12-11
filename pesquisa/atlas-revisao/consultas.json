@@ -1,0 +1,33 @@
+{
+  "scope": "Revisão dos metadados do atlas retirado; não nova pesquisa primária de etimologia",
+  "new_philological_http_requests": 0,
+  "cache_rereadings": [
+    {
+      "id": "wpt-agua",
+      "url": "https://pt.wiktionary.org/wiki/%C3%A1gua",
+      "original_retrieved_at": "2026-12-06T19:30:29.704748+00:00",
+      "reread_at": "2026-12-11T00:36:45.896095+00:00",
+      "mode": "releitura local de corpo previamente obtido, sem nova requisição HTTP",
+      "sha256": "0cfae635bc28e936a832f03b6a8f9a03329575f09bd10fde61276f83a29a3f5c",
+      "bytes": 130719,
+      "examined_locator": "Etimologia",
+      "brief_expression": "Datação: 973",
+      "used_for": "Identificar notícia secundária que ficou fora da cronologia antiga. Não foi localizado documento, grafia histórica ou locus primário; não foi certificada primeira ocorrência.",
+      "primary_witness_inspected": false
+    },
+    {
+      "id": "fr-eau",
+      "url": "https://www.cnrtl.fr/etymologie/eau",
+      "original_retrieved_at": "2026-12-06T19:28:43.878029+00:00",
+      "reread_at": "2026-12-11T00:36:45.896095+00:00",
+      "mode": "releitura local de corpo previamente obtido, sem nova requisição HTTP",
+      "sha256": "55a93b37430d6eba459180fa47ef035ab16bbd4cc8cafd5045c22746c1f680c8",
+      "bytes": 389541,
+      "examined_locator": "Historique, itens 1–2; final etimológico",
+      "brief_expression": "1490 [éd.]",
+      "used_for": "Rever diferenças entre grafia, acepção, testemunho referido e marca de edição. O item de1185 trata de secreção líquida; o verbete não fornece por si só uma cadeia direta entre todas as grafias.",
+      "primary_witness_inspected": false
+    }
+  ],
+  "limits": "Não se alegam leituras de documentos, manuscritos, atas, edições ou livros apenas citados pelas fontes."
+}
