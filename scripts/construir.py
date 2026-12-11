@@ -18,7 +18,6 @@ from indices import build_indexes
 from adendo_genesis import outputs as addendum_outputs
 from flexoes_genesis import build as build_flexions, outputs as flexion_outputs
 from gramatica import build as build_grammar, render as render_grammar, outputs as grammar_outputs
-from atlas import outputs as atlas_outputs
 
 ORDER = ['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Josue','Judicum','Ruth','Regum 1','Regum 2','Regum 3','Regum 4','Paralipomenon 1','Paralipomenon 2','Esdræ','Nehemiæ','Tobiæ','Judith','Esther','Job','Psalmi','Proverbia','Ecclesiastes','Canticum Canticorum','Sapientia','Ecclesiasticus','Isaias','Jeremias','Lamentationes','Baruch','Ezechiel','Daniel','Osee','Joel','Amos','Abdias','Jonas','Michæa','Nahum','Habacuc','Sophonias','Aggæus','Zacharias','Malachias','Machabæorum 1','Machabæorum 2','Matthæus','Marcus','Lucas','Joannes','Actus Apostolorum','Ad Romanos','Ad Corinthios 1','Ad Corinthios 2','Ad Galatas','Ad Ephesios','Ad Philippenses','Ad Colossenses','Ad Thessalonicenses 1','Ad Thessalonicenses 2','Ad Timotheum 1','Ad Timotheum 2','Ad Titum','Ad Philemonem','Ad Hebræos','Jacobi','Petri 1','Petri 2','Joannis 1','Joannis 2','Joannis 3','Judæ','Apocalypsis']
 TITLES = {
@@ -137,7 +136,6 @@ def generate(root=ROOT):
     output = frequency_outputs(root)
     output.update(flexion_outputs(root, flexions))
     output.update(grammar_outputs(root, grammar))
-    output.update(atlas_outputs(root))
     for number in (1,2,3):
         output.update(addendum_outputs(root, library['Genesis']['1'][number-1]['text'], prepared[f'Genesis:1:{number}']['translation'], f'genesis-1-{number}', flexions=flexions))
     output[root / 'index.html'] = template

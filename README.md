@@ -13,7 +13,6 @@ Sem instalação ou conta no GitHub, inclusive pelo celular:
 - **Biblioteca de Gn 1,1 — traduções e santos:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-1/
 - **Biblioteca de Gn 1,2 — terra, trevas e Espírito:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-2/
 - **Biblioteca de Gn 1,3 — a palavra e a luz:** https://leovicenzi.github.io/latine-lege/adendos/genesis-1-3/
-- **Atlas etimológico — antes e depois de Jerônimo:** https://leovicenzi.github.io/latine-lege/atlas/
 - **Pesquisa sobre índices semânticos:** https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
 A hospedagem é o GitHub Pages, com HTTPS. A publicação automática confere o leitor da `main` e inclui o relatório HTML da branch `pesquisa/indice-2-semantico`, sem incorporar a pesquisa à interface de leitura. Veja [como funciona a publicação](docs/HOSPEDAGEM.md).
@@ -56,9 +55,7 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 
 ## Atlas das palavras
 
-O [atlas etimológico](atlas/index.html) é uma consulta opcional em outra aba: mapa físico da Europa, norte da África e Levante, com dial temporal antes/depois do trabalho de Jerônimo em Belém. Quatro famílias inaugurais — **aqua, abyssus, spiritus e lux** — mostram heranças românicas, empréstimos, usos bíblicos e intermediários discutidos. Água inclui sete línguas românicas e rastros medievais selecionados; outras famílias têm cobertura menor, explicitamente parcial.
-
-Biografia não é genealogia lexical; a Vulgata não é a origem das línguas românicas. Pontos são representativos, datas têm tipos explícitos e raízes reconstruídas não recebem uma localização fictícia. Funciona offline por `file://`, com catálogo completo sem JS, temas e impressão; apenas o tema pode persistir. [Método, pesquisa e limites](docs/ATLAS-ETIMOLOGICO.md).
+**Retirado da publicação a pedido do usuário.** O protótipo confundia datas de comparação, atestações, janelas editoriais e eventos históricos num único dial. O acervo permanece no Git para auditoria, mas não é carregado pelo leitor, gerado pela construção principal ou empacotado no site. Não republicar sem revisão do modelo de dados e aprovação. A documentação antiga descreve um experimento rejeitado, não uma funcionalidade recomendada.
 
 ## Leitor principal e experimentação separada
 

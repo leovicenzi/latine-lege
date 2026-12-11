@@ -35,7 +35,7 @@ async function main() {
  try {
   const context = await browser.newContext({offline:true}), errors = [];
   const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
-  for (const file of ['index.html','estatisticas/gramatica/index.html','adendos/genesis-1-1/index.html','adendos/genesis-1-2/index.html','adendos/genesis-1-3/index.html','atlas/index.html']) {
+  for (const file of ['index.html','estatisticas/gramatica/index.html','adendos/genesis-1-1/index.html','adendos/genesis-1-2/index.html','adendos/genesis-1-3/index.html']) {
    await page.goto(pathToFileURL(path.resolve(__dirname,'..',file)).href);
    if (file === 'index.html') await page.click('#tab-statistics');
    await page.locator('details').evaluateAll(ds => ds.forEach(d => {d.open = true;}));
@@ -45,7 +45,7 @@ async function main() {
    }
   }
   assert.deepEqual(errors, []);
-  console.log('Diagramação: texto contido em cada célula e rolagem local; leitor/Estatísticas, painel independente, três bibliotecas e atlas, detalhes abertos, larguras320/375/768/1280: OK.');
+  console.log('Diagramação: texto contido em cada célula e rolagem local; leitor/Estatísticas, painel independente, três bibliotecas, detalhes abertos, larguras320/375/768/1280: OK.');
  } finally { await browser.close(); }
 }
 

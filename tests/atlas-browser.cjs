@@ -9,8 +9,9 @@ const {chromium} = require('playwright');
   const page = await context.newPage(), root = pathToFileURL(path.resolve(__dirname,'../index.html')).href;
   const url = pathToFileURL(path.resolve(__dirname,'../atlas/index.html')).href;
   await page.goto(root); await page.click('#mark-read');
-  const popup = page.waitForEvent('popup'); await page.getByRole('link',{name:/Atlas das palavras/}).click();
-  const map = await popup; await map.waitForSelector('#atlas-controls:visible');
+  // Protótipo arquivado: não há entrada pelo leitor nem publicação no Pages.
+  assert.equal(await page.getByRole('link',{name:/Atlas das palavras/}).count(),0);
+  const map = await context.newPage(); await map.goto(url); await map.waitForSelector('#atlas-controls:visible');
   assert.equal(await page.locator('#mark-read').getAttribute('aria-pressed'),'true');
   assert.equal(await map.locator('#atlas-year').inputValue(),'400');
   assert.match(await map.locator('#atlas-detail').innerText(),/aquas/);

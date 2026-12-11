@@ -4,7 +4,6 @@
 
 - Leitor, revisão, exploração e estatísticas: https://leovicenzi.github.io/latine-lege/
 - Lições estáticas: https://leovicenzi.github.io/latine-lege/licoes.html
-- Atlas etimológico: https://leovicenzi.github.io/latine-lege/atlas/
 - Painéis gramaticais independentes: https://leovicenzi.github.io/latine-lege/estatisticas/gramatica/
 - Relatório de pesquisa: https://leovicenzi.github.io/latine-lege/pesquisa/indice-2-semantico/
 
@@ -15,12 +14,14 @@ Os endereços podem ser abertos em computador ou celular, compartilhados e guard
 O repositório está configurado para publicar pelo **GitHub Actions**, no GitHub Pages. O workflow é `.github/workflows/pages.yml`.
 
 1. Um push em `main` ou uma execução manual do workflow inicia a publicação.
-2. O workflow obtém a `main`, confere os arquivos gerados, executa os testes Python/modelo dos índices e verifica gramática/atlas com Playwright (dependência somente de desenvolvimento, não da aplicação).
+2. O workflow obtém a `main`, confere os arquivos gerados, executa os testes Python/modelo dos índices e verifica gramática/diagramação com Playwright (dependência somente de desenvolvimento, não da aplicação).
 3. Obtém separadamente a pasta `pesquisa/indice-2-semantico/` da branch de pesquisa.
-4. Monta um artefato estático com o leitor, bibliotecas, painéis gramaticais, atlas, assets, dados, documentação, corpus público e relatório.
+4. Monta um artefato estático com o leitor, bibliotecas, painéis gramaticais, assets, dados, documentação, corpus público e relatório.
 5. Publica o artefato no ambiente `github-pages`.
 
 A pesquisa continua tendo sua própria branch de origem. O empacotamento não faz merge dessa branch nem altera os índices do leitor. Um push somente na branch de pesquisa não aciona o workflow da `main`: depois de atualizar a pesquisa, execute manualmente **Actions → Publicar páginas no GitHub Pages → Run workflow**, usando a `main`, ou aguarde a próxima publicação decorrente de um push na `main`.
+
+O atlas foi retirado: seu diretório, scripts/CSS de execução, dados e cartografia não entram no artefato público. O acervo continua no Git apenas para auditoria. O workflow verifica a ausência da página e de seus links no leitor.
 
 O site não inclui `.git`, `.pi`, testes ou ferramentas de desenvolvimento da raiz. Os anexos e fontes do próprio relatório são públicos e acompanham sua pasta. O corpus português integral de Matos Soares continua fora do repositório e da hospedagem.
 
