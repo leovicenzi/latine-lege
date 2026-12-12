@@ -75,7 +75,7 @@ Não se deve “resolver” o círculo solto desenhando uma seta arbitrária at�
 
 ## 5. Unidades de informação propostas
 
-A proposta de tipos está em `modelo-proposto.ts`. É desenho de domínio, não código de execução ou contrato já aprovado. Tipagem precisa vir acompanhada das regras abaixo.
+A proposta histórica de tipos TypeScript foi removida a pedido do usuário; permanece recuperável no histórico Git. A implementação ativa está em `../../core/`, com contrato em `../../core/SCHEMA.md`; não é uma tradução integral da proposta nem autorização para republicar o atlas. A discussão de entidades e critérios abaixo permanece como registro de revisão. Tipagem precisa vir acompanhada das regras abaixo.
 
 | Entidade | Pergunta que responde | Não deve significar |
 |---|---|---|
@@ -187,7 +187,7 @@ Não foram examinados novos manuscritos, atas ou edições antigas. Não se esta
 ### Arquivos
 
 - `auditar.py` / `auditoria-metadados.json`: inventário determinístico e triagem do acervo rejeitado.
-- `modelo-proposto.ts`: proposta de entidades e relações, sem dependência de execução.
+- A proposta de entidades TypeScript não integra mais a árvore atual; consulte o histórico Git se necessário.
 - `exemplos-parciais.json`: casos conceituais para revisão, não base histórica migrada.
 - `consultas.json`: duas releituras locais, bytes verificados e limites.
 

@@ -2,7 +2,7 @@
 
 ## Estado e escopo
 
-Primeira implementação do núcleo de pesquisa, **não um novo atlas**, não uma substituição do leitor e não um censo de toda a história do latim. A proposta TypeScript anterior permanece como registro de discussão; o código ativo desta etapa está em `core/`.
+Primeira implementação do núcleo de pesquisa, **não um novo atlas**, não uma substituição do leitor e não um censo de toda a história do latim. A proposta TypeScript anterior foi removida da árvore de trabalho e permanece recuperável no histórico Git; o código ativo desta etapa está em `core/`.
 
 > In princípio creávit Deus cælum, et terram.
 
