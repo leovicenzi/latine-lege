@@ -65,7 +65,7 @@ Uma fonte deve trazer URL, obra, afirmação sustentada e estado de consulta. N�
 
 ## Registro progressivo de palavras
 
-Cada novo apoio é preparado em `data/licoes/*.json` e recebe anotações por ocorrência em `data/leituras.json`. `scripts/construir.py` confere o texto contra o corpus e gera leitor, versão estática, livros locais, log editorial e contagens.
+Cada novo apoio é preparado em `editorial/licoes/*.json` e recebe anotações por ocorrência em `editorial/leituras.json`. `scripts/construir.py` confere o texto contra o corpus e gera leitor, versão estática, livros locais, log editorial e contagens.
 
 Mantenha separados o conteúdo preparado, os versículos explicitamente marcados como lidos na sessão e o corpus inteiro. Lemas e bases só cobrem ocorrências anotadas; a contagem global é apenas por forma. Navegação, consulta, exposição, resposta e domínio não são sinônimos. Frequência não determina o que o leitor aprendeu.
 

@@ -57,7 +57,7 @@ class ContentTests(unittest.TestCase):
         cls.fallback = Page((ROOT / 'licoes.html').read_text())
 
     def test_exact_corpus_and_word_alignment(self):
-        annotations = json.loads((ROOT / 'data/leituras.json').read_text())['verses']
+        annotations = json.loads((ROOT / 'editorial/leituras.json').read_text())['verses']
         self.assertEqual(len(self.lessons), 7)
         for reading in annotations:
             key = f"{reading['book']}:{reading['chapter']}:{reading['verse']}"

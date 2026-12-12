@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'core/**'
+      - 'editorial/**'
+      - 'corpus/**'
+      - 'assets/style.css'
+      - 'scripts/construir_haskell.sh'
+      - 'tests/test_haskell_build.py'
       - 'data/etymology/**'
       - 'scripts/verificar_etimologia_core.py'
       - 'tests/test_etymology_core.py'
@@ -16,6 +21,24 @@ permissions:
   contents: read
 
 jobs:
+  static-build:
+    name: Fontes, editorial e saídas — somente bibliotecas do GHC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.14.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sh scripts/construir_haskell.sh test
+          sh scripts/construir_haskell.sh build
+          sh scripts/construir_haskell.sh check
+          sh scripts/construir_haskell.sh verify-legacy
+          LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
+
   core:
     runs-on: ubuntu-latest
     steps:

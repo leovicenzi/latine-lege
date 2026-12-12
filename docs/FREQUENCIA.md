@@ -58,8 +58,8 @@ A citação original nunca é normalizada na página. A anotação mantém grafi
 
 ## Fonte de verdade e geração
 
-- `data/leituras.json`: referências ordenadas e anotações manuais por ocorrência (grafia, lema, base opcional).
-- `data/licoes/*.json`: glosas, cenas, traduções e perguntas editoriais; as palavras e os metadados devem corresponder às anotações.
+- `editorial/leituras.json`: referências ordenadas e anotações manuais por ocorrência (grafia, lema, base opcional).
+- `editorial/licoes/*.json`: glosas, cenas, traduções e perguntas editoriais; as palavras e os metadados devem corresponder às anotações.
 - `corpus/vulgate/`: texto de referência imutável. Os geradores conferem os tokens e rejeitam referências duplicadas.
 - `data/repeticoes.json`: log completo e rankings do conteúdo preparado.
 - `docs/LOG-LEITURAS.md`: log editorial legível por versículo e ocorrência.
@@ -90,8 +90,8 @@ Rankings usam contagem decrescente; empates têm a mesma posição e ordem alfab
 
 ## Ao acrescentar um versículo
 
-1. Conferir o corpus e criar `data/licoes/Livro-capitulo-versiculo.json`, seguindo as lições existentes. Preservar IDs de perguntas e usar IDs novos únicos.
-2. Acrescentar exatamente uma entrada ordenada em `data/leituras.json` e anotar cada token em contexto.
+1. Conferir o corpus e criar `editorial/licoes/Livro-capitulo-versiculo.json`, seguindo as lições existentes. Preservar IDs de perguntas e usar IDs novos únicos.
+2. Acrescentar exatamente uma entrada ordenada em `editorial/leituras.json` e anotar cada token em contexto.
 3. Revisar ambiguidades de lema e base; não usar apenas semelhança gráfica. Bases desconhecidas ficam `null`. Não transferir glosas automaticamente de outra ocorrência.
 4. Executar `python3 scripts/construir.py` e os testes; conferir texto, totais e reencontros no diff. A construção inclui o gerador de frequência.
 5. Não confundir o número de ocorrências no recorte com frequência no corpus integral ou desempenho do estudante.

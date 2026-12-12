@@ -14,9 +14,9 @@ Os endereços podem ser abertos em computador ou celular, compartilhados e guard
 O repositório está configurado para publicar pelo **GitHub Actions**, no GitHub Pages. O workflow é `.github/workflows/pages.yml`.
 
 1. Um push em `main` ou uma execução manual do workflow inicia a publicação.
-2. O workflow obtém a `main`, confere os arquivos gerados, executa os testes Python/modelo dos índices e verifica gramática/diagramação com Playwright (dependência somente de desenvolvimento, não da aplicação).
+2. O workflow obtém a `main`, confere o legado, compila o construtor Haskell com bibliotecas fornecidas pelo GHC e verifica paridade das lições/catálogo/livros. Executa os testes Python/modelo e testa navegação, gramática e diagramação com os payloads Haskell em Playwright (ferramentas de desenvolvimento, não dependências do usuário do site).
 3. Obtém separadamente a pasta `pesquisa/indice-2-semantico/` da branch de pesquisa.
-4. Monta um artefato estático com o leitor, bibliotecas, painéis gramaticais, assets, dados, documentação, corpus público e relatório.
+4. Monta o artefato estático: lições, catálogo, 73 payloads e relatório exato/manifesto vêm da saída Haskell validada; leitor principal, índices, gramática e bibliotecas ainda vêm dos geradores legados. A integração é por whitelist e SHA-256, sem publicar `editorial/`, `core/` ou artefatos de compilação. Veja `MIGRACAO-HASKELL.md`.
 5. Publica o artefato no ambiente `github-pages`.
 
 A pesquisa continua tendo sua própria branch de origem. O empacotamento não faz merge dessa branch nem altera os índices do leitor. Um push somente na branch de pesquisa não aciona o workflow da `main`: depois de atualizar a pesquisa, execute manualmente **Actions → Publicar páginas no GitHub Pages → Run workflow**, usando a `main`, ou aguarde a próxima publicação decorrente de um push na `main`.

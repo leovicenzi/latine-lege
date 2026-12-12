@@ -34,6 +34,21 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/vocabulary-model.cjs
 
+      - name: Preparar GHC para a camada migrada (sem pacotes externos)
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.14.1'
+
+      - name: Construir e conferir as primeiras saídas Haskell
+        run: |
+          sh scripts/construir_haskell.sh test
+          sh scripts/construir_haskell.sh build
+          sh scripts/construir_haskell.sh check
+          sh scripts/construir_haskell.sh verify-legacy
+          LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
+          # A navegação será testada com os payloads produzidos pelo Haskell.
+          cp dist/haskell/assets/books/*.js assets/books/
+
       - name: Preparar Node para conferir os mapas
         uses: actions/setup-node@v4
         with:
@@ -43,6 +58,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-tests" --no-package-lock --no-save playwright@1.61.1
           "$RUNNER_TEMP/browser-tests/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node tests/reader-browser.cjs
           NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node tests/grammar-browser.cjs
           NODE_PATH="$RUNNER_TEMP/browser-tests/node_modules" node tests/layout-browser.cjs
 
@@ -58,6 +74,9 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import shutil
+          import hashlib
+          import json
+          import re
 
           site = Path('_site')
           site.mkdir()
@@ -74,6 +93,21 @@ jobs:
                   shutil.copytree(source, target, ignore=shutil.ignore_patterns(*excluded.get(name, ())))
               else:
                   shutil.copy2(source, target)
+          # As saídas já migradas vêm do Haskell, não dos geradores de referência.
+          generated = Path('dist/haskell')
+          manifest = json.loads((generated / 'manifest.json').read_text())
+          allowed = {'licoes.html', 'assets/style.css', 'data/catalogo.json', 'calculados/frequencias-exatas.json'}
+          for entry in manifest['outputs']:
+              relative = entry['path']
+              assert relative in allowed or re.fullmatch(r'assets/books/[0-9]{3}\.js', relative)
+              source = generated / relative
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == entry['sha256']
+              target = site / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+          shutil.copy2(generated / 'manifest.json', site / 'calculados/manifest-build.json')
+          assert not (site / 'editorial').exists()
+          assert not (site / 'core').exists()
           research = Path('_research/pesquisa/indice-2-semantico')
           shutil.copytree(research, site / 'pesquisa/indice-2-semantico')
           (site / '.nojekyll').touch()

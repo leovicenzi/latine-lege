@@ -16,7 +16,7 @@ class NextAddendumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.verse=(ROOT/'corpus/vulgate/Genesis.txt').read_text().splitlines()[1].split('\t',2)[2]
-        cls.matos=json.loads((ROOT/'data/licoes/Genesis-1-2.json').read_text())['translation']
+        cls.matos=json.loads((ROOT/'editorial/licoes/Genesis-1-2.json').read_text())['translation']
         cls.data,cls.audit=load(ROOT,cls.verse,cls.matos,'genesis-1-2')
 
     def test_coverage_and_contextual_positions(self):

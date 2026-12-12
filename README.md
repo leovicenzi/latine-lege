@@ -150,15 +150,20 @@ data/familias.json          regras editoriais propostas, editáveis
 data/estatisticas-indices.json resumo gerado dos três índices
 scripts/indices.py          construção dos índices, sem stemming automático
 docs/INDICES.md             numeração, identidade, concordância e limites
-data/licoes/*.json          apoio editorial, glosas e perguntas por versículo
-data/leituras.json          referências ordenadas e anotações por ocorrência
+editorial/licoes/*.json     apoio editorial, glosas e perguntas por versículo
+editorial/leituras.json     referências ordenadas e anotações por ocorrência
+editorial/livros.tsv        ordem/títulos do catálogo para o construtor Haskell
+editorial/projeto.json      declaração das camadas consumidas pelo novo construtor
+core/build-src/             importação, tipos, contagens exatas e geração Haskell
+scripts/construir_haskell.sh construtor usando só bibliotecas fornecidas com GHC
+dist/haskell/               artefatos reconstruíveis (ignorados pelo Git)
 data/repeticoes.json        log e rankings do conteúdo preparado, gerados
 data/catalogo.json          catálogo de livros/capítulos, gerado
 scripts/construir.py        construção reproduzível de todo o leitor
 scripts/frequencia.py       contagem do percurso editorial
 docs/FREQUENCIA.md          critérios dos três recortes
 docs/LOG-LEITURAS.md         log editorial gerado por ocorrência
-corpus/vulgate/             originais: capítulo TAB versículo TAB texto
+corpus/vulgate/             transcrição recebida: capítulo TAB versículo TAB texto
 docs/METODO.md              princípios pedagógicos
 docs/PROVENIENCIA.md        origens, limitações e direitos
 docs/corpus-manifest.json   integridade dos originais copiados
@@ -167,13 +172,26 @@ docs/contexto/              referências históricas, não dependências
 tests/                      testes de geração, conteúdo e navegador
 ```
 
+## Migração: fontes, editorial e saídas Haskell
+
+A primeira parte da construção já foi migrada: Haskell importa os 73 livros, confere a camada editorial, conta as formas gráficas exatas e gera as lições estáticas, o catálogo e os payloads dos livros. O Pages publica essas saídas **depois de verificar sua equivalência com os geradores de referência**, e os testes de navegador usam os novos payloads. A página principal, os índices normalizados, a gramática e as bibliotecas ainda passam por Python.
+
+```sh
+sh scripts/construir_haskell.sh test
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
+sh scripts/construir_haskell.sh verify-legacy
+```
+
+O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental anterior continua temporariamente usando Aeson, isolado deste construtor. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
+
 ## Tema
 
 Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o sistema mudar enquanto ela está aberta. O seletor Sistema / Claro / Escuro salva **somente o tema** em `localStorage`. Sistema apaga essa preferência. Sem armazenamento, a seleção vale só enquanto a página estiver aberta; sem JavaScript, o CSS segue o sistema. A impressão usa fundo branco.
 
 ## Preparar conteúdo, gerar e testar
 
-As lições são editadas em `data/licoes/`; as anotações, em `data/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings.
+As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings.
 
 ```sh
 python3 scripts/construir.py          # leitor, livros, versão estática e contagens

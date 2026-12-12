@@ -1,0 +1,165 @@
+"""Migração: Python é oráculo independente de teste, não dependência do novo build."""
+import collections
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from indices import exact_word
+
+
+def payload(path):
+    return json.loads(path.read_text(encoding='utf-8').split('] = ', 1)[1].removesuffix(';\n'))
+
+
+class EditorialLayerTests(unittest.TestCase):
+    def test_lessons_are_not_mixed_with_generated_data(self):
+        self.assertTrue((ROOT / 'editorial/leituras.json').is_file())
+        self.assertEqual(len(list((ROOT / 'editorial/licoes').glob('*.json'))), 7)
+        self.assertFalse((ROOT / 'data/licoes').exists())
+        self.assertFalse((ROOT / 'data/leituras.json').exists())
+        rows = (ROOT / 'editorial/livros.tsv').read_text().splitlines()
+        self.assertEqual(len(rows), 73)
+        self.assertEqual(rows[0], 'Genesis\tGênesis')
+
+    def test_boot_build_has_no_package_download_or_python(self):
+        script = (ROOT / 'scripts/construir_haskell.sh').read_text()
+        self.assertIn('-hide-all-packages', script)
+        self.assertIn('-no-user-package-db', script)
+        self.assertNotIn('cabal update', script)
+        self.assertNotIn('pip install', script)
+        for p in (ROOT / 'core/build-src').rglob('*.hs'):
+            self.assertNotIn('import Data.Aeson', p.read_text())
+
+
+@unittest.skipUnless(os.environ.get('LATINE_LEGE_BUILD'), 'Definir LATINE_LEGE_BUILD; obrigatório no CI Haskell estático')
+class HaskellBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (ROOT / 'dist').mkdir(exist_ok=True)
+        cls.tmp = tempfile.TemporaryDirectory(prefix='haskell-tests-', dir=ROOT / 'dist')
+        cls.out = Path(cls.tmp.name) / 'generated'
+        cls.binary = os.environ['LATINE_LEGE_BUILD']
+        p = subprocess.run([cls.binary, 'build', str(ROOT), str(cls.out)], capture_output=True, text=True)
+        if p.returncode:
+            raise AssertionError(p.stderr)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def command(self, *args, ok=True):
+        p = subprocess.run([self.binary, *map(str, args)], capture_output=True, text=True)
+        self.assertEqual(p.returncode == 0, ok, p.stderr)
+        return p
+
+    def test_all_book_payloads_and_catalogue_match_legacy(self):
+        self.assertEqual(json.loads((self.out / 'data/catalogo.json').read_text()),
+                         json.loads((ROOT / 'data/catalogo.json').read_text()))
+        for p in sorted((ROOT / 'assets/books').glob('*.js')):
+            self.assertEqual(payload(self.out / 'assets/books' / p.name), payload(p), p.name)
+        self.command('verify-legacy', ROOT)
+
+    def test_static_lessons_are_byte_identical(self):
+        self.assertEqual((self.out / 'licoes.html').read_bytes(), (ROOT / 'licoes.html').read_bytes())
+
+    def test_every_exact_frequency_and_first_address(self):
+        report = json.loads((self.out / 'calculados/frequencias-exatas.json').read_text())
+        counts, first = collections.Counter(), {}
+        position = 0
+        for line in (ROOT / 'editorial/livros.tsv').read_text().splitlines():
+            book = line.split('\t')[0]
+            for row in (ROOT / 'corpus/vulgate' / (book + '.txt')).read_text().splitlines():
+                c, v, text = row.split('\t', 2)
+                for word, surface in enumerate(text.split(), 1):
+                    position += 1
+                    form = exact_word(surface)
+                    counts[form] += 1
+                    first.setdefault(form, dict(book=book, chapter=int(c), verse=int(v), word=word, surface=surface, **{'global': position}))
+        self.assertEqual(report['tokens'], 612431)
+        self.assertEqual(report['exact_types'], 51272)
+        self.assertEqual(report['bracketed_tokens'], 479)
+        self.assertEqual(report['exact_hapax'], 24942)
+        self.assertEqual({r['form']: r['count'] for r in report['forms']}, dict(counts))
+        self.assertEqual({r['form']: r['first'] for r in report['forms']}, first)
+
+    def test_manifest_identifies_actual_input_and_output_bytes(self):
+        m = json.loads((self.out / 'manifest.json').read_text())
+        self.assertFalse(m['manifest_self_hash_included'])
+        self.assertEqual(m['source']['kind'], 'digital_transcription')
+        self.assertEqual(sum(x['role'] == 'textual_source' for x in m['inputs']), 73)
+        self.assertTrue(any(x['role'] == 'editorial' for x in m['inputs']))
+        for entries, base in [(m['inputs'], ROOT), (m['outputs'], self.out)]:
+            for entry in entries:
+                self.assertEqual(hashlib.sha256((base / entry['path']).read_bytes()).hexdigest(), entry['sha256'], entry['path'])
+        self.assertFalse(any('atlas' in x['path'] for x in m['outputs']))
+
+    def test_determinism_and_check_have_no_output_writes(self):
+        def snapshot():
+            return {p.relative_to(self.out): (p.read_bytes(), p.stat().st_mtime_ns)
+                    for p in self.out.rglob('*') if p.is_file()}
+        before = snapshot()
+        self.command('check', ROOT, self.out)
+        self.command('build', ROOT, self.out)
+        self.assertEqual(snapshot(), before)
+        missing = Path(self.tmp.name) / 'missing'
+        self.command('check', ROOT, missing, ok=False)
+        self.assertFalse(missing.exists())
+
+    def test_cannot_overwrite_inputs(self):
+        self.command('build', ROOT, ROOT / 'editorial', ok=False)
+        self.command('build', ROOT, ROOT / 'corpus', ok=False)
+        self.command('unknown', ROOT, self.out, ok=False)
+
+    def fixture(self):
+        folder = Path(tempfile.mkdtemp(prefix='fixture-', dir=self.tmp.name))
+        for d in ['editorial/licoes', 'corpus/vulgate', 'assets']:
+            (folder / d).mkdir(parents=True)
+        for name in ['projeto.json', 'leituras.json']:
+            shutil.copy2(ROOT / 'editorial' / name, folder / 'editorial' / name)
+        (folder / 'editorial/livros.tsv').write_text('Genesis\tGênesis\n')
+        readings = json.loads((folder / 'editorial/leituras.json').read_text())
+        readings['verses'] = readings['verses'][:1]
+        (folder / 'editorial/leituras.json').write_text(json.dumps(readings))
+        shutil.copy2(ROOT / 'editorial/licoes/Genesis-1-1.json', folder / 'editorial/licoes/Genesis-1-1.json')
+        shutil.copy2(ROOT / 'assets/style.css', folder / 'assets/style.css')
+        first = (ROOT / 'corpus/vulgate/Genesis.txt').read_text().splitlines()[0]
+        (folder / 'corpus/vulgate/Genesis.txt').write_text(first + '\n')
+        return folder
+
+    def test_invalid_overlay_and_invalid_utf8_do_not_emit_partial_output(self):
+        folder = self.fixture()
+        lesson = folder / 'editorial/licoes/Genesis-1-1.json'
+        content = lesson.read_bytes()
+        value = json.loads(content)
+        value['words'][1]['surface'] = 'principio'
+        lesson.write_text(json.dumps(value))
+        self.command('build', folder, 'dist/out', ok=False)
+        self.assertFalse((folder / 'dist/out').exists())
+        lesson.write_bytes(content)
+        text = folder / 'corpus/vulgate/Genesis.txt'
+        text.write_bytes(text.read_bytes() + b'\xff')
+        self.command('build', folder, 'dist/out', ok=False)
+        self.assertFalse((folder / 'dist/out').exists())
+
+    def test_output_symlinks_cannot_alias_primary_source(self):
+        folder = self.fixture()
+        (folder / 'dist').symlink_to(folder / 'corpus', target_is_directory=True)
+        self.command('build', folder, 'dist/out', ok=False)
+        self.assertFalse((folder / 'corpus/out').exists())
+        (folder / 'dist').unlink()
+        (folder / 'dist/out/assets/books').mkdir(parents=True)
+        (folder / 'dist/out/licoes.html').symlink_to(folder / 'corpus/vulgate/Genesis.txt')
+        self.command('build', folder, 'dist/out', ok=False)
+        self.assertFalse((folder / 'dist/out/manifest.json').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

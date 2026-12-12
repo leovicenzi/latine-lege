@@ -64,10 +64,10 @@ def corpus(root=ROOT):
 
 
 def lessons(root=ROOT):
-    annotations = json.loads((root / 'data/leituras.json').read_text())['verses']
+    annotations = json.loads((root / 'editorial/leituras.json').read_text())['verses']
     records = {f"{r['book']}:{r['chapter']}:{r['verse']}": r for r in annotations}
     result, ids = {}, set()
-    for path in sorted((root / 'data/licoes').glob('*.json')):
+    for path in sorted((root / 'editorial/licoes').glob('*.json')):
         lesson = json.loads(path.read_text())
         key = lesson['id']
         if key not in records or key in result:

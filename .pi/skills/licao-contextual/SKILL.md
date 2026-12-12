@@ -15,7 +15,7 @@ Leia `AGENTS.md`, `docs/METODO.md` e os arquivos atuais antes de alterar a liç�
 - As perguntas de revisão devem ocultar respostas até ação explícita, ser acessíveis por teclado e não depender de hover.
 - Uma pergunta, uma pista principal. Ofereça contexto suficiente no cartão. Não imponha cotas ou encerramento por tempo.
 - Preserve IDs de perguntas para futuras migrações. Esta versão não tem repetição espaçada nem histórico pessoal persistido; marcações e respostas ficam só na memória da página.
-- Prepare conteúdo em `data/licoes/*.json`, seguindo as lições existentes. Ao ampliar o percurso, leia `docs/FREQUENCIA.md` e anote cada ocorrência em `data/leituras.json`. Diferencie forma, lema e base didática; mantenha a classificação contextual manual e execute `python3 scripts/construir.py`. Não edite os HTMLs ou rankings gerados nem duplique um versículo para contar revisões.
+- Prepare conteúdo em `editorial/licoes/*.json`, seguindo as lições existentes. Ao ampliar o percurso, leia `docs/FREQUENCIA.md` e anote cada ocorrência em `editorial/leituras.json`. Diferencie forma, lema e base didática; mantenha a classificação contextual manual e execute `python3 scripts/construir.py`. Não edite os HTMLs ou rankings gerados nem duplique um versículo para contar revisões.
 - Separe conteúdo preparado, leitura marcada na sessão e corpus inteiro. Não aplique uma glosa automaticamente em outro contexto nem invente apoio para passagens ainda não revisadas.
 - Não copie estado pessoal, sessões, credenciais ou histórico de revisão dos projetos de origem.
 - Não acrescente backend, bibliotecas, fontes remotas ou chamadas a modelos para uma lição estática.

@@ -58,7 +58,7 @@ def rank(counter, occurrences, field):
 
 
 def build_report(root=ROOT):
-    readings = json.loads((root / 'data/leituras.json').read_text())
+    readings = json.loads((root / 'editorial/leituras.json').read_text())
     counters = {field: Counter() for field in ('form', 'lemma', 'base')}
     occurrences, progression = [], []
     seen_verses = set()

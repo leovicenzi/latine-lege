@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "Agrupamentos editoriais propostos de flexões, não um léxico completo nem raízes históricas certificadas. Variantes gráficas são normalizadas; homógrafos ainda exigem revisão por ocorrência.",
-  "sources": [{"source": "data/leituras.json e data/licoes/Genesis-1-*.json", "status": "Análise editorial local; paradigmas ampliados propostos, sem validação lexicográfica externa."}],
+  "sources": [{"source": "editorial/leituras.json e editorial/licoes/Genesis-1-*.json", "status": "Análise editorial local; paradigmas ampliados propostos, sem validação lexicográfica externa."}],
   "families": [
     {"key": "terra", "label": "terra", "forms": ["terra", "terram", "terrae", "terrarum", "terras", "terris"]},
     {"key": "principium", "label": "principium", "forms": ["principium", "principii", "principio", "principia", "principiorum", "principiis"]},

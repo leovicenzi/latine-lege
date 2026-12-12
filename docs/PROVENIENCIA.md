@@ -6,6 +6,12 @@ Os 73 arquivos em `corpus/vulgate/*.txt` foram copiados sem alterações de `jga
 
 Cada linha tem capítulo, versículo e texto separados por tabulação. Os nomes dos livros seguem o projeto de origem. `corpus-manifest.json` registra SHA-256 e tamanho de cada arquivo. A integridade digital não comprova ausência de erros de transcrição.
 
+## Separação das camadas e migração Haskell
+
+Os textos de `corpus/vulgate/` continuam intocados. Os oito arquivos de lições/anotações foram movidos, sem alteração de bytes, de `data/licoes/` e `data/leituras.json` para `editorial/`. O catálogo em `editorial/livros.tsv` conserva a ordem/títulos anteriores; `editorial/projeto.json` declara a entrada textual como transcrição digital, sem certificar edição-base ou autógrafo. Referências locais nos metadados legados foram atualizadas para os novos caminhos, sem nova pesquisa ou reclassificação filológica.
+
+O construtor Haskell gera contagens gráficas exatas, livros/catálogo e lições estáticas, com manifesto dos bytes de entrada/saída. JSON e SHA-256 foram integrados ao código, usando apenas bibliotecas fornecidas com GHC; não se reivindica auditoria criptográfica. As saídas migradas são verificadas contra o legado antes de publicadas. As lições HTML continuam idênticas em bytes; nenhuma citação portuguesa foi ampliada. Separar arquivo documental e editorial não transforma automaticamente uma transcrição ou notícia de dicionário em evidência primária para todas as alegações. Veja [escopo, testes e limites da migração](MIGRACAO-HASKELL.md).
+
 ## Matos Soares: somente citações breves
 
 A página inicial conserva apenas breves citações de Gn 1,1–7, explicitamente atribuídas a Matos Soares. As citações de Gn 1,2–7 foram conferidas na cópia local antes de incorporadas à lição; o corpus português integral continua fora do projeto público. A ortografia “No principio” é a do arquivo consultado; as glosas próprias usam a ortografia atual. O corpus completo foi retirado dos arquivos e do histórico preparado para a primeira publicação. Uma cópia de referência foi preservada fora do repositório na instalação local; o projeto público não depende dela.

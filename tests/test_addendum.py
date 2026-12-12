@@ -24,7 +24,7 @@ class AddendumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.verse=(ROOT/'corpus/vulgate/Genesis.txt').read_text().splitlines()[0].split('\t',2)[2]
-        cls.matos=json.loads((ROOT/'data/licoes/Genesis-1-1.json').read_text())['translation']
+        cls.matos=json.loads((ROOT/'editorial/licoes/Genesis-1-1.json').read_text())['translation']
         cls.data,cls.audit=load(ROOT,cls.verse,cls.matos)
 
     def test_coverage_and_distinct_dates(self):

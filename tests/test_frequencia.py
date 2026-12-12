@@ -147,11 +147,11 @@ class FrequencyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'corpus/vulgate').mkdir(parents=True)
-            (root / 'data').mkdir()
+            (root / 'editorial').mkdir()
             shutil.copyfile(ROOT / 'corpus/vulgate/Genesis.txt', root / 'corpus/vulgate/Genesis.txt')
-            original = json.loads((ROOT / 'data/leituras.json').read_text())
+            original = json.loads((ROOT / 'editorial/leituras.json').read_text())
             original['verses'].append(original['verses'][0])
-            path = root / 'data/leituras.json'
+            path = root / 'editorial/leituras.json'
             path.write_text(json.dumps(original))
             with self.assertRaisesRegex(ValueError, 'duas vezes'):
                 freq.build_report(root)

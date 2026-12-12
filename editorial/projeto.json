@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "textual_source": {
+    "id": "vulgata-clementina-transcricao-local",
+    "directory": "corpus/vulgate",
+    "catalog": "editorial/livros.tsv",
+    "kind": "digital_transcription",
+    "limitations": "Fonte textual para as leituras e contagens deste projeto; não autógrafo nem edição crítica certificada. Edição-base da transcrição ainda não identificada. Grafia e colchetes preservados."
+  },
+  "editorial": {
+    "readings": "editorial/leituras.json",
+    "lessons": "editorial/licoes"
+  }
+}

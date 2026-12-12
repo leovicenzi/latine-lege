@@ -1499,7 +1499,7 @@
       "id": "local",
       "title": "Latine Lege · corpus e lição Gn 1,3",
       "kind": "Fontes locais do projeto",
-      "locus": "corpus/vulgate/Genesis.txt; data/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
+      "locus": "corpus/vulgate/Genesis.txt; editorial/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
       "supports": "Versículo latino exato e breve citação já existente de Matos Soares; proveniência local, não glosas atribuídas ao tradutor.",
       "url": "../../docs/PROVENIENCIA.md",
       "status": "local"

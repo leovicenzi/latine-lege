@@ -6,6 +6,8 @@ __pycache__/
 node_modules/
 # Núcleo Haskell: artefatos locais de desenvolvimento, não publicar.
 core/dist-newstyle/
+core/dist-build/
+/dist/
 core/.ghc.environment.*
 .env
 .env.*

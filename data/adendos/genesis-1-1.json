@@ -1732,7 +1732,7 @@
       "id": "local",
       "title": "Latine Lege · corpus e lição Gn 1,1",
       "kind": "Fontes locais do projeto",
-      "locus": "corpus/vulgate/Genesis.txt; data/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
+      "locus": "corpus/vulgate/Genesis.txt; editorial/licoes/Genesis-1-1.json; docs/PROVENIENCIA.md",
       "supports": "Latim exato do jogo e breve citação de Matos Soares já conferida; edição moderna da transcrição não identificada.",
       "url": "../../docs/PROVENIENCIA.md",
       "status": "local"

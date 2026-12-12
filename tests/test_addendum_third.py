@@ -17,7 +17,7 @@ class ThirdLibrary(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.verse=(ROOT/'corpus/vulgate/Genesis.txt').read_text().splitlines()[2].split('\t',2)[2]
-        cls.matos=json.loads((ROOT/'data/licoes/Genesis-1-3.json').read_text())['translation']
+        cls.matos=json.loads((ROOT/'editorial/licoes/Genesis-1-3.json').read_text())['translation']
         cls.data,cls.audit=load(ROOT,cls.verse,cls.matos,'genesis-1-3')
     def test_coverage_and_preserved_texts(self):
         self.assertEqual(self.verse,'Dixítque Deus: Fiat lux. Et facta est lux.')
