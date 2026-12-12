@@ -12,7 +12,7 @@ from urllib.parse import urlsplit, parse_qs
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import construir
-from frequencia import read_verse
+from legacy_text import read_verse
 
 
 class Page(HTMLParser):

@@ -8,6 +8,10 @@ on:
       - 'editorial/**'
       - 'corpus/**'
       - 'assets/style.css'
+      - 'docs/unicode/**'
+      - 'data/familias.json'
+      - 'scripts/haskell_build.py'
+      - 'scripts/legacy_text.py'
       - 'scripts/construir_haskell.sh'
       - 'tests/test_haskell_build.py'
       - 'data/etymology/**'
@@ -38,6 +42,14 @@ jobs:
           sh scripts/construir_haskell.sh check
           sh scripts/construir_haskell.sh verify-legacy
           LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
+      - name: Comparar Unicode completo com Python 3.12 como oráculo independente
+        run: |
+          ghc -O1 -Wall -Werror -package-env - -hide-all-packages -no-user-package-db \
+            -package base -package text -package containers -icore/build-src \
+            -outputdir "$RUNNER_TEMP/unicode-probe-build" docs/unicode/UnicodeProbe.hs \
+            -o "$RUNNER_TEMP/unicode-probe"
+          python3 docs/unicode/verify_python.py "$RUNNER_TEMP/unicode-probe" --sweep
+          python3 docs/unicode/verify_python.py "$RUNNER_TEMP/unicode-probe"
 
   core:
     runs-on: ubuntu-latest

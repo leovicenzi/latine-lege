@@ -49,14 +49,16 @@ As bases são escolhas de segmentação pedagógica, não uma análise morfológ
 
 1. Usar apenas o campo textual de cada versículo selecionado, sem capítulo/versículo numéricos.
 2. Converter para minúsculas.
-3. Decompor em Unicode NFD e remover marcas combinantes **antes** de segmentar, para não quebrar palavras nas marcas de acento.
+3. Decompor em Unicode NFD e remover **somente marcas da categoria Mn**, antes de segmentar; Mc/Me são preservadas. A política analítica é Unicode 15.0.0, independente da versão Unicode do GHC.
 4. Expandir æ → ae e œ → oe.
-5. Extrair sequências de letras: pontuação e números não são palavras.
+5. Extrair sequências L*/Nl/No, preservando o contrato herdado de Python `[^\W\d_]+`: pontuação e algarismos decimais Nd não são palavras; os números não decimais Nl/No pertencem ao contrato. Essa ressalva não altera o corpus atual.
 6. Preservar i/j e u/v. Não separar enclíticas como -que; não fazer stemming.
 
 A citação original nunca é normalizada na página. A anotação mantém grafia e pontuação exatas do corpus. Nesta versão, cada token editorial é uma palavra delimitada por espaço; o gerador rejeita tokens que, após normalização, não resultem em exatamente uma palavra. Novos tipos de segmentação exigem decisão explícita e testes.
 
 ## Fonte de verdade e geração
+
+Os cálculos agora são Haskell: `LatineLege.Build.Indices` e `LatineLege.Build.Frequency`. Os antigos `scripts/indices.py` e `scripts/frequencia.py` foram removidos. O Python ainda compõe o site completo, mas consome os cálculos por uma ponte local e requer GHC na construção. As saídas Haskell entram na publicação após conferência de equivalência; o site pronto continua sem dependências. Veja [contrato Unicode](unicode/README.md) e [migração](MIGRACAO-HASKELL.md).
 
 - `editorial/leituras.json`: referências ordenadas e anotações manuais por ocorrência (grafia, lema, base opcional).
 - `editorial/licoes/*.json`: glosas, cenas, traduções e perguntas editoriais; as palavras e os metadados devem corresponder às anotações.
@@ -70,8 +72,8 @@ A citação original nunca é normalizada na página. A anotação mantém grafi
 ```sh
 python3 scripts/construir.py          # gera todo o leitor, inclusive contagens
 python3 scripts/construir.py --check  # confere todos os derivados sem escrever
-python3 scripts/frequencia.py         # gera apenas JSON e log editorial
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build # gera índices/frequências/log e outras saídas migradas
+sh scripts/construir_haskell.sh check # confere dist/haskell, sem escrever conteúdo
 python3 -m unittest discover -s tests -v
 ```
 

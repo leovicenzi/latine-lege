@@ -6,6 +6,9 @@ import qualified Data.ByteString as B
 import qualified Data.Text as T
 import CorpusTest
 import JSONTest
+import UnicodeTest
+import IndicesTest
+import FrequencyTest
 import LatineLege.Build.Hash
 import LatineLege.Build.Render (escapeHTML)
 
@@ -13,6 +16,9 @@ main :: IO ()
 main = do
   runJSONTests
   runCorpusTests
+  runUnicodeTests
+  runIndicesTests
+  runFrequencyTests
   let check label condition = unless condition (ioError (userError label))
   check "SHA-256 empty" (sha256 B.empty == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
   check "SHA-256 abc" (sha256 "abc" == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

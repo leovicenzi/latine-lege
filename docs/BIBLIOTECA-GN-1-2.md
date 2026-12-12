@@ -18,7 +18,8 @@ Os dados e as citações da biblioteca anterior permanecem intactos; foi acresce
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs
 # Com Playwright e um navegador instalado:

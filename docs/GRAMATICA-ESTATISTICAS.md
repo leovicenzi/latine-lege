@@ -85,7 +85,8 @@ Não edite mapas/JSON gerado à mão; edite a camada editorial e regenere. O ger
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -q
 node tests/vocabulary-model.cjs
 PLAYWRIGHT_CHANNEL=chrome node tests/grammar-browser.cjs

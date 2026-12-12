@@ -443,7 +443,8 @@ Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py` cont
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -q
 node tests/flexions-browser.cjs
 ```

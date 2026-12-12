@@ -27,19 +27,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Conferir os arquivos publicados
-        run: |
-          python3 scripts/construir.py --check
-          python3 scripts/frequencia.py --check
-          python3 -m unittest discover -s tests -v
-          node tests/vocabulary-model.cjs
-
       - name: Preparar GHC para a camada migrada (sem pacotes externos)
         uses: haskell-actions/setup@v2
         with:
           ghc-version: '9.14.1'
 
-      - name: Construir e conferir as primeiras saídas Haskell
+      - name: Conferir os arquivos publicados
+        run: |
+          sh scripts/construir_haskell.sh compile
+          export LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build"
+          python3 scripts/construir.py --check
+          python3 -m unittest discover -s tests -v
+          node tests/vocabulary-model.cjs
+
+      - name: Construir e conferir as saídas Haskell
         run: |
           sh scripts/construir_haskell.sh test
           sh scripts/construir_haskell.sh build
@@ -48,6 +49,7 @@ jobs:
           LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
           # A navegação será testada com os payloads produzidos pelo Haskell.
           cp dist/haskell/assets/books/*.js assets/books/
+          cp dist/haskell/assets/indices-data.js dist/haskell/assets/corpus-frequency.js assets/
 
       - name: Preparar Node para conferir os mapas
         uses: actions/setup-node@v4
@@ -84,7 +86,7 @@ jobs:
           excluded = {
               'assets': ('atlas.css', 'atlas.js'),
               'data': ('atlas-etimologico.json', 'atlas-fontes.json', 'cartografia'),
-              'docs': ('ATLAS-ETIMOLOGICO.md',),
+              'docs': ('ATLAS-ETIMOLOGICO.md', 'GenerateTables.hs', 'UnicodeProbe.hs', 'verify_python.py'),
           }
           for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'adendos', 'estatisticas', 'data', 'docs', 'corpus'):
               source = Path(name)
@@ -96,7 +98,9 @@ jobs:
           # As saídas já migradas vêm do Haskell, não dos geradores de referência.
           generated = Path('dist/haskell')
           manifest = json.loads((generated / 'manifest.json').read_text())
-          allowed = {'licoes.html', 'assets/style.css', 'data/catalogo.json', 'calculados/frequencias-exatas.json'}
+          allowed = {'licoes.html', 'assets/style.css', 'data/catalogo.json', 'calculados/frequencias-exatas.json',
+                     'assets/indices-data.js', 'assets/corpus-frequency.js', 'data/estatisticas-indices.json',
+                     'data/repeticoes.json', 'docs/LOG-LEITURAS.md'}
           for entry in manifest['outputs']:
               relative = entry['path']
               assert relative in allowed or re.fullmatch(r'assets/books/[0-9]{3}\.js', relative)

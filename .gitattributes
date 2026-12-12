@@ -4,6 +4,12 @@ docs/contexto/** -text
 .pi/skills/traducao-isotopica/references/prompt-original.md -text
 # Os prompts históricos usam CRLF; não é espaço acidental no fim da linha.
 *.md whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Declarar as fontes próprias: build-* não contém saídas nem código de terceiros.
+core/build-src/** linguist-vendored=false linguist-generated=false
+core/build-app/** linguist-vendored=false linguist-generated=false
+core/build-test/** linguist-vendored=false linguist-generated=false
+# Dados Unicode gerados: não inflar a proporção de Haskell com tabelas.
+core/build-src/LatineLege/Build/UnicodeTables.hs linguist-generated=true
 # Derivados reproduzíveis; suas fontes continuam versionadas.
 index.html linguist-generated=true
 licoes.html linguist-generated=true

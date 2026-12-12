@@ -12,7 +12,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from flexoes_genesis import EDITORIAL,REPORT,bracket_flags,build,markdown,render
-from indices import exact_word
+from legacy_text import exact_word
 
 class Markup(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[]

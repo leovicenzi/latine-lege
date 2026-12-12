@@ -14,16 +14,16 @@ Os endereços podem ser abertos em computador ou celular, compartilhados e guard
 O repositório está configurado para publicar pelo **GitHub Actions**, no GitHub Pages. O workflow é `.github/workflows/pages.yml`.
 
 1. Um push em `main` ou uma execução manual do workflow inicia a publicação.
-2. O workflow obtém a `main`, confere o legado, compila o construtor Haskell com bibliotecas fornecidas pelo GHC e verifica paridade das lições/catálogo/livros. Executa os testes Python/modelo e testa navegação, gramática e diagramação com os payloads Haskell em Playwright (ferramentas de desenvolvimento, não dependências do usuário do site).
+2. O workflow obtém a `main`, confere o legado, compila o construtor Haskell com bibliotecas fornecidas pelo GHC e verifica paridade das lições, catálogo, livros, índices e frequências. Executa os testes Python/modelo e testa navegação, gramática e diagramação com os payloads Haskell em Playwright (ferramentas de desenvolvimento, não dependências do usuário do site).
 3. Obtém separadamente a pasta `pesquisa/indice-2-semantico/` da branch de pesquisa.
-4. Monta o artefato estático: lições, catálogo, 73 payloads e relatório exato/manifesto vêm da saída Haskell validada; leitor principal, índices, gramática e bibliotecas ainda vêm dos geradores legados. A integração é por whitelist e SHA-256, sem publicar `editorial/`, `core/` ou artefatos de compilação. Veja `MIGRACAO-HASKELL.md`.
+4. Monta o artefato estático: lições, catálogo, 73 payloads, índices, frequência global/anotada, resumos/log e relatório exato/manifesto vêm da saída Haskell validada; composição do leitor principal, gramática, flexões e bibliotecas ainda vêm do legado Python, consumindo os cálculos Haskell por uma ponte local. A integração é por whitelist e SHA-256, sem publicar `editorial/`, `core/` ou artefatos de compilação. Veja `MIGRACAO-HASKELL.md`.
 5. Publica o artefato no ambiente `github-pages`.
 
 A pesquisa continua tendo sua própria branch de origem. O empacotamento não faz merge dessa branch nem altera os índices do leitor. Um push somente na branch de pesquisa não aciona o workflow da `main`: depois de atualizar a pesquisa, execute manualmente **Actions → Publicar páginas no GitHub Pages → Run workflow**, usando a `main`, ou aguarde a próxima publicação decorrente de um push na `main`.
 
 O atlas foi retirado: seu diretório, scripts/CSS de execução, dados e cartografia não entram no artefato público. O acervo continua no Git apenas para auditoria. O workflow verifica a ausência da página e de seus links no leitor.
 
-O site não inclui `.git`, `.pi`, testes ou ferramentas de desenvolvimento da raiz. Os anexos e fontes do próprio relatório são públicos e acompanham sua pasta. O corpus português integral de Matos Soares continua fora do repositório e da hospedagem.
+O site não inclui `.git`, `.pi`, testes, ferramentas de desenvolvimento da raiz ou os regeneradores/probes Unicode. A documentação de procedência e os avisos/licença dos dados Unicode acompanham a distribuição. Os anexos e fontes do próprio relatório são públicos e acompanham sua pasta. O corpus português integral de Matos Soares continua fora do repositório e da hospedagem.
 
 Na configuração do repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Os resultados, falhas e URL de publicação aparecem em **Actions** e no ambiente **github-pages**.
 

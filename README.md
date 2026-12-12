@@ -148,19 +148,21 @@ assets/distribution.js      faixas por médias, cobertura e curva ordinal log–
 assets/indices-data.js      três índices e concordância gerados; carga sob demanda
 data/familias.json          regras editoriais propostas, editáveis
 data/estatisticas-indices.json resumo gerado dos três índices
-scripts/indices.py          construção dos índices, sem stemming automático
+core/build-src/LatineLege/Build/Indices.hs índices e frequência global, sem stemming
 docs/INDICES.md             numeração, identidade, concordância e limites
 editorial/licoes/*.json     apoio editorial, glosas e perguntas por versículo
 editorial/leituras.json     referências ordenadas e anotações por ocorrência
 editorial/livros.tsv        ordem/títulos do catálogo para o construtor Haskell
 editorial/projeto.json      declaração das camadas consumidas pelo novo construtor
-core/build-src/             importação, tipos, contagens exatas e geração Haskell
+core/build-src/             importação, Unicode, índices, frequências e geração Haskell
 scripts/construir_haskell.sh construtor usando só bibliotecas fornecidas com GHC
 dist/haskell/               artefatos reconstruíveis (ignorados pelo Git)
 data/repeticoes.json        log e rankings do conteúdo preparado, gerados
 data/catalogo.json          catálogo de livros/capítulos, gerado
 scripts/construir.py        construção reproduzível de todo o leitor
-scripts/frequencia.py       contagem do percurso editorial
+core/build-src/LatineLege/Build/Frequency.hs contagens e progressão editoriais
+scripts/haskell_build.py    ponte dos renderizadores restantes para os cálculos Haskell
+scripts/legacy_text.py      auxiliares dos consumidores gramaticais ainda em Python
 docs/FREQUENCIA.md          critérios dos três recortes
 docs/LOG-LEITURAS.md         log editorial gerado por ocorrência
 corpus/vulgate/             transcrição recebida: capítulo TAB versículo TAB texto
@@ -174,7 +176,7 @@ tests/                      testes de geração, conteúdo e navegador
 
 ## Migração: fontes, editorial e saídas Haskell
 
-A primeira parte da construção já foi migrada: Haskell importa os 73 livros, confere a camada editorial, conta as formas gráficas exatas e gera as lições estáticas, o catálogo e os payloads dos livros. O Pages publica essas saídas **depois de verificar sua equivalência com os geradores de referência**, e os testes de navegador usam os novos payloads. A página principal, os índices normalizados, a gramática e as bibliotecas ainda passam por Python.
+Haskell já importa os 73 livros, valida as anotações, calcula os três índices/concordâncias, as frequências exatas/normalizadas e a progressão anotada, e gera lições estáticas, catálogo e payloads dos livros. Os antigos geradores Python de índices e frequência foram removidos; o renderizador restante consome o Haskell por uma ponte local. Unicode 15.0.0 fixa lowercase completo, NFD e remoção somente de Mn, sem aproximações nem alterações nas citações. Pages publica essas saídas após verificar a equivalência; IDs, posições e contagens anteriores são preservados. Composição da página principal, gramática, flexões e bibliotecas ainda usam Python.
 
 ```sh
 sh scripts/construir_haskell.sh test
@@ -191,12 +193,12 @@ Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o s
 
 ## Preparar conteúdo, gerar e testar
 
-As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings.
+As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings. A construção completa ainda usa Python e agora requer também GHC; o site pronto não exige nenhum deles. Execute `sh scripts/construir_haskell.sh build` antes de `check` se ainda não tiver as saídas em `dist/haskell/`.
 
 ```sh
 python3 scripts/construir.py          # leitor, livros, versão estática e contagens
 python3 scripts/construir.py --check  # confere tudo, sem escrever
-python3 scripts/frequencia.py --check # confere JSON e log editorial
+sh scripts/construir_haskell.sh check # confere saídas Haskell, JSON/log inclusos
 python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs       # teste do modelo, só Node, sem pacotes
 ```

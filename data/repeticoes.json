@@ -1,35 +1,3669 @@
 {
-  "schema_version": 1,
-  "scope": "Versículos incorporados às lições, em ordem de leitura; não a Vulgata inteira.",
-  "normalization": "Minúsculas; NFD sem marcas combinantes; æ→ae e œ→oe; pontuação e números não são palavras; i/j e u/v preservados; enclíticas não separadas.",
   "annotation": "Lemas e bases didáticas anotados manualmente por ocorrência; sem inferência por sufixos. null indica base não anotada. Não são raízes históricas nem contagens de conceitos.",
-  "totals": {
-    "verses": 7,
-    "tokens": 91,
-    "distinct_forms": 59,
-    "distinct_lemmas": 40,
-    "distinct_bases": 32,
-    "tokens_with_base": 62
-  },
-  "progression": [
+  "bases": [
     {
-      "reference": "Gn 1,1",
-      "added_tokens": 7,
-      "cumulative_tokens": 7,
-      "distinct_forms": 7,
-      "distinct_lemmas": 7,
-      "distinct_bases": 5,
-      "repeated_forms_from_prior_verses": [],
-      "repeated_lemmas_from_prior_verses": [],
-      "repeated_bases_from_prior_verses": []
+      "count": 6,
+      "forms": [
+        "dei",
+        "deus"
+      ],
+      "key": "de-",
+      "rank": 1,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "Deus",
+        "Dei",
+        "Deus:"
+      ]
     },
     {
+      "count": 5,
+      "forms": [
+        "aquarum",
+        "aquas",
+        "aquis"
+      ],
+      "key": "aqu-",
+      "rank": 2,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "aquas.",
+        "aquárum:",
+        "aquas",
+        "aquis.",
+        "aquas,"
+      ]
+    },
+    {
+      "count": 4,
+      "forms": [
+        "erant",
+        "erat"
+      ],
+      "key": "era-",
+      "rank": 3,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "erat",
+        "erant"
+      ]
+    },
+    {
+      "count": 4,
+      "forms": [
+        "esset",
+        "est"
+      ],
+      "key": "es-",
+      "rank": 3,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "est",
+        "esset"
+      ]
+    },
+    {
+      "count": 4,
+      "forms": [
+        "firmamento",
+        "firmamentum"
+      ],
+      "key": "firmament-",
+      "rank": 3,
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaménto,",
+        "firmaméntum."
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "facta",
+        "factum",
+        "factumque"
+      ],
+      "key": "fact-",
+      "rank": 6,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "facta",
+        "factúmque",
+        "factum"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "lucem"
+      ],
+      "key": "luc-",
+      "rank": 6,
+      "references": [
+        "Gn 1,4",
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "lucem"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "tenebrae",
+        "tenebras",
+        "tenebris"
+      ],
+      "key": "tenebr-",
+      "rank": 6,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,4",
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "ténebræ",
+        "ténebris.",
+        "ténebras"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "diem",
+        "dies"
+      ],
+      "key": "die-",
+      "rank": 9,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Diem,",
+        "dies"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "divisit",
+        "divisitque"
+      ],
+      "key": "divis-",
+      "rank": 9,
+      "references": [
+        "Gn 1,4",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "divísit",
+        "divisítque"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "dixit",
+        "dixitque"
+      ],
+      "key": "dix-",
+      "rank": 9,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Dixítque",
+        "Dixit"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "fiat"
+      ],
+      "key": "fi-",
+      "rank": 9,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Fiat"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "lux"
+      ],
+      "key": "lux-",
+      "rank": 9,
+      "references": [
+        "Gn 1,3"
+      ],
+      "surfaces": [
+        "lux."
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "terra",
+        "terram"
+      ],
+      "key": "terr-",
+      "rank": 9,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "terram.",
+        "Terra"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "abyssi"
+      ],
+      "key": "abyss-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "abýssi:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "appellavitque"
+      ],
+      "key": "appella-",
+      "rank": 15,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Appellavítque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "bona"
+      ],
+      "key": "bon-",
+      "rank": 15,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "bona:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "caelum"
+      ],
+      "key": "cael-",
+      "rank": 15,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "cælum,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "creavit"
+      ],
+      "key": "crea-",
+      "rank": 15,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "creávit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dividat"
+      ],
+      "key": "divid-",
+      "rank": 15,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "dívidat"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "faciem"
+      ],
+      "key": "facie-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "fáciem"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "fecit"
+      ],
+      "key": "fec-",
+      "rank": 15,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "fecit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "ferebatur"
+      ],
+      "key": "fer-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "ferebátur"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "inanis"
+      ],
+      "key": "inan-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "inánis"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "medio"
+      ],
+      "key": "medi-",
+      "rank": 15,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "médio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "noctem"
+      ],
+      "key": "noct-",
+      "rank": 15,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Noctem:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "principio"
+      ],
+      "key": "principi-",
+      "rank": 15,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "princípio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "spiritus"
+      ],
+      "key": "spirit-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "Spíritus"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "unus"
+      ],
+      "key": "un-",
+      "rank": 15,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "unus."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vacua"
+      ],
+      "key": "vacu-",
+      "rank": 15,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "vácua,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vespere"
+      ],
+      "key": "vesper-",
+      "rank": 15,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "véspere"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vidit"
+      ],
+      "key": "vid-",
+      "rank": 15,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "vidit"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "count": 12,
+      "forms": [
+        "et"
+      ],
+      "key": "et",
+      "rank": 1,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "et",
+        "Et"
+      ]
+    },
+    {
+      "count": 5,
+      "forms": [
+        "deus"
+      ],
+      "key": "deus",
+      "rank": 2,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "Deus",
+        "Deus:"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "aquas"
+      ],
+      "key": "aquas",
+      "rank": 3,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "aquas.",
+        "aquas",
+        "aquas,"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "erant"
+      ],
+      "key": "erant",
+      "rank": 3,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "erant"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "est"
+      ],
+      "key": "est",
+      "rank": 3,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "est"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "firmamentum"
+      ],
+      "key": "firmamentum",
+      "rank": 3,
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaméntum."
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "lucem"
+      ],
+      "key": "lucem",
+      "rank": 3,
+      "references": [
+        "Gn 1,4",
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "lucem"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "super"
+      ],
+      "key": "super",
+      "rank": 3,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "super"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "ab"
+      ],
+      "key": "ab",
+      "rank": 9,
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "ab"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "fiat"
+      ],
+      "key": "fiat",
+      "rank": 9,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Fiat"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "in"
+      ],
+      "key": "in",
+      "rank": 9,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "In",
+        "in"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "lux"
+      ],
+      "key": "lux",
+      "rank": 9,
+      "references": [
+        "Gn 1,3"
+      ],
+      "surfaces": [
+        "lux."
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "quae"
+      ],
+      "key": "quae",
+      "rank": 9,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "quæ"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "a"
+      ],
+      "key": "a",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "a"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "abyssi"
+      ],
+      "key": "abyssi",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "abýssi:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "appellavitque"
+      ],
+      "key": "appellavitque",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Appellavítque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "aquarum"
+      ],
+      "key": "aquarum",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "aquárum:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "aquis"
+      ],
+      "key": "aquis",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "aquis."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "autem"
+      ],
+      "key": "autem",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "autem"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "bona"
+      ],
+      "key": "bona",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "bona:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "caelum"
+      ],
+      "key": "caelum",
+      "rank": 14,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "cælum,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "creavit"
+      ],
+      "key": "creavit",
+      "rank": 14,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "creávit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dei"
+      ],
+      "key": "dei",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "Dei"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "diem"
+      ],
+      "key": "diem",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Diem,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dies"
+      ],
+      "key": "dies",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "dies"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dividat"
+      ],
+      "key": "dividat",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "dívidat"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "divisit"
+      ],
+      "key": "divisit",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "divísit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "divisitque"
+      ],
+      "key": "divisitque",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "divisítque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dixit"
+      ],
+      "key": "dixit",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Dixit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "dixitque"
+      ],
+      "key": "dixitque",
+      "rank": 14,
+      "references": [
+        "Gn 1,3"
+      ],
+      "surfaces": [
+        "Dixítque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "erat"
+      ],
+      "key": "erat",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "erat"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "esset"
+      ],
+      "key": "esset",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "esset"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "faciem"
+      ],
+      "key": "faciem",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "fáciem"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "facta"
+      ],
+      "key": "facta",
+      "rank": 14,
+      "references": [
+        "Gn 1,3"
+      ],
+      "surfaces": [
+        "facta"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "factum"
+      ],
+      "key": "factum",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "factum"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "factumque"
+      ],
+      "key": "factumque",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "factúmque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "fecit"
+      ],
+      "key": "fecit",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "fecit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "ferebatur"
+      ],
+      "key": "ferebatur",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "ferebátur"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "firmamento"
+      ],
+      "key": "firmamento",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "firmaménto,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "his"
+      ],
+      "key": "his",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "his,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "inanis"
+      ],
+      "key": "inanis",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "inánis"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "ita"
+      ],
+      "key": "ita",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "ita."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "mane"
+      ],
+      "key": "mane",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "mane,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "medio"
+      ],
+      "key": "medio",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "médio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "noctem"
+      ],
+      "key": "noctem",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Noctem:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "principio"
+      ],
+      "key": "principio",
+      "rank": 14,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "princípio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "quod"
+      ],
+      "key": "quod",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "quod"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "quoque"
+      ],
+      "key": "quoque",
+      "rank": 14,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "quoque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "spiritus"
+      ],
+      "key": "spiritus",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "Spíritus"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "sub"
+      ],
+      "key": "sub",
+      "rank": 14,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "sub"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "tenebrae"
+      ],
+      "key": "tenebrae",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "ténebræ"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "tenebras"
+      ],
+      "key": "tenebras",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "ténebras"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "tenebris"
+      ],
+      "key": "tenebris",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "ténebris."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "terra"
+      ],
+      "key": "terra",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "Terra"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "terram"
+      ],
+      "key": "terram",
+      "rank": 14,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "terram."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "unus"
+      ],
+      "key": "unus",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "unus."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vacua"
+      ],
+      "key": "vacua",
+      "rank": 14,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "vácua,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vespere"
+      ],
+      "key": "vespere",
+      "rank": 14,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "véspere"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vidit"
+      ],
+      "key": "vidit",
+      "rank": 14,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "vidit"
+      ]
+    }
+  ],
+  "lemmas": [
+    {
+      "count": 12,
+      "forms": [
+        "et"
+      ],
+      "key": "et",
+      "rank": 1,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "et",
+        "Et"
+      ]
+    },
+    {
+      "count": 8,
+      "forms": [
+        "erant",
+        "erat",
+        "esset",
+        "est"
+      ],
+      "key": "sum",
+      "rank": 2,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "erat",
+        "erant",
+        "est",
+        "esset"
+      ]
+    },
+    {
+      "count": 6,
+      "forms": [
+        "dei",
+        "deus"
+      ],
+      "key": "deus",
+      "rank": 3,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2",
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "Deus",
+        "Dei",
+        "Deus:"
+      ]
+    },
+    {
+      "count": 5,
+      "forms": [
+        "aquarum",
+        "aquas",
+        "aquis"
+      ],
+      "key": "aqua",
+      "rank": 4,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "aquas.",
+        "aquárum:",
+        "aquas",
+        "aquis.",
+        "aquas,"
+      ]
+    },
+    {
+      "count": 5,
+      "forms": [
+        "lucem",
+        "lux"
+      ],
+      "key": "lux",
+      "rank": 4,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,4",
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "lux.",
+        "lucem"
+      ]
+    },
+    {
+      "count": 4,
+      "forms": [
+        "facta",
+        "factum",
+        "factumque",
+        "fecit"
+      ],
+      "key": "facio",
+      "rank": 6,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,5",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "facta",
+        "factúmque",
+        "fecit",
+        "factum"
+      ]
+    },
+    {
+      "count": 4,
+      "forms": [
+        "firmamento",
+        "firmamentum"
+      ],
+      "key": "firmamentum",
+      "rank": 6,
+      "references": [
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "firmaméntum",
+        "firmaméntum,",
+        "firmaménto,",
+        "firmaméntum."
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "a",
+        "ab"
+      ],
+      "key": "a",
+      "rank": 8,
+      "references": [
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "a",
+        "ab"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "dividat",
+        "divisit",
+        "divisitque"
+      ],
+      "key": "divido",
+      "rank": 8,
+      "references": [
+        "Gn 1,4",
+        "Gn 1,6",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "divísit",
+        "dívidat",
+        "divisítque"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "super"
+      ],
+      "key": "super",
+      "rank": 8,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "super"
+      ]
+    },
+    {
+      "count": 3,
+      "forms": [
+        "tenebrae",
+        "tenebras",
+        "tenebris"
+      ],
+      "key": "tenebrae",
+      "rank": 8,
+      "references": [
+        "Gn 1,2",
+        "Gn 1,4",
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "ténebræ",
+        "ténebris.",
+        "ténebras"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "dixit",
+        "dixitque"
+      ],
+      "key": "dico",
+      "rank": 12,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Dixítque",
+        "Dixit"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "diem",
+        "dies"
+      ],
+      "key": "dies",
+      "rank": 12,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Diem,",
+        "dies"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "fiat"
+      ],
+      "key": "fio",
+      "rank": 12,
+      "references": [
+        "Gn 1,3",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "Fiat"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "in"
+      ],
+      "key": "in",
+      "rank": 12,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "In",
+        "in"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "quae"
+      ],
+      "key": "qui",
+      "rank": 12,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "quæ"
+      ]
+    },
+    {
+      "count": 2,
+      "forms": [
+        "terra",
+        "terram"
+      ],
+      "key": "terra",
+      "rank": 12,
+      "references": [
+        "Gn 1,1",
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "terram.",
+        "Terra"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "abyssi"
+      ],
+      "key": "abyssus",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "abýssi:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "appellavitque"
+      ],
+      "key": "appello",
+      "rank": 18,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Appellavítque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "autem"
+      ],
+      "key": "autem",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "autem"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "bona"
+      ],
+      "key": "bonus",
+      "rank": 18,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "bona:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "caelum"
+      ],
+      "key": "caelum",
+      "rank": 18,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "cælum,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "creavit"
+      ],
+      "key": "creo",
+      "rank": 18,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "creávit"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "faciem"
+      ],
+      "key": "facies",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "fáciem"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "ferebatur"
+      ],
+      "key": "fero",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "ferebátur"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "his"
+      ],
+      "key": "hic",
+      "rank": 18,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "his,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "inanis"
+      ],
+      "key": "inanis",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "inánis"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "ita"
+      ],
+      "key": "ita",
+      "rank": 18,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "ita."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "mane"
+      ],
+      "key": "mane",
+      "rank": 18,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "mane,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "medio"
+      ],
+      "key": "medius",
+      "rank": 18,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "médio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "noctem"
+      ],
+      "key": "nox",
+      "rank": 18,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "Noctem:"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "principio"
+      ],
+      "key": "principium",
+      "rank": 18,
+      "references": [
+        "Gn 1,1"
+      ],
+      "surfaces": [
+        "princípio"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "quod"
+      ],
+      "key": "quod",
+      "rank": 18,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "quod"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "quoque"
+      ],
+      "key": "quoque",
+      "rank": 18,
+      "references": [
+        "Gn 1,6"
+      ],
+      "surfaces": [
+        "quoque"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "spiritus"
+      ],
+      "key": "spiritus",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "Spíritus"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "sub"
+      ],
+      "key": "sub",
+      "rank": 18,
+      "references": [
+        "Gn 1,7"
+      ],
+      "surfaces": [
+        "sub"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "unus"
+      ],
+      "key": "unus",
+      "rank": 18,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "unus."
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vacua"
+      ],
+      "key": "vacuus",
+      "rank": 18,
+      "references": [
+        "Gn 1,2"
+      ],
+      "surfaces": [
+        "vácua,"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vespere"
+      ],
+      "key": "vesper",
+      "rank": 18,
+      "references": [
+        "Gn 1,5"
+      ],
+      "surfaces": [
+        "véspere"
+      ]
+    },
+    {
+      "count": 1,
+      "forms": [
+        "vidit"
+      ],
+      "key": "video",
+      "rank": 18,
+      "references": [
+        "Gn 1,4"
+      ],
+      "surfaces": [
+        "vidit"
+      ]
+    }
+  ],
+  "normalization": "Minúsculas; NFD sem marcas combinantes; æ→ae e œ→oe; pontuação e números não são palavras; i/j e u/v preservados; enclíticas não separadas.",
+  "occurrences": [
+    {
+      "base": null,
+      "form": "in",
+      "lemma": "in",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "In",
+      "token": 1
+    },
+    {
+      "base": "principi-",
+      "form": "principio",
+      "lemma": "principium",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "princípio",
+      "token": 2
+    },
+    {
+      "base": "crea-",
+      "form": "creavit",
+      "lemma": "creo",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "creávit",
+      "token": 3
+    },
+    {
+      "base": "de-",
+      "form": "deus",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "Deus",
+      "token": 4
+    },
+    {
+      "base": "cael-",
+      "form": "caelum",
+      "lemma": "caelum",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "cælum,",
+      "token": 5
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "et",
+      "token": 6
+    },
+    {
+      "base": "terr-",
+      "form": "terram",
+      "lemma": "terra",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,1",
+      "surface": "terram.",
+      "token": 7
+    },
+    {
+      "base": "terr-",
+      "form": "terra",
+      "lemma": "terra",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
       "reference": "Gn 1,2",
+      "surface": "Terra",
+      "token": 1
+    },
+    {
+      "base": null,
+      "form": "autem",
+      "lemma": "autem",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "autem",
+      "token": 2
+    },
+    {
+      "base": "era-",
+      "form": "erat",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "erat",
+      "token": 3
+    },
+    {
+      "base": "inan-",
+      "form": "inanis",
+      "lemma": "inanis",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "inánis",
+      "token": 4
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,2",
+      "surface": "et",
+      "token": 5
+    },
+    {
+      "base": "vacu-",
+      "form": "vacua",
+      "lemma": "vacuus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "vácua,",
+      "token": 6
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 2,
+        "lemma": 2
+      },
+      "reference": "Gn 1,2",
+      "surface": "et",
+      "token": 7
+    },
+    {
+      "base": "tenebr-",
+      "form": "tenebrae",
+      "lemma": "tenebrae",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "ténebræ",
+      "token": 8
+    },
+    {
+      "base": "era-",
+      "form": "erant",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,2",
+      "surface": "erant",
+      "token": 9
+    },
+    {
+      "base": null,
+      "form": "super",
+      "lemma": "super",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "super",
+      "token": 10
+    },
+    {
+      "base": "facie-",
+      "form": "faciem",
+      "lemma": "facies",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "fáciem",
+      "token": 11
+    },
+    {
+      "base": "abyss-",
+      "form": "abyssi",
+      "lemma": "abyssus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "abýssi:",
+      "token": 12
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 3,
+        "lemma": 3
+      },
+      "reference": "Gn 1,2",
+      "surface": "et",
+      "token": 13
+    },
+    {
+      "base": "spirit-",
+      "form": "spiritus",
+      "lemma": "spiritus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "Spíritus",
+      "token": 14
+    },
+    {
+      "base": "de-",
+      "form": "dei",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,2",
+      "surface": "Dei",
+      "token": 15
+    },
+    {
+      "base": "fer-",
+      "form": "ferebatur",
+      "lemma": "fero",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "ferebátur",
+      "token": 16
+    },
+    {
+      "base": null,
+      "form": "super",
+      "lemma": "super",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,2",
+      "surface": "super",
+      "token": 17
+    },
+    {
+      "base": "aqu-",
+      "form": "aquas",
+      "lemma": "aqua",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,2",
+      "surface": "aquas.",
+      "token": 18
+    },
+    {
+      "base": "dix-",
+      "form": "dixitque",
+      "lemma": "dico",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,3",
+      "surface": "Dixítque",
+      "token": 1
+    },
+    {
+      "base": "de-",
+      "form": "deus",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 1,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 1,
+        "lemma": 2
+      },
+      "reference": "Gn 1,3",
+      "surface": "Deus:",
+      "token": 2
+    },
+    {
+      "base": "fi-",
+      "form": "fiat",
+      "lemma": "fio",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,3",
+      "surface": "Fiat",
+      "token": 3
+    },
+    {
+      "base": "lux-",
+      "form": "lux",
+      "lemma": "lux",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,3",
+      "surface": "lux.",
+      "token": 4
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 4,
+        "lemma": 4
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 4,
+        "lemma": 4
+      },
+      "reference": "Gn 1,3",
+      "surface": "Et",
+      "token": 5
+    },
+    {
+      "base": "fact-",
+      "form": "facta",
+      "lemma": "facio",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,3",
+      "surface": "facta",
+      "token": 6
+    },
+    {
+      "base": "es-",
+      "form": "est",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,3",
+      "surface": "est",
+      "token": 7
+    },
+    {
+      "base": "lux-",
+      "form": "lux",
+      "lemma": "lux",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,3",
+      "surface": "lux.",
+      "token": 8
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 5,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 5,
+        "lemma": 5
+      },
+      "reference": "Gn 1,4",
+      "surface": "Et",
+      "token": 1
+    },
+    {
+      "base": "vid-",
+      "form": "vidit",
+      "lemma": "video",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,4",
+      "surface": "vidit",
+      "token": 2
+    },
+    {
+      "base": "de-",
+      "form": "deus",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 3,
+        "form": 2,
+        "lemma": 3
+      },
+      "previous_in_reading": {
+        "base": 3,
+        "form": 2,
+        "lemma": 3
+      },
+      "reference": "Gn 1,4",
+      "surface": "Deus",
+      "token": 3
+    },
+    {
+      "base": "luc-",
+      "form": "lucem",
+      "lemma": "lux",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,4",
+      "surface": "lucem",
+      "token": 4
+    },
+    {
+      "base": null,
+      "form": "quod",
+      "lemma": "quod",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,4",
+      "surface": "quod",
+      "token": 5
+    },
+    {
+      "base": "es-",
+      "form": "esset",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 3
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 3
+      },
+      "reference": "Gn 1,4",
+      "surface": "esset",
+      "token": 6
+    },
+    {
+      "base": "bon-",
+      "form": "bona",
+      "lemma": "bonus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,4",
+      "surface": "bona:",
+      "token": 7
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 5,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 6,
+        "lemma": 6
+      },
+      "reference": "Gn 1,4",
+      "surface": "et",
+      "token": 8
+    },
+    {
+      "base": "divis-",
+      "form": "divisit",
+      "lemma": "divido",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,4",
+      "surface": "divísit",
+      "token": 9
+    },
+    {
+      "base": "luc-",
+      "form": "lucem",
+      "lemma": "lux",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 1,
+        "lemma": 3
+      },
+      "reference": "Gn 1,4",
+      "surface": "lucem",
+      "token": 10
+    },
+    {
+      "base": null,
+      "form": "a",
+      "lemma": "a",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,4",
+      "surface": "a",
+      "token": 11
+    },
+    {
+      "base": "tenebr-",
+      "form": "tenebris",
+      "lemma": "tenebrae",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,4",
+      "surface": "ténebris.",
+      "token": 12
+    },
+    {
+      "base": "appella-",
+      "form": "appellavitque",
+      "lemma": "appello",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "Appellavítque",
+      "token": 1
+    },
+    {
+      "base": "luc-",
+      "form": "lucem",
+      "lemma": "lux",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 2,
+        "lemma": 4
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 2,
+        "lemma": 4
+      },
+      "reference": "Gn 1,5",
+      "surface": "lucem",
+      "token": 2
+    },
+    {
+      "base": "die-",
+      "form": "diem",
+      "lemma": "dies",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "Diem,",
+      "token": 3
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 7,
+        "lemma": 7
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 7,
+        "lemma": 7
+      },
+      "reference": "Gn 1,5",
+      "surface": "et",
+      "token": 4
+    },
+    {
+      "base": "tenebr-",
+      "form": "tenebras",
+      "lemma": "tenebrae",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,5",
+      "surface": "ténebras",
+      "token": 5
+    },
+    {
+      "base": "noct-",
+      "form": "noctem",
+      "lemma": "nox",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "Noctem:",
+      "token": 6
+    },
+    {
+      "base": "fact-",
+      "form": "factumque",
+      "lemma": "facio",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,5",
+      "surface": "factúmque",
+      "token": 7
+    },
+    {
+      "base": "es-",
+      "form": "est",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 1,
+        "lemma": 4
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 1,
+        "lemma": 4
+      },
+      "reference": "Gn 1,5",
+      "surface": "est",
+      "token": 8
+    },
+    {
+      "base": "vesper-",
+      "form": "vespere",
+      "lemma": "vesper",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "véspere",
+      "token": 9
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 7,
+        "lemma": 7
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 8,
+        "lemma": 8
+      },
+      "reference": "Gn 1,5",
+      "surface": "et",
+      "token": 10
+    },
+    {
+      "base": null,
+      "form": "mane",
+      "lemma": "mane",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "mane,",
+      "token": 11
+    },
+    {
+      "base": "die-",
+      "form": "dies",
+      "lemma": "dies",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,5",
+      "surface": "dies",
+      "token": 12
+    },
+    {
+      "base": "un-",
+      "form": "unus",
+      "lemma": "unus",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,5",
+      "surface": "unus.",
+      "token": 13
+    },
+    {
+      "base": "dix-",
+      "form": "dixit",
+      "lemma": "dico",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "Dixit",
+      "token": 1
+    },
+    {
+      "base": null,
+      "form": "quoque",
+      "lemma": "quoque",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,6",
+      "surface": "quoque",
+      "token": 2
+    },
+    {
+      "base": "de-",
+      "form": "deus",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 4,
+        "form": 3,
+        "lemma": 4
+      },
+      "previous_in_reading": {
+        "base": 4,
+        "form": 3,
+        "lemma": 4
+      },
+      "reference": "Gn 1,6",
+      "surface": "Deus:",
+      "token": 3
+    },
+    {
+      "base": "fi-",
+      "form": "fiat",
+      "lemma": "fio",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "Fiat",
+      "token": 4
+    },
+    {
+      "base": "firmament-",
+      "form": "firmamentum",
+      "lemma": "firmamentum",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,6",
+      "surface": "firmaméntum",
+      "token": 5
+    },
+    {
+      "base": null,
+      "form": "in",
+      "lemma": "in",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "in",
+      "token": 6
+    },
+    {
+      "base": "medi-",
+      "form": "medio",
+      "lemma": "medius",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,6",
+      "surface": "médio",
+      "token": 7
+    },
+    {
+      "base": "aqu-",
+      "form": "aquarum",
+      "lemma": "aqua",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "aquárum:",
+      "token": 8
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 9,
+        "lemma": 9
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 9,
+        "lemma": 9
+      },
+      "reference": "Gn 1,6",
+      "surface": "et",
+      "token": 9
+    },
+    {
+      "base": "divid-",
+      "form": "dividat",
+      "lemma": "divido",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "dívidat",
+      "token": 10
+    },
+    {
+      "base": "aqu-",
+      "form": "aquas",
+      "lemma": "aqua",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 1,
+        "lemma": 2
+      },
+      "reference": "Gn 1,6",
+      "surface": "aquas",
+      "token": 11
+    },
+    {
+      "base": null,
+      "form": "ab",
+      "lemma": "a",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 1
+      },
+      "reference": "Gn 1,6",
+      "surface": "ab",
+      "token": 12
+    },
+    {
+      "base": "aqu-",
+      "form": "aquis",
+      "lemma": "aqua",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 3,
+        "form": 0,
+        "lemma": 3
+      },
+      "reference": "Gn 1,6",
+      "surface": "aquis.",
+      "token": 13
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 10,
+        "lemma": 10
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 10,
+        "lemma": 10
+      },
+      "reference": "Gn 1,7",
+      "surface": "Et",
+      "token": 1
+    },
+    {
+      "base": "fec-",
+      "form": "fecit",
+      "lemma": "facio",
+      "previous_in_prior_verses": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 0,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,7",
+      "surface": "fecit",
+      "token": 2
+    },
+    {
+      "base": "de-",
+      "form": "deus",
+      "lemma": "deus",
+      "previous_in_prior_verses": {
+        "base": 5,
+        "form": 4,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": 5,
+        "form": 4,
+        "lemma": 5
+      },
+      "reference": "Gn 1,7",
+      "surface": "Deus",
+      "token": 3
+    },
+    {
+      "base": "firmament-",
+      "form": "firmamentum",
+      "lemma": "firmamentum",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,7",
+      "surface": "firmaméntum,",
+      "token": 4
+    },
+    {
+      "base": "divis-",
+      "form": "divisitque",
+      "lemma": "divido",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 1,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,7",
+      "surface": "divisítque",
+      "token": 5
+    },
+    {
+      "base": "aqu-",
+      "form": "aquas",
+      "lemma": "aqua",
+      "previous_in_prior_verses": {
+        "base": 4,
+        "form": 2,
+        "lemma": 4
+      },
+      "previous_in_reading": {
+        "base": 4,
+        "form": 2,
+        "lemma": 4
+      },
+      "reference": "Gn 1,7",
+      "surface": "aquas,",
+      "token": 6
+    },
+    {
+      "base": null,
+      "form": "quae",
+      "lemma": "qui",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,7",
+      "surface": "quæ",
+      "token": 7
+    },
+    {
+      "base": "era-",
+      "form": "erant",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 1,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 1,
+        "lemma": 5
+      },
+      "reference": "Gn 1,7",
+      "surface": "erant",
+      "token": 8
+    },
+    {
+      "base": null,
+      "form": "sub",
+      "lemma": "sub",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,7",
+      "surface": "sub",
+      "token": 9
+    },
+    {
+      "base": "firmament-",
+      "form": "firmamento",
+      "lemma": "firmamentum",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 0,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 0,
+        "lemma": 2
+      },
+      "reference": "Gn 1,7",
+      "surface": "firmaménto,",
+      "token": 10
+    },
+    {
+      "base": null,
+      "form": "ab",
+      "lemma": "a",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 1,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 1,
+        "lemma": 2
+      },
+      "reference": "Gn 1,7",
+      "surface": "ab",
+      "token": 11
+    },
+    {
+      "base": null,
+      "form": "his",
+      "lemma": "hic",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,7",
+      "surface": "his,",
+      "token": 12
+    },
+    {
+      "base": null,
+      "form": "quae",
+      "lemma": "qui",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 1,
+        "lemma": 1
+      },
+      "reference": "Gn 1,7",
+      "surface": "quæ",
+      "token": 13
+    },
+    {
+      "base": "era-",
+      "form": "erant",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 1,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": 3,
+        "form": 2,
+        "lemma": 6
+      },
+      "reference": "Gn 1,7",
+      "surface": "erant",
+      "token": 14
+    },
+    {
+      "base": null,
+      "form": "super",
+      "lemma": "super",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 2,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 2,
+        "lemma": 2
+      },
+      "reference": "Gn 1,7",
+      "surface": "super",
+      "token": 15
+    },
+    {
+      "base": "firmament-",
+      "form": "firmamentum",
+      "lemma": "firmamentum",
+      "previous_in_prior_verses": {
+        "base": 1,
+        "form": 1,
+        "lemma": 1
+      },
+      "previous_in_reading": {
+        "base": 3,
+        "form": 2,
+        "lemma": 3
+      },
+      "reference": "Gn 1,7",
+      "surface": "firmaméntum.",
+      "token": 16
+    },
+    {
+      "base": null,
+      "form": "et",
+      "lemma": "et",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 10,
+        "lemma": 10
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 11,
+        "lemma": 11
+      },
+      "reference": "Gn 1,7",
+      "surface": "Et",
+      "token": 17
+    },
+    {
+      "base": "fact-",
+      "form": "factum",
+      "lemma": "facio",
+      "previous_in_prior_verses": {
+        "base": 2,
+        "form": 0,
+        "lemma": 2
+      },
+      "previous_in_reading": {
+        "base": 2,
+        "form": 0,
+        "lemma": 3
+      },
+      "reference": "Gn 1,7",
+      "surface": "factum",
+      "token": 18
+    },
+    {
+      "base": "es-",
+      "form": "est",
+      "lemma": "sum",
+      "previous_in_prior_verses": {
+        "base": 3,
+        "form": 2,
+        "lemma": 5
+      },
+      "previous_in_reading": {
+        "base": 3,
+        "form": 2,
+        "lemma": 7
+      },
+      "reference": "Gn 1,7",
+      "surface": "est",
+      "token": 19
+    },
+    {
+      "base": null,
+      "form": "ita",
+      "lemma": "ita",
+      "previous_in_prior_verses": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "previous_in_reading": {
+        "base": null,
+        "form": 0,
+        "lemma": 0
+      },
+      "reference": "Gn 1,7",
+      "surface": "ita.",
+      "token": 20
+    }
+  ],
+  "progression": [
+    {
+      "added_tokens": 7,
+      "cumulative_tokens": 7,
+      "distinct_bases": 5,
+      "distinct_forms": 7,
+      "distinct_lemmas": 7,
+      "reference": "Gn 1,1",
+      "repeated_bases_from_prior_verses": [],
+      "repeated_forms_from_prior_verses": [],
+      "repeated_lemmas_from_prior_verses": []
+    },
+    {
       "added_tokens": 18,
       "cumulative_tokens": 25,
+      "distinct_bases": 14,
       "distinct_forms": 21,
       "distinct_lemmas": 18,
-      "distinct_bases": 14,
+      "reference": "Gn 1,2",
+      "repeated_bases_from_prior_verses": [
+        "de-",
+        "terr-"
+      ],
       "repeated_forms_from_prior_verses": [
         "et"
       ],
@@ -37,19 +3671,18 @@
         "deus",
         "et",
         "terra"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "de-",
-        "terr-"
       ]
     },
     {
-      "reference": "Gn 1,3",
       "added_tokens": 8,
       "cumulative_tokens": 33,
+      "distinct_bases": 19,
       "distinct_forms": 26,
       "distinct_lemmas": 22,
-      "distinct_bases": 19,
+      "reference": "Gn 1,3",
+      "repeated_bases_from_prior_verses": [
+        "de-"
+      ],
       "repeated_forms_from_prior_verses": [
         "deus",
         "et"
@@ -58,18 +3691,20 @@
         "deus",
         "et",
         "sum"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "de-"
       ]
     },
     {
-      "reference": "Gn 1,4",
       "added_tokens": 12,
       "cumulative_tokens": 45,
+      "distinct_bases": 23,
       "distinct_forms": 34,
       "distinct_lemmas": 27,
-      "distinct_bases": 23,
+      "reference": "Gn 1,4",
+      "repeated_bases_from_prior_verses": [
+        "de-",
+        "es-",
+        "tenebr-"
+      ],
       "repeated_forms_from_prior_verses": [
         "deus",
         "et"
@@ -80,20 +3715,21 @@
         "lux",
         "sum",
         "tenebrae"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "de-",
-        "es-",
-        "tenebr-"
       ]
     },
     {
-      "reference": "Gn 1,5",
       "added_tokens": 13,
       "cumulative_tokens": 58,
+      "distinct_bases": 28,
       "distinct_forms": 43,
       "distinct_lemmas": 33,
-      "distinct_bases": 28,
+      "reference": "Gn 1,5",
+      "repeated_bases_from_prior_verses": [
+        "es-",
+        "fact-",
+        "luc-",
+        "tenebr-"
+      ],
       "repeated_forms_from_prior_verses": [
         "est",
         "et",
@@ -105,21 +3741,21 @@
         "lux",
         "sum",
         "tenebrae"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "es-",
-        "fact-",
-        "luc-",
-        "tenebr-"
       ]
     },
     {
-      "reference": "Gn 1,6",
       "added_tokens": 13,
       "cumulative_tokens": 71,
+      "distinct_bases": 31,
       "distinct_forms": 51,
       "distinct_lemmas": 36,
-      "distinct_bases": 31,
+      "reference": "Gn 1,6",
+      "repeated_bases_from_prior_verses": [
+        "aqu-",
+        "de-",
+        "dix-",
+        "fi-"
+      ],
       "repeated_forms_from_prior_verses": [
         "aquas",
         "deus",
@@ -136,21 +3772,24 @@
         "et",
         "fio",
         "in"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "aqu-",
-        "de-",
-        "dix-",
-        "fi-"
       ]
     },
     {
-      "reference": "Gn 1,7",
       "added_tokens": 20,
       "cumulative_tokens": 91,
+      "distinct_bases": 32,
       "distinct_forms": 59,
       "distinct_lemmas": 40,
-      "distinct_bases": 32,
+      "reference": "Gn 1,7",
+      "repeated_bases_from_prior_verses": [
+        "aqu-",
+        "de-",
+        "divis-",
+        "era-",
+        "es-",
+        "fact-",
+        "firmament-"
+      ],
       "repeated_forms_from_prior_verses": [
         "ab",
         "aquas",
@@ -171,3656 +3810,17 @@
         "firmamentum",
         "sum",
         "super"
-      ],
-      "repeated_bases_from_prior_verses": [
-        "aqu-",
-        "de-",
-        "divis-",
-        "era-",
-        "es-",
-        "fact-",
-        "firmament-"
       ]
     }
   ],
-  "occurrences": [
-    {
-      "reference": "Gn 1,1",
-      "token": 1,
-      "surface": "In",
-      "form": "in",
-      "lemma": "in",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 2,
-      "surface": "princípio",
-      "form": "principio",
-      "lemma": "principium",
-      "base": "principi-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 3,
-      "surface": "creávit",
-      "form": "creavit",
-      "lemma": "creo",
-      "base": "crea-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 4,
-      "surface": "Deus",
-      "form": "deus",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 5,
-      "surface": "cælum,",
-      "form": "caelum",
-      "lemma": "caelum",
-      "base": "cael-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 6,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,1",
-      "token": 7,
-      "surface": "terram.",
-      "form": "terram",
-      "lemma": "terra",
-      "base": "terr-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 1,
-      "surface": "Terra",
-      "form": "terra",
-      "lemma": "terra",
-      "base": "terr-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 2,
-      "surface": "autem",
-      "form": "autem",
-      "lemma": "autem",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 3,
-      "surface": "erat",
-      "form": "erat",
-      "lemma": "sum",
-      "base": "era-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 4,
-      "surface": "inánis",
-      "form": "inanis",
-      "lemma": "inanis",
-      "base": "inan-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 5,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 6,
-      "surface": "vácua,",
-      "form": "vacua",
-      "lemma": "vacuus",
-      "base": "vacu-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 7,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 2,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 8,
-      "surface": "ténebræ",
-      "form": "tenebrae",
-      "lemma": "tenebrae",
-      "base": "tenebr-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 9,
-      "surface": "erant",
-      "form": "erant",
-      "lemma": "sum",
-      "base": "era-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 10,
-      "surface": "super",
-      "form": "super",
-      "lemma": "super",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 11,
-      "surface": "fáciem",
-      "form": "faciem",
-      "lemma": "facies",
-      "base": "facie-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 12,
-      "surface": "abýssi:",
-      "form": "abyssi",
-      "lemma": "abyssus",
-      "base": "abyss-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 13,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 3,
-        "lemma": 3,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 14,
-      "surface": "Spíritus",
-      "form": "spiritus",
-      "lemma": "spiritus",
-      "base": "spirit-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 15,
-      "surface": "Dei",
-      "form": "dei",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 16,
-      "surface": "ferebátur",
-      "form": "ferebatur",
-      "lemma": "fero",
-      "base": "fer-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 17,
-      "surface": "super",
-      "form": "super",
-      "lemma": "super",
-      "base": null,
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,2",
-      "token": 18,
-      "surface": "aquas.",
-      "form": "aquas",
-      "lemma": "aqua",
-      "base": "aqu-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 1,
-      "surface": "Dixítque",
-      "form": "dixitque",
-      "lemma": "dico",
-      "base": "dix-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 2,
-      "surface": "Deus:",
-      "form": "deus",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 2,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 2,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 3,
-      "surface": "Fiat",
-      "form": "fiat",
-      "lemma": "fio",
-      "base": "fi-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 4,
-      "surface": "lux.",
-      "form": "lux",
-      "lemma": "lux",
-      "base": "lux-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 5,
-      "surface": "Et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 4,
-        "lemma": 4,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 4,
-        "lemma": 4,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 6,
-      "surface": "facta",
-      "form": "facta",
-      "lemma": "facio",
-      "base": "fact-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 7,
-      "surface": "est",
-      "form": "est",
-      "lemma": "sum",
-      "base": "es-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,3",
-      "token": 8,
-      "surface": "lux.",
-      "form": "lux",
-      "lemma": "lux",
-      "base": "lux-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 1,
-      "surface": "Et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 5,
-        "lemma": 5,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 5,
-        "lemma": 5,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 2,
-      "surface": "vidit",
-      "form": "vidit",
-      "lemma": "video",
-      "base": "vid-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 3,
-      "surface": "Deus",
-      "form": "deus",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 3,
-        "base": 3
-      },
-      "previous_in_prior_verses": {
-        "form": 2,
-        "lemma": 3,
-        "base": 3
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 4,
-      "surface": "lucem",
-      "form": "lucem",
-      "lemma": "lux",
-      "base": "luc-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 5,
-      "surface": "quod",
-      "form": "quod",
-      "lemma": "quod",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 6,
-      "surface": "esset",
-      "form": "esset",
-      "lemma": "sum",
-      "base": "es-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 3,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 3,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 7,
-      "surface": "bona:",
-      "form": "bona",
-      "lemma": "bonus",
-      "base": "bon-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 8,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 6,
-        "lemma": 6,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 5,
-        "lemma": 5,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 9,
-      "surface": "divísit",
-      "form": "divisit",
-      "lemma": "divido",
-      "base": "divis-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 10,
-      "surface": "lucem",
-      "form": "lucem",
-      "lemma": "lux",
-      "base": "luc-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 3,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 11,
-      "surface": "a",
-      "form": "a",
-      "lemma": "a",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,4",
-      "token": 12,
-      "surface": "ténebris.",
-      "form": "tenebris",
-      "lemma": "tenebrae",
-      "base": "tenebr-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 1,
-      "surface": "Appellavítque",
-      "form": "appellavitque",
-      "lemma": "appello",
-      "base": "appella-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 2,
-      "surface": "lucem",
-      "form": "lucem",
-      "lemma": "lux",
-      "base": "luc-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 4,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 2,
-        "lemma": 4,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 3,
-      "surface": "Diem,",
-      "form": "diem",
-      "lemma": "dies",
-      "base": "die-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 4,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 7,
-        "lemma": 7,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 7,
-        "lemma": 7,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 5,
-      "surface": "ténebras",
-      "form": "tenebras",
-      "lemma": "tenebrae",
-      "base": "tenebr-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 6,
-      "surface": "Noctem:",
-      "form": "noctem",
-      "lemma": "nox",
-      "base": "noct-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 7,
-      "surface": "factúmque",
-      "form": "factumque",
-      "lemma": "facio",
-      "base": "fact-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 8,
-      "surface": "est",
-      "form": "est",
-      "lemma": "sum",
-      "base": "es-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 4,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 4,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 9,
-      "surface": "véspere",
-      "form": "vespere",
-      "lemma": "vesper",
-      "base": "vesper-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 10,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 8,
-        "lemma": 8,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 7,
-        "lemma": 7,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 11,
-      "surface": "mane,",
-      "form": "mane",
-      "lemma": "mane",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 12,
-      "surface": "dies",
-      "form": "dies",
-      "lemma": "dies",
-      "base": "die-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,5",
-      "token": 13,
-      "surface": "unus.",
-      "form": "unus",
-      "lemma": "unus",
-      "base": "un-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 1,
-      "surface": "Dixit",
-      "form": "dixit",
-      "lemma": "dico",
-      "base": "dix-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 2,
-      "surface": "quoque",
-      "form": "quoque",
-      "lemma": "quoque",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 3,
-      "surface": "Deus:",
-      "form": "deus",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 3,
-        "lemma": 4,
-        "base": 4
-      },
-      "previous_in_prior_verses": {
-        "form": 3,
-        "lemma": 4,
-        "base": 4
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 4,
-      "surface": "Fiat",
-      "form": "fiat",
-      "lemma": "fio",
-      "base": "fi-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 5,
-      "surface": "firmaméntum",
-      "form": "firmamentum",
-      "lemma": "firmamentum",
-      "base": "firmament-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 6,
-      "surface": "in",
-      "form": "in",
-      "lemma": "in",
-      "base": null,
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 7,
-      "surface": "médio",
-      "form": "medio",
-      "lemma": "medius",
-      "base": "medi-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 8,
-      "surface": "aquárum:",
-      "form": "aquarum",
-      "lemma": "aqua",
-      "base": "aqu-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 9,
-      "surface": "et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 9,
-        "lemma": 9,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 9,
-        "lemma": 9,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 10,
-      "surface": "dívidat",
-      "form": "dividat",
-      "lemma": "divido",
-      "base": "divid-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 11,
-      "surface": "aquas",
-      "form": "aquas",
-      "lemma": "aqua",
-      "base": "aqu-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 2,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 12,
-      "surface": "ab",
-      "form": "ab",
-      "lemma": "a",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 1,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,6",
-      "token": 13,
-      "surface": "aquis.",
-      "form": "aquis",
-      "lemma": "aqua",
-      "base": "aqu-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 3,
-        "base": 3
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 1,
-      "surface": "Et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 10,
-        "lemma": 10,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 10,
-        "lemma": 10,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 2,
-      "surface": "fecit",
-      "form": "fecit",
-      "lemma": "facio",
-      "base": "fec-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 0
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 3,
-      "surface": "Deus",
-      "form": "deus",
-      "lemma": "deus",
-      "base": "de-",
-      "previous_in_reading": {
-        "form": 4,
-        "lemma": 5,
-        "base": 5
-      },
-      "previous_in_prior_verses": {
-        "form": 4,
-        "lemma": 5,
-        "base": 5
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 4,
-      "surface": "firmaméntum,",
-      "form": "firmamentum",
-      "lemma": "firmamentum",
-      "base": "firmament-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 5,
-      "surface": "divisítque",
-      "form": "divisitque",
-      "lemma": "divido",
-      "base": "divis-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 1
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 6,
-      "surface": "aquas,",
-      "form": "aquas",
-      "lemma": "aqua",
-      "base": "aqu-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 4,
-        "base": 4
-      },
-      "previous_in_prior_verses": {
-        "form": 2,
-        "lemma": 4,
-        "base": 4
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 7,
-      "surface": "quæ",
-      "form": "quae",
-      "lemma": "qui",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 8,
-      "surface": "erant",
-      "form": "erant",
-      "lemma": "sum",
-      "base": "era-",
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 5,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 5,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 9,
-      "surface": "sub",
-      "form": "sub",
-      "lemma": "sub",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 10,
-      "surface": "firmaménto,",
-      "form": "firmamento",
-      "lemma": "firmamentum",
-      "base": "firmament-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 2,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 11,
-      "surface": "ab",
-      "form": "ab",
-      "lemma": "a",
-      "base": null,
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 2,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 2,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 12,
-      "surface": "his,",
-      "form": "his",
-      "lemma": "hic",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 13,
-      "surface": "quæ",
-      "form": "quae",
-      "lemma": "qui",
-      "base": null,
-      "previous_in_reading": {
-        "form": 1,
-        "lemma": 1,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 14,
-      "surface": "erant",
-      "form": "erant",
-      "lemma": "sum",
-      "base": "era-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 6,
-        "base": 3
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 5,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 15,
-      "surface": "super",
-      "form": "super",
-      "lemma": "super",
-      "base": null,
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 2,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 2,
-        "lemma": 2,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 16,
-      "surface": "firmaméntum.",
-      "form": "firmamentum",
-      "lemma": "firmamentum",
-      "base": "firmament-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 3,
-        "base": 3
-      },
-      "previous_in_prior_verses": {
-        "form": 1,
-        "lemma": 1,
-        "base": 1
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 17,
-      "surface": "Et",
-      "form": "et",
-      "lemma": "et",
-      "base": null,
-      "previous_in_reading": {
-        "form": 11,
-        "lemma": 11,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 10,
-        "lemma": 10,
-        "base": null
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 18,
-      "surface": "factum",
-      "form": "factum",
-      "lemma": "facio",
-      "base": "fact-",
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 3,
-        "base": 2
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 2,
-        "base": 2
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 19,
-      "surface": "est",
-      "form": "est",
-      "lemma": "sum",
-      "base": "es-",
-      "previous_in_reading": {
-        "form": 2,
-        "lemma": 7,
-        "base": 3
-      },
-      "previous_in_prior_verses": {
-        "form": 2,
-        "lemma": 5,
-        "base": 3
-      }
-    },
-    {
-      "reference": "Gn 1,7",
-      "token": 20,
-      "surface": "ita.",
-      "form": "ita",
-      "lemma": "ita",
-      "base": null,
-      "previous_in_reading": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      },
-      "previous_in_prior_verses": {
-        "form": 0,
-        "lemma": 0,
-        "base": null
-      }
-    }
-  ],
-  "forms": [
-    {
-      "rank": 1,
-      "key": "et",
-      "count": 12,
-      "forms": [
-        "et"
-      ],
-      "surfaces": [
-        "et",
-        "Et"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 2,
-      "key": "deus",
-      "count": 5,
-      "forms": [
-        "deus"
-      ],
-      "surfaces": [
-        "Deus",
-        "Deus:"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "aquas",
-      "count": 3,
-      "forms": [
-        "aquas"
-      ],
-      "surfaces": [
-        "aquas.",
-        "aquas",
-        "aquas,"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "erant",
-      "count": 3,
-      "forms": [
-        "erant"
-      ],
-      "surfaces": [
-        "erant"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "est",
-      "count": 3,
-      "forms": [
-        "est"
-      ],
-      "surfaces": [
-        "est"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,5",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "firmamentum",
-      "count": 3,
-      "forms": [
-        "firmamentum"
-      ],
-      "surfaces": [
-        "firmaméntum",
-        "firmaméntum,",
-        "firmaméntum."
-      ],
-      "references": [
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "lucem",
-      "count": 3,
-      "forms": [
-        "lucem"
-      ],
-      "surfaces": [
-        "lucem"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "super",
-      "count": 3,
-      "forms": [
-        "super"
-      ],
-      "surfaces": [
-        "super"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "ab",
-      "count": 2,
-      "forms": [
-        "ab"
-      ],
-      "surfaces": [
-        "ab"
-      ],
-      "references": [
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "fiat",
-      "count": 2,
-      "forms": [
-        "fiat"
-      ],
-      "surfaces": [
-        "Fiat"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "in",
-      "count": 2,
-      "forms": [
-        "in"
-      ],
-      "surfaces": [
-        "In",
-        "in"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "lux",
-      "count": 2,
-      "forms": [
-        "lux"
-      ],
-      "surfaces": [
-        "lux."
-      ],
-      "references": [
-        "Gn 1,3"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "quae",
-      "count": 2,
-      "forms": [
-        "quae"
-      ],
-      "surfaces": [
-        "quæ"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "a",
-      "count": 1,
-      "forms": [
-        "a"
-      ],
-      "surfaces": [
-        "a"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "abyssi",
-      "count": 1,
-      "forms": [
-        "abyssi"
-      ],
-      "surfaces": [
-        "abýssi:"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "appellavitque",
-      "count": 1,
-      "forms": [
-        "appellavitque"
-      ],
-      "surfaces": [
-        "Appellavítque"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "aquarum",
-      "count": 1,
-      "forms": [
-        "aquarum"
-      ],
-      "surfaces": [
-        "aquárum:"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "aquis",
-      "count": 1,
-      "forms": [
-        "aquis"
-      ],
-      "surfaces": [
-        "aquis."
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "autem",
-      "count": 1,
-      "forms": [
-        "autem"
-      ],
-      "surfaces": [
-        "autem"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "bona",
-      "count": 1,
-      "forms": [
-        "bona"
-      ],
-      "surfaces": [
-        "bona:"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "caelum",
-      "count": 1,
-      "forms": [
-        "caelum"
-      ],
-      "surfaces": [
-        "cælum,"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "creavit",
-      "count": 1,
-      "forms": [
-        "creavit"
-      ],
-      "surfaces": [
-        "creávit"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "dei",
-      "count": 1,
-      "forms": [
-        "dei"
-      ],
-      "surfaces": [
-        "Dei"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "diem",
-      "count": 1,
-      "forms": [
-        "diem"
-      ],
-      "surfaces": [
-        "Diem,"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "dies",
-      "count": 1,
-      "forms": [
-        "dies"
-      ],
-      "surfaces": [
-        "dies"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "dividat",
-      "count": 1,
-      "forms": [
-        "dividat"
-      ],
-      "surfaces": [
-        "dívidat"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "divisit",
-      "count": 1,
-      "forms": [
-        "divisit"
-      ],
-      "surfaces": [
-        "divísit"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "divisitque",
-      "count": 1,
-      "forms": [
-        "divisitque"
-      ],
-      "surfaces": [
-        "divisítque"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "dixit",
-      "count": 1,
-      "forms": [
-        "dixit"
-      ],
-      "surfaces": [
-        "Dixit"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "dixitque",
-      "count": 1,
-      "forms": [
-        "dixitque"
-      ],
-      "surfaces": [
-        "Dixítque"
-      ],
-      "references": [
-        "Gn 1,3"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "erat",
-      "count": 1,
-      "forms": [
-        "erat"
-      ],
-      "surfaces": [
-        "erat"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "esset",
-      "count": 1,
-      "forms": [
-        "esset"
-      ],
-      "surfaces": [
-        "esset"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "faciem",
-      "count": 1,
-      "forms": [
-        "faciem"
-      ],
-      "surfaces": [
-        "fáciem"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "facta",
-      "count": 1,
-      "forms": [
-        "facta"
-      ],
-      "surfaces": [
-        "facta"
-      ],
-      "references": [
-        "Gn 1,3"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "factum",
-      "count": 1,
-      "forms": [
-        "factum"
-      ],
-      "surfaces": [
-        "factum"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "factumque",
-      "count": 1,
-      "forms": [
-        "factumque"
-      ],
-      "surfaces": [
-        "factúmque"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "fecit",
-      "count": 1,
-      "forms": [
-        "fecit"
-      ],
-      "surfaces": [
-        "fecit"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "ferebatur",
-      "count": 1,
-      "forms": [
-        "ferebatur"
-      ],
-      "surfaces": [
-        "ferebátur"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "firmamento",
-      "count": 1,
-      "forms": [
-        "firmamento"
-      ],
-      "surfaces": [
-        "firmaménto,"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "his",
-      "count": 1,
-      "forms": [
-        "his"
-      ],
-      "surfaces": [
-        "his,"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "inanis",
-      "count": 1,
-      "forms": [
-        "inanis"
-      ],
-      "surfaces": [
-        "inánis"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "ita",
-      "count": 1,
-      "forms": [
-        "ita"
-      ],
-      "surfaces": [
-        "ita."
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "mane",
-      "count": 1,
-      "forms": [
-        "mane"
-      ],
-      "surfaces": [
-        "mane,"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "medio",
-      "count": 1,
-      "forms": [
-        "medio"
-      ],
-      "surfaces": [
-        "médio"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "noctem",
-      "count": 1,
-      "forms": [
-        "noctem"
-      ],
-      "surfaces": [
-        "Noctem:"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "principio",
-      "count": 1,
-      "forms": [
-        "principio"
-      ],
-      "surfaces": [
-        "princípio"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "quod",
-      "count": 1,
-      "forms": [
-        "quod"
-      ],
-      "surfaces": [
-        "quod"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "quoque",
-      "count": 1,
-      "forms": [
-        "quoque"
-      ],
-      "surfaces": [
-        "quoque"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "spiritus",
-      "count": 1,
-      "forms": [
-        "spiritus"
-      ],
-      "surfaces": [
-        "Spíritus"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "sub",
-      "count": 1,
-      "forms": [
-        "sub"
-      ],
-      "surfaces": [
-        "sub"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "tenebrae",
-      "count": 1,
-      "forms": [
-        "tenebrae"
-      ],
-      "surfaces": [
-        "ténebræ"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "tenebras",
-      "count": 1,
-      "forms": [
-        "tenebras"
-      ],
-      "surfaces": [
-        "ténebras"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "tenebris",
-      "count": 1,
-      "forms": [
-        "tenebris"
-      ],
-      "surfaces": [
-        "ténebris."
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "terra",
-      "count": 1,
-      "forms": [
-        "terra"
-      ],
-      "surfaces": [
-        "Terra"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "terram",
-      "count": 1,
-      "forms": [
-        "terram"
-      ],
-      "surfaces": [
-        "terram."
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "unus",
-      "count": 1,
-      "forms": [
-        "unus"
-      ],
-      "surfaces": [
-        "unus."
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "vacua",
-      "count": 1,
-      "forms": [
-        "vacua"
-      ],
-      "surfaces": [
-        "vácua,"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "vespere",
-      "count": 1,
-      "forms": [
-        "vespere"
-      ],
-      "surfaces": [
-        "véspere"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 14,
-      "key": "vidit",
-      "count": 1,
-      "forms": [
-        "vidit"
-      ],
-      "surfaces": [
-        "vidit"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    }
-  ],
-  "lemmas": [
-    {
-      "rank": 1,
-      "key": "et",
-      "count": 12,
-      "forms": [
-        "et"
-      ],
-      "surfaces": [
-        "et",
-        "Et"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 2,
-      "key": "sum",
-      "count": 8,
-      "forms": [
-        "erant",
-        "erat",
-        "esset",
-        "est"
-      ],
-      "surfaces": [
-        "erat",
-        "erant",
-        "est",
-        "esset"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "deus",
-      "count": 6,
-      "forms": [
-        "dei",
-        "deus"
-      ],
-      "surfaces": [
-        "Deus",
-        "Dei",
-        "Deus:"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 4,
-      "key": "aqua",
-      "count": 5,
-      "forms": [
-        "aquarum",
-        "aquas",
-        "aquis"
-      ],
-      "surfaces": [
-        "aquas.",
-        "aquárum:",
-        "aquas",
-        "aquis.",
-        "aquas,"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 4,
-      "key": "lux",
-      "count": 5,
-      "forms": [
-        "lucem",
-        "lux"
-      ],
-      "surfaces": [
-        "lux.",
-        "lucem"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "facio",
-      "count": 4,
-      "forms": [
-        "facta",
-        "factum",
-        "factumque",
-        "fecit"
-      ],
-      "surfaces": [
-        "facta",
-        "factúmque",
-        "fecit",
-        "factum"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,5",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "firmamentum",
-      "count": 4,
-      "forms": [
-        "firmamento",
-        "firmamentum"
-      ],
-      "surfaces": [
-        "firmaméntum",
-        "firmaméntum,",
-        "firmaménto,",
-        "firmaméntum."
-      ],
-      "references": [
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 8,
-      "key": "a",
-      "count": 3,
-      "forms": [
-        "a",
-        "ab"
-      ],
-      "surfaces": [
-        "a",
-        "ab"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 8,
-      "key": "divido",
-      "count": 3,
-      "forms": [
-        "dividat",
-        "divisit",
-        "divisitque"
-      ],
-      "surfaces": [
-        "divísit",
-        "dívidat",
-        "divisítque"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 8,
-      "key": "super",
-      "count": 3,
-      "forms": [
-        "super"
-      ],
-      "surfaces": [
-        "super"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 8,
-      "key": "tenebrae",
-      "count": 3,
-      "forms": [
-        "tenebrae",
-        "tenebras",
-        "tenebris"
-      ],
-      "surfaces": [
-        "ténebræ",
-        "ténebris.",
-        "ténebras"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "dico",
-      "count": 2,
-      "forms": [
-        "dixit",
-        "dixitque"
-      ],
-      "surfaces": [
-        "Dixítque",
-        "Dixit"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "dies",
-      "count": 2,
-      "forms": [
-        "diem",
-        "dies"
-      ],
-      "surfaces": [
-        "Diem,",
-        "dies"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "fio",
-      "count": 2,
-      "forms": [
-        "fiat"
-      ],
-      "surfaces": [
-        "Fiat"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "in",
-      "count": 2,
-      "forms": [
-        "in"
-      ],
-      "surfaces": [
-        "In",
-        "in"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "qui",
-      "count": 2,
-      "forms": [
-        "quae"
-      ],
-      "surfaces": [
-        "quæ"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 12,
-      "key": "terra",
-      "count": 2,
-      "forms": [
-        "terra",
-        "terram"
-      ],
-      "surfaces": [
-        "terram.",
-        "Terra"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "abyssus",
-      "count": 1,
-      "forms": [
-        "abyssi"
-      ],
-      "surfaces": [
-        "abýssi:"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "appello",
-      "count": 1,
-      "forms": [
-        "appellavitque"
-      ],
-      "surfaces": [
-        "Appellavítque"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "autem",
-      "count": 1,
-      "forms": [
-        "autem"
-      ],
-      "surfaces": [
-        "autem"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "bonus",
-      "count": 1,
-      "forms": [
-        "bona"
-      ],
-      "surfaces": [
-        "bona:"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "caelum",
-      "count": 1,
-      "forms": [
-        "caelum"
-      ],
-      "surfaces": [
-        "cælum,"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "creo",
-      "count": 1,
-      "forms": [
-        "creavit"
-      ],
-      "surfaces": [
-        "creávit"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "facies",
-      "count": 1,
-      "forms": [
-        "faciem"
-      ],
-      "surfaces": [
-        "fáciem"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "fero",
-      "count": 1,
-      "forms": [
-        "ferebatur"
-      ],
-      "surfaces": [
-        "ferebátur"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "hic",
-      "count": 1,
-      "forms": [
-        "his"
-      ],
-      "surfaces": [
-        "his,"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "inanis",
-      "count": 1,
-      "forms": [
-        "inanis"
-      ],
-      "surfaces": [
-        "inánis"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "ita",
-      "count": 1,
-      "forms": [
-        "ita"
-      ],
-      "surfaces": [
-        "ita."
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "mane",
-      "count": 1,
-      "forms": [
-        "mane"
-      ],
-      "surfaces": [
-        "mane,"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "medius",
-      "count": 1,
-      "forms": [
-        "medio"
-      ],
-      "surfaces": [
-        "médio"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "nox",
-      "count": 1,
-      "forms": [
-        "noctem"
-      ],
-      "surfaces": [
-        "Noctem:"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "principium",
-      "count": 1,
-      "forms": [
-        "principio"
-      ],
-      "surfaces": [
-        "princípio"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "quod",
-      "count": 1,
-      "forms": [
-        "quod"
-      ],
-      "surfaces": [
-        "quod"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "quoque",
-      "count": 1,
-      "forms": [
-        "quoque"
-      ],
-      "surfaces": [
-        "quoque"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "spiritus",
-      "count": 1,
-      "forms": [
-        "spiritus"
-      ],
-      "surfaces": [
-        "Spíritus"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "sub",
-      "count": 1,
-      "forms": [
-        "sub"
-      ],
-      "surfaces": [
-        "sub"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "unus",
-      "count": 1,
-      "forms": [
-        "unus"
-      ],
-      "surfaces": [
-        "unus."
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "vacuus",
-      "count": 1,
-      "forms": [
-        "vacua"
-      ],
-      "surfaces": [
-        "vácua,"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "vesper",
-      "count": 1,
-      "forms": [
-        "vespere"
-      ],
-      "surfaces": [
-        "véspere"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 18,
-      "key": "video",
-      "count": 1,
-      "forms": [
-        "vidit"
-      ],
-      "surfaces": [
-        "vidit"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    }
-  ],
-  "bases": [
-    {
-      "rank": 1,
-      "key": "de-",
-      "count": 6,
-      "forms": [
-        "dei",
-        "deus"
-      ],
-      "surfaces": [
-        "Deus",
-        "Dei",
-        "Deus:"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2",
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 2,
-      "key": "aqu-",
-      "count": 5,
-      "forms": [
-        "aquarum",
-        "aquas",
-        "aquis"
-      ],
-      "surfaces": [
-        "aquas.",
-        "aquárum:",
-        "aquas",
-        "aquis.",
-        "aquas,"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "era-",
-      "count": 4,
-      "forms": [
-        "erant",
-        "erat"
-      ],
-      "surfaces": [
-        "erat",
-        "erant"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "es-",
-      "count": 4,
-      "forms": [
-        "esset",
-        "est"
-      ],
-      "surfaces": [
-        "est",
-        "esset"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,4",
-        "Gn 1,5",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 3,
-      "key": "firmament-",
-      "count": 4,
-      "forms": [
-        "firmamento",
-        "firmamentum"
-      ],
-      "surfaces": [
-        "firmaméntum",
-        "firmaméntum,",
-        "firmaménto,",
-        "firmaméntum."
-      ],
-      "references": [
-        "Gn 1,6",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "fact-",
-      "count": 3,
-      "forms": [
-        "facta",
-        "factum",
-        "factumque"
-      ],
-      "surfaces": [
-        "facta",
-        "factúmque",
-        "factum"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,5",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "luc-",
-      "count": 3,
-      "forms": [
-        "lucem"
-      ],
-      "surfaces": [
-        "lucem"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 6,
-      "key": "tenebr-",
-      "count": 3,
-      "forms": [
-        "tenebrae",
-        "tenebras",
-        "tenebris"
-      ],
-      "surfaces": [
-        "ténebræ",
-        "ténebris.",
-        "ténebras"
-      ],
-      "references": [
-        "Gn 1,2",
-        "Gn 1,4",
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "die-",
-      "count": 2,
-      "forms": [
-        "diem",
-        "dies"
-      ],
-      "surfaces": [
-        "Diem,",
-        "dies"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "divis-",
-      "count": 2,
-      "forms": [
-        "divisit",
-        "divisitque"
-      ],
-      "surfaces": [
-        "divísit",
-        "divisítque"
-      ],
-      "references": [
-        "Gn 1,4",
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "dix-",
-      "count": 2,
-      "forms": [
-        "dixit",
-        "dixitque"
-      ],
-      "surfaces": [
-        "Dixítque",
-        "Dixit"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "fi-",
-      "count": 2,
-      "forms": [
-        "fiat"
-      ],
-      "surfaces": [
-        "Fiat"
-      ],
-      "references": [
-        "Gn 1,3",
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "lux-",
-      "count": 2,
-      "forms": [
-        "lux"
-      ],
-      "surfaces": [
-        "lux."
-      ],
-      "references": [
-        "Gn 1,3"
-      ]
-    },
-    {
-      "rank": 9,
-      "key": "terr-",
-      "count": 2,
-      "forms": [
-        "terra",
-        "terram"
-      ],
-      "surfaces": [
-        "terram.",
-        "Terra"
-      ],
-      "references": [
-        "Gn 1,1",
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "abyss-",
-      "count": 1,
-      "forms": [
-        "abyssi"
-      ],
-      "surfaces": [
-        "abýssi:"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "appella-",
-      "count": 1,
-      "forms": [
-        "appellavitque"
-      ],
-      "surfaces": [
-        "Appellavítque"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "bon-",
-      "count": 1,
-      "forms": [
-        "bona"
-      ],
-      "surfaces": [
-        "bona:"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "cael-",
-      "count": 1,
-      "forms": [
-        "caelum"
-      ],
-      "surfaces": [
-        "cælum,"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "crea-",
-      "count": 1,
-      "forms": [
-        "creavit"
-      ],
-      "surfaces": [
-        "creávit"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "divid-",
-      "count": 1,
-      "forms": [
-        "dividat"
-      ],
-      "surfaces": [
-        "dívidat"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "facie-",
-      "count": 1,
-      "forms": [
-        "faciem"
-      ],
-      "surfaces": [
-        "fáciem"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "fec-",
-      "count": 1,
-      "forms": [
-        "fecit"
-      ],
-      "surfaces": [
-        "fecit"
-      ],
-      "references": [
-        "Gn 1,7"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "fer-",
-      "count": 1,
-      "forms": [
-        "ferebatur"
-      ],
-      "surfaces": [
-        "ferebátur"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "inan-",
-      "count": 1,
-      "forms": [
-        "inanis"
-      ],
-      "surfaces": [
-        "inánis"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "medi-",
-      "count": 1,
-      "forms": [
-        "medio"
-      ],
-      "surfaces": [
-        "médio"
-      ],
-      "references": [
-        "Gn 1,6"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "noct-",
-      "count": 1,
-      "forms": [
-        "noctem"
-      ],
-      "surfaces": [
-        "Noctem:"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "principi-",
-      "count": 1,
-      "forms": [
-        "principio"
-      ],
-      "surfaces": [
-        "princípio"
-      ],
-      "references": [
-        "Gn 1,1"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "spirit-",
-      "count": 1,
-      "forms": [
-        "spiritus"
-      ],
-      "surfaces": [
-        "Spíritus"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "un-",
-      "count": 1,
-      "forms": [
-        "unus"
-      ],
-      "surfaces": [
-        "unus."
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "vacu-",
-      "count": 1,
-      "forms": [
-        "vacua"
-      ],
-      "surfaces": [
-        "vácua,"
-      ],
-      "references": [
-        "Gn 1,2"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "vesper-",
-      "count": 1,
-      "forms": [
-        "vespere"
-      ],
-      "surfaces": [
-        "véspere"
-      ],
-      "references": [
-        "Gn 1,5"
-      ]
-    },
-    {
-      "rank": 15,
-      "key": "vid-",
-      "count": 1,
-      "forms": [
-        "vidit"
-      ],
-      "surfaces": [
-        "vidit"
-      ],
-      "references": [
-        "Gn 1,4"
-      ]
-    }
-  ]
+  "schema_version": 1,
+  "scope": "Versículos incorporados às lições, em ordem de leitura; não a Vulgata inteira.",
+  "totals": {
+    "distinct_bases": 32,
+    "distinct_forms": 59,
+    "distinct_lemmas": 40,
+    "tokens": 91,
+    "tokens_with_base": 62,
+    "verses": 7
+  }
 }

@@ -21,7 +21,8 @@ executable latine-lege-core
 -- New source/editorial/distribution pipeline: only packages shipped with GHC.
 library static-build
   hs-source-dirs: build-src
-  exposed-modules: LatineLege.Build.Corpus, LatineLege.Build.Editorial, LatineLege.Build.Hash, LatineLege.Build.JSON, LatineLege.Build.Pipeline, LatineLege.Build.Render
+  exposed-modules: LatineLege.Build.Corpus, LatineLege.Build.Editorial, LatineLege.Build.Hash, LatineLege.Build.JSON, LatineLege.Build.Pipeline, LatineLege.Build.Render, LatineLege.Build.Unicode, LatineLege.Build.Indices, LatineLege.Build.Frequency
+  other-modules: LatineLege.Build.UnicodeTables
   build-depends: base >=4.18 && <5, text, containers, bytestring, directory, filepath
   default-language: Haskell2010
   ghc-options: -Wall
@@ -29,7 +30,7 @@ library static-build
 executable latine-lege-build
   hs-source-dirs: build-app
   main-is: Main.hs
-  build-depends: base, latine-lege-core:static-build
+  build-depends: base, latine-lege-core:static-build, bytestring, text
   default-language: Haskell2010
   ghc-options: -Wall
 
@@ -37,8 +38,8 @@ test-suite static-build-tests
   type: exitcode-stdio-1.0
   hs-source-dirs: build-test
   main-is: Main.hs
-  other-modules: CorpusTest, JSONTest
-  build-depends: base, latine-lege-core:static-build, bytestring, text, containers
+  other-modules: CorpusTest, JSONTest, UnicodeTest, IndicesTest, FrequencyTest
+  build-depends: base, latine-lege-core:static-build, bytestring, text, containers, directory, filepath
   default-language: Haskell2010
   ghc-options: -Wall
 

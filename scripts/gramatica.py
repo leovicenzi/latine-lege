@@ -6,8 +6,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import quote
-from frequencia import normalize
-from indices import exact_word
+from legacy_text import normalize, exact_word
 from flexoes_genesis import bracket_flags
 
 ROOT = Path(__file__).resolve().parents[1]

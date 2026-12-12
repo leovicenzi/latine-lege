@@ -5,8 +5,7 @@ import hashlib
 import json
 from urllib.parse import quote
 
-from frequencia import normalize
-from indices import exact_word
+from legacy_text import normalize, exact_word
 
 EDITORIAL='data/adendos/genesis-1-1-flexoes.json'
 REPORT='data/adendos/genesis-1-1-flexoes-contagens.json'
@@ -162,7 +161,7 @@ def markdown(report):
         lines+=['','### Exemplos comentados','']
         for row in entry['examples']:lines +=[f'- **{row["book"]} {row["chapter"]},{row["verse"]}, palavra {row["word"]}**: `{row["surface"]}` — {row["explanation"]}']
         lines+=['','Fontes: '+', '.join(entry['sources'])+' em [bibliografia etimológica auditada](../data/adendos/genesis-etimologias-fontes.json). Releitura das seções de flexão em cache, sem nova obtenção HTTP.']
-    lines+=['','## Reprodução e controle','','Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py` conta diretamente os arquivos do corpus, valida as exclusões por posição, confere os exemplos e a revisão dos 15 creáta, e gera este relatório e o JSON de contagens. O gerador principal integra a seção somente à biblioteca de Gn 1,1. As famílias provisórias e os IDs dos três índices permanecem inalterados.','','```sh','python3 scripts/construir.py','python3 scripts/construir.py --check','python3 scripts/frequencia.py --check','python3 -m unittest discover -s tests -q','node tests/flexions-browser.cjs','```','','Os hashes de cada livro e da camada editorial acompanham o JSON gerado. Reproduzir as somas não certifica os sentidos nem dispensa revisão filológica. Não houve classificação sintática integral das '+n(report['total'])+' ocorrências selecionadas. A distinção entre contagem gráfica e contagem por caso é essencial, inclusive em Deus, Dei, cæli, terræ e creáta.']
+    lines+=['','## Reprodução e controle','','Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py` conta diretamente os arquivos do corpus, valida as exclusões por posição, confere os exemplos e a revisão dos 15 creáta, e gera este relatório e o JSON de contagens. O gerador principal integra a seção somente à biblioteca de Gn 1,1. As famílias provisórias e os IDs dos três índices permanecem inalterados.','','```sh','python3 scripts/construir.py','python3 scripts/construir.py --check','sh scripts/construir_haskell.sh build','sh scripts/construir_haskell.sh check','python3 -m unittest discover -s tests -q','node tests/flexions-browser.cjs','```','','Os hashes de cada livro e da camada editorial acompanham o JSON gerado. Reproduzir as somas não certifica os sentidos nem dispensa revisão filológica. Não houve classificação sintática integral das '+n(report['total'])+' ocorrências selecionadas. A distinção entre contagem gráfica e contagem por caso é essencial, inclusive em Deus, Dei, cæli, terræ e creáta.']
     return '\n'.join(lines)+'\n'
 
 

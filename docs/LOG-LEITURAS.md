@@ -1,6 +1,6 @@
 # Log acumulado das leituras
 
-> Gerado por `python3 scripts/frequencia.py`. Não editar contagens à mão.
+> Gerado por `sh scripts/construir_haskell.sh build`. Não editar contagens à mão.
 
 Versículos incorporados às lições, em ordem de leitura; não a Vulgata inteira.
 

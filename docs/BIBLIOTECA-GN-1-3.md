@@ -63,7 +63,8 @@ Fontes editoriais: `data/adendos/genesis-1-3.json`, `genesis-1-3-consultas.json`
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -q
 node tests/vocabulary-model.cjs
 # Com Playwright e Chrome no ambiente de desenvolvimento:

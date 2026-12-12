@@ -9,8 +9,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from indices import build_indexes, exact_word, family_rules, next_position
-from frequencia import normalize
+from bisect import bisect_right
+from haskell_build import build_indexes
+from legacy_text import exact_word, normalize
+
+
+def next_position(positions, current):
+    index = bisect_right(positions, current)
+    return positions[index] if index < len(positions) else None
 
 
 class IndexTests(unittest.TestCase):
@@ -145,7 +151,7 @@ class IndexTests(unittest.TestCase):
             for families in invalid:
                 (root / 'data/familias.json').write_text(json.dumps({'families':families}))
                 with self.assertRaises(ValueError):
-                    family_rules(root)
+                    build_indexes({'Genesis': {'1': [{'verse': 1, 'text': 'terra'}]}}, [{'id': 'Genesis'}], root)
 
     def test_next_occurrence_is_strict_and_not_circular(self):
         self.assertEqual(next_position([6,12,14],6),12)

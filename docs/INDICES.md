@@ -10,6 +10,8 @@ Os três índices cobrem as mesmas **612.431 ocorrências** dos 73 livros, mas n
 | 2 · Grafias sem distinção de caixa | Igualdade após **somente** `str.lower()` | 46.570 | 21.741 | 465 |
 | 3 · Agrupamentos lexicais provisórios | Regras editoriais propostas e normalização gráfica de fallback | 46.259 | 21.556 | 461 |
 
+**Implementação atual:** `LatineLege.Build.Indices` calcula os três índices em Haskell; `scripts/indices.py` foi retirado. A igualdade do índice 2 usa lowercase completo padrão Unicode 15.0.0, equivalente a `str.lower()` de Python 3.12, não casefold. IDs, posições, membros e resumos foram comparados integralmente com as saídas anteriores. Veja [contrato Unicode](unicode/README.md) e [migração](MIGRACAO-HASKELL.md).
+
 **Migração de nomenclatura:** o antigo índice 2 passou a ser o **índice 3**, sem mudar seus IDs, membros ou posições. A camada de minúsculas é nova e independente. Documentos de pesquisa na branch separada podem usar a numeração histórica; ela não implica que o novo índice 2 seja semântico.
 
 Os índices 1 e 2 estão completos **para seus critérios gráficos**. O índice 3 tem análise lexical parcial, não é uma lematização completa nem um inventário certificado de raízes, sentidos ou conceitos. Seus 46.259 grupos não devem ser publicados como “46.259 lemas”.
@@ -20,7 +22,7 @@ O índice 3 conserva **13 famílias editoriais propostas**, com **107 grafias ex
 
 ## Ordem, IDs e estabilidade
 
-1. A ordem dos livros é `ORDER` em `scripts/construir.py`: Gênesis primeiro, Apocalipse por último.
+1. A ordem dos livros está em `editorial/livros.tsv`: Gênesis primeiro, Apocalipse por último. As antigas constantes duplicadas `ORDER`/`TITLES` foram retiradas do Python.
 2. Dentro do livro, seguem-se as linhas do original e as palavras de cada versículo. Números de capítulo e versículo não são palavras.
 3. O contador global de ocorrências começa em 1. Cada índice tem seu próprio contador de tipos: uma entrada nova recebe o próximo ID; repetições reutilizam o ID original.
 4. Ordenar ou filtrar uma tabela não renumera entradas. Um ID de primeira aparição não é frequência, posição no ranking ou posição global no corpus.
@@ -126,7 +128,7 @@ Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema p
 
 - `corpus/vulgate/`: originais imutáveis, conferidos pelo manifest.
 - `data/familias.json`: regras propostas e seus limites; editar aqui, não no resultado gerado.
-- `scripts/indices.py`: extração, numeração, partições e estatísticas.
+- `core/build-src/LatineLege/Build/Indices.hs`: extração, numeração, partições e estatísticas; `Unicode.hs` fixa a política analítica.
 - `scripts/construir.py`: integração à construção do leitor.
 - `assets/indices-data.js`, schema **2**: `forms` = `[grafia, ID do grupo provisório, posições]`; `groups` conserva o índice 3 legado. `lowercase_groups` guarda `{label, forms}` do índice 2; `lowercase_ids[fid-1]` aponta para seu ID. IDs são índice do array + 1. `locations` = `[posição inicial, índice do livro, capítulo, versículo, número de palavras]`.
 - `data/estatisticas-indices.json`: resumo gerado dos três índices, contagens por livro e SHA-256 das regras.
@@ -137,7 +139,8 @@ Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema p
 ```sh
 python3 scripts/construir.py
 python3 scripts/construir.py --check
-python3 scripts/frequencia.py --check
+sh scripts/construir_haskell.sh build
+sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs # Node nativo; sem pacotes
 # Opcionais, com Playwright disponível:

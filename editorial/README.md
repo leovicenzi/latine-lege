@@ -36,9 +36,13 @@ A separação restante deve ser feita por contratos de entrada/saída e verifica
 
 - `calculados/frequencias-exatas.json`: contagens gráficas integrais e primeiras posições observadas no corpus local.
 - `data/catalogo.json`, `assets/books/*.js`: dados para distribuição no navegador.
+- `assets/indices-data.js`, `assets/corpus-frequency.js`: três índices/concordâncias e frequência global.
+- `data/estatisticas-indices.json`, `data/repeticoes.json`, `docs/LOG-LEITURAS.md`: resumos, rankings e progressão anotada.
 - `licoes.html`: sete apoios estáticos existentes, gerados a partir das duas camadas de entrada.
 - `assets/style.css`: apresentação copiada, sem transformação do conteúdo.
 - `manifest.json`: caminhos, papéis e SHA-256 dos bytes de entrada e saída; não contém hash de si próprio nem certifica fatos históricos.
+
+As operações analíticas usam Unicode 15.0.0 fixo, separado das superfícies citadas. As tabelas em `core/build-src/LatineLege/Build/UnicodeTables.hs` são dados gerados oficiais, não corpus nem interpretação editorial; procedência/licença estão em `docs/unicode/`. Os geradores Python de índices/frequência foram retirados.
 
 Não edite esses resultados à mão. O diretório ainda é uma construção parcial, não o site completo: links das lições para o leitor e bibliotecas pressupõem integração no site existente. O Pages faz essa integração por whitelist; não publica este diretório editorial nem o código Haskell.
 

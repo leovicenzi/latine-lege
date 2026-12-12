@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from indices import exact_word
+from legacy_text import exact_word, words, normalize
 
 
 def payload(path):
@@ -28,6 +28,12 @@ class EditorialLayerTests(unittest.TestCase):
         rows = (ROOT / 'editorial/livros.tsv').read_text().splitlines()
         self.assertEqual(len(rows), 73)
         self.assertEqual(rows[0], 'Genesis\tGênesis')
+
+    def test_replaced_generators_are_removed_not_archived(self):
+        self.assertFalse((ROOT / 'scripts/indices.py').exists())
+        self.assertFalse((ROOT / 'scripts/frequencia.py').exists())
+        self.assertTrue((ROOT / 'docs/unicode/GenerateTables.hs').exists())
+        self.assertFalse((ROOT / 'docs/unicode/generate_tables.py').exists())
 
     def test_boot_build_has_no_package_download_or_python(self):
         script = (ROOT / 'scripts/construir_haskell.sh').read_text()
@@ -90,9 +96,35 @@ class HaskellBuildTests(unittest.TestCase):
         self.assertEqual({r['form']: r['count'] for r in report['forms']}, dict(counts))
         self.assertEqual({r['form']: r['first'] for r in report['forms']}, first)
 
+    def test_every_normalized_frequency_matches_independent_python(self):
+        counter = collections.Counter()
+        for p in (ROOT / 'corpus/vulgate').glob('*.txt'):
+            for line in p.read_text().splitlines():
+                if line.strip():
+                    counter.update(words(line.split('\t', 2)[2]))
+        actual = json.loads((self.out / 'assets/corpus-frequency.js').read_text().split(' = ', 1)[1].removesuffix(';\n'))
+        self.assertEqual(actual['tokens'], 612431)
+        self.assertEqual(actual['distinct_forms'], 46316)
+        self.assertEqual(actual['forms'], [list(x) for x in sorted(counter.items(), key=lambda x: (-x[1], x[0]))])
+
+    def test_unicode_json_cli_is_utf8_even_with_c_locale(self):
+        samples = ['İ', 'ΟΣ', 'ΟΣΑ', 'ß ẞ ſ ss', 'Cæ\u0301lum Œ', 'a\u0301', 'á', 'Ⅻ²٣', 'क\u093e', '<\u2028\u2029']
+        result = subprocess.run([self.binary, 'unicode'], input=json.dumps(samples).encode(),
+                                env=dict(os.environ, LC_ALL='C'), capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        actual = json.loads(result.stdout.decode('utf-8'))
+        self.assertEqual(actual, [dict(lower=s.lower(), normalized=normalize(s), words=words(s)) for s in samples])
+        for raw in [b'\xff', b'["\\ud800"]', b'{"a":1,"\\u0061":2}']:
+            bad = subprocess.run([self.binary, 'unicode'], input=raw, capture_output=True)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertEqual(bad.stdout, b'')
+            self.assertIn(b'Falha na', bad.stderr)
+
     def test_manifest_identifies_actual_input_and_output_bytes(self):
         m = json.loads((self.out / 'manifest.json').read_text())
         self.assertFalse(m['manifest_self_hash_included'])
+        self.assertEqual(m['unicode'], '15.0.0')
+        self.assertEqual(m['normalization_policy'], 'default-full-lower+NFD-minus-Mn+ae-oe; v1')
         self.assertEqual(m['source']['kind'], 'digital_transcription')
         self.assertEqual(sum(x['role'] == 'textual_source' for x in m['inputs']), 73)
         self.assertTrue(any(x['role'] == 'editorial' for x in m['inputs']))
@@ -120,8 +152,9 @@ class HaskellBuildTests(unittest.TestCase):
 
     def fixture(self):
         folder = Path(tempfile.mkdtemp(prefix='fixture-', dir=self.tmp.name))
-        for d in ['editorial/licoes', 'corpus/vulgate', 'assets']:
+        for d in ['editorial/licoes', 'corpus/vulgate', 'assets', 'data']:
             (folder / d).mkdir(parents=True)
+        shutil.copy2(ROOT / 'data/familias.json', folder / 'data/familias.json')
         for name in ['projeto.json', 'leituras.json']:
             shutil.copy2(ROOT / 'editorial' / name, folder / 'editorial' / name)
         (folder / 'editorial/livros.tsv').write_text('Genesis\tGênesis\n')

@@ -1,5 +1,4 @@
 """Normalização, anotações e geração reproduzível do registro de leitura."""
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -9,9 +8,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location('frequencia', ROOT / 'scripts/frequencia.py')
-freq = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(freq)
+sys.path.insert(0, str(ROOT / 'scripts'))
+import haskell_build as freq
+from legacy_text import words
 
 
 class FrequencyTests(unittest.TestCase):
@@ -19,10 +18,13 @@ class FrequencyTests(unittest.TestCase):
         self.report = freq.build_report()
 
     def test_normalization_before_tokenization(self):
-        self.assertEqual(freq.words('Cæ\u0301lum, ténebræ; œ\u0301!'), ['caelum', 'tenebrae', 'oe'])
-        self.assertEqual(freq.words('1\t2\tTerra.'), ['terra'])
-        self.assertEqual(freq.words('Dixítque ejus uva'), ['dixitque', 'ejus', 'uva'])
-        self.assertNotEqual(freq.words('judex'), freq.words('iudex'))
+        samples = ['Cæ\u0301lum, ténebræ; œ\u0301!', '1\t2\tTerra.', 'Dixítque ejus uva', 'judex', 'iudex']
+        actual = freq.invoke('unicode', value=samples)
+        self.assertEqual([x['words'] for x in actual], [words(s) for s in samples])
+        self.assertEqual(actual[0]['words'], ['caelum', 'tenebrae', 'oe'])
+        self.assertEqual(actual[1]['words'], ['terra'])
+        self.assertEqual(actual[2]['words'], ['dixitque', 'ejus', 'uva'])
+        self.assertNotEqual(actual[3]['words'], actual[4]['words'])
 
     def test_totals_and_counts(self):
         self.assertEqual(self.report['totals'], {
@@ -129,17 +131,17 @@ class FrequencyTests(unittest.TestCase):
         self.assertEqual(self.report['progression'][-1]['added_tokens'],20)
 
     def test_generated_files_are_current_and_deterministic(self):
-        first = freq.outputs()
-        self.assertEqual(first, freq.outputs())
+        first = freq.frequency_outputs()
+        self.assertEqual(first, freq.frequency_outputs())
         for path, expected in first.items():
             with self.subTest(path=path):
                 self.assertEqual(path.read_text(), expected)
         self.assertEqual(json.loads((ROOT / 'data/repeticoes.json').read_text()), self.report)
 
     def test_cli_check_does_not_write(self):
-        paths = list(freq.outputs())
+        paths = list(freq.frequency_outputs())
         before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in paths}
-        subprocess.run([sys.executable, str(ROOT / 'scripts/frequencia.py'), '--check'], check=True, capture_output=True)
+        subprocess.run([freq.binary(), 'report', str(ROOT)], check=True, capture_output=True)
         after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in paths}
         self.assertEqual(before, after)
 
@@ -153,12 +155,12 @@ class FrequencyTests(unittest.TestCase):
             original['verses'].append(original['verses'][0])
             path = root / 'editorial/leituras.json'
             path.write_text(json.dumps(original))
-            with self.assertRaisesRegex(ValueError, 'duas vezes'):
+            with self.assertRaisesRegex(ValueError, 'Duplicate annotated verse'):
                 freq.build_report(root)
             original['verses'].pop()
             original['verses'][1]['tokens'][0]['surface'] = 'terram'
             path.write_text(json.dumps(original))
-            with self.assertRaisesRegex(ValueError, 'não corresponde'):
+            with self.assertRaisesRegex(ValueError, 'surfaces|correspond|Anotação'):
                 freq.build_report(root)
 
     def test_verse_six_reencounters(self):
