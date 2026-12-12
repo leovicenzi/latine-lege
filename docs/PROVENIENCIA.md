@@ -46,6 +46,14 @@ As duas bibliotecas incluem análises editoriais das 25 posições, com 18 lemas
 
 A pesquisa utilizou 91 fontes e registrou 126 tentativas separadamente da pesquisa de traduções/comentários. Foram lidas seções pertinentes de Lewis & Short em Alatius, TLFi via CNRTL, Wiktionary e Jerônimo em transcrição digital. Obras especializadas apenas citadas por esses verbetes não são apresentadas como consultas diretas. Páginas Priberam/Logeion sem o verbete pretendido, mensagens de ausência de conteúdo e bloqueios Etymonline não serviram de evidência. Os dados guardam URLs, datas e hashes, não cópias integrais dos dicionários. Veja [relatório e limites](ETIMOLOGIA-GN-1-1-2.md).
 
+## Dossiês de Gn 1,1 e núcleo Haskell
+
+A pesquisa documental em `data/etymology/genesis-1-1.json` reúne sete dossiês, 100 evidências, 66 recursos/URLs deduplicados e 27 ocorrências selecionadas. Os 112 registros da auditoria distinguem 92 tentativas HTTP novas de 20 registros locais/de cache/controle; não são 112 fontes independentes nem novas atestações. A API Dicionário Aberto não foi confundida com fac-símile ou edição antiga identificada. Quatro caches Priberam, antes descartados, foram reavaliados como úteis nesta pesquisa após leitura dos verbetes e confirmação de seus hashes; a auditoria antiga permanece como registro histórico. Extratos latinos de cache têm hash próprio, não falsa verificação do HTML original ausente.
+
+Foram lidas passagens de Terêncio, Lucrécio e Cícero na The Latin Library, sem certificar edição-base ou manuscritos. A abertura de Gênesis em IA `bub_gb_bPXlOFEn6NYC`, p. 1, foi examinada em imagem; 1598 é data reportada pelo catálogo, não frontispício datado conferido nem origem das palavras. O núcleo mantém notícias secundárias, papéis temporais e leituras observadas separados. Estudos apenas citados por verbetes não foram apresentados como leitura direta. Corpos integrais e respostas ficam no cache privado; apenas referências, hashes, trechos breves e paráfrases entram no projeto.
+
+O código Haskell é ferramenta de desenvolvimento offline, sem carga no leitor e sem republicar o atlas. IDs/datas/decisões/relações têm tipos próprios; parte dos registros bibliográficos ainda é JSON sob validação. Os testes verificam integridade e comportamento, não conclusões filológicas. Não foram estabelecidas primeiras ocorrências absolutas, datas de surgimento ou rotas. Veja [pesquisa, auditoria e limites](ETIMOLOGIA-CORE-GN-1-1.md).
+
 ## Biblioteca de Gn 1,2
 
 `data/adendos/genesis-1-2.json` contém 22 citações de tradução, 18 fichas contextuais, 13 comentários, três fichas de transmissão/comparação e dez exercícios. `genesis-1-2-consultas.json` registra 42 obtenções: 36 consultadas/utilizadas, cinco obtidas sem uso como evidência e uma resposta inadequada, todas com HTTP200. A bibliografia tem essas 36 fontes externas e a proveniência local. Os hashes foram conferidos com os corpos recebidos; não certificam qualidade filológica.

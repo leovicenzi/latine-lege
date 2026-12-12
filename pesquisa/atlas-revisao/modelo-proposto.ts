@@ -1,4 +1,5 @@
-/* PROPOSTA DE DOMÍNIO — não carregada pela aplicação, sem migração automática.
+/* PROPOSTA HISTÓRICA DE DOMÍNIO — não carregada pela aplicação, sem migração automática.
+ * O trabalho ativo passou ao Haskell em core/; ver docs/ETIMOLOGIA-CORE-GN-1-1.md.
  * Tipos não certificam fatos: exigem validação editorial e de referências.
  * Não existe birthYear em Lexeme, nem coordenada obrigatória em palavra.
  */

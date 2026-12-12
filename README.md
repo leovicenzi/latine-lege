@@ -93,6 +93,21 @@ A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1�
 
 `Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o renderizador `scripts/etimologias_genesis.py`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
 
+## Núcleo Haskell e pesquisa documental de Gn 1,1
+
+O novo núcleo em `core/` valida e consulta dossiês de evidências, sem substituir o leitor ou republicar o atlas. A pesquisa das sete palavras reúne **100 evidências, 66 recursos/URLs deduplicados, 27 ocorrências selecionadas e nove notícias secundárias**, com fontes, loci, incertezas e auditoria. Inclui leitura de Terêncio, Lucrécio e Cícero em transcrições identificadas como tais, além de Gn 1,1 conferido em imagem de um impresso catalogado como de 1598 — data bibliográfica reportada, não primeira ocorrência dos lexemas.
+
+O núcleo separa contagem gráfica, identificação lexical, relações etimológicas e papéis das datas. Não decide identidade de palavras por busca fuzzy, não fabrica ano de origem e mantém resultados temporalmente incomparáveis. **Essas 27 ocorrências são uma seleção documental, não os totais globais da seção de flexões abaixo.** Consulte o [relatório, pesquisa e limites](docs/ETIMOLOGIA-CORE-GN-1-1.md); entrada editorial em `data/etymology/genesis-1-1.json`, contrato e comandos em `core/SCHEMA.md` e `core/README.md`.
+
+```sh
+cd core
+cabal build all
+cabal test all --test-show-details=direct
+cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
+```
+
+GHC/Cabal são ferramentas de desenvolvimento, sem nova dependência de execução no site, backend ou estado pessoal persistido. Instalação inicial de dependências pode usar rede; consultas são offline. Parte do modelo bibliográfico ainda é JSON validado; IDs, datas, relações e decisões têm ADTs Haskell. Pesquisa filológica externa e identificação de testemunhos continuam pendentes.
+
 ## Flexões e contagens das sete palavras de Gn 1,1
 
 A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **sete fichas e 40 formas de referência atestadas**, com análise gramatical, grafias exatas, exemplos comentados e ocorrências no corpus completo. Os totais por lema/palavra são: **in: 22.662; principium: 70; creo: 89; deus: 5.177; caelum: 836; et: 51.038; terra: 3.153**. `in` e `et` são invariáveis, não paradigmas flexionais.

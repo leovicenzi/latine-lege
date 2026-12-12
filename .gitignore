@@ -4,6 +4,9 @@ corpus/matos-soares/
 __pycache__/
 *.py[cod]
 node_modules/
+# Núcleo Haskell: artefatos locais de desenvolvimento, não publicar.
+core/dist-newstyle/
+core/.ghc.environment.*
 .env
 .env.*
 !.env.example

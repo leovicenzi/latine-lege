@@ -1,0 +1,59 @@
+name: Conferir núcleo Haskell e dossiês
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'core/**'
+      - 'data/etymology/**'
+      - 'scripts/verificar_etimologia_core.py'
+      - 'tests/test_etymology_core.py'
+      - '.github/workflows/haskell-core.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        id: haskell
+        with:
+          ghc-version: '9.14.1'
+          cabal-version: '3.18.2.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/packages
+            ~/.cache/cabal/packages
+            ${{ steps.haskell.outputs.cabal-store }}
+            core/dist-newstyle
+          key: ${{ runner.os }}-ghc914-core-${{ hashFiles('core/*.cabal', 'core/cabal.project*') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc914-core-
+      - name: Compilar e testar o núcleo puro
+        working-directory: core
+        run: |
+          cabal update
+          cabal build all
+          cabal test all --test-show-details=direct
+          sh test/cli.sh
+      - name: Conferir o dossiê real e os bytes do corpus
+        run: |
+          python3 scripts/verificar_etimologia_core.py
+          export LATINE_LEGE_CORE="$(cd core && cabal list-bin exe:latine-lege-core)"
+          python3 -m unittest discover -s tests -p test_etymology_core.py -v
+          cd core
+          cabal run latine-lege-core -- validate ../data/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- summary ../data/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- counts ../data/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
+          cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-caelum --axis witness
+          cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-in --axis reported
