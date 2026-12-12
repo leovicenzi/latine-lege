@@ -1,9 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Typed editorial overlay. No lexical, grammatical or historical inference.
 module LatineLege.Build.Editorial
-  ( Project(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
+  ( Project(..), AnalysesPaths(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
   , parseProject, parseCatalog, parseReadings, parseLessons, validateLessons
-  , objectFields, required, asText, asArray, asInteger, textField, intField
+  , objectFields, required, asText, asArray, asInteger, textField, intField, relativePath, analysisInputPath
   ) where
 
 import Control.Monad (unless, forM)
@@ -18,7 +18,12 @@ import LatineLege.Build.Corpus
 data Project = Project
   { sourceId :: Text, sourceDirectory :: FilePath, catalogPath :: FilePath
   , sourceLimitations :: Text, readingsPath :: FilePath, lessonsDirectory :: FilePath
+  , analysesPaths :: Maybe AnalysesPaths
   } deriving (Eq, Show)
+data AnalysesPaths = AnalysesPaths
+  { flexionsPath :: FilePath, etymologySourcesPath :: FilePath
+  , grammarPath :: FilePath, grammarSourcesPath :: FilePath
+  } deriving (Eq,Show)
 data Annotation = Annotation { annotationSurface :: Text, annotationLemma :: Text, annotationBase :: Maybe Text } deriving (Eq,Show)
 data Reading = Reading { readingBook :: Text, readingChapter :: Int, readingVerse :: Int, readingReference :: Text, readingTokens :: [Annotation] } deriving (Eq,Show)
 data WordSupport = WordSupport { supportSurface :: Text, supportGloss :: Text, supportHint :: Text } deriving (Eq,Show)
@@ -65,18 +70,37 @@ relativePath t = do
           && all (`notElem` ["", ".", ".."]) (T.splitOn "/" t)) (Left "Unsafe project-relative path")
   pure (T.unpack t)
 
+-- The remaining editorial data/ namespace is mixed: known generated reports
+-- must not become inputs merely because they are also JSON under data/.
+analysisInputPath :: Text -> Either String FilePath
+analysisInputPath t = do
+  path <- relativePath t
+  unless (any (`T.isPrefixOf` t) ["editorial/","data/"]) (Left "Analyses must use source/editorial data, not distribution paths")
+  unless (t `notElem` ["data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"
+                     ,"data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json"])
+    (Left "Calculated output cannot be an editorial input")
+  pure path
+
 parseProject :: J.Value -> Either String Project
 parseProject v = do
-  fs <- objectFields ["schema_version","textual_source","editorial"] [] v
+  fs <- objectFields ["schema_version","textual_source","editorial"] ["analyses"] v
   version <- intField fs "schema_version"
   unless (version == 1) (Left "Unsupported project schema")
   src <- required fs "textual_source" >>= objectFields ["id","directory","catalog","kind","limitations"] []
   kind <- textField src "kind"
   unless (kind == "digital_transcription") (Left "This importer supports digital_transcription, not an autograph claim")
   ed <- required fs "editorial" >>= objectFields ["readings","lessons"] []
+  analyses <- case lookup "analyses" fs of
+    Nothing -> Right Nothing
+    Just value -> do
+      fields <- objectFields ["flexions","etymology_sources","grammar","grammar_sources"] [] value
+      paths <- mapM (\key -> textField fields key >>= analysisInputPath) ["flexions","etymology_sources","grammar","grammar_sources"]
+      case paths of
+        [a,b,c,d] -> Right (Just (AnalysesPaths a b c d))
+        _ -> Left "Invalid internal analysis paths"
   Project <$> (textField src "id" >>= nonempty) <*> (textField src "directory" >>= relativePath)
           <*> (textField src "catalog" >>= relativePath) <*> textField src "limitations"
-          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath)
+          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath) <*> pure analyses
 
 parseCatalog :: Text -> Either String [(Text,Text)]
 parseCatalog input = do

@@ -11,8 +11,8 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from flexoes_genesis import EDITORIAL,REPORT,bracket_flags,build,markdown,render
-from legacy_text import exact_word
+from material_bridge import FLEXION_EDITORIAL as EDITORIAL, FLEXION_REPORT as REPORT, build_flexions as build, flexion_markdown as markdown, flexion_html as render
+from text_oracle import exact_word, bracket_flags
 
 class Markup(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[]
@@ -97,7 +97,10 @@ class Flexions(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             for name in ['corpus','data/adendos','data']:(root/name).mkdir(exist_ok=True,parents=True)
-            (root/'corpus/vulgate').symlink_to(ROOT/'corpus/vulgate',target_is_directory=True)
+            shutil.copytree(ROOT/'corpus/vulgate', root/'corpus/vulgate')
+            (root/'editorial').mkdir()
+            for name in ['projeto.json','livros.tsv']:
+                shutil.copyfile(ROOT/'editorial'/name,root/'editorial'/name)
             for name in ['data/catalogo.json','data/adendos/genesis-etimologias-fontes.json']:shutil.copyfile(ROOT/name,root/name)
             data=json.loads((ROOT/EDITORIAL).read_text());change(data)
             (root/EDITORIAL).write_text(json.dumps(data,ensure_ascii=False))

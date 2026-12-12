@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 from etimologias_genesis import render as etymology_html
-from flexoes_genesis import REPORT as FLEXION_REPORT, render as flexion_html
+from material_bridge import FLEXION_REPORT, flexion_html
 
 LANGUAGES={'la':'Latim','pt':'Português','es':'Espanhol','fr':'Francês','it':'Italiano','en':'Inglês','ca':'Catalão','gl':'Galego / galego-português','ro':'Romeno'}
 

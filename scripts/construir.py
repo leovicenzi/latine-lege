@@ -16,8 +16,7 @@ import sys
 
 from haskell_build import ROOT, bundle, corpus, build_report, frequency_outputs
 from adendo_genesis import outputs as addendum_outputs
-from flexoes_genesis import build as build_flexions, outputs as flexion_outputs
-from gramatica import build as build_grammar, render as render_grammar, outputs as grammar_outputs
+from material_bridge import build_flexions, flexion_outputs, build_grammar, grammar_html as render_grammar, grammar_outputs
 
 def js_json(value, *, sort_keys=False):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=sort_keys).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')

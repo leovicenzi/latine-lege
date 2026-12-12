@@ -1,0 +1,62 @@
+{-# LANGUAGE OverloadedStrings #-}
+-- Strict project-local IO boundary shared by the build and diagnostic commands.
+module LatineLege.Build.Inputs
+  ( Input, checked, load, decode, json, inside, loadProject, importProjectCorpus ) where
+
+import Control.Monad (forM, unless)
+import qualified Data.ByteString as B
+import Data.List (sort)
+import Data.Text (Text)
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as E
+import System.Directory (canonicalizePath, listDirectory)
+import System.FilePath
+import LatineLege.Build.Corpus
+import LatineLege.Build.Editorial
+import qualified LatineLege.Build.JSON as J
+
+type Input = (FilePath,B.ByteString)
+
+checked :: Either String a -> IO a
+checked = either (ioError . userError) pure
+
+inside :: FilePath -> FilePath -> Bool
+inside root path = let relative = makeRelative root path in not (isAbsolute relative) && relative /= ".." && not (".." `elem` splitDirectories relative)
+
+load :: FilePath -> FilePath -> IO Input
+load root rel = do
+  _ <- checked (relativePath (T.pack rel))
+  actual <- canonicalizePath (root </> rel)
+  unless (inside root actual) (ioError (userError "Input resolves outside project"))
+  bytes <- B.readFile actual
+  pure (rel,bytes)
+
+decode :: Input -> IO Text
+decode (path,bytes) = either (\e -> ioError (userError (path ++ ": invalid UTF-8: " ++ show e))) pure (E.decodeUtf8' bytes)
+
+json :: Input -> IO J.Value
+json bytes = decode bytes >>= checked . J.parseJSON
+
+loadProject :: FilePath -> IO (FilePath,Project,Input)
+loadProject rootPath = do
+  root <- canonicalizePath rootPath
+  input <- load root "editorial/projeto.json"
+  project <- json input >>= checked . parseProject
+  unless ("corpus/" `prefix` sourceDirectory project && all ("editorial/" `prefix`) [catalogPath project,readingsPath project,lessonsDirectory project])
+    (ioError (userError "Source/editorial layer paths must remain in corpus/ and editorial/"))
+  pure (root,project,input)
+  where prefix start value = take (length start) value == start
+
+importProjectCorpus :: FilePath -> Project -> IO (Corpus,[Input],Input)
+importProjectCorpus root project = do
+  catalogInput <- load root (catalogPath project)
+  meta <- decode catalogInput >>= checked . parseCatalog
+  directory <- canonicalizePath (root </> sourceDirectory project)
+  unless (inside root directory) (ioError (userError "Textual source directory resolves outside project"))
+  actual <- listDirectory directory
+  let names = sort [name | name <- actual, takeExtension name == ".txt"]
+  unless (names == sort [T.unpack key <.> "txt" | (key,_) <- meta]) (ioError (userError "Catalogue and textual source files differ"))
+  textualInputs <- forM meta $ \(key,_) -> load root (sourceDirectory project </> T.unpack key <.> "txt")
+  textual <- mapM decode textualInputs
+  corpus <- checked (parseCorpus meta (zip (map fst meta) textual))
+  pure (corpus,textualInputs,catalogInput)

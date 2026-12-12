@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from legacy_text import exact_word, words, normalize
+from text_oracle import exact_word, words, normalize
 
 
 def payload(path):
@@ -32,6 +32,11 @@ class EditorialLayerTests(unittest.TestCase):
     def test_replaced_generators_are_removed_not_archived(self):
         self.assertFalse((ROOT / 'scripts/indices.py').exists())
         self.assertFalse((ROOT / 'scripts/frequencia.py').exists())
+        self.assertFalse((ROOT / 'scripts/flexoes_genesis.py').exists())
+        self.assertFalse((ROOT / 'scripts/gramatica.py').exists())
+        self.assertFalse((ROOT / 'scripts/legacy_text.py').exists())
+        for path in (ROOT / 'scripts').glob('*.py'):
+            self.assertNotIn('text_oracle', path.read_text())
         self.assertTrue((ROOT / 'docs/unicode/GenerateTables.hs').exists())
         self.assertFalse((ROOT / 'docs/unicode/generate_tables.py').exists())
 
@@ -145,6 +150,34 @@ class HaskellBuildTests(unittest.TestCase):
         self.command('check', ROOT, missing, ok=False)
         self.assertFalse(missing.exists())
 
+    def test_materials_are_calculated_and_rendered_by_haskell(self):
+        for path in ['data/gramatica-contagens.json', 'data/adendos/genesis-1-1-flexoes-contagens.json']:
+            self.assertEqual(json.loads((self.out / path).read_text()), json.loads((ROOT / path).read_text()))
+        self.assertEqual((self.out / 'estatisticas/gramatica/index.html').read_bytes(),
+                         (ROOT / 'estatisticas/gramatica/index.html').read_bytes())
+        self.assertEqual((self.out / 'docs/FLEXOES-GN-1-1.md').read_bytes(), (ROOT / 'docs/FLEXOES-GN-1-1.md').read_bytes())
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        checked_refs = manifest['reference_checks']
+        self.assertTrue(any(x['path'] == 'docs/FLEXOES-GN-1-1.md' for x in checked_refs))
+        self.assertTrue(all(x['verification'] == 'existence_only; bytes_not_used_for_calculation' for x in checked_refs))
+        self.assertNotIn('docs/FLEXOES-GN-1-1.md', [x['path'] for x in manifest['inputs']])
+        roles = {x['path']: x['role'] for x in manifest['outputs']}
+        self.assertEqual(roles['data/gramatica-contagens.json'], 'calculated')
+        self.assertEqual(roles['estatisticas/gramatica/index.html'], 'distribution')
+
+    def test_renderer_rejects_unsafe_prefix_and_malformed_reports(self):
+        for value in [dict(kind='grammar_html', report={}, prefix='\" onclick=\"bad'),
+                      dict(kind='flexion_html', report={}), dict(kind='heat', value=-1, maximum=10)]:
+            p = subprocess.run([self.binary, 'render', str(ROOT)], input=json.dumps(value).encode(), capture_output=True)
+            self.assertNotEqual(p.returncode, 0)
+            self.assertEqual(p.stdout, b'')
+
+    def test_partial_project_makes_no_grammatical_claims(self):
+        folder = self.fixture()
+        result = self.command('export', folder)
+        self.assertIsNone(json.loads(result.stdout)['materials'])
+        self.assertFalse((folder / 'dist').exists())
+
     def test_cannot_overwrite_inputs(self):
         self.command('build', ROOT, ROOT / 'editorial', ok=False)
         self.command('build', ROOT, ROOT / 'corpus', ok=False)
@@ -157,6 +190,9 @@ class HaskellBuildTests(unittest.TestCase):
         shutil.copy2(ROOT / 'data/familias.json', folder / 'data/familias.json')
         for name in ['projeto.json', 'leituras.json']:
             shutil.copy2(ROOT / 'editorial' / name, folder / 'editorial' / name)
+        config = json.loads((folder / 'editorial/projeto.json').read_text())
+        config.pop('analyses')  # A valid partial project, with no grammatical claims.
+        (folder / 'editorial/projeto.json').write_text(json.dumps(config))
         (folder / 'editorial/livros.tsv').write_text('Genesis\tGênesis\n')
         readings = json.loads((folder / 'editorial/leituras.json').read_text())
         readings['verses'] = readings['verses'][:1]
@@ -166,6 +202,43 @@ class HaskellBuildTests(unittest.TestCase):
         first = (ROOT / 'corpus/vulgate/Genesis.txt').read_text().splitlines()[0]
         (folder / 'corpus/vulgate/Genesis.txt').write_text(first + '\n')
         return folder
+
+    def test_analysis_paths_cannot_consume_generated_outputs(self):
+        folder = self.fixture()
+        config = json.loads((folder / 'editorial/projeto.json').read_text())
+        config['analyses'] = dict(json.loads((ROOT / 'editorial/projeto.json').read_text())['analyses'])
+        for path, diagnostic in [
+            ('dist/forged-grammar.json', 'Analyses must use source/editorial data'),
+            ('data/gramatica-contagens.json', 'Calculated output cannot be an editorial input'),
+            ('data/adendos/genesis-1-1-flexoes-contagens.json', 'Calculated output cannot be an editorial input'),
+        ]:
+            with self.subTest(path=path):
+                config['analyses']['grammar'] = path
+                (folder / 'editorial/projeto.json').write_text(json.dumps(config))
+                p = self.command('build', folder, 'dist/out', ok=False)
+                self.assertIn(diagnostic, p.stderr)
+                self.assertFalse((folder / 'dist').exists())
+
+    def test_analysis_alias_cannot_turn_calculated_report_into_input(self):
+        folder = self.fixture()
+        config = json.loads((folder / 'editorial/projeto.json').read_text())
+        config['analyses'] = dict(json.loads((ROOT / 'editorial/projeto.json').read_text())['analyses'])
+        config['analyses']['flexions'] = 'data/linked.json'
+        (folder / 'editorial/projeto.json').write_text(json.dumps(config))
+        (folder / 'data/gramatica-contagens.json').write_text('{}')
+        (folder / 'data/linked.json').symlink_to('gramatica-contagens.json')
+        p = self.command('build', folder, 'dist/out', ok=False)
+        self.assertIn('Calculated output cannot be an editorial input', p.stderr)
+        self.assertFalse((folder / 'dist').exists())
+        self.assertEqual((folder / 'data/gramatica-contagens.json').read_text(), '{}')
+
+    def test_input_alias_is_rejected_before_directory_enumeration(self):
+        folder = self.fixture()
+        shutil.rmtree(folder / 'corpus/vulgate')
+        (folder / 'corpus/vulgate').symlink_to(ROOT / 'corpus/vulgate', target_is_directory=True)
+        p = self.command('build', folder, 'dist/out', ok=False)
+        self.assertIn('Textual source directory resolves outside project', p.stderr)
+        self.assertFalse((folder / 'dist').exists())
 
     def test_invalid_overlay_and_invalid_utf8_do_not_emit_partial_output(self):
         folder = self.fixture()

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from bisect import bisect_right
 from haskell_build import build_indexes
-from legacy_text import exact_word, normalize
+from text_oracle import exact_word, normalize
 
 
 def next_position(positions, current):

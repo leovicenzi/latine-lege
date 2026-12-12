@@ -11,7 +11,14 @@ on:
       - 'docs/unicode/**'
       - 'data/familias.json'
       - 'scripts/haskell_build.py'
-      - 'scripts/legacy_text.py'
+      - 'scripts/material_bridge.py'
+      - 'tests/text_oracle.py'
+      - 'tests/test_grammar.py'
+      - 'tests/test_flexions.py'
+      - 'data/gramatica-*.json'
+      - 'data/adendos/genesis-1-1-flexoes.json'
+      - 'data/adendos/genesis-etimologias-fontes.json'
+      - 'assets/grammar.*'
       - 'scripts/construir_haskell.sh'
       - 'tests/test_haskell_build.py'
       - 'data/etymology/**'
@@ -42,6 +49,9 @@ jobs:
           sh scripts/construir_haskell.sh check
           sh scripts/construir_haskell.sh verify-legacy
           LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
+          for suite in test_grammar.py test_flexions.py; do
+            LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p "$suite" -v
+          done
       - name: Comparar Unicode completo com Python 3.12 como oráculo independente
         run: |
           ghc -O1 -Wall -Werror -package-env - -hide-all-packages -no-user-package-db \

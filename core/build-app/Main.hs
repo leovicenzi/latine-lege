@@ -11,6 +11,7 @@ import qualified LatineLege.Build.JSON as J
 import LatineLege.Build.Unicode (lowerText, normalize, wordsNormalized)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Pipeline
+import LatineLege.Build.Materials
 
 main :: IO ()
 main = run `catch` failure
@@ -22,6 +23,9 @@ main = run `catch` failure
       case args of
         ["export",root] -> prepare root >>= emit . exportBundle
         ["report",root] -> readingBundle root >>= emit
+        ["flexions",root] -> flexionsBundle root >>= emit
+        ["grammar",root] -> input >>= grammarBundle root >>= emit
+        ["render",root] -> input >>= renderMaterial root >>= emit
         ["analyze"] -> input >>= checked . analyzeBundle >>= emit
         ["unicode"] -> do
           value <- input
@@ -33,7 +37,7 @@ main = run `catch` failure
         ["verify-legacy",root] -> do
           plan <- prepare root
           verifyLegacy root plan
-          putStrLn "Paridade: lições idênticas em bytes; livros, índices e frequências comparados por conteúdo JSON."
+          putStrLn "Paridade: HTML conferido em bytes; livros, índices, frequências e inventários comparados por conteúdo JSON."
         [command,root,output] | command `elem` ["build","check"] -> do
           target <- safeOutputDirectory root output
           plan <- prepare root
@@ -41,7 +45,7 @@ main = run `catch` failure
           let counts = corpusCounts (planCorpus plan)
           putStrLn ("Construção Haskell " ++ (if command == "check" then "conferida" else "gerada") ++ ": " ++ show counts)
           putStrLn "Artefatos parciais em dist/: não uma distribuição completa do site."
-        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (verify-legacy|export|report) ROOT | analyze | unicode" >> exitFailure
+        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (verify-legacy|export|report|flexions) ROOT | (grammar|render) ROOT < JSON | analyze | unicode" >> exitFailure
     emit = B.putStr . E.encodeUtf8 . (<> "\n") . J.renderJSON
     checked = either (ioError . userError) pure
     input = do

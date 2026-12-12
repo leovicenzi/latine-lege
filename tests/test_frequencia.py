@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import haskell_build as freq
-from legacy_text import words
+from text_oracle import words
 
 
 class FrequencyTests(unittest.TestCase):

@@ -1,8 +1,7 @@
-"""Compatibilidade textual APENAS para gramática/flexões ainda em Python.
+"""Oráculos independentes APENAS de testes, não usados na construção do site.
 
-Os índices e as frequências publicados são calculados em Haskell, com política
-Unicode versionada. Estes auxiliares antigos permanecem para não confundir uma
-migração parcial com a retirada de todos os consumidores Python.
+Os cálculos publicados são Haskell; estes auxiliares Python permitem comparar
+contagens/grafias/colchetes sem testar uma implementação contra si mesma.
 """
 from functools import lru_cache
 import re
@@ -45,3 +44,22 @@ def read_verse(root, reading):
     if len(matches) != 1:
         raise ValueError(f'Referência ausente ou duplicada: {reading["reference"]}')
     return matches[0]
+
+
+def bracket_flags(surfaces):
+    depth, result = 0, []
+    for surface in surfaces:
+        inside = False
+        for char in surface:
+            if char == '[':
+                depth += 1
+            elif char == ']':
+                depth -= 1
+                if depth < 0:
+                    raise ValueError('Colchetes desequilibrados no corpus')
+            elif char.isalpha() and depth:
+                inside = True
+        result.append(inside)
+    if depth:
+        raise ValueError('Trecho entre colchetes atravessa versículos; exige revisão')
+    return result

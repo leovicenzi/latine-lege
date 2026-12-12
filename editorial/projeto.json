@@ -10,5 +10,11 @@
   "editorial": {
     "readings": "editorial/leituras.json",
     "lessons": "editorial/licoes"
+  },
+  "analyses": {
+    "flexions": "data/adendos/genesis-1-1-flexoes.json",
+    "etymology_sources": "data/adendos/genesis-etimologias-fontes.json",
+    "grammar": "data/gramatica-contextual.json",
+    "grammar_sources": "data/gramatica-fontes.json"
   }
 }

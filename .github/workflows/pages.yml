@@ -50,6 +50,7 @@ jobs:
           # A navegação será testada com os payloads produzidos pelo Haskell.
           cp dist/haskell/assets/books/*.js assets/books/
           cp dist/haskell/assets/indices-data.js dist/haskell/assets/corpus-frequency.js assets/
+          cp dist/haskell/estatisticas/gramatica/index.html estatisticas/gramatica/index.html
 
       - name: Preparar Node para conferir os mapas
         uses: actions/setup-node@v4
@@ -100,7 +101,11 @@ jobs:
           manifest = json.loads((generated / 'manifest.json').read_text())
           allowed = {'licoes.html', 'assets/style.css', 'data/catalogo.json', 'calculados/frequencias-exatas.json',
                      'assets/indices-data.js', 'assets/corpus-frequency.js', 'data/estatisticas-indices.json',
-                     'data/repeticoes.json', 'docs/LOG-LEITURAS.md'}
+                     'data/repeticoes.json', 'docs/LOG-LEITURAS.md', 'assets/grammar.css', 'assets/grammar.js',
+                     'data/adendos/genesis-1-1-flexoes-contagens.json', 'docs/FLEXOES-GN-1-1.md',
+                     'data/gramatica-contagens.json', 'estatisticas/gramatica/index.html'}
+          assert {'data/gramatica-contagens.json', 'data/adendos/genesis-1-1-flexoes-contagens.json',
+                  'estatisticas/gramatica/index.html'} <= {entry['path'] for entry in manifest['outputs']}
           for entry in manifest['outputs']:
               relative = entry['path']
               assert relative in allowed or re.fullmatch(r'assets/books/[0-9]{3}\.js', relative)

@@ -16,6 +16,8 @@ import Data.Version (showVersion)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.Hash
+import LatineLege.Build.Inputs
+import LatineLege.Build.Materials
 import LatineLege.Build.Frequency
 import LatineLege.Build.Indices
 import LatineLege.Build.Unicode (unicodeVersion)
@@ -25,7 +27,7 @@ import LatineLege.Build.Render
 data Plan = Plan
   { planFiles :: [(FilePath,B.ByteString)], planCorpus :: Corpus
   , planIndexes :: J.Value, planFrequency :: J.Value, planReport :: J.Value, planLog :: Text
-  , planLessonPage :: Text
+  , planLessonPage :: Text, planMaterials :: Maybe Materials
   } deriving Show
 
 exportBundle :: Plan -> J.Value
@@ -33,7 +35,8 @@ exportBundle plan = J.Object
   [("books",J.Object [(bookId b,bookPayload b) | b <- corpusBooks (planCorpus plan)])
   ,("catalog",catalogue (planCorpus plan)),("frequency",planFrequency plan)
   ,("indexes",planIndexes plan),("report",planReport plan),("log",J.String (planLog plan))
-  ,("lesson_page",J.String (planLessonPage plan))]
+  ,("lesson_page",J.String (planLessonPage plan))
+  ,("materials",maybe J.Null materialsBundle (planMaterials plan))]
 
 -- A small pure JSON interface also permits synthetic fixtures without a filesystem
 -- project, and lets the remaining Python renderers consume Haskell calculations.
@@ -72,38 +75,10 @@ readingBundle rootPath = do
 scopeOf :: J.Value -> Either String Text
 scopeOf value = objectFields ["schema_version","scope","verses"] [] value >>= (`textField` "scope")
 
-checked :: Either String a -> IO a
-checked = either (ioError . userError) pure
-
-load :: FilePath -> FilePath -> IO (FilePath,B.ByteString)
-load root rel = do
-  actual <- canonicalizePath (root </> rel)
-  unless (inside root actual) (ioError (userError "Input resolves outside project"))
-  bytes <- B.readFile actual
-  pure (rel,bytes)
-
-decode :: (FilePath,B.ByteString) -> IO Text
-decode (path,bytes) = either (\e -> ioError (userError (path ++ ": invalid UTF-8: " ++ show e))) pure (E.decodeUtf8' bytes)
-json :: (FilePath,B.ByteString) -> IO J.Value
-json bytes = decode bytes >>= checked . J.parseJSON
-inside :: FilePath -> FilePath -> Bool
-inside root path = let relative = makeRelative root path in not (isAbsolute relative) && relative /= ".." && not (".." `elem` splitDirectories relative)
-
 prepare :: FilePath -> IO Plan
 prepare rootPath = do
-  root <- canonicalizePath rootPath
-  configInput <- load root "editorial/projeto.json"
-  project <- json configInput >>= checked . parseProject
-  unless ("corpus/" `prefix` sourceDirectory project && all ("editorial/" `prefix`) [catalogPath project,readingsPath project,lessonsDirectory project])
-    (ioError (userError "Source/editorial layer paths must remain in corpus/ and editorial/"))
-  catalogInput <- load root (catalogPath project)
-  meta <- decode catalogInput >>= checked . parseCatalog
-  actual <- listDirectory (root </> sourceDirectory project)
-  let names = sort [name | name <- actual, takeExtension name == ".txt"]
-  unless (names == sort [T.unpack key <.> "txt" | (key,_) <- meta]) (ioError (userError "Catalogue and textual source files differ"))
-  textualInputs <- forM meta $ \(key,_) -> load root (sourceDirectory project </> T.unpack key <.> "txt")
-  textual <- mapM decode textualInputs
-  corpus <- checked (parseCorpus meta (zip (map fst meta) textual))
+  (root,project,configInput) <- loadProject rootPath
+  (corpus,textualInputs,catalogInput) <- importProjectCorpus root project
   readingInput <- load root (readingsPath project)
   readingValue <- json readingInput
   readings <- checked (parseReadings readingValue)
@@ -118,6 +93,7 @@ prepare rootPath = do
   lessons <- mapM json lessonInputs >>= checked . parseLessons
   prepared <- checked (validateLessons corpus readings lessons)
   style <- load root "assets/style.css"
+  materials <- traverse (prepareMaterials root corpus textualInputs) (analysesPaths project)
   let frequency = globalFrequency corpus
       expectedTokens = J.Number (T.pack (show (countTokens (corpusCounts corpus))))
   case frequency of
@@ -133,9 +109,10 @@ prepare rootPath = do
         ,("assets/indices-data.js",E.encodeUtf8 ("window.LatineLegeIndexes = " <> J.jsJSON indexes <> ";\n"))
         ,("assets/corpus-frequency.js",E.encodeUtf8 ("window.LatineLegeCorpusFrequency = " <> J.jsJSON frequency <> ";\n"))
         ,("data/estatisticas-indices.json",jsonBytes indexSummary),("data/repeticoes.json",jsonBytes report)
-        ,("docs/LOG-LEITURAS.md",E.encodeUtf8 logText)] ++ books
+        ,("docs/LOG-LEITURAS.md",E.encodeUtf8 logText)] ++ books ++ maybe [] materialsFiles materials
       inputs = [("configuration",configInput),("editorial",catalogInput),("editorial",readingInput),("editorial",familyInput),("presentation",style)]
                ++ map ((,) "textual_source") textualInputs ++ map ((,) "editorial") lessonInputs
+               ++ maybe [] materialsInputs materials
       entry role (path,bytes) = J.Object [("role",J.String role),("path",J.String (T.pack path)),("sha256",J.String (T.pack (sha256 bytes)))]
       manifest = J.Object
         [("schema_version",J.Number "1"),("producer",J.String "latine-lege-build; GHC boot libraries only")
@@ -144,10 +121,11 @@ prepare rootPath = do
         ,("compiler",J.String (T.pack (compilerName ++ "-" ++ showVersion compilerVersion)))
         ,("source",J.Object [("id",J.String (sourceId project)),("kind",J.String "digital_transcription"),("limitations",J.String (sourceLimitations project))])
         ,("inputs",J.Array [entry role file | (role,file) <- inputs])
-        ,("outputs",J.Array [entry (if "calculados/" `prefix` path then "calculated" else "distribution") file | file@(path,_) <- outputs])
+        ,("outputs",J.Array [entry (if "calculados/" `prefix` path || "docs/" `prefix` path || ("data/" `prefix` path && path /= "data/catalogo.json") then "calculated" else "distribution") file | file@(path,_) <- outputs])
+        ,("reference_checks",maybe (J.Array []) materialsReferences materials)
         ,("manifest_self_hash_included",J.Boolean False)
         ,("status",J.String "Partial migration artefacts, not a complete deployable site. No atlas, network or inferred grammar.")]
-  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText)
+  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText materials)
   where
     prefix start value = take (length start) value == start
     pad n = replicate (3-length (show n)) '0' ++ show n
@@ -198,12 +176,12 @@ writeOne check target (relative,bytes) = do
 
 verifyLegacy :: FilePath -> Plan -> IO ()
 verifyLegacy root plan = do
-  forM_ ["licoes.html"] $ \path -> do
+  forM_ (["licoes.html"] ++ ["estatisticas/gramatica/index.html" | Just _ <- [planMaterials plan]]) $ \path -> do
     original <- B.readFile (root </> path)
     generated <- maybe (ioError (userError "Missing planned lesson output")) pure (lookup path (planFiles plan))
     unless (original == generated) (ioError (userError ("Legacy byte parity failed: " ++ path)))
   forM_ (planFiles plan) $ \(path,generated) ->
-    when (path `elem` ["data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json","assets/indices-data.js","assets/corpus-frequency.js"] || takeDirectory path == "assets/books") $ do
+    when (path `elem` ["data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json","assets/indices-data.js","assets/corpus-frequency.js","data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"] || takeDirectory path == "assets/books") $ do
       (_,original) <- load root path
       a <- extract path original
       b <- extract path generated

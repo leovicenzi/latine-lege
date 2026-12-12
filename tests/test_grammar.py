@@ -7,7 +7,7 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from gramatica import build,outputs,render,heat,verb_cell
+from material_bridge import build_grammar as build, grammar_outputs as outputs, grammar_html as render, heat, verb_cell
 
 class GrammarTests(unittest.TestCase):
     @classmethod
@@ -121,6 +121,21 @@ class GrammarTests(unittest.TestCase):
         self.invalid(lambda d:d['exclusions'][0]['adjective'].append([1,'Terra']))
         self.invalid(lambda d:d['lexical_decisions'][0].update(sources=['not-read']))
         self.assertIn('Imper. deponente',render(r))
+    def test_override_fingerprint_is_not_presented_as_original_file_bytes(self):
+        changed = build(editorial=copy.deepcopy(self.data))
+        raw = json.dumps(self.data, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode('utf-8')
+        self.assertEqual(changed['editorial_sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(changed['editorial_base_file_sha256'], self.report['editorial_sha256'])
+        self.assertIn('canonical_json_override', changed['editorial_hash_scope'])
+        self.assertEqual(changed['nouns'], self.report['nouns'])
+
+    def test_stale_or_forged_flexion_counts_cannot_enter_grammar(self):
+        from material_bridge import build_flexions
+        forged = copy.deepcopy(build_flexions())
+        forged['entries'][1]['count'] += 1
+        with self.assertRaisesRegex(ValueError, 'Relatório flexional diverge'):
+            build(flexions=forged)
+
     def test_heat_boundaries_are_exact_across_platforms(self):
         # Log boundaries lie exactly at integer powers: never depend on libm rounding.
         for value,maximum,level in [(1,15,2),(2,8,3),(3,15,3),(7,15,4),(15,15,5)]:

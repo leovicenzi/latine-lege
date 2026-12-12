@@ -140,8 +140,9 @@ cada linha oficial. Não exige arquivos UCD na execução normal do construtor.
 
 ## Evidência obtida e limites
 
-Ambiente efetivamente executado: GHC 9.14.1, Python **3.9.6 / Unicode 13.0.0**.
-Python 3.12 não estava instalado; não se afirma tê-lo executado.
+Ambiente local inicialmente executado: GHC 9.14.1, Python **3.9.6 / Unicode 13.0.0**. Python 3.12 não estava instalado localmente.
+
+Depois, o [CI 48981238779](https://github.com/leovicenzi/latine-lege/actions/runs/48981238779) executou efetivamente **Python 3.12.16 / Unicode 15.0.0**: 1.112.064 valores escalares e 55.809 strings (35.809 versículos + 20.000 casos contextuais), com **zero diferenças**, sem exceções de versão.
 
 * Compilação de implementação, tabelas, testes e probe com `-Wall -Werror`,
   `-hide-all-packages`, DB do usuário desativado e apenas base/text/containers:
@@ -166,6 +167,5 @@ Python 3.12 não estava instalado; não se afirma tê-lo executado.
 O sweep com Python 13 separa diferenças de versão; ele sozinho não valida
 caracteres que esse oráculo ainda não conhece. Esses caracteres derivam dos
 arquivos oficiais 15 fixados, e a normalização também é confrontada com os
-vetores oficiais 15. Recomenda-se repetir o probe no Python 3.12 em CI: então
-nenhuma diferença é admitida pelo script. Não foi necessário fallback parcial.
+vetores oficiais 15. O probe passou também no Python 3.12 em CI, que não admite diferenças de versão; continua registrado no workflow para regressões. Não foi necessário fallback parcial.
 Testes técnicos não certificam etimologia, lematização ou revisão filológica.

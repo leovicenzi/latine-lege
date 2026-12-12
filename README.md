@@ -114,7 +114,7 @@ A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **
 
 Formas livres e formas com a conjunção enclítica `-que` ficam separadas. Grafias sincréticas não recebem uma contagem duplicada para cada caso. Há revisão contextual dos 15 `creáta` (cinco femininos singulares/dez neutros plurais) e exclusões dos homógrafos de outros lemas. As contagens integrais incluem notas e outros trechos entre colchetes do corpus; cada ficha mostra essa parcela e a restante. Por exemplo, `princípium` tem 24 ocorrências integrais, mas 23 fora dos colchetes. O recorte fora de colchetes não é apresentado como edição crítica depurada.
 
-Edite `data/adendos/genesis-1-1-flexoes.json`. `scripts/flexoes_genesis.py`, integrado ao gerador principal, produz o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
+Edite `data/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexions`/`FlexionsRender`, integrados ao gerador principal por uma ponte local, produzem o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
 
 ## Camadas de apoio
 
@@ -162,7 +162,8 @@ data/catalogo.json          catálogo de livros/capítulos, gerado
 scripts/construir.py        construção reproduzível de todo o leitor
 core/build-src/LatineLege/Build/Frequency.hs contagens e progressão editoriais
 scripts/haskell_build.py    ponte dos renderizadores restantes para os cálculos Haskell
-scripts/legacy_text.py      auxiliares dos consumidores gramaticais ainda em Python
+scripts/material_bridge.py  adaptação dos materiais Haskell à composição restante
+tests/text_oracle.py        comparação textual independente, só para testes
 docs/FREQUENCIA.md          critérios dos três recortes
 docs/LOG-LEITURAS.md         log editorial gerado por ocorrência
 corpus/vulgate/             transcrição recebida: capítulo TAB versículo TAB texto
@@ -176,7 +177,7 @@ tests/                      testes de geração, conteúdo e navegador
 
 ## Migração: fontes, editorial e saídas Haskell
 
-Haskell já importa os 73 livros, valida as anotações, calcula os três índices/concordâncias, as frequências exatas/normalizadas e a progressão anotada, e gera lições estáticas, catálogo e payloads dos livros. Os antigos geradores Python de índices e frequência foram removidos; o renderizador restante consome o Haskell por uma ponte local. Unicode 15.0.0 fixa lowercase completo, NFD e remoção somente de Mn, sem aproximações nem alterações nas citações. Pages publica essas saídas após verificar a equivalência; IDs, posições e contagens anteriores são preservados. Composição da página principal, gramática, flexões e bibliotecas ainda usam Python.
+Haskell já importa os 73 livros, valida as anotações, calcula os três índices/concordâncias, as frequências exatas/normalizadas e a progressão anotada, e gera lições estáticas, catálogo e payloads dos livros. Os antigos geradores Python de índices e frequência foram removidos; o renderizador restante consome o Haskell por uma ponte local. Unicode 15.0.0 fixa lowercase completo, NFD e remoção somente de Mn, sem aproximações nem alterações nas citações. Pages publica essas saídas após verificar a equivalência; IDs, posições e contagens anteriores são preservados. Flexões e gramática também são calculadas/renderizadas em Haskell: inventários, exclusões, pendências, colchetes, mapas e painel independente. `scripts/flexoes_genesis.py` e `scripts/gramatica.py` foram retirados, assim como a normalização Python da construção. Restam em Python a composição da página principal e os renderizadores das bibliotecas. Os cálculos recebem as entradas editoriais declaradas em `editorial/projeto.json`, nunca os relatórios gerados antigos.
 
 ```sh
 sh scripts/construir_haskell.sh test

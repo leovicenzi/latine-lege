@@ -4,9 +4,9 @@
 
 Separar fonte textual/documental, interpretação editorial, cálculos e distribuição. Haskell importa as entradas, valida suas relações, calcula e gera material. A migração não altera o corpus, não amplia lições sem revisão e não republica o atlas.
 
-**Já substituído:** importação dos 73 livros, catálogo, posições, contagens gráficas exatas, três índices/concordâncias, frequência global normalizada, frequência/progressão do percurso anotado e lições estáticas. **Ainda em Python:** composição da página principal, inventários flexionais, gramática e bibliotecas. O JavaScript de interação permanece JavaScript.
+**Já substituído:** importação dos 73 livros, catálogo, posições, contagens gráficas exatas, três índices/concordâncias, frequência global normalizada, frequência/progressão do percurso anotado, lições estáticas, inventários flexionais, cálculos/HTML gramaticais e painel independente. **Ainda em Python:** composição da página principal e bibliotecas. O JavaScript de interação permanece JavaScript.
 
-Os geradores `scripts/indices.py` e `scripts/frequencia.py` foram removidos, não arquivados como uma segunda implementação ativa. `scripts/construir.py` consome os cálculos Haskell através de `scripts/haskell_build.py`, uma ponte de subprocesso/JSON, sem reimplementar contagens. `scripts/legacy_text.py` conserva somente auxiliares textuais necessários aos consumidores gramaticais/flexionais ainda não migrados e aos oráculos independentes de teste. Esses auxiliares não geram os índices/frequências publicados. O renderizador Python duplicado das lições estáticas também saiu: a ponte agora recebe esse HTML já produzido pelo Haskell.
+Os quatro geradores Python de índices, frequência, flexões e gramática foram removidos, não arquivados como implementações ativas paralelas. `scripts/construir.py` consome o Haskell por `scripts/haskell_build.py` e `scripts/material_bridge.py`, pontes de subprocesso/JSON/HTML, sem reimplementar cálculos ou templates migrados. O renderizador duplicado das lições estáticas também saiu. `scripts/legacy_text.py` foi retirado; seus auxiliares sobreviveram somente em `tests/text_oracle.py`, como comparação independente, nunca importados pela construção.
 
 ## Camadas e fluxo
 
@@ -16,6 +16,9 @@ corpus/vulgate/*.txt            editorial/projeto.json
                                editorial/leituras.json
                                editorial/licoes/*.json
                                data/familias.json [editorial ainda no legado]
+                               data/gramatica-*.json
+                               data/adendos/genesis-1-1-flexoes.json
+                               data/adendos/genesis-etimologias-fontes.json
               \                   /
                importação/validação Haskell
                             |
@@ -50,7 +53,10 @@ Biblioteca interna `static-build`, em `core/build-src/LatineLege/Build/`:
 | `JSON` | Parser/encoder local estrito, sem normalização de citações |
 | `Hash` | SHA-256 local sobre bytes, para manifestos |
 | `Render` | Catálogo, payloads dos livros, relatório exato e lições HTML |
-| `Pipeline` | Bordas de IO, validação, manifesto, verificação, exportação e escrita |
+| `Flexions` / `Grammar` | Inventários, exclusões, casos/tempos decididos ou pendentes, finais gráficos e perfis parciais; sem inferência morfológica |
+| `FlexionsRender` / `GrammarRender` / `RenderSupport` | HTML/Markdown, URLs UTF-8, mapas e decimais reproduzíveis; ausência não é zero |
+| `Inputs` / `Materials` | IO estrito compartilhado, entradas declaradas, materiais calculados/renderizados e comandos de diagnóstico |
+| `Pipeline` | Manifesto, verificação, exportação, planejamento e escrita |
 
 `core/build-app/Main.hs` fornece `latine-lege-build`. Cálculos são puros; IO fica na borda. Tipos/datas/relações do núcleo documental anterior permanecem em `core/src/`, isolados deste construtor.
 
@@ -61,6 +67,16 @@ A política analítica está fixada em **Unicode 15.0.0**, equivalente ao lowerc
 A normalização separada aplica lowercase → NFD → remoção **somente da categoria Mn** → æ/œ para ae/oe. Mc/Me são preservados; não há NFKD, aproximação por `Char.toLower`, troca i/j ou u/v, stemming ou lematização. A extração de palavras preserva o contrato de `[^\W\d_]+` após normalização, incluindo números não decimais Nl/No. Os algarismos decimais Nd são excluídos. No corpus atual essas distinções não alteram qualquer resultado anterior.
 
 A citação/superfície original nunca passa por essa normalização. Caracteres não atribuídos no Unicode 15 ficam idênticos e não são palavras; surrogates isolados não são valores escalares aceitos pela API Text. [Contrato, fontes, testes e reprodução completos](unicode/README.md).
+
+## Materiais e proveniência dos cálculos
+
+O bloco opcional tipado `analyses` de `editorial/projeto.json` declara quatro entradas: inventário flexional, bibliografia etimológica, anotações gramaticais e auditoria das fontes gramaticais. Só aceita caminhos editoriais em `editorial/` ou `data/`; resultados em `dist/` e os relatórios calculados conhecidos ainda espelhados em `data/` não podem se passar por entradas, nem por um link simbólico dentro do projeto. O corpus e o catálogo textual permanecem a fonte dos tokens, endereços e hashes. A gramática recebe o inventário flexional **recém-calculado**, não o relatório persistido em disco.
+
+Projetos parciais podem omitir `analyses`: o export retorna `materials:null`, sem alegações gramaticais nem zeros inventados. A configuração de produção contém o bloco e os testes/Pages exigem os materiais correspondentes. Não se publicou um projeto parcial como se fosse o site completo.
+
+A verificação de `sources.reused` só comprova existência de caminhos confinados ao projeto. Não lê os corpos nem inventa releituras/data de exame. `reference_checks` fica separado de `inputs` no manifesto: em particular, `docs/FLEXOES-GN-1-1.md` não é fonte dos cálculos que o geram. Auditorias históricas e seus timestamps foram preservados.
+
+Casos, tempos, declinações, número e decisões pendentes possuem tipos/somas próprios no motor; explicações editoriais não são recomputadas por terminações. HTML e JSON foram comparados integralmente com as saídas anteriores. Valores de mapas usam potências inteiras; casas decimais de apresentação usam arredondamento racional determinístico, sem libm. Isso não cria um censo morfossintático global.
 
 ## Dependências e direitos
 
@@ -93,6 +109,8 @@ core/dist-build/latine-lege-build export .   # JSON para o renderizador legado
 core/dist-build/latine-lege-build report .   # apenas relatório/log anotado
 ```
 
+`flexions ROOT` exporta inventário/HTML/Markdown frescos. `grammar ROOT` recebe `{"editorial":null}` em stdin para usar o arquivo, ou um objeto editorial de teste. Overrides recebem SHA-256 de seu JSON canônico, com `editorial_hash_scope` explícito e o hash dos bytes do arquivo-base separado; não se atribui o hash antigo a uma anotação alterada. Não se reivindica RFC 8785. `render ROOT` formata relatórios de diagnóstico sem promovê-los a anotações aceitas; a construção normal usa apenas resultados frescos.
+
 `analyze` recebe JSON em stdin para fixtures de índices, sem escrita; `unicode` recebe uma lista JSON de strings e retorna minúsculas, normalização e palavras. Essas interfaces de desenvolvimento não são serviços HTTP nem backend.
 
 `check` do binário não cria diretórios nem altera arquivos/mtimes. O script pode atualizar artefatos do compilador antes da verificação. Escritas de conteúdo só ocorrem em subdiretórios de `dist/`, com preflight de rotas/symlinks, depois de validar entradas. Cada arquivo é substituído por rename; não há transação atômica do diretório inteiro nem sandbox contra alterações concorrentes maliciosas. Arquivos desconhecidos não são apagados: a publicação copia somente a whitelist/manifesto atual.
@@ -119,21 +137,24 @@ A ponte usa `LATINE_LEGE_BUILD`, se definido, ou compila o binário local com GH
 - Catálogo e 73 payloads equivalentes em conteúdo JSON; ordem/formatação de chaves não são identidade do conteúdo.
 - Unicode: **95.370 verificações NFD oficiais**; sweep de 1.112.064 valores escalares; todos os 35.809 versículos e 20.000 strings contextuais pseudoaleatórias. Diferenças entre versões do oráculo foram registradas, não escondidas.
 - Fonte/saída SHA-256, UTF-8 inválido, JSON estrito, aliases, overlays incorretos, determinismo e `check` sem escrita continuam testados.
-- Testes de leitor, gramática, diagramação, índices, cobertura/distribuição e ranking passaram com os novos dados.
+- **Flexões:** 83.025 ocorrências selecionadas / 40 formas atestadas, com inventários explícitos e exclusões. Todas as 15 creata continuam revistas (5 feminino singular / 10 neutro plural); os 15 príncipi de princeps continuam excluídos.
+- **Gramática:** 538 tokens no recorte; 170 substantivos decididos + 3 pendentes; 98 construções decididas em 111 tokens + 3 pendentes, sem somar componentes das 13 perífrases como verbos independentes. Inventário global parcial preservado: 175 formas / 13 verbos; três partições gráficas dos 612.431 tokens.
+- Relatórios flexional/gramatical inteiros equivalentes em JSON; HTML inteiro do painel, fragmentos no leitor/biblioteca e página independente idênticos em bytes. Markdown flexional só mudou a indicação do gerador.
+- Testes de leitor, flexões, gramática, diagramação, índices, cobertura/distribuição e ranking passaram com os novos dados.
 
 O CI estático compila apenas com pacotes boot, executa paridade e usa Python 3.12 como oráculo Unicode independente. O manifesto identifica bytes/roles de entradas e saídas, versão Unicode e compilador. Não transforma interpretações em fatos filológicos.
 
 ## Publicação e estatísticas do GitHub
 
-Pages publica as lições, catálogo, livros, índices, frequência global/anotada, resumos/log e CSS a partir da saída Haskell validada; a composição HTML e materiais restantes ainda vêm do legado. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. `editorial/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
+Pages publica as lições, catálogo, livros, índices, frequência global/anotada, inventários/relatórios flexionais e gramaticais, painel independente, resumos/log e CSS a partir da saída Haskell validada. Os fragmentos de flexões/gramática integrados ao leitor/biblioteca também são renderizados pelo Haskell; a composição HTML restante ainda vem do legado. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. `editorial/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
 
 A barra de linguagens mede **bytes classificados**, não funcionalidades migradas. Na investigação, a API ainda retornava Haskell=58.042 bytes, exatamente os arquivos do núcleo anterior, embora o commit já contivesse 116.560 bytes Haskell; a atualização de estatísticas pode ser assíncrona. Não foi demonstrado que os nomes `build-*` causassem exclusão. `.gitattributes` declara essas pastas como código próprio não gerado/não vendorizado, mas exclui explicitamente a tabela Unicode realmente gerada. Não escondemos testes, pontes ou scripts Python ativos para fabricar uma migração estatística. Compare commits/reindexação concluída, não apenas a porcentagem momentânea.
 
 ## Próximas substituições
 
-1. Inventários e cálculos de flexões/gramática, preservando ambiguidades, escopos e null.
-2. Bibliotecas históricas e composição integral da página principal.
-3. Retirada da ponte e dos auxiliares textuais Python após migrar seus últimos consumidores.
-4. Separação das entradas editoriais restantes em `data/` e migração do núcleo documental/Aeson.
+1. Bibliotecas históricas e composição integral da página principal.
+2. Retirada das pontes Python após migrar os últimos consumidores de dados/fragmentos.
+3. Separação física das entradas editoriais restantes em `data/`.
+4. Migração do núcleo documental/Aeson, preservando suas validações e regressões temporais.
 
 Testes técnicos não certificam filologia, domínio ou eficácia pedagógica. As contagens globais não viraram censo morfossintático; fora dos colchetes não significa edição crítica. O atlas continua retirado.
