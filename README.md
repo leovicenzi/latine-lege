@@ -187,7 +187,7 @@ sh scripts/construir_haskell.sh check
 sh scripts/construir_haskell.sh verify-legacy
 ```
 
-O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental anterior continua temporariamente usando Aeson, isolado deste construtor. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
+O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental também deixou de usar Aeson e compartilha o parser JSON local, sem depender da orquestração do site. `sh scripts/nucleo_haskell.sh compile|test` o compila somente com bibliotecas do GHC; a tipagem integral de seus registros documentais ainda está pendente. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
 
 ## Tema
 

@@ -2,8 +2,6 @@
 module LatineLege.Validation
   ( Dataset, datasetJSON, importDataset, validateDataset, exportDataset, lookupEntity ) where
 
-import Data.Aeson
-import Data.Aeson.Types (parseEither)
 import qualified Data.ByteString.Lazy as BL
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -13,7 +11,13 @@ import Control.Monad (forM_, unless, when)
 import LatineLege.JSON
 
 -- Constructor intentionally private: queries cannot receive an unchecked dataset.
-newtype Dataset = Dataset { datasetJSON :: Value } deriving (Eq, Show)
+newtype Dataset = Dataset { datasetJSON :: Value } deriving Show
+-- Local Value retains object order and number lexemes. Dataset equality ignores
+-- those incidental representations, as the previous documentary Value did.
+-- The documentary encoder canonicalizes integral spellings without changing
+-- strings or array order. This comparison never writes back to source files.
+instance Eq Dataset where
+  a == b = exportDataset a == exportDataset b
 importDataset :: BL.ByteString -> Either String Dataset
 importDataset bytes = decodeJSON bytes >>= validateDataset
 exportDataset :: Dataset -> BL.ByteString
@@ -27,7 +31,7 @@ findEntity root list ident = case filter (\v -> textField v "id" == ident) (reco
 
 validateDataset :: Value -> Either String Dataset
 validateDataset root = do
-  parseEither checkShape root
+  checkShape root
   forM_ entityLists $ \list -> do
     let key = if list == "dossiers" then "lexeme" else "id"
         ids = map (`textField` key) (records root list)

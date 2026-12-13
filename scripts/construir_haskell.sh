@@ -16,7 +16,7 @@ esac
 mkdir -p "$objects"
 ghc -package-env - -hide-all-packages -no-user-package-db \
   -package base -package text -package bytestring -package containers -package directory -package filepath \
-  -O1 -Wall -Werror -i"$PROJECT/core/build-src" -i"$PROJECT/core/build-test" \
+  -O1 -Wall -Werror -i"$PROJECT/core/json-src" -i"$PROJECT/core/build-src" -i"$PROJECT/core/build-test" \
   -outputdir "$objects" "$source" -o "$binary" >&2
 case "$command" in
   compile) exit 0 ;;

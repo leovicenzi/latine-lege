@@ -24,6 +24,8 @@ on:
       - 'data/adendos/**'
       - 'assets/grammar.*'
       - 'scripts/construir_haskell.sh'
+      - 'scripts/nucleo_haskell.sh'
+      - 'tests/test_documentary_build.py'
       - 'tests/test_haskell_build.py'
       - 'data/etymology/**'
       - 'scripts/verificar_etimologia_core.py'
@@ -48,6 +50,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
+          sh scripts/nucleo_haskell.sh compile
+          sh scripts/nucleo_haskell.sh test
+          LATINE_LEGE_CORE="$PWD/core/dist-build/latine-lege-core" sh core/test/cli.sh
+          LATINE_LEGE_CORE="$PWD/core/dist-build/latine-lege-core" python3 -m unittest discover -s tests -p test_documentary_build.py -v
           sh scripts/construir_haskell.sh test
           sh scripts/construir_haskell.sh build
           sh scripts/construir_haskell.sh check
@@ -79,20 +85,15 @@ jobs:
           python-version: '3.12'
       - uses: actions/cache@v4
         with:
-          path: |
-            ~/.cabal/packages
-            ~/.cache/cabal/packages
-            ${{ steps.haskell.outputs.cabal-store }}
-            core/dist-newstyle
+          path: core/dist-newstyle
           key: ${{ runner.os }}-ghc914-core-${{ hashFiles('core/*.cabal', 'core/cabal.project*') }}
           restore-keys: |
             ${{ runner.os }}-ghc914-core-
       - name: Compilar e testar o núcleo puro
         working-directory: core
         run: |
-          cabal update
-          cabal build all
-          cabal test all --test-show-details=direct
+          cabal build --offline all
+          cabal test --offline all --test-show-details=direct
           sh test/cli.sh
       - name: Conferir o dossiê real e os bytes do corpus
         run: |

@@ -4,17 +4,25 @@ version: 0.1.0.0
 build-type: Simple
 license: NONE
 
+-- One local parser/encoder shared by two independent domain components.
+library json
+  hs-source-dirs: json-src
+  exposed-modules: LatineLege.JSON.Value
+  build-depends: base >=4.18 && <5, text, containers
+  default-language: Haskell2010
+  ghc-options: -Wall
+
 library
   hs-source-dirs: src
   exposed-modules: LatineLege.Types, LatineLege.JSON, LatineLege.Validation, LatineLege.Query
-  build-depends: base >=4.18 && <5, aeson >=2.2 && <2.4, text, containers, bytestring, time
+  build-depends: base >=4.18 && <5, latine-lege-core:json, text, containers, bytestring, time
   default-language: Haskell2010
   ghc-options: -Wall
 
 executable latine-lege-core
   hs-source-dirs: app
   main-is: Main.hs
-  build-depends: base, latine-lege-core, aeson, bytestring, text
+  build-depends: base, latine-lege-core, bytestring, text
   default-language: Haskell2010
   ghc-options: -Wall
 
@@ -23,7 +31,7 @@ library static-build
   hs-source-dirs: build-src
   exposed-modules: LatineLege.Build.Corpus, LatineLege.Build.Editorial, LatineLege.Build.Hash, LatineLege.Build.JSON, LatineLege.Build.Pipeline, LatineLege.Build.Render, LatineLege.Build.Unicode, LatineLege.Build.Indices, LatineLege.Build.Frequency, LatineLege.Build.Flexions, LatineLege.Build.Grammar, LatineLege.Build.FlexionsRender, LatineLege.Build.GrammarRender, LatineLege.Build.Materials, LatineLege.Build.RenderSupport, LatineLege.Build.Reader, LatineLege.Build.Library, LatineLege.Build.Etymology, LatineLege.Build.Site
   other-modules: LatineLege.Build.UnicodeTables, LatineLege.Build.Inputs
-  build-depends: base >=4.18 && <5, text, containers, bytestring, directory, filepath
+  build-depends: base >=4.18 && <5, latine-lege-core:json, text, containers, bytestring, directory, filepath
   default-language: Haskell2010
   ghc-options: -Wall
 
@@ -47,6 +55,6 @@ test-suite core-tests
   type: exitcode-stdio-1.0
   hs-source-dirs: test
   main-is: Main.hs
-  build-depends: base, latine-lege-core, aeson, bytestring, text, containers
+  build-depends: base, latine-lege-core, latine-lege-core:json, bytestring, text, containers
   default-language: Haskell2010
   ghc-options: -Wall

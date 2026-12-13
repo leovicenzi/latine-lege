@@ -2,8 +2,12 @@
 # Developer-only smoke test; no Python, browser, database or network.
 set -eu
 cd "$(dirname "$0")/.."
-cabal build exe:latine-lege-core >/dev/null
-bin=$(cabal list-bin exe:latine-lege-core)
+if [ -n "${LATINE_LEGE_CORE:-}" ]; then
+  bin=$LATINE_LEGE_CORE
+else
+  cabal build --offline exe:latine-lege-core >/dev/null
+  bin=$(cabal list-bin exe:latine-lege-core)
+fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 fixture=test/synthetic.json

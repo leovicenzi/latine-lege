@@ -4,13 +4,12 @@ module Main (main) where
 import Control.Exception (IOException, try)
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString.Lazy.Char8 as BLC
-import Data.Aeson (Value, object, (.=))
 import qualified Data.Text as T
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.IO (hPutStrLn, stderr)
 import LatineLege.Types
-import LatineLege.JSON (canonicalJSON)
+import LatineLege.JSON (Value(..), canonicalJSON)
 import LatineLege.Validation
 import LatineLege.Query
 
@@ -31,7 +30,7 @@ main :: IO ()
 main = do
   args <- getArgs
   case args of
-    ["validate",path] -> load path >> emit (object ["valid" .= True])
+    ["validate",path] -> load path >> emit (Object [("valid", Boolean True)])
     ["summary",path] -> load path >>= emit . summary
     ["export",path] -> load path >>= BLC.putStrLn . exportDataset
     ["dossier",path,l] -> load path >>= \d -> query (dossier d (T.pack l))

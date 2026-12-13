@@ -20,7 +20,8 @@ def binary():
         return configured
     path = ROOT / 'core/dist-build/latine-lege-build'
     sources = [ROOT / 'scripts/construir_haskell.sh', ROOT / 'core/build-app/Main.hs',
-               *list((ROOT / 'core/build-src').rglob('*.hs'))]
+               *list((ROOT / 'core/build-src').rglob('*.hs')),
+               *list((ROOT / 'core/json-src').rglob('*.hs'))]
     if not path.exists() or any(p.stat().st_mtime_ns > path.stat().st_mtime_ns for p in sources):
         subprocess.run(['sh', str(ROOT / 'scripts/construir_haskell.sh'), 'compile'], check=True)
     return str(path)

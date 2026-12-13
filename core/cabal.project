@@ -1,1 +1,3 @@
 packages: .
+-- All dependencies ship with GHC; never resolve/download external packages.
+active-repositories: :none

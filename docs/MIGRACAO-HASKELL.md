@@ -50,7 +50,7 @@ Biblioteca interna `static-build`, em `core/build-src/LatineLege/Build/`:
 | `UnicodeTables` | **Dados gerados** da versão Unicode 15.0.0, com procedência/licença |
 | `Indices` | Três partições, IDs de primeira aparição, concordâncias, histogramas e frequência global |
 | `Frequency` | Rankings anotados, reencontros internos/anteriores, progressão e log |
-| `JSON` | Parser/encoder local estrito, sem normalização de citações |
+| `JSON` | Reexport do parser/encoder local único em `core/json-src/LatineLege/JSON/Value.hs`, compartilhado com o núcleo documental, sem normalização de citações |
 | `Hash` | SHA-256 local sobre bytes, para manifestos |
 | `Render` | Catálogo, payloads dos livros, relatório exato e lições HTML |
 | `Flexions` / `Grammar` | Inventários, exclusões, casos/tempos decididos ou pendentes, finais gráficos e perfis parciais; sem inferência morfológica |
@@ -102,7 +102,21 @@ JSON aceita até 128 níveis de containers, verifica entrada completa, escapes/s
 
 Tabelas Unicode são dados derivados licenciados por Unicode, com avisos preservados em `docs/unicode/`. Seu regenerador também é Haskell, sem pacotes externos. O Python nessa pasta é um **oráculo independente de teste**, não gerador nem dependência do construtor. Não se escolheu uma licença geral pelo responsável: o Cabal continua `license: NONE`.
 
-**O núcleo documental anterior ainda usa Aeson.** Sua retirada e a conversão dos payloads ainda em JSON validado exigem preservar todas as validações e regressões temporais; não foram declaradas prontas.
+### Núcleo documental sem Aeson
+
+O núcleo em `core/src/` agora usa o **mesmo parser/encoder local**, movido para `core/json-src/LatineLege/JSON/Value.hs`. `Build.JSON` apenas o reexporta: não há cópia nem segundo parser mantido. A biblioteca Cabal interna `json` serve aos dois componentes sem tornar consultas documentais dependentes da orquestração do site.
+
+Aeson e seus pacotes transitivos saíram das dependências e do freeze. `core/cabal.project` e seu freeze desabilitam repositórios externos; Cabal é opcional. `scripts/nucleo_haskell.sh compile|test` compila somente com **base, text, containers, bytestring e time**, ocultando outros pacotes e o package DB do usuário, com `-Wall -Werror`. O smoke test aceita `LATINE_LEGE_CORE` sem executar Cabal.
+
+Validadores e parsers de datas/decisões/relações retornam `Either String` diretamente; encoders/consultas constroem valores locais explícitos, sem imitação de typeclasses, operadores ou intérprete do Aeson. IDs nominais, `Dataset` opaco, evidências, consultas examinadas com timestamp desconhecido, estados disputados/candidatos e eixos obra/testemunho/notícia secundária permanecem distintos. Não houve pesquisa nova nem mudança nos dossiês.
+
+O transporte agora exige UTF-8 e escalares válidos e o limite compartilhado de 128 containers. Números integrais em notação decimal/exponencial são interpretados exatamente, sem `Double`; o export documental os escreve como inteiros ordinários. O encoder estático continua preservando lexemas numéricos. Não se impôs teto histórico para anos positivos nem quota adicional de bytes; expoentes positivos enormes podem consumir recursos excessivos. Não é sandbox para entradas hostis.
+
+**Verificação:** 412 asserções documentais; compilação direta somente com bibliotecas boot; Cabal offline; smoke CLI; **236 respostas completas** do conjunto real e da fixture sintética idênticas em conteúdo **e bytes** ao binário anterior (`45c43cf`): validate/summary/export/counts globais e dossier/counts/earliest padrão + três eixos para todos os lexemas dos dois conjuntos. Os 139 testes Python passaram sem skips; incluem execução com `PATH` vazio, UTF-8 inválido, chaves decodificadas duplicadas e imutabilidade de bytes/mtimes. Construção estática, paridade e sincronização permaneceram inalteradas. Nenhum conteúdo/relatório gerado precisou ser atualizado.
+
+A revisão independente detectou uma lacuna na API pura: um `Value` construído diretamente podia ultrapassar 128 containers, ser aceito como `Dataset` e falhar ao reimportar seu próprio export. A validação agora aplica o mesmo limite compartilhado ao documento inteiro antes de validar o schema, com testes nos limites 128/129, datas profundamente aninhadas, chaves duplicadas construídas e igualdade independente da ordem de objetos/grafia numérica. A ordem dos arrays continua significativa.
+
+A retirada do Aeson **não conclui a tipagem integral dos payloads**: registros bibliográficos/documentais ainda são JSON estritamente validado, enquanto IDs, datas e somas já têm ADTs. A separação física das entradas em `data/` também continua pendente.
 
 ## Executar
 
@@ -169,7 +183,7 @@ A barra de linguagens mede **bytes classificados**, não funcionalidades migrada
 ## Próximas substituições
 
 1. Separação física das entradas editoriais restantes em `data/`, mantendo contratos/links e auditorias de distribuição.
-2. Migração do núcleo documental/Aeson, preservando suas validações e regressões temporais.
+2. Tipagem integral dos payloads do núcleo documental, já sem Aeson, preservando validações e regressões temporais.
 3. Eventual empacotador integral da distribuição, sem confundir cópia de documentos/pesquisa com geração de conteúdo.
 
 Testes técnicos não certificam filologia, domínio ou eficácia pedagógica. As contagens globais não viraram censo morfossintático; fora dos colchetes não significa edição crítica. O atlas continua retirado.

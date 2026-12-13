@@ -35,7 +35,9 @@ jobs:
       - name: Conferir os arquivos publicados
         run: |
           sh scripts/construir_haskell.sh compile
+          sh scripts/nucleo_haskell.sh compile
           export LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build"
+          export LATINE_LEGE_CORE="$PWD/core/dist-build/latine-lege-core"
           "$LATINE_LEGE_BUILD" sync-check .
           python3 -m unittest discover -s tests -v
           node tests/vocabulary-model.cjs

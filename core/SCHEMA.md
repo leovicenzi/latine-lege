@@ -2,6 +2,8 @@
 
 All objects reject unknown keys. All listed fields are required (nullable fields must be explicitly null). IDs are nonempty ASCII `[A-Za-z][A-Za-z0-9_.:-]*`, unique within each typed entity list. References are typed, not fuzzy matches. Text is preserved exactly, without normalization. Evidence lists marked `Evidence+` must be nonempty. Public excerpts are limited to 1000 Unicode characters; complete downloaded bodies do not belong here.
 
+Byte interchange uses strict UTF-8 and valid Unicode scalars. Duplicate decoded object keys (also escaped-equivalent keys), BOMs, trailing input and nesting beyond 128 containers are rejected by the shared local parser. Directly constructed record objects are also checked for duplicate keys and the same whole-document nesting limit. All numeric fields are integral; integral decimal/exponent spellings such as `1.0` and `1e0` are accepted exactly, without floating-point conversion. Documentary export sorts object keys and writes ordinary integer notation, preserving array order and every text scalar. It does not rewrite input files. This is not RFC 8785 canonicalization. No additional byte quota or positive-year magnitude limit is imposed; huge positive numeric exponents can exhaust resources, so input handling is not an adversarial-resource sandbox.
+
 Root object (all lists required):
 ```text
 {schemaVersion:1,
