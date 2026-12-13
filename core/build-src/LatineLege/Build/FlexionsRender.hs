@@ -140,7 +140,7 @@ markdownReproduction =
   [ ""
   , "## Reprodução e controle"
   , ""
-  , "Edite `data/adendos/genesis-1-1-flexoes.json`. `core/build-src/LatineLege/Build/FlexionsRender.hs` apresenta as contagens do construtor Haskell, que conta diretamente os arquivos do corpus, valida as exclusões por posição, confere os exemplos e a revisão dos 15 creáta, e gera este relatório e o JSON de contagens. O gerador principal integra a seção somente à biblioteca de Gn 1,1. As famílias provisórias e os IDs dos três índices permanecem inalterados."
+  , "Edite `editorial/adendos/genesis-1-1-flexoes.json`. `core/build-src/LatineLege/Build/FlexionsRender.hs` apresenta as contagens do construtor Haskell, que conta diretamente os arquivos do corpus, valida as exclusões por posição, confere os exemplos e a revisão dos 15 creáta, e gera este relatório e o JSON de contagens. O gerador principal integra a seção somente à biblioteca de Gn 1,1. As famílias provisórias e os IDs dos três índices permanecem inalterados."
   , ""
   , "```sh"
   , "python3 scripts/construir.py"

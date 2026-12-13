@@ -6,11 +6,12 @@ on:
     paths:
       - 'core/**'
       - 'editorial/**'
+      - 'documental/**'
+      - 'arquivo/**'
       - 'corpus/**'
       - 'assets/**'
       - 'templates/**'
       - 'docs/unicode/**'
-      - 'data/familias.json'
       - 'scripts/construir.py'
       - 'tests/build_adapter.py'
       - 'tests/material_adapter.py'
@@ -27,7 +28,7 @@ on:
       - 'scripts/nucleo_haskell.sh'
       - 'tests/test_documentary_build.py'
       - 'tests/test_haskell_build.py'
-      - 'data/etymology/**'
+      - 'tests/test_source_layers.py'
       - 'scripts/verificar_etimologia_core.py'
       - 'tests/test_etymology_core.py'
       - '.github/workflows/haskell-core.yml'
@@ -56,9 +57,11 @@ jobs:
           LATINE_LEGE_CORE="$PWD/core/dist-build/latine-lege-core" python3 -m unittest discover -s tests -p test_documentary_build.py -v
           sh scripts/construir_haskell.sh test
           sh scripts/construir_haskell.sh build
+          sh scripts/construir_haskell.sh resources
           sh scripts/construir_haskell.sh check
           sh scripts/construir_haskell.sh verify-legacy
           LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_haskell_build.py -v
+          LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p test_source_layers.py -v
           for suite in test_grammar.py test_flexions.py; do
             LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -p "$suite" -v
           done
@@ -101,9 +104,9 @@ jobs:
           export LATINE_LEGE_CORE="$(cd core && cabal list-bin exe:latine-lege-core)"
           python3 -m unittest discover -s tests -p test_etymology_core.py -v
           cd core
-          cabal run latine-lege-core -- validate ../data/etymology/genesis-1-1.json
-          cabal run latine-lege-core -- summary ../data/etymology/genesis-1-1.json
-          cabal run latine-lege-core -- counts ../data/etymology/genesis-1-1.json
-          cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
-          cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-caelum --axis witness
-          cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-in --axis reported
+          cabal run latine-lege-core -- validate ../documental/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- summary ../documental/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- counts ../documental/etymology/genesis-1-1.json
+          cabal run latine-lege-core -- dossier ../documental/etymology/genesis-1-1.json la-principium
+          cabal run latine-lege-core -- earliest ../documental/etymology/genesis-1-1.json la-caelum --axis witness
+          cabal run latine-lege-core -- earliest ../documental/etymology/genesis-1-1.json la-in --axis reported

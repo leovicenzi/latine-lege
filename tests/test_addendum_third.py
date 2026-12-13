@@ -10,7 +10,7 @@ from urllib.parse import urlsplit,unquote
 from test_addendum import Document
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from site_adapter import load_library as load, library_outputs as outputs, load_etymology as etym_load
+from site_adapter import load_library as load, library_outputs as outputs, load_etymology as etym_load, copy_documents, document_path
 
 class ThirdLibrary(unittest.TestCase):
     @classmethod
@@ -47,7 +47,7 @@ class ThirdLibrary(unittest.TestCase):
         self.assertIn('não original grego colacionado',comments['basilio']['limit'])
         self.assertTrue(all(r['limit'] and r['sources'] and r['return_to'] for r in comments.values()))
     def test_etymological_extension_composes_without_changing_base(self):
-        base=json.loads((ROOT/'data/adendos/genesis-etimologias.json').read_text())
+        base=json.loads((ROOT/'editorial/adendos/genesis-etimologias.json').read_text())
         data,entries,sources,audit=etym_load(ROOT,'genesis-1-3',self.verse)
         self.assertEqual(data['entries'][:18],base['entries'])
         self.assertEqual(len(entries),22);self.assertEqual(len(sources),108);self.assertEqual(len(audit['attempts']),143)
@@ -75,20 +75,18 @@ class ThirdLibrary(unittest.TestCase):
     def test_rejects_wrong_quote_fragment_or_source(self):
         for mutation in ['verse','fragment','audit']:
             with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as folder:
-                root=Path(folder);target=root/'data/adendos';target.mkdir(parents=True)
-                for path in (ROOT/'data/adendos').glob('genesis-1-3*.json'):shutil.copy(path,target/path.name)
+                root=Path(folder);copy_documents(root, 'genesis-1-3*.json')
                 data=copy.deepcopy(self.data);audit=copy.deepcopy(self.audit)
                 if mutation=='verse':data['verse']='Dixitque Deus: Fiat lux.'
                 elif mutation=='fragment':data['words'][0]['examples'][0][1]='texto inventado'
                 else:audit['attempts'][0]['sha256']='0'*64
-                (target/'genesis-1-3.json').write_text(json.dumps(data));(target/'genesis-1-3-consultas.json').write_text(json.dumps(audit))
+                document_path(root,'genesis-1-3').write_text(json.dumps(data));document_path(root,'genesis-1-3-consultas').write_text(json.dumps(audit))
                 with self.assertRaises(ValueError):load(root,self.verse,self.matos,'genesis-1-3')
     def test_rejects_extension_position_or_hash_changes(self):
         for mutation in ['surface','hash','duplicate']:
             with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as folder:
-                root=Path(folder);target=root/'data/adendos';target.mkdir(parents=True)
-                for path in (ROOT/'data/adendos').glob('*.json'):shutil.copy(path,target/path.name)
-                path=target/('genesis-1-3-etimologias-fontes.json' if mutation=='hash' else 'genesis-1-3-etimologias.json')
+                root=Path(folder);copy_documents(root)
+                path=document_path(root,'genesis-1-3-etimologias-fontes' if mutation=='hash' else 'genesis-1-3-etimologias')
                 obj=json.loads(path.read_text())
                 if mutation=='surface':obj['verses']['genesis-1-3']['words'][0]['surface']='Dixitque'
                 elif mutation=='hash':obj['sources'][0]['sha256']='0'*64

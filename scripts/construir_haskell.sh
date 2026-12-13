@@ -5,11 +5,11 @@ PROJECT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 CACHE="$PROJECT/core/dist-build"
 mkdir -p "$CACHE"
 command=${1:-build}
-if [ "$#" -gt 3 ]; then echo 'Uso: construir_haskell.sh [build|check|sync|sync-check|verify-legacy|test|compile] [ROOT] [OUTPUT]' >&2; exit 2; fi
+if [ "$#" -gt 3 ]; then echo 'Uso: construir_haskell.sh [build|check|resources|sync|sync-check|verify-legacy|test|compile] [ROOT] [OUTPUT]' >&2; exit 2; fi
 root=${2:-$PROJECT}
 output=${3:-dist/haskell}
 case "$command" in
-  build|check|sync|sync-check|verify-legacy|compile) source="$PROJECT/core/build-app/Main.hs"; binary="$CACHE/latine-lege-build"; objects="$CACHE/app" ;;
+  build|check|resources|sync|sync-check|verify-legacy|compile) source="$PROJECT/core/build-app/Main.hs"; binary="$CACHE/latine-lege-build"; objects="$CACHE/app" ;;
   test) source="$PROJECT/core/build-test/Main.hs"; binary="$CACHE/static-build-tests"; objects="$CACHE/tests" ;;
   *) echo "Comando desconhecido: $command" >&2; exit 2 ;;
 esac
@@ -21,6 +21,6 @@ ghc -package-env - -hide-all-packages -no-user-package-db \
 case "$command" in
   compile) exit 0 ;;
   test) cd "$root"; exec "$binary" ;;
-  sync|sync-check|verify-legacy) exec "$binary" "$command" "$root" ;;
+  resources|sync|sync-check|verify-legacy) exec "$binary" "$command" "$root" ;;
   *) exec "$binary" "$command" "$root" "$output" ;;
 esac

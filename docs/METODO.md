@@ -37,7 +37,7 @@ Pontos recompensam tentativas interpretativas: 10 por acerto, 5 após erro e zer
 
 Nada do jogo persiste. Não há repetição espaçada, ranking entre pessoas, vidas ou pressão de tempo. O pedido atual é testar a natureza dos exercícios antes de escolher um agendador. Os nomes técnicos ficam sempre numa expansão opcional.
 
-Editar os exemplos em `data/estudo-guiado.json`: referência, palavra exata, intervalo do trecho, padrão contextual, análise, selo e exercício. `scripts/estudo_guiado.py` rejeita citações diferentes, intervalos inválidos, duplicatas, funções ausentes e divergências com as anotações das lições. A geração não infere morfologia por grafia ou pelos grupos provisórios.
+O acervo dos exemplos está em `arquivo/jornada/estudo-guiado.json`, fora do fluxo ativo; alterações experimentais exigem branch separada. Sua cópia pública bruta anterior `data/estudo-guiado.json` é reconstruível, não arquivo de edição nem reintegração da Jornada. Os registros contêm: referência, palavra exata, intervalo do trecho, padrão contextual, análise, selo e exercício. `scripts/estudo_guiado.py` rejeita citações diferentes, intervalos inválidos, duplicatas, funções ausentes e divergências com as anotações das lições. A geração não infere morfologia por grafia ou pelos grupos provisórios.
 
 ## Biblioteca opcional de Gn 1,1
 

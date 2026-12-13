@@ -10,8 +10,9 @@ As sete posições são preservadas literalmente, inclusive caixa, acentos, liga
 
 ### Arquivos principais
 
-- `data/etymology/genesis-1-1.json`: entrada editorial canônica, com fontes, evidências, ocorrências, atribuições, relações, notícias secundárias e lacunas. **Não é saída do gerador do leitor.**
-- `data/etymology/genesis-1-1-consultas.json`: auditoria pública, incluindo falhas e materiais sem uso.
+- `documental/etymology/genesis-1-1.json`: entrada curada canônica, com alegações editoriais (não fonte primária por estar em `documental/`), com fontes, evidências, ocorrências, atribuições, relações, notícias secundárias e lacunas. **Não é saída do gerador do leitor.**
+- `documental/etymology/genesis-1-1-consultas.json`: origem da auditoria pública, incluindo falhas e materiais sem uso.
+- As URLs anteriores `data/etymology/...` são cópias exatas reconstruídas por `sh scripts/construir_haskell.sh resources` ou `sync`, não entradas para editar. A mudança física preserva bytes, referências históricas, hashes, `readState` e `readAt`, sem nova pesquisa.
 - `core/SCHEMA.md`: contrato de intercâmbio v1.
 - `core/src/LatineLege/{Types,JSON,Validation,Query}.hs`: tipos, importação, validação e consultas puras.
 - `core/app/Main.hs`: CLI offline.
@@ -124,11 +125,11 @@ cd core
 cabal build all
 cabal test all --test-show-details=direct
 sh test/cli.sh
-cabal run latine-lege-core -- validate ../data/etymology/genesis-1-1.json
-cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
-cabal run latine-lege-core -- counts ../data/etymology/genesis-1-1.json la-creo
-cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-in --axis witness
-cabal run latine-lege-core -- earliest ../data/etymology/genesis-1-1.json la-in --axis reported
+cabal run latine-lege-core -- validate ../documental/etymology/genesis-1-1.json
+cabal run latine-lege-core -- dossier ../documental/etymology/genesis-1-1.json la-principium
+cabal run latine-lege-core -- counts ../documental/etymology/genesis-1-1.json la-creo
+cabal run latine-lege-core -- earliest ../documental/etymology/genesis-1-1.json la-in --axis witness
+cabal run latine-lege-core -- earliest ../documental/etymology/genesis-1-1.json la-in --axis reported
 ```
 
 Na primeira consulta temporal acima, os testemunhos permanecem sem data estabelecida. Na segunda, 1598 aparece somente no grupo de data de publicação reportada, acompanhado de seu catálogo e limites. Não é erro ou zero de ocorrências: é uma resposta que preserva o que ainda falta conhecer.

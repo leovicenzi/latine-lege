@@ -64,7 +64,7 @@ runReaderTests = do
       (grammarBody,grammarEnd) = T.breakOn "</section>" grammarRest
       grammar = grammarBody <> "</section>"
   assert "grammar fixture present" (not (T.null grammarStart) && not (T.null grammarEnd))
-  familyBytes <- BS.readFile "data/familias.json"
+  familyBytes <- BS.readFile "editorial/familias.json"
   families <- expect (TE.decodeUtf8' familyBytes `eitherDecode` J.parseJSON)
   indexes <- expect (buildIndexes corpus (T.pack (sha256 familyBytes)) families)
   scope <- expect (field "scope" readingJSON >>= asText)

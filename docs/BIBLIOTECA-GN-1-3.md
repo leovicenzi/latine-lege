@@ -58,7 +58,7 @@ As novas fontes são Lewis & Short via Alatius (dico/fio/facio/lux), seções la
 
 ## Arquivos e reprodução
 
-Fontes editoriais: `data/adendos/genesis-1-3.json`, `genesis-1-3-consultas.json`, `genesis-1-3-etimologias.json`, `genesis-1-3-etimologias-fontes.json`, `genesis-1-3-etimologias-consultas.json`, `templates/adendo-genesis-1-3.html`. Os dois renderizadores compartilham validações anteriores; o padrão da API continua Gn1,1. A extensão etimológica é composta apenas ao gerar Gn1,3: não altera as análises, os 91 registros de fontes ou as 126 tentativas da base anterior.
+Origens editoriais: `editorial/adendos/genesis-1-3.json` e `editorial/adendos/genesis-1-3-etimologias.json`; documentação/auditoria: `documental/adendos/genesis-1-3-consultas.json`, `documental/adendos/genesis-1-3-etimologias-fontes.json` e `documental/adendos/genesis-1-3-etimologias-consultas.json`; estrutura: `templates/adendo-genesis-1-3.html`. As URLs públicas anteriores `data/adendos/...` são cópias exatas reconstruíveis por `resources` ou `sync`, não arquivos de edição. A referência histórica à lição em `data/licoes/` acima registra a pesquisa; sua origem atual é `editorial/licoes/Genesis-1-3.json`. Os dois renderizadores compartilham validações anteriores; o padrão da API continua Gn1,1. A extensão etimológica é composta apenas ao gerar Gn1,3: não altera as análises, os 91 registros de fontes ou as 126 tentativas da base anterior.
 
 ```sh
 python3 scripts/construir.py

@@ -9,7 +9,7 @@ import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as E
 import System.Directory (canonicalizePath, doesFileExist)
-import System.FilePath ((</>))
+import System.FilePath ((</>), makeRelative)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.Flexions
@@ -18,6 +18,7 @@ import LatineLege.Build.Grammar
 import LatineLege.Build.GrammarRender
 import LatineLege.Build.Hash (sha256)
 import LatineLege.Build.Inputs
+import LatineLege.Build.Resources
 import qualified LatineLege.Build.JSON as J
 
 data Materials = Materials
@@ -66,20 +67,25 @@ calculateGrammar root corpus manifest paths flexions override = do
 -- as calculation inputs. In particular a generated report is not its own source.
 checkReferences :: FilePath -> J.Value -> IO J.Value
 checkReferences root audit = do
+  (_,project,_) <- loadProject root
+  (resources,_) <- loadResourceManifest root project
   fields <- case audit of J.Object fs -> pure fs; _ -> ioError (userError "Expected source audit object")
   references <- checked (required fields "reused" >>= asArray >>= mapM asText)
   J.Array <$> forM references (\reference -> do
     path <- checked (relativePath reference)
-    actual <- canonicalizePath (root </> path)
+    let resolved = resolveResourceReference resources path
+    actual <- canonicalizePath (root </> resolved)
     exists <- doesFileExist actual
-    unless (inside root actual && exists) (ioError (userError "Documentary reference missing or resolves outside project"))
-    pure (J.Object [("path",J.String reference),("verification",J.String "existence_only; bytes_not_used_for_calculation")] ))
+    unless (inside root actual && makeRelative root actual == resolved && exists)
+      (ioError (userError "Documentary reference missing or traverses an alias/outside project"))
+    pure (J.Object ([("path",J.String reference),("verification",J.String "existence_only; bytes_not_used_for_calculation")]
+                   ++ [("resolved_source",J.String (T.pack resolved)) | resolved /= path])) )
 
 pageAssets :: FilePath -> J.Value -> IO (Text,[Input])
 pageAssets root report = do
-  style <- load root "assets/style.css"
-  css <- load root "assets/grammar.css"
-  script <- load root "assets/grammar.js"
+  style <- loadPresentation root "assets" "assets/style.css"
+  css <- loadPresentation root "assets" "assets/grammar.css"
+  script <- loadPresentation root "assets" "assets/grammar.js"
   page <- checked (grammarPage (digest style) (digest css) (digest script) report)
   pure (page,[css,script])
   where digest = T.pack . sha256 . snd

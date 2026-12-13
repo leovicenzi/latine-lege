@@ -59,18 +59,18 @@ runLibraryTests = do
   hashes <- traverse (\name -> do
     bytes <- BS.readFile ("assets/" ++ T.unpack name)
     pure (name,T.pack (sha256 bytes))) ["style.css","adendo.css","adendo.js"]
-  expansion <- (,,) <$> load "data/adendos/genesis-1-1-medieval.json"
-    <*> load "data/adendos/genesis-1-1-medieval-fontes.json"
-    <*> load "data/adendos/genesis-1-1-medieval-consultas.json"
+  expansion <- (,,) <$> load "editorial/adendos/genesis-1-1-medieval.json"
+    <*> load "documental/adendos/genesis-1-1-medieval-fontes.json"
+    <*> load "documental/adendos/genesis-1-1-medieval-consultas.json"
   forM_ [1..3 :: Int] $ \number -> do
     let slug = "genesis-1-" <> T.pack (show number)
-        path suffix = "data/adendos/" ++ T.unpack slug ++ suffix
+        path layer suffix = layer ++ "/adendos/" ++ T.unpack slug ++ suffix
         extra = if number == 1 then Just expansion else Nothing
     verse <- case [verseText v | v <- verses, verseChapter v == 1, verseNumber v == number] of
       [text] -> pure text
       _ -> ioError (userError "missing corpus verse")
-    dat <- load (path ".json")
-    audit <- load (path "-consultas.json")
+    dat <- load (path "editorial" ".json")
+    audit <- load (path "documental" "-consultas.json")
     lesson <- load ("editorial/licoes/Genesis-1-" ++ show number ++ ".json")
     matos <- expect (textField lesson "translation")
     golden <- TIO.readFile ("adendos/" ++ T.unpack slug ++ "/index.html")

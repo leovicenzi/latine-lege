@@ -38,9 +38,11 @@ runFlexionsRenderTests = do
     assert "Markdown independent of object field order" (reorderedMarkdown == markdown))
     [canonical, reverseObjects report]
   previous <- TIO.readFile "docs/FLEXOES-GN-1-1.md"
-  let updated = T.replace "scripts/flexoes_genesis.py` conta"
-        "core/build-src/LatineLege/Build/FlexionsRender.hs` apresenta as contagens do construtor Haskell, que conta" previous
-  assert "complete markdown parity except generator provenance" (markdown == updated)
+  let updated = T.replace "Edite `data/adendos/genesis-1-1-flexoes.json`."
+        "Edite `editorial/adendos/genesis-1-1-flexoes.json`."
+        (T.replace "scripts/flexoes_genesis.py` conta"
+          "core/build-src/LatineLege/Build/FlexionsRender.hs` apresenta as contagens do construtor Haskell, que conta" previous)
+  assert "complete markdown parity except generator provenance and authoring path" (markdown == updated)
   mapM_ (\bad -> do
     assert "invalid HTML report returns Left" (isLeft (flexionHTML bad))
     assert "invalid markdown report returns Left" (isLeft (flexionMarkdown bad)))

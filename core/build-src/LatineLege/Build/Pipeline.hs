@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-module LatineLege.Build.Pipeline (Plan(..), prepare, exportBundle, readingBundle, analyzeBundle, materialize, synchronize, synchronizationFiles, artifactBundle, verifyLegacy, safeOutputDirectory) where
+module LatineLege.Build.Pipeline (Plan(..), prepare, exportBundle, readingBundle, analyzeBundle, materialize, synchronize, synchronizeResources, synchronizationFiles, artifactBundle, verifyLegacy, safeOutputDirectory) where
 
 import Control.Monad (foldM, forM, forM_, unless, when)
 import qualified Data.ByteString as B
@@ -18,6 +18,7 @@ import LatineLege.Build.Editorial
 import LatineLege.Build.Hash
 import LatineLege.Build.Inputs
 import LatineLege.Build.Materials
+import LatineLege.Build.Resources
 import LatineLege.Build.Site
 import LatineLege.Build.Frequency
 import LatineLege.Build.Indices
@@ -29,6 +30,7 @@ data Plan = Plan
   { planFiles :: [(FilePath,B.ByteString)], planCorpus :: Corpus
   , planIndexes :: J.Value, planFrequency :: J.Value, planReport :: J.Value, planLog :: Text
   , planLessonPage :: Text, planMaterials :: Maybe Materials, planPublication :: Maybe Publication
+  , planResources :: [Resource]
   } deriving Show
 
 exportBundle :: Plan -> J.Value
@@ -38,7 +40,9 @@ exportBundle plan = J.Object
   ,("indexes",planIndexes plan),("report",planReport plan),("log",J.String (planLog plan))
   ,("lesson_page",J.String (planLessonPage plan))
   ,("materials",maybe J.Null materialsBundle (planMaterials plan))
-  ,("publication",maybe J.Null publicationBundle (planPublication plan))]
+  ,("publication",maybe J.Null publicationBundle (planPublication plan))
+  ,("resources",J.Object [(T.pack (resourceTarget r),J.String (E.decodeUtf8 bytes))
+                         | r <- planResources plan, Just bytes <- [lookup (resourceTarget r) (planFiles plan)]])]
 
 -- A small pure JSON interface also permits synthetic fixtures without a filesystem
 -- project, and lets the remaining Python renderers consume Haskell calculations.
@@ -59,14 +63,14 @@ analyzeBundle value = do
 readingBundle :: FilePath -> IO J.Value
 readingBundle rootPath = do
   root <- canonicalizePath rootPath
-  input <- load root "editorial/leituras.json"
+  input <- loadPresentation root "editorial" "editorial/leituras.json"
   value <- json input
   readings <- checked (parseReadings value)
   let keys = M.keys (M.fromList [(readingBook r,()) | r <- readings])
   sources <- forM keys $ \key -> do
     -- Catalogue parsing enforces the same filename policy as the full build.
     _ <- checked (parseCatalog (key <> "\t" <> key <> "\n"))
-    source <- load root ("corpus/vulgate" </> T.unpack key <.> "txt") >>= decode
+    source <- loadPresentation root "corpus" ("corpus/vulgate" </> T.unpack key <.> "txt") >>= decode
     pure (key,source)
   c <- checked (parseCorpus [(key,key) | key <- keys] sources)
   scope <- checked (scopeOf value)
@@ -80,21 +84,23 @@ scopeOf value = objectFields ["schema_version","scope","verses"] [] value >>= (`
 prepare :: FilePath -> IO Plan
 prepare rootPath = do
   (root,project,configInput) <- loadProject rootPath
+  (resources,resourceFiles,resourceInputs) <- prepareResources root project
   (corpus,textualInputs,catalogInput) <- importProjectCorpus root project
-  readingInput <- load root (readingsPath project)
+  readingInput <- loadPresentation root "editorial" (readingsPath project)
   readingValue <- json readingInput
   readings <- checked (parseReadings readingValue)
   scope <- checked (scopeOf readingValue)
   report <- checked (buildReport corpus scope readings)
   logText <- checked (renderLog report)
-  familyInput <- load root "data/familias.json"
+  familyInput <- loadAnalysis root "editorial/familias.json"
   family <- json familyInput
   indexes <- checked (buildIndexes corpus (T.pack (sha256 (snd familyInput))) family)
-  namesLessons <- sort . filter ((==".json") . takeExtension) <$> listDirectory (root </> lessonsDirectory project)
-  lessonInputs <- mapM (load root . (lessonsDirectory project </>)) namesLessons
+  lessonDirectory <- sourcePath root "editorial" (lessonsDirectory project)
+  namesLessons <- sort . filter ((==".json") . takeExtension) <$> listDirectory lessonDirectory
+  lessonInputs <- mapM (loadPresentation root "editorial" . (lessonsDirectory project </>)) namesLessons
   lessons <- mapM json lessonInputs >>= checked . parseLessons
   prepared <- checked (validateLessons corpus readings lessons)
-  style <- load root "assets/style.css"
+  style <- loadPresentation root "assets" "assets/style.css"
   materials <- traverse (prepareMaterials root corpus textualInputs) (analysesPaths project)
   let frequency = globalFrequency corpus
       expectedTokens = J.Number (T.pack (show (countTokens (corpusCounts corpus))))
@@ -119,8 +125,14 @@ prepare rootPath = do
     (Nothing,_) -> pure Nothing
     (Just paths,Just m) -> Just <$> preparePublication root paths corpus readings prepared indexes frequency report m baseOutputs
     _ -> ioError (userError "Publication requires freshly calculated materials")
-  outputs <- checked (uniqueFiles (baseOutputs ++ maybe [] publicationFiles publication))
-  inputs <- checked (uniqueInputs (baseInputs ++ maybe [] publicationInputs publication))
+  let generated = baseOutputs ++ maybe [] publicationFiles publication
+      analyticalInputs = baseInputs ++ maybe [] publicationInputs publication
+  unless (all (\(path,_) -> path `notElem` map fst generated) resourceFiles)
+    (ioError (userError "Resource output overlaps a generated/presentation output"))
+  outputs <- checked (uniqueFiles (generated ++ resourceFiles))
+  -- Repeated copies retain the analytical role, but must agree in bytes.
+  -- This detects inconsistent reads; it is not a concurrent-filesystem sandbox.
+  inputs <- checked (coalesceResourceInputs analyticalInputs resourceInputs)
   let entry role (path,bytes) = J.Object [("role",J.String role),("path",J.String (T.pack path)),("sha256",J.String (T.pack (sha256 bytes)))]
       manifest = J.Object
         [("schema_version",J.Number "1"),("producer",J.String "latine-lege-build; GHC boot libraries only")
@@ -129,11 +141,12 @@ prepare rootPath = do
         ,("compiler",J.String (T.pack (compilerName ++ "-" ++ showVersion compilerVersion)))
         ,("source",J.Object [("id",J.String (sourceId project)),("kind",J.String "digital_transcription"),("limitations",J.String (sourceLimitations project))])
         ,("inputs",J.Array [entry role file | (role,file) <- inputs])
-        ,("outputs",J.Array [entry (if "calculados/" `prefix` path || "docs/" `prefix` path || ("data/" `prefix` path && path /= "data/catalogo.json") then "calculated" else "distribution") file | file@(path,_) <- outputs])
+        ,("resource_copies",J.Array [J.Object [("source",J.String (T.pack (resourceSource r))),("target",J.String (T.pack (resourceTarget r))),("sha256",J.String (T.pack (sha256 bytes))),("verification",J.String "exact_bytes; not_a_new_consultation")] | r <- resources, Just bytes <- [lookup (resourceTarget r) resourceFiles]])
+        ,("outputs",J.Array [entry (if path `elem` map resourceTarget resources then "copied_resource" else if "calculados/" `prefix` path || "docs/" `prefix` path || ("data/" `prefix` path && path /= "data/catalogo.json") then "calculated" else "distribution") file | file@(path,_) <- outputs])
         ,("reference_checks",maybe (J.Array []) materialsReferences materials)
         ,("manifest_self_hash_included",J.Boolean False)
         ,("status",J.String "Reader/library pages and calculations only; audit/research distribution still assembled by whitelist. No atlas, network or inferred grammar.")]
-  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText materials publication)
+  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText materials publication resources)
   where
     prefix start value = take (length start) value == start
     pad n = replicate (3-length (show n)) '0' ++ show n
@@ -158,8 +171,18 @@ materialize check target plan = do
     link <- isLink path
     temporaryExists <- doesPathExist (path <.> "latine-lege-tmp")
     temporaryLink <- isLink (path <.> "latine-lege-tmp")
-    unless (inside target parent && not link && not temporaryExists && not temporaryLink)
+    occupied <- doesPathExist path
+    file <- doesFileExist path
+    unless (inside target parent && parent == normalise (takeDirectory path)
+            && not link && not temporaryExists && not temporaryLink && (not occupied || file))
       (ioError (userError "Unsafe output route/symlink or preexisting temporary file"))
+    -- A directory at a file route, or a file at any parent route, is a
+    -- deterministic collision: reject it before writing any other artifact.
+    forM_ (scanl (</>) target (splitDirectories (takeDirectory relative))) $ \directory -> do
+      present <- doesPathExist directory
+      isDirectory <- doesDirectoryExist directory
+      unless (not present || isDirectory)
+        (ioError (userError "Output parent route is not a directory"))
   forM_ (planFiles plan) (writeOne check target)
 
 isLink :: FilePath -> IO Bool
@@ -198,12 +221,24 @@ uniqueInputs files = fmap (reverse . snd) (foldM step (M.empty,[]) files)
       Just prior | prior == (role,bytes) -> Right (seen,rows)
       _ -> Left ("Conflicting input layer/bytes: " ++ path)
 
+coalesceResourceInputs :: [(Text,Input)] -> [(Text,Input)] -> Either String [(Text,Input)]
+coalesceResourceInputs analytical resources = do
+  adjusted <- mapM attachRole resources
+  uniqueInputs (analytical ++ adjusted)
+  where
+    known = M.fromList [(path,(role,bytes)) | (role,(path,bytes)) <- analytical]
+    attachRole entry@(_,input@(path,bytes)) = case M.lookup path known of
+      Nothing -> Right entry
+      Just (role,prior)
+        | prior == bytes -> Right (role,input)
+        | otherwise -> Left ("Conflicting input layer/bytes: " ++ path)
+
 -- Root synchronization is explicit and only for existing generated routes.
 -- Authored assets, textual/editorial inputs and the build manifest are excluded.
 synchronizationFiles :: Plan -> [Input]
 synchronizationFiles plan = filter (allowed . fst) (planFiles plan)
   where
-    allowed path = path `elem`
+    allowed path = path `elem` map resourceTarget (planResources plan) || path `elem`
       ["index.html","licoes.html","data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json"
       ,"data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"
       ,"docs/LOG-LEITURAS.md","docs/FLEXOES-GN-1-1.md","estatisticas/gramatica/index.html"
@@ -219,7 +254,22 @@ synchronize check rootPath plan = do
   root <- canonicalizePath rootPath
   unless (case planPublication plan of Just _ -> True; Nothing -> False)
     (ioError (userError "Root synchronization requires the complete reader/library configuration"))
-  let files = synchronizationFiles plan
+  unless (length (planResources plan) == length resourceTargets)
+    (ioError (userError "Root synchronization requires the complete distribution configuration"))
+  synchronizeFiles check root (synchronizationFiles plan) plan
+
+-- Bootstrap only public byte copies, never masking stale calculated HTML/JSON.
+-- prepare has already loaded and validated all copy sources before preflight.
+synchronizeResources :: FilePath -> Plan -> IO ()
+synchronizeResources rootPath plan = do
+  root <- canonicalizePath rootPath
+  unless (length (planResources plan) == length resourceTargets && case planPublication plan of Just _ -> True; Nothing -> False)
+    (ioError (userError "Resource synchronization requires the complete distribution/publication configuration"))
+  let files = filter ((`elem` map resourceTarget (planResources plan)) . fst) (planFiles plan)
+  synchronizeFiles False root files plan
+
+synchronizeFiles :: Bool -> FilePath -> [Input] -> Plan -> IO ()
+synchronizeFiles check root files plan = do
   forM_ files $ \(relative,_) -> do
     parent <- canonicalizePath (root </> takeDirectory relative)
     unless (dropTrailingPathSeparator parent == dropTrailingPathSeparator (normalise (root </> takeDirectory relative)))
@@ -229,7 +279,8 @@ synchronize check rootPath plan = do
   materialize check root (plan {planFiles=files})
 
 verifyLegacy :: FilePath -> Plan -> IO ()
-verifyLegacy root plan = do
+verifyLegacy rootPath plan = do
+  root <- canonicalizePath rootPath
   forM_ (["licoes.html"] ++ ["estatisticas/gramatica/index.html" | Just _ <- [planMaterials plan]]
            ++ ["adendos/genesis-1-" ++ show n ++ "/index.html" | Just _ <- [planPublication plan], n <- [1::Int ..3]]) $ \path -> do
     original <- B.readFile (root </> path)

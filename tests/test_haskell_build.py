@@ -194,8 +194,8 @@ class HaskellBuildTests(unittest.TestCase):
         inputs = {entry['path'] for entry in manifest['inputs']}
         self.assertEqual(len(inputs), len(manifest['inputs']))
         self.assertIn('templates/index.html', inputs)
-        self.assertIn('data/adendos/genesis-1-1-medieval-consultas.json', inputs)
-        self.assertIn('data/adendos/genesis-1-3-etimologias-fontes.json', inputs)
+        self.assertIn('documental/adendos/genesis-1-1-medieval-consultas.json', inputs)
+        self.assertIn('documental/adendos/genesis-1-3-etimologias-fontes.json', inputs)
         self.assertNotIn('assets/indices-data.js', inputs)
         self.assertNotIn('assets/books/001.js', inputs)
         self.assertEqual((self.out / 'index.html').read_bytes(), (ROOT / 'index.html').read_bytes())
@@ -206,7 +206,11 @@ class HaskellBuildTests(unittest.TestCase):
     def test_sync_is_closed_to_sources_aliases_and_external_executables(self):
         manifest = json.loads((self.out / 'manifest.json').read_text())
         folder = Path(tempfile.mkdtemp(prefix='complete-', dir=self.tmp.name))
-        paths = {entry['path'] for entry in manifest['inputs']} | {entry['path'] for entry in manifest['reference_checks']}
+        resources = json.loads((ROOT / 'editorial/distribuicao.json').read_text())['resources']
+        sources = {entry['target']: entry['source'] for entry in resources}
+        paths = {entry['path'] for entry in manifest['inputs']}
+        paths.update(sources.get(entry['path'], entry['path']) for entry in manifest['reference_checks'])
+        self.assertFalse(any(path.startswith('data/') for path in paths))
         for path in paths:
             target = folder / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -248,12 +252,13 @@ class HaskellBuildTests(unittest.TestCase):
         folder = Path(tempfile.mkdtemp(prefix='fixture-', dir=self.tmp.name))
         for d in ['editorial/licoes', 'corpus/vulgate', 'assets', 'data']:
             (folder / d).mkdir(parents=True)
-        shutil.copy2(ROOT / 'data/familias.json', folder / 'data/familias.json')
+        shutil.copy2(ROOT / 'editorial/familias.json', folder / 'editorial/familias.json')
         for name in ['projeto.json', 'leituras.json']:
             shutil.copy2(ROOT / 'editorial' / name, folder / 'editorial' / name)
         config = json.loads((folder / 'editorial/projeto.json').read_text())
         config.pop('analyses')  # A valid partial project, with no grammatical claims.
         config.pop('publication')  # No full reader/library claims either.
+        config.pop('distribution')  # This partial fixture does not stage public resources.
         (folder / 'editorial/projeto.json').write_text(json.dumps(config))
         (folder / 'editorial/livros.tsv').write_text('Genesis\tGênesis\n')
         readings = json.loads((folder / 'editorial/leituras.json').read_text())
@@ -270,9 +275,11 @@ class HaskellBuildTests(unittest.TestCase):
         config = json.loads((folder / 'editorial/projeto.json').read_text())
         config['analyses'] = dict(json.loads((ROOT / 'editorial/projeto.json').read_text())['analyses'])
         for path, diagnostic in [
-            ('dist/forged-grammar.json', 'Analyses must use source/editorial data'),
-            ('data/gramatica-contagens.json', 'Calculated output cannot be an editorial input'),
-            ('data/adendos/genesis-1-1-flexoes-contagens.json', 'Calculated output cannot be an editorial input'),
+            ('dist/forged-grammar.json', 'Analyses must use editorial/ or documental/'),
+            ('data/gramatica-contagens.json', 'Analyses must use editorial/ or documental/'),
+            ('data/adendos/genesis-1-1-flexoes-contagens.json', 'Analyses must use editorial/ or documental/'),
+            ('data/familias.json', 'Analyses must use editorial/ or documental/'),
+            ('arquivo/atlas/atlas-fontes.json', 'Analyses must use editorial/ or documental/'),
         ]:
             with self.subTest(path=path):
                 config['analyses']['grammar'] = path
@@ -285,12 +292,12 @@ class HaskellBuildTests(unittest.TestCase):
         folder = self.fixture()
         config = json.loads((folder / 'editorial/projeto.json').read_text())
         config['analyses'] = dict(json.loads((ROOT / 'editorial/projeto.json').read_text())['analyses'])
-        config['analyses']['flexions'] = 'data/linked.json'
+        config['analyses']['flexions'] = 'editorial/linked.json'
         (folder / 'editorial/projeto.json').write_text(json.dumps(config))
         (folder / 'data/gramatica-contagens.json').write_text('{}')
-        (folder / 'data/linked.json').symlink_to('gramatica-contagens.json')
+        (folder / 'editorial/linked.json').symlink_to('../data/gramatica-contagens.json')
         p = self.command('build', folder, 'dist/out', ok=False)
-        self.assertIn('Calculated output cannot be an editorial input', p.stderr)
+        self.assertIn('Analyses must use editorial/ or documental/', p.stderr)
         self.assertFalse((folder / 'dist').exists())
         self.assertEqual((folder / 'data/gramatica-contagens.json').read_text(), '{}')
 
@@ -299,7 +306,7 @@ class HaskellBuildTests(unittest.TestCase):
         shutil.rmtree(folder / 'corpus/vulgate')
         (folder / 'corpus/vulgate').symlink_to(ROOT / 'corpus/vulgate', target_is_directory=True)
         p = self.command('build', folder, 'dist/out', ok=False)
-        self.assertIn('Textual source directory resolves outside project', p.stderr)
+        self.assertIn('source layer', p.stderr)
         self.assertFalse((folder / 'dist').exists())
 
     def test_invalid_overlay_and_invalid_utf8_do_not_emit_partial_output(self):

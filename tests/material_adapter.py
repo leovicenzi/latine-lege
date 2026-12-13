@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 from build_adapter import ROOT, bundle, invoke
 
-FLEXION_EDITORIAL = 'data/adendos/genesis-1-1-flexoes.json'
+FLEXION_EDITORIAL = 'editorial/adendos/genesis-1-1-flexoes.json'
 FLEXION_REPORT = 'data/adendos/genesis-1-1-flexoes-contagens.json'
-GRAMMAR_EDITORIAL = 'data/gramatica-contextual.json'
+GRAMMAR_EDITORIAL = 'editorial/gramatica-contextual.json'
 GRAMMAR_REPORT = 'data/gramatica-contagens.json'
 
 

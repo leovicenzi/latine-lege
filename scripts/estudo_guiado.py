@@ -13,7 +13,7 @@ ROLES = {
 
 
 def build_guided(library, catalog, prepared, root):
-    source = json.loads((root / 'data/estudo-guiado.json').read_text())
+    source = json.loads((root / 'arquivo/jornada/estudo-guiado.json').read_text())
     if source['schema_version'] != 1:
         raise ValueError('Versão de estudo guiado desconhecida')
     units, used = {}, set()

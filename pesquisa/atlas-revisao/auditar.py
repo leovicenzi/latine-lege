@@ -8,13 +8,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-INPUT = ROOT / 'data/atlas-etimologico.json'
+INPUT = ROOT / 'arquivo/atlas/atlas-etimologico.json'
 OUT = HERE / 'auditoria-metadados.json'
 
 
 def inventory():
     data = json.loads(INPUT.read_text())
-    sources_path = ROOT / 'data/atlas-fontes.json'
+    sources_path = ROOT / 'arquivo/atlas/atlas-fontes.json'
     bibliography = json.loads(sources_path.read_text())
     records = []
     for family in data['families']:

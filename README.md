@@ -25,7 +25,7 @@ Abra `index.html` diretamente no navegador. Ou, na raiz do projeto:
 python3 -m http.server 8080
 ```
 
-Visite `http://localhost:8080`. Os arquivos necessários estão no repositório: tanto a abertura direta quanto o servidor local funcionam sem internet. Em hospedagem web, não há service worker ou garantia de cache offline; para uso offline, baixe o projeto completo. Links externos são opcionais.
+Visite `http://localhost:8080`. Tanto a abertura direta quanto o servidor local funcionam sem internet. Em checkout novo do código-fonte, reconstitua antes as cópias públicas com `sh scripts/construir_haskell.sh resources` (requer GHC); o site já empacotado não exige ferramentas de construção. Em hospedagem web, não há service worker ou garantia de cache offline; para uso offline, baixe o projeto completo. Links externos são opcionais.
 
 ## Quatro áreas
 
@@ -61,7 +61,7 @@ O texto latino completo pode ser lido independentemente das lições. Onde o apo
 
 A Jornada anterior foi retirada da interface principal após avaliação de usabilidade: misturava leitura, perguntas, fases e aprofundamentos numa mesma tela. O leitor anterior foi restaurado; o próximo jogo será pesquisado e experimentado em branch separada, sem substituir o leitor publicado.
 
-O material editorial da primeira tentativa permanece em `data/estudo-guiado.json` e `scripts/estudo_guiado.py`: **13 unidades e 42 ocorrências conferidas**, reutilizáveis sem obrigar uma interface específica. Esses dados não são carregados pelo leitor. As 23 perguntas de Revisar continuam disponíveis.
+O material editorial da primeira tentativa permanece em `arquivo/jornada/estudo-guiado.json`, validado por `scripts/estudo_guiado.py` (a cópia pública bruta anterior `data/estudo-guiado.json` é reconstruível): **13 unidades e 42 ocorrências conferidas**, reutilizáveis sem obrigar uma interface específica. Esses dados não são carregados pelo leitor. As 23 perguntas de Revisar continuam disponíveis.
 
 ## Biblioteca: Gn 1,1 através das línguas e dos séculos
 
@@ -73,13 +73,13 @@ A pesquisa separa data da tradição e data do exemplar. Figueiredo foi conferid
 
 Os comentários distinguem tradução literal, interpretação teológica, sentido espiritual e discussão do hebraico. As sínteses em português são próprias e os loci estão identificados; não são citações portuguesas atribuídas aos santos. Isso é uma **amostra ampliável**, não levantamento exaustivo de todos os comentários ou todas as traduções.
 
-Edite `data/adendos/genesis-1-1.json`, a camada adicional `genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `genesis-1-1-medieval-fontes.json`. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). Os módulos Haskell `Library`/`Etymology`, integrados por `Site`, produzem a página estática a partir das entradas declaradas em `editorial/projeto.json`. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
+Edite `editorial/adendos/genesis-1-1.json`, a camada adicional `editorial/adendos/genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `documental/adendos/genesis-1-1-consultas.json` e `documental/adendos/genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `documental/adendos/genesis-1-1-medieval-fontes.json`. As URLs anteriores `data/adendos/...` são cópias públicas geradas, nunca origens de edição. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). Os módulos Haskell `Library`/`Etymology`, integrados por `Site`, produzem a página estática a partir das entradas declaradas em `editorial/projeto.json`. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
 
 ## Biblioteca: Gn 1,2 — terra, trevas e Espírito
 
 No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.html) reúne **22 testemunhos em nove línguas**, **18 fichas de palavras**, **13 comentários**, **três fichas de transmissão/comparação**, **dez exercícios com respostas ocultas**, **37 fontes utilizadas** e **42 tentativas de obtenção auditadas**. Inclui Beda em imagem da PL91 cols.15–16 e Figueiredo1885 em imagem, sem confundir Espírito/vento/sopro, `ferebátur/superferebatur`, presença/ausência de `erant`, tradução atribuída e comentário próprio.
 
-Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `sh scripts/construir_haskell.sh sync`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
+Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `editorial/adendos/genesis-1-2.json`, sua auditoria `documental/adendos/genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `sh scripts/construir_haskell.sh sync`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
 
 ## Biblioteca: Gn 1,3 — a palavra e a luz
 
@@ -91,19 +91,19 @@ São **36 fontes textuais/bibliográficas**, com **14 novas obtenções e 22 rel
 
 A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1–2**, com **18 análises de lemas**, formação, flexão, história dos sentidos e comparações classificadas entre português, espanhol, francês, italiano e inglês quando documentadas. Distingue herança, empréstimo, família, cognato distante e mera equivalência; a origem remota incerta de `inánis` e `cælum` permanece incerta.
 
-`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o módulo Haskell `core/build-src/LatineLege/Build/Etymology.hs`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
+`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `editorial/adendos/genesis-etimologias.json`, suas fontes/consultas em `documental/adendos/genesis-etimologias*.json` e o módulo Haskell `core/build-src/LatineLege/Build/Etymology.hs`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
 
 ## Núcleo Haskell e pesquisa documental de Gn 1,1
 
 O novo núcleo em `core/` valida e consulta dossiês de evidências, sem substituir o leitor ou republicar o atlas. A pesquisa das sete palavras reúne **100 evidências, 66 recursos/URLs deduplicados, 27 ocorrências selecionadas e nove notícias secundárias**, com fontes, loci, incertezas e auditoria. Inclui leitura de Terêncio, Lucrécio e Cícero em transcrições identificadas como tais, além de Gn 1,1 conferido em imagem de um impresso catalogado como de 1598 — data bibliográfica reportada, não primeira ocorrência dos lexemas.
 
-O núcleo separa contagem gráfica, identificação lexical, relações etimológicas e papéis das datas. Não decide identidade de palavras por busca fuzzy, não fabrica ano de origem e mantém resultados temporalmente incomparáveis. **Essas 27 ocorrências são uma seleção documental, não os totais globais da seção de flexões abaixo.** Consulte o [relatório, pesquisa e limites](docs/ETIMOLOGIA-CORE-GN-1-1.md); entrada editorial em `data/etymology/genesis-1-1.json`, contrato e comandos em `core/SCHEMA.md` e `core/README.md`.
+O núcleo separa contagem gráfica, identificação lexical, relações etimológicas e papéis das datas. Não decide identidade de palavras por busca fuzzy, não fabrica ano de origem e mantém resultados temporalmente incomparáveis. **Essas 27 ocorrências são uma seleção documental, não os totais globais da seção de flexões abaixo.** Consulte o [relatório, pesquisa e limites](docs/ETIMOLOGIA-CORE-GN-1-1.md); entrada curada, com alegações editoriais, em `documental/etymology/genesis-1-1.json` (não fonte primária por causa do diretório), contrato e comandos em `core/SCHEMA.md` e `core/README.md`.
 
 ```sh
 cd core
 cabal build all
 cabal test all --test-show-details=direct
-cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
+cabal run latine-lege-core -- dossier ../documental/etymology/genesis-1-1.json la-principium
 ```
 
 GHC/Cabal são ferramentas de desenvolvimento, sem nova dependência de execução no site, backend ou estado pessoal persistido. Instalar o GHC pode usar rede; compilar com suas bibliotecas boot e consultar os dados não exige downloads. O schema documental v1 agora tem records/ADTs explícitos para todos os registros; o `Dataset` opaco só aceita dados após validação de campos, referências e evidências. Pesquisa filológica externa e identificação de testemunhos continuam pendentes.
@@ -114,7 +114,7 @@ A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **
 
 Formas livres e formas com a conjunção enclítica `-que` ficam separadas. Grafias sincréticas não recebem uma contagem duplicada para cada caso. Há revisão contextual dos 15 `creáta` (cinco femininos singulares/dez neutros plurais) e exclusões dos homógrafos de outros lemas. As contagens integrais incluem notas e outros trechos entre colchetes do corpus; cada ficha mostra essa parcela e a restante. Por exemplo, `princípium` tem 24 ocorrências integrais, mas 23 fora dos colchetes. O recorte fora de colchetes não é apresentado como edição crítica depurada.
 
-Edite `data/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexions`/`FlexionsRender`, integrados diretamente à composição Haskell, produzem o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
+Edite `editorial/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexions`/`FlexionsRender`, integrados diretamente à composição Haskell, produzem o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
 
 ## Camadas de apoio
 
@@ -137,7 +137,7 @@ licoes.html                 sete lições completas, geradas, utilizáveis sem J
 templates/index.html        estrutura do leitor
 assets/style.css            estilos responsivos, temas e impressão
 assets/app.js               leitor offline, navegação e estado transitório
-data/estudo-guiado.json     acervo editorial da primeira tentativa, fora da interface
+arquivo/jornada/estudo-guiado.json acervo da primeira tentativa, fora da interface
 scripts/estudo_guiado.py    valida referências, palavras, contexto e desafios
 assets/books/*.js           73 livros locais gerados, carregados sob demanda
 assets/corpus-frequency.js  contagem global de formas normalizadas, gerada
@@ -146,7 +146,7 @@ assets/vocabulary.js        modelo compartilhado dos três índices e diagnósti
 assets/ranking.js           gráfico de empates e consulta das posições do ranking
 assets/distribution.js      faixas por médias, cobertura e curva ordinal log–log
 assets/indices-data.js      três índices e concordância gerados; carga sob demanda
-data/familias.json          regras editoriais propostas, editáveis
+editorial/familias.json     regras editoriais propostas, editáveis
 data/estatisticas-indices.json resumo gerado dos três índices
 core/build-src/LatineLege/Build/Indices.hs índices e frequência global, sem stemming
 docs/INDICES.md             numeração, identidade, concordância e limites
@@ -154,6 +154,11 @@ editorial/licoes/*.json     apoio editorial, glosas e perguntas por versículo
 editorial/leituras.json     referências ordenadas e anotações por ocorrência
 editorial/livros.tsv        ordem/títulos do catálogo para o construtor Haskell
 editorial/projeto.json      declaração das camadas consumidas pelo novo construtor
+editorial/distribuicao.json mapa autoritativo das 22 cópias públicas exatas
+editorial/adendos/*.json    conteúdo e inventários das bibliotecas, editáveis
+documental/                fontes, auditorias e dossiês curados; não fontes primárias por definição
+arquivo/atlas/             JSON/cartografia do protótipo retirado; não publicado
+data/                      somente distribuição calculada ou copiada; nunca editar
 core/build-src/             importação, Unicode, índices, frequências e geração Haskell
 scripts/construir_haskell.sh construtor usando só bibliotecas fornecidas com GHC
 dist/haskell/               artefatos reconstruíveis (ignorados pelo Git)
@@ -189,6 +194,12 @@ sh scripts/construir_haskell.sh verify-legacy
 
 O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental também deixou de usar Aeson e compartilha o parser JSON local, sem depender da orquestração do site. `sh scripts/nucleo_haskell.sh compile|test` o compila somente com bibliotecas do GHC; os registros do schema documental v1 estão tipados e as consultas não releem campos JSON. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
 
+### Separação física das entradas
+
+Os 26 arquivos de origem restantes foram movidos sem mudar bytes: nove para `editorial/`, 12 para `documental/` e cinco para `arquivo/`. As URLs públicas anteriores `data/...` são preservadas por 22 cópias exatas declaradas em `editorial/distribuicao.json` (campo opcional `distribution` do projeto), incluídas no plano/manifesto Haskell com SHA-256. São cópias ignoradas pelo Git, não espelhos editáveis; os cinco JSON calculados já rastreados continuam como resultados. Os namespaces de origem nunca são publicados. Atlas/cartografia permanecem ausentes; a cópia bruta anterior da Jornada não restaura a interface retirada.
+
+As entradas analíticas/de publicação são somente leitura e limitadas por papel a `editorial/` e `documental/`; recusam `data/`, `arquivo/` e aliases simbólicos. O build não depende dos espelhos antigos. Referências históricas embutidas continuam intactas: sua resolução pelo mapa verifica existência, não consulta corpos ou inventa releituras. Hashes, `readState`, `readAt`, citações e datas permanecem iguais. O plano de cópias não conclui o empacotador integral de documentos/pesquisa. Veja a [tabela de origens e URLs](docs/MIGRACAO-HASKELL.md#separação-física-das-entradas-e-cópias-públicas).
+
 ## Tema
 
 Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o sistema mudar enquanto ela está aberta. O seletor Sistema / Claro / Escuro salva **somente o tema** em `localStorage`. Sistema apaga essa preferência. Sem armazenamento, a seleção vale só enquanto a página estiver aberta; sem JavaScript, o CSS segue o sistema. A impressão usa fundo branco.
@@ -198,7 +209,8 @@ Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o s
 As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings. A construção de conteúdo requer apenas GHC e suas bibliotecas boot; o site pronto não exige GHC nem Python. O bloco `publication` declara os templates e os dados/auditorias das bibliotecas. A publicação monta recursos documentais e de pesquisa adicionais por whitelist. Execute `sh scripts/construir_haskell.sh build` antes de `check` se ainda não tiver as saídas em `dist/haskell/`.
 
 ```sh
-sh scripts/construir_haskell.sh sync       # atualiza só os resultados gerados na raiz
+sh scripts/construir_haskell.sh resources  # checkout limpo: 22 cópias antes de sync-check/navegador
+sh scripts/construir_haskell.sh sync       # atualiza resultados e cópias públicas na raiz
 sh scripts/construir_haskell.sh sync-check # confere a raiz, sem escrever
 sh scripts/construir_haskell.sh check # confere saídas Haskell, JSON/log inclusos
 LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -v

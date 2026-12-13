@@ -8,7 +8,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from site_adapter import load_etymology as load, render_etymology as render
+from site_adapter import load_etymology as load, render_etymology as render, document_path
 
 class Markup(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[]
@@ -19,7 +19,7 @@ class Markup(HTMLParser):
 
 class Etymologies(unittest.TestCase):
     def setUp(self):
-        self.data=json.loads((ROOT/'data/adendos/genesis-etimologias.json').read_text())
+        self.data=json.loads((ROOT/'editorial/adendos/genesis-etimologias.json').read_text())
     def test_every_corpus_position_and_every_lemma(self):
         corpus=(ROOT/'corpus/vulgate/Genesis.txt').read_text().splitlines()
         seen=set()
@@ -58,8 +58,8 @@ class Etymologies(unittest.TestCase):
             fragment=render(ROOT,f'genesis-1-{n}',self.data['verses'][f'genesis-1-{n}']['verse'])
             self.assertIn(fragment,html)
     def test_audit_counts_and_hashes_match_used_sources(self):
-        source=json.loads((ROOT/'data/adendos/genesis-etimologias-fontes.json').read_text())['sources']
-        attempts=json.loads((ROOT/'data/adendos/genesis-etimologias-consultas.json').read_text())['attempts']
+        source=json.loads((ROOT/'documental/adendos/genesis-etimologias-fontes.json').read_text())['sources']
+        attempts=json.loads((ROOT/'documental/adendos/genesis-etimologias-consultas.json').read_text())['attempts']
         used={r['id'] for r in attempts if r['assessment']=='consultada e utilizada'}
         self.assertEqual({r['id'] for r in source},used)
         self.assertEqual(sum(r['assessment']=='descartada para a finalidade pretendida' for r in attempts),20)
@@ -69,10 +69,11 @@ class Etymologies(unittest.TestCase):
         for r in source:self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
     def invalid(self,change):
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);target=root/'data/adendos';target.mkdir(parents=True)
+            root=Path(folder)
             for name in ['genesis-etimologias','genesis-etimologias-fontes','genesis-etimologias-consultas']:
-                obj=json.loads((ROOT/f'data/adendos/{name}.json').read_text());change(name,obj)
-                (target/f'{name}.json').write_text(json.dumps(obj))
+                obj=json.loads(document_path(ROOT,name).read_text());change(name,obj)
+                target=document_path(root,name);target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_text(json.dumps(obj))
             with self.assertRaises(ValueError):load(root,'genesis-1-1',self.data['verses']['genesis-1-1']['verse'])
     def test_rejects_position_normalization_or_missing_repeat(self):
         def change(name,d):

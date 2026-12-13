@@ -6,6 +6,7 @@ Production builds do not import Python; legacy fixture assertions stay active.
 from functools import lru_cache
 import json
 from pathlib import Path
+import shutil
 from build_adapter import ROOT, bundle, corpus, invoke
 
 
@@ -25,8 +26,21 @@ def generate(root=ROOT):
     return {Path(root) / path: text for path, text in invoke('artifacts', Path(root).resolve()).items()}
 
 
+def document_path(root, name):
+    namespace = 'documental' if name.endswith(('-fontes', '-consultas')) else 'editorial'
+    return Path(root) / namespace / 'adendos' / (name + '.json')
+
+
+def copy_documents(root, pattern='*.json'):
+    for namespace in ('editorial', 'documental'):
+        target = Path(root) / namespace / 'adendos'
+        target.mkdir(parents=True, exist_ok=True)
+        for path in (ROOT / namespace / 'adendos').glob(pattern):
+            shutil.copyfile(path, target / path.name)
+
+
 def _read(root, name):
-    return json.loads((Path(root) / 'data/adendos' / (name + '.json')).read_text())
+    return json.loads(document_path(root, name).read_text())
 
 
 def _documents(root, names):

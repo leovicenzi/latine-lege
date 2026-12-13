@@ -58,7 +58,7 @@ Os rótulos minúsculos pertencem à camada analítica: o texto latino exibido e
 
 ## Índice 3: famílias propostas, não raízes deduzidas
 
-`data/familias.json` declara formas normalizadas que podem entrar em cada família. A versão atual contempla terra, principium, creo, deus, caelum, aqua, lux, tenebrae, firmamentum, dies, nox, abyssus e spiritus. São propostas editoriais apoiadas no material de Gn 1,1–6, não paradigmas globalmente certificados.
+`editorial/familias.json` declara formas normalizadas que podem entrar em cada família. A versão atual contempla terra, principium, creo, deus, caelum, aqua, lux, tenebrae, firmamentum, dies, nox, abyssus e spiritus. São propostas editoriais apoiadas no material de Gn 1,1–6, não paradigmas globalmente certificados.
 
 O exemplo `terra, terram, terrae, terrarum, terras, terris` não autoriza incluir automaticamente derivados começados por `terr-`. Lema, flexão, família derivacional e raiz histórica não são equivalentes.
 
@@ -127,7 +127,7 @@ Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema p
 ## Fontes de verdade e construção
 
 - `corpus/vulgate/`: originais imutáveis, conferidos pelo manifest.
-- `data/familias.json`: regras propostas e seus limites; editar aqui, não no resultado gerado.
+- `editorial/familias.json`: regras propostas e seus limites; editar aqui, nunca na cópia pública gerada `data/familias.json`.
 - `core/build-src/LatineLege/Build/Indices.hs`: extração, numeração, partições e estatísticas; `Unicode.hs` fixa a política analítica.
 - `scripts/construir.py`: integração à construção do leitor.
 - `assets/indices-data.js`, schema **2**: `forms` = `[grafia, ID do grupo provisório, posições]`; `groups` conserva o índice 3 legado. `lowercase_groups` guarda `{label, forms}` do índice 2; `lowercase_ids[fid-1]` aponta para seu ID. IDs são índice do array + 1. `locations` = `[posição inicial, índice do livro, capítulo, versículo, número de palavras]`.

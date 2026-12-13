@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'data/etymology/genesis-1-1.json'
+DATA = ROOT / 'documental/etymology/genesis-1-1.json'
 spec = importlib.util.spec_from_file_location('verify_etymology_core', ROOT / 'scripts/verificar_etimologia_core.py')
 verify_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify_module)
@@ -76,16 +76,23 @@ class EtymologyDossierTests(unittest.TestCase):
             self.assertNotIn('body_path', r)
             self.assertNotIn('body', r)
 
+    def copy_snapshot(self, root):
+        resources = json.loads((ROOT / 'editorial/distribuicao.json').read_text())
+        routes = {r['target']: r['source'] for r in resources['resources']}
+        paths = {DATA.relative_to(ROOT), Path('editorial/distribuicao.json')}
+        paths.update(Path(routes.get(item['path'], item['path'])) for item in self.data['snapshot']['files'])
+        for rel in paths:
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / rel, root / rel)
+
     def test_exact_spellings_cannot_be_silently_normalized(self):
         data = copy.deepcopy(self.data)
         o = next(o for o in data['occurrences'] if o['id'] == 'o-local-principium')
         o['surface'] = 'principio'
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'data/etymology').mkdir(parents=True)
-            (root / 'corpus/vulgate').mkdir(parents=True)
-            shutil.copy2(ROOT / 'corpus/vulgate/Genesis.txt', root / 'corpus/vulgate/Genesis.txt')
-            (root / 'data/etymology/genesis-1-1.json').write_text(json.dumps(data))
+            self.copy_snapshot(root)
+            (root / DATA.relative_to(ROOT)).write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'Grafia/contexto'):
                 verify_module.verify(root)
 
@@ -94,15 +101,13 @@ class EtymologyDossierTests(unittest.TestCase):
         data['snapshot']['files'][0]['sha256'] = '0' * 64
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'data/etymology').mkdir(parents=True)
-            (root / 'corpus/vulgate').mkdir(parents=True)
-            shutil.copy2(ROOT / 'corpus/vulgate/Genesis.txt', root / 'corpus/vulgate/Genesis.txt')
-            (root / 'data/etymology/genesis-1-1.json').write_text(json.dumps(data))
+            self.copy_snapshot(root)
+            (root / DATA.relative_to(ROOT)).write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'Bytes'):
                 verify_module.verify(root)
             for files in ([], data['snapshot']['files'] * 2):
                 data['snapshot']['files'] = files
-                (root / 'data/etymology/genesis-1-1.json').write_text(json.dumps(data))
+                (root / DATA.relative_to(ROOT)).write_text(json.dumps(data))
                 with self.assertRaisesRegex(ValueError, 'Manifesto'):
                     verify_module.verify(root)
 

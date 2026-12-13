@@ -8,27 +8,32 @@ Ser entrada documental de um programa não torna uma fonte primária para qualqu
 
 ## 2. Camada editorial já separada fisicamente
 
-- `projeto.json`: declara os caminhos e o tipo/limites da fonte textual consumida. O bloco `analyses` declara os quatro JSON editoriais/documentais de flexões/gramática ainda em `data/`. É opcional para projetos parciais, mas obrigatório para a publicação completa; sua ausência não gera zeros gramaticais. O bloco `publication` declara o template do leitor, as três bibliotecas e as entradas/auditorias das ampliações medieval e etimológica; exige `analyses` fresco. Projetos parciais sem publicação retornam `publication:null`.
+- `projeto.json`: declara os caminhos e o tipo/limites da fonte textual consumida. O bloco `analyses` declara os quatro JSON editoriais/documentais de flexões/gramática em `editorial/` e `documental/`. É opcional para projetos parciais, mas obrigatório para a publicação completa; sua ausência não gera zeros gramaticais. O bloco `publication` declara o template do leitor, as três bibliotecas e as entradas/auditorias das ampliações medieval e etimológica; exige `analyses` fresco. Projetos parciais sem publicação retornam `publication:null`. O campo opcional `distribution` aponta para `distribuicao.json`, mapa fechado das cópias de recursos públicos, não lista de entradas analíticas.
 - `livros.tsv`: ordem dos livros e títulos em português, extraídos sem alterações do catálogo anterior. Formato `id TAB título`.
 - `leituras.json`: referências e anotações explícitas por ocorrência; lemas e bases didáticas não são inferidos de terminações.
 - `licoes/*.json`: glosas, leitura própria, breves citações atribuídas, notas e perguntas. Arquivos movidos de `data/` sem alterar os bytes do conteúdo.
 
 Haskell valida a correspondência das palavras e dos endereços entre essas entradas e o texto. Não gera novas lições por extrapolação. HTML nos campos `scene_html`, `notes_html` e nas perguntas/respostas é conteúdo editorial confiável já existente, conservado; não é um mecanismo para incorporar HTML arbitrário de fontes externas.
 
-## 3. Legado ainda não movido
+## 3. Origens físicas e URLs de distribuição
 
-A migração não está concluída. Continuam em `data/`, por compatibilidade:
+A separação restante moveu 26 arquivos sem alterar bytes, citações, auditorias ou metadados temporais:
 
-| Entradas editoriais | Saídas calculadas |
-|---|---|
-| `familias.json` | `catalogo.json` |
-| `gramatica-contextual.json`, `gramatica-fontes.json` | `gramatica-contagens.json` |
-| `adendos/*.json`, exceto os relatórios de contagens | `adendos/*-contagens.json` |
-| `etymology/*.json` | `estatisticas-indices.json`, `repeticoes.json` |
+| Origem autoritativa | Papel | URL pública, quando autorizada |
+|---|---|---|
+| `editorial/familias.json` | regras propostas dos índices | `data/familias.json` |
+| `editorial/gramatica-contextual.json` | decisões contextuais, paradigmas e exclusões | `data/gramatica-contextual.json` |
+| `editorial/adendos/*.json` | conteúdo das bibliotecas, análises etimológicas e inventário flexional | nomes correspondentes em `data/adendos/` |
+| `documental/adendos/*.json`, `documental/gramatica-fontes.json` | fontes/consultas/auditorias | nomes correspondentes em `data/` |
+| `documental/etymology/*.json` | dossiês curados e auditoria | `data/etymology/*.json` |
+| `arquivo/jornada/estudo-guiado.json` | acervo da tentativa retirada | somente `data/estudo-guiado.json`, recurso bruto anterior |
+| `arquivo/atlas/` | JSON e cartografia do protótipo rejeitado | nenhuma |
 
-O acervo do atlas e da primeira Jornada está retirado do fluxo ativo; não deve ser reintroduzido sob o pretexto da migração. Dados cartográficos e arquivos arquivados não fazem parte das entradas do novo construtor.
+São nove arquivos transferidos para `editorial/`, 12 para `documental/` e cinco para `arquivo/`. Dossiês documentais também contêm sínteses e alegações editoriais: não são fontes primárias por estarem numa pasta chamada `documental/`. O atlas e a primeira Jornada continuam fora do runtime; copiar o recurso bruto anterior da Jornada não a reintegra à interface.
 
-A separação restante deve ser feita por contratos de entrada/saída e verificação, não copiando indiscriminadamente toda a pasta `data/` para uma nova fonte de verdade.
+`editorial/distribuicao.json` autoriza 22 cópias exatas com origem/destino explícitos. Haskell as incorpora ao plano/manifesto com SHA-256. As cópias públicas `data/...` são reconstruíveis, ignoradas pelo Git e nunca editáveis como fonte. Os cinco JSON calculados já rastreados continuam em `data/`; também são resultados. Não se publica nenhum dos três namespaces de origem.
+
+As entradas analíticas/de publicação aceitam somente os namespaces `editorial/` e `documental/`, com verificação de papel e aliases simbólicos; `data/` e `arquivo/` são recusados. O corpus e os templates mantêm seus papéis separados. O build lê as origens sem depender dos espelhos antigos. Referências históricas embutidas nos JSON não foram reescritas: o mapa resolve sua existência na nova origem, sem ler os corpos ou inventar consultas.
 
 ## 4. Cálculos e distribuição
 
@@ -48,6 +53,6 @@ A separação restante deve ser feita por contratos de entrada/saída e verifica
 
 As operações analíticas usam Unicode 15.0.0 fixo, separado das superfícies citadas. As tabelas em `core/build-src/LatineLege/Build/UnicodeTables.hs` são dados gerados oficiais, não corpus nem interpretação editorial; procedência/licença estão em `docs/unicode/`. Os geradores Python de índices/frequência/flexões/gramática/bibliotecas/etimologias foram retirados; o compositor principal também foi substituído. As antigas pontes agora são adaptadores de testes, não dependências de geração. Os auxiliares textuais Python são somente oráculos de testes em `tests/text_oracle.py`. Referências locais da auditoria são verificadas apenas por existência, separadas no manifesto como `reference_checks`, sem inventar uma releitura nem fazer de um relatório gerado sua própria fonte.
 
-Não edite esses resultados à mão. O diretório contém leitor, lições, bibliotecas e cálculos, mas não é o pacote completo: recursos documentais/de auditoria e o relatório da pesquisa ainda são montados pelo Pages por whitelist. Não publica este diretório editorial nem o código Haskell. `sync` atualiza somente os resultados conhecidos na raiz; `sync-check` verifica-os sem escrita. Não copia os assets autorais de volta sobre suas fontes.
+Não edite esses resultados à mão. O diretório contém leitor, lições, bibliotecas, cálculos e as cópias públicas declaradas, mas não é o pacote completo: documentos e pesquisa ainda são montados pelo Pages por whitelist. Não publica os namespaces de origem nem o código Haskell. `sh scripts/construir_haskell.sh resources` recompõe somente as 22 cópias públicas: execute antes de `sync-check`, navegador e checagem de links em checkout limpo. `sync` atualiza os resultados conhecidos e essas cópias na raiz; `sync-check` verifica sem escrita. Não copia os assets autorais de volta sobre suas fontes.
 
 `assets/` na raiz ainda mistura o JS/CSS autoral com dados gerados do site anterior. O construtor Haskell não toma os livros JavaScript como fonte textual; lê o corpus, gera novos payloads e só usa os anteriores como referência de teste durante a transição.

@@ -61,7 +61,7 @@ class GuidedTests(unittest.TestCase):
             self.assertTrue(stage['explanation'])
 
     def test_rejects_invalid_span_roles_duplicates_answers_and_missing_stages(self):
-        original=json.loads((ROOT/'data/estudo-guiado.json').read_text())
+        original=json.loads((ROOT/'arquivo/jornada/estudo-guiado.json').read_text())
         variants=[]
         wrong=copy.deepcopy(original);wrong['units'][0]['examples'][0]['span']=[2,2];variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['roles']['Genesis:1:1:1']='unknown';variants.append(wrong)
@@ -69,25 +69,25 @@ class GuidedTests(unittest.TestCase):
         wrong=copy.deepcopy(original);wrong['units'][0]['examples'][0]['question']['answer']=999;variants.append(wrong)
         wrong=copy.deepcopy(original);del wrong['stages']['Genesis:1:1'];variants.append(wrong)
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);(root/'data').mkdir()
+            root=Path(directory);(root/'arquivo/jornada').mkdir(parents=True)
             for source in variants:
                 with self.subTest(source=variants.index(source)):
-                    (root/'data/estudo-guiado.json').write_text(json.dumps(source))
+                    (root/'arquivo/jornada/estudo-guiado.json').write_text(json.dumps(source))
                     with self.assertRaises(ValueError):
                         build_guided(self.library,self.catalog,self.prepared,root)
 
     def test_rejects_wrong_surface_or_contextual_lemma(self):
-        original=json.loads((ROOT/'data/estudo-guiado.json').read_text())
+        original=json.loads((ROOT/'arquivo/jornada/estudo-guiado.json').read_text())
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);(root/'data').mkdir()
+            root=Path(directory);(root/'arquivo/jornada').mkdir(parents=True)
             wrong=copy.deepcopy(original)
             wrong['units'][0]['examples'][0]['surface']='in'
-            (root/'data/estudo-guiado.json').write_text(json.dumps(wrong))
+            (root/'arquivo/jornada/estudo-guiado.json').write_text(json.dumps(wrong))
             with self.assertRaisesRegex(ValueError,'não corresponde'):
                 build_guided(self.library,self.catalog,self.prepared,root)
             wrong=copy.deepcopy(original)
             wrong['units'][0]['lemma']='facio'
-            (root/'data/estudo-guiado.json').write_text(json.dumps(wrong))
+            (root/'arquivo/jornada/estudo-guiado.json').write_text(json.dumps(wrong))
             with self.assertRaisesRegex(ValueError,'contradiz'):
                 build_guided(self.library,self.catalog,self.prepared,root)
 

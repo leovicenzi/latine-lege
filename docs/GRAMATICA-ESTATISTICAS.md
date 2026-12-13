@@ -74,8 +74,8 @@ As bibliotecas Gn1,1–3, suas etimologias, os inventários flexionais e as sete
 
 ## Reprodução e manutenção
 
-- Editorial: `data/gramatica-contextual.json` (`reviewed_scope` declara o recorte; `nouns/units` decididos; `pending_nouns/pending_units` com alternativas e nota; `exclusions` por posição; `lexical_decisions` com fonte; `contextual_lemmas` independente de `verbs`; paradigmas e prioridades).
-- Fontes/auditoria: `data/gramatica-fontes.json`.
+- Editorial: `editorial/gramatica-contextual.json` (`reviewed_scope` declara o recorte; `nouns/units` decididos; `pending_nouns/pending_units` com alternativas e nota; `exclusions` por posição; `lexical_decisions` com fonte; `contextual_lemmas` independente de `verbs`; paradigmas e prioridades).
+- Fontes/auditoria: `documental/gramatica-fontes.json`. As URLs anteriores `data/gramatica-contextual.json` e `data/gramatica-fontes.json` são cópias públicas exatas, reconstruídas por `resources` ou `sync`, não arquivos de edição. O caminho da auditoria citado na descrição histórica acima foi preservado como registro; não houve novas consultas na mudança física.
 - Motor: `core/build-src/LatineLege/Build/Grammar.hs`; HTML em `GrammarRender.hs`, integrados diretamente ao compositor Haskell `Site`. As antigas pontes Python agora são adaptadores somente de testes. Os antigos geradores Python de flexões/gramática foram removidos. O painel independente e os relatórios publicados vêm da saída Haskell, após comparação integral com os anteriores.
 - Entradas explícitas: bloco `analyses` de `editorial/projeto.json`. A gramática recebe o relatório flexional recém-calculado, nunca os totais antigos em disco. Os oráculos Python permanecem somente em `tests/`; não são dependências da construção Haskell.
 - Referências de `sources.reused`: existência e confinamento no projeto são verificados, mas essa conferência não equivale a ler os documentos novamente. O manifesto registra `reference_checks` separado dos bytes de entrada; um relatório gerado não vira sua própria fonte.

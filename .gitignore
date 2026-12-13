@@ -14,3 +14,6 @@ core/.ghc.environment.*
 !.env.example
 .pi/sessions/
 .pi/settings.json
+# Distribution mirrors are rebuilt from editorial/distribuicao.json; never edit
+# them as sources. The five previously tracked calculated JSON files stay tracked.
+/data/

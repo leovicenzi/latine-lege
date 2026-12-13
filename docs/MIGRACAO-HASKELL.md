@@ -15,10 +15,11 @@ corpus/vulgate/*.txt            editorial/projeto.json
     transcrição                editorial/livros.tsv
                                editorial/leituras.json
                                editorial/licoes/*.json
-                               data/familias.json [editorial ainda no legado]
-                               data/gramatica-*.json
-                               data/adendos/genesis-1-1-flexoes.json
-                               data/adendos/genesis-etimologias-fontes.json
+                               editorial/familias.json
+                               editorial/gramatica-contextual.json
+                               editorial/adendos/*.json
+                               documental/gramatica-fontes.json
+                               documental/adendos/*.json
               \                   /
                importação/validação Haskell
                             |
@@ -34,7 +35,7 @@ corpus/vulgate/*.txt            editorial/projeto.json
                   integração no site do Pages
 ```
 
-Lições/anotações foram **movidas**, sem alteração de bytes, de `data/licoes/` e `data/leituras.json` para `editorial/`. O catálogo TSV conserva ordem/títulos anteriores; as constantes duplicadas `ORDER`/`TITLES` saíram do gerador Python. Os 73 textos permanecem intocados e qualificados como `digital_transcription`, não autógrafos. `data/` ainda mistura algumas entradas editoriais e derivados; a migração física dessas entradas não foi declarada concluída. Veja [as camadas](../editorial/README.md).
+Lições/anotações foram **movidas**, sem alteração de bytes, de `data/licoes/` e `data/leituras.json` para `editorial/`. O catálogo TSV conserva ordem/títulos anteriores; as constantes duplicadas `ORDER`/`TITLES` saíram do gerador Python. Os 73 textos permanecem intocados e qualificados como `digital_transcription`, não autógrafos. As entradas restantes foram separadas fisicamente na etapa descrita abaixo; `data/` agora contém somente distribuição reconstruível, não arquivos para edição. Veja [as camadas](../editorial/README.md).
 
 JS/CSS/templates são fontes de apresentação, não evidência linguística. O construtor copia o CSS existente. O usuário do site não precisa de GHC, Python, pacotes ou rede adicional.
 
@@ -72,7 +73,7 @@ A citação/superfície original nunca passa por essa normalização. Caracteres
 
 ## Materiais e proveniência dos cálculos
 
-O bloco opcional tipado `analyses` de `editorial/projeto.json` declara quatro entradas: inventário flexional, bibliografia etimológica, anotações gramaticais e auditoria das fontes gramaticais. Só aceita caminhos editoriais em `editorial/` ou `data/`; resultados em `dist/` e os relatórios calculados conhecidos ainda espelhados em `data/` não podem se passar por entradas, nem por um link simbólico dentro do projeto. O corpus e o catálogo textual permanecem a fonte dos tokens, endereços e hashes. A gramática recebe o inventário flexional **recém-calculado**, não o relatório persistido em disco.
+O bloco opcional tipado `analyses` de `editorial/projeto.json` declara quatro entradas: inventário flexional, bibliografia etimológica, anotações gramaticais e auditoria das fontes gramaticais. Só aceita entradas nos namespaces `editorial/` e `documental/`, conforme o papel declarado; `data/`, `arquivo/` e resultados em `dist/` não podem se passar por entradas analíticas/de publicação, nem por aliases simbólicos. O build de fontes não lê os antigos espelhos de `data/`. O corpus e o catálogo textual permanecem a fonte dos tokens, endereços e hashes. A gramática recebe o inventário flexional **recém-calculado**, não o relatório persistido em disco.
 
 Projetos parciais podem omitir `analyses`: o export retorna `materials:null`, sem alegações gramaticais nem zeros inventados. A configuração de produção contém o bloco e os testes/Pages exigem os materiais correspondentes. Não se publicou um projeto parcial como se fosse o site completo.
 
@@ -90,7 +91,7 @@ A composição preserva a ordem explícita dos marcos e das inserções, sem ord
 
 Os assets são restritos ao runtime atual: atlas e Jornada continuam retirados. Hashes de JS gerado vêm do plano fresco, nunca do arquivo antigo na raiz. Assets autorais são copiados sem alteração. As três bibliotecas e os três fragmentos etimológicos são idênticos em bytes. No leitor, o único desvio autorizado é a ordem das chaves do JSON embutido: todo o payload é comparado semanticamente, preservando arrays, e cada byte fora desse script é igual. JSONs e payloads locais agora usam a mesma serialização compacta/ordenada publicada pelo Haskell; a ordem de capítulos vem do catálogo, não das chaves de um objeto JSON.
 
-`sync`/`sync-check` operam na raiz **somente** sobre rotas geradas conhecidas. Não escrevem corpus, editorial, templates, assets autorais ou manifesto sobre fontes. Preflight de todo o conjunto recusa arquivos/diretórios com aliases e temporários existentes antes da primeira escrita. `sync-check` não cria diretórios, não muda bytes ou mtimes. As limitações de rename por arquivo e de concorrência maliciosa continuam valendo; não é sandbox ou transação de diretório.
+`sync`/`sync-check` operam na raiz **somente** sobre rotas geradas conhecidas, incluindo as cópias públicas declaradas. Não escrevem corpus, editorial, documental, arquivo, templates, assets autorais ou manifesto sobre fontes. Preflight de todo o conjunto recusa arquivos/diretórios com aliases e temporários existentes antes da primeira escrita. `sync-check` não cria diretórios, não muda bytes ou mtimes. As limitações de rename por arquivo e de concorrência maliciosa continuam valendo; não é sandbox ou transação de diretório.
 
 Um teste integra um projeto completo contendo apenas as entradas declaradas e referências de existência, sem scripts: o binário sincroniza com `PATH` vazio. Todos os bytes/mtimes das entradas permanecem iguais; uma pasta de saída aliased ao corpus é recusada antes de qualquer arquivo gerado. O Pages testa as páginas do plano e as publica por whitelist/SHA-256. A montagem dos demais arquivos documentais e da pesquisa ainda é empacotamento separado, não geração por Python.
 
@@ -116,7 +117,7 @@ O transporte agora exige UTF-8 e escalares válidos e o limite compartilhado de 
 
 A revisão independente detectou uma lacuna na API pura: um `Value` construído diretamente podia ultrapassar 128 containers, ser aceito como `Dataset` e falhar ao reimportar seu próprio export. A validação agora aplica o mesmo limite compartilhado ao documento inteiro antes de validar o schema, com testes nos limites 128/129, datas profundamente aninhadas, chaves duplicadas construídas e igualdade independente da ordem de objetos/grafia numérica. A ordem dos arrays continua significativa.
 
-A retirada do Aeson, isoladamente, **não concluía a tipagem dos payloads**. Essa etapa posterior está descrita a seguir. A separação física das entradas em `data/` continua pendente.
+A retirada do Aeson, isoladamente, **não concluía a tipagem dos payloads**. Essa etapa posterior está descrita a seguir. Naquela etapa, a separação física das entradas em `data/` continuava pendente; a etapa seguinte está registrada abaixo.
 
 ### Registros documentais tipados
 
@@ -132,6 +133,35 @@ A compatibilidade prometida é dos dados/CLI canônicos, não do `Show` derivado
 
 Tipos/validação não certificam filologia, exame real de documentos, autenticidade ou completude; o transporte continua sujeito às limitações de recursos descritas acima. A migração cobre o schema documental v1, não todos os JSONs editoriais do projeto.
 
+## Separação física das entradas e cópias públicas
+
+Esta etapa move 26 arquivos de origem sem alterar seus bytes: nove para `editorial/` (famílias, gramática contextual e conteúdo/inventários dos adendos), 12 para `documental/` (fontes, consultas, auditorias e dossiês etimológicos curados) e cinco para `arquivo/` (dois JSON do atlas, dois arquivos cartográficos e o acervo da Jornada). Dossiês em `documental/` contêm também alegações editoriais: o nome da pasta não os torna fontes primárias. Não houve pesquisa, novas datas, citações ou ampliação das lições. `readState`, `readAt`, hashes e referências históricas embutidas nos JSON permanecem literais.
+
+| Editar/consultar como origem | Distribuição pública preservada |
+|---|---|
+| `editorial/familias.json`, `editorial/gramatica-contextual.json` | `data/familias.json`, `data/gramatica-contextual.json` |
+| `editorial/adendos/*.json` | rotas correspondentes em `data/adendos/` |
+| `documental/adendos/*.json`, `documental/gramatica-fontes.json` | rotas correspondentes em `data/` |
+| `documental/etymology/*.json` | `data/etymology/*.json` |
+| `arquivo/jornada/estudo-guiado.json` | somente o recurso bruto anterior `data/estudo-guiado.json`, sem runtime da Jornada |
+| `arquivo/atlas/` (incluindo cartografia) | nenhuma: dados/runtime do atlas e cartografia continuam ausentes da publicação |
+
+O campo opcional `distribution` de `editorial/projeto.json` aponta para `editorial/distribuicao.json`. Esse mapa é a autoridade das **22 cópias públicas exatas** de origens existentes, não uma autorização para publicar pastas inteiras. O plano fechado de recursos Haskell e o manifesto registram origem, destino e SHA-256; a whitelist conserva as URLs anteriores `data/...`, sem publicar os namespaces `editorial/`, `documental/` ou `arquivo/`. Essas cópias são ignoradas pelo Git, não espelhos editáveis rastreados. Os cinco JSON calculados já existentes continuam rastreados; também não são entradas.
+
+`resources ROOT` recompõe somente essas 22 cópias. Em checkout limpo, execute-o **antes** de `sync-check`, testes de navegador e verificações de links por `file://`; `sync` completo também as recompõe. O build baseado nas origens não depende de haver cópias antigas em `data/`. As verificações de papéis/caminhos de entrada e a leitura das fontes são somente leitura; recusam `data/` e `arquivo/` como entradas ativas, inclusive aliases simbólicos. A exceção arquivada da Jornada é apenas cópia pública explicitamente autorizada, não entrada analítica.
+
+O limite canônico abrange configuração, catálogo, anotações de leitura, diretório/arquivos de lições, diretório/arquivos do corpus e assets, além dos inventários e bibliotecas. Uma configuração com publicação mas sem distribuição pode produzir um plano parcial explícito; não autoriza `sync` nem `sync-check` da raiz. `Resource` tem construtor posicional oculto e acessores comuns, sem record update externo. Campos duplicados são recusados também em objetos construídos diretamente. Leituras repetidas de uma origem para análise e cópia precisam concordar nos bytes antes de compartilhar o papel no manifesto.
+
+O preflight de todas as rotas antecede a primeira escrita e recusa diretório ocupando destino de arquivo, arquivo ocupando diretório-pai, aliases de pais, symlinks finais e temporários preexistentes. Não é transação de diretório nem proteção contra dispositivos/FIFOs, falhas de disco/permissão ou alterações concorrentes. As verificações de recursos não ocultam HTML ou contagens obsoletos. A montagem do Pages exige as 22 rotas e seus hashes, não faz cópia genérica de `data/` e exclui também eventual corpus privado local.
+
+Referências históricas `sources.reused` continuam gravadas como antes. O resolvedor usa o mapa para verificar existência na nova origem, não para ler corpos citados, declarar nova consulta ou alterar auditorias. `reference_checks` e leituras efetivas de `inputs` permanecem distintos. Caminhos de metadados gerados e manifesto podem mudar; a comparação das páginas, contagens e payloads é uma verificação separada. Os resultados citados nas etapas anteriores são históricos; a verificação desta separação foi repetida: compilação/testes estritos somente com bibliotecas boot, construção/check/sync-check/paridade, Cabal offline com ambas as suítes e CLI, **567 asserções do núcleo documental**, **149 testes Python sem skips** e **12 suítes de navegador mais o modelo dos índices** passaram. Os sete testes de camadas incluem construção somente das origens com `PATH` vazio, oito classes de aliases canônicos e resolução de referência histórica sem espelho público.
+
+Os 26 arquivos movidos foram comparados com os blobs Git de `8e9d86d` e seus hashes anteriores: bytes idênticos. Dos **100 artefatos anteriores**, 98 continuam idênticos em bytes; as únicas diferenças são o manifesto e uma instrução de autoria no Markdown flexional, agora apontando para `editorial/`. Foram acrescentadas as 22 cópias exatas. A montagem real do Pages foi exercitada localmente: exatamente 27 JSONs em `data/` (22 cópias + cinco calculados), com hashes conferidos e sem namespaces de origem, atlas/cartografia, ferramentas Unicode de desenvolvimento ou sentinelas privadas/não autorizadas. Esses testes não equivalem a publicação remota nem certificação filológica.
+
+A revisão independente identificou e depois confirmou a correção de quatro lacunas: sincronização completa sem distribuição, aliases de entradas de leitura/catálogo/lições/corpus, colisões estruturais descobertas tarde e importação de módulo interno pelos testes Cabal. O teste empacotado usa as APIs públicas sem expor `Inputs`; há regressões retidas para os limites corrigidos.
+
+O plano de recursos não é ainda um empacotador integral: documentos/pesquisa continuam com montagem separada no CI. Python permanece em testes/oráculos e no empacotamento desses arquivos, nunca na geração de conteúdo. Imagens, licenças e avisos não são alterados.
+
 ## Executar
 
 Da raiz, com GHC 9.14.1, sem Cabal/Python para gerar o conteúdo:
@@ -141,7 +171,8 @@ sh scripts/construir_haskell.sh test
 sh scripts/construir_haskell.sh build
 sh scripts/construir_haskell.sh check
 sh scripts/construir_haskell.sh verify-legacy
-sh scripts/construir_haskell.sh sync        # atualiza só rotas geradas na raiz
+sh scripts/construir_haskell.sh resources   # somente 22 cópias públicas; necessário em checkout limpo
+sh scripts/construir_haskell.sh sync        # atualiza rotas geradas e cópias públicas na raiz
 sh scripts/construir_haskell.sh sync-check  # verifica a raiz sem escrita
 ```
 
@@ -151,6 +182,7 @@ O script identifica a raiz pelo próprio caminho. Argumentos opcionais: `COMANDO
 core/dist-build/latine-lege-build build . dist/haskell
 core/dist-build/latine-lege-build check . dist/haskell
 core/dist-build/latine-lege-build verify-legacy .
+core/dist-build/latine-lege-build resources . # somente cópias declaradas
 core/dist-build/latine-lege-build export .   # JSON para diagnósticos/testes
 core/dist-build/latine-lege-build report .   # apenas relatório/log anotado
 ```
@@ -159,7 +191,7 @@ core/dist-build/latine-lege-build report .   # apenas relatório/log anotado
 
 `analyze` recebe JSON em stdin para fixtures de índices, sem escrita; `unicode` recebe uma lista JSON de strings e retorna minúsculas, normalização e palavras. Essas interfaces de desenvolvimento não são serviços HTTP nem backend.
 
-`check` do binário não cria diretórios nem altera arquivos/mtimes. O script pode atualizar artefatos do compilador antes da verificação. Escritas de conteúdo só ocorrem em subdiretórios de `dist/`, com preflight de rotas/symlinks, depois de validar entradas. Cada arquivo é substituído por rename; não há transação atômica do diretório inteiro nem sandbox contra alterações concorrentes maliciosas. Arquivos desconhecidos não são apagados: a publicação copia somente a whitelist/manifesto atual.
+`check` do binário não cria diretórios nem altera arquivos/mtimes. O script pode atualizar artefatos do compilador antes da verificação. `build` escreve conteúdo somente em subdiretórios de `dist/`, com preflight de rotas/symlinks, depois de validar entradas; `resources` e `sync` têm as escritas na raiz explicitamente limitadas às rotas declaradas. Cada arquivo é substituído por rename; não há transação atômica do diretório inteiro nem sandbox contra alterações concorrentes maliciosas. Arquivos desconhecidos não são apagados: a publicação copia somente a whitelist/manifesto atual.
 
 Testes independentes podem usar Python, sem torná-lo parte da geração:
 
@@ -190,13 +222,12 @@ O CI estático compila apenas com pacotes boot, executa paridade e usa Python 3.
 
 ## Publicação e estatísticas do GitHub
 
-Pages publica as lições, catálogo, livros, índices, frequência global/anotada, inventários/relatórios flexionais e gramaticais, painel independente, resumos/log e CSS a partir da saída Haskell validada. Leitor e as três bibliotecas completas também vêm do Haskell; nenhuma composição de conteúdo fica com o legado Python. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. `editorial/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
+Pages publica as lições, catálogo, livros, índices, frequência global/anotada, inventários/relatórios flexionais e gramaticais, painel independente, resumos/log e CSS a partir da saída Haskell validada. Leitor e as três bibliotecas completas também vêm do Haskell; nenhuma composição de conteúdo fica com o legado Python. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. Os namespaces `editorial/`, `documental/`, `arquivo/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
 
 A barra de linguagens mede **bytes classificados**, não funcionalidades migradas. Na investigação, a API ainda retornava Haskell=58.042 bytes, exatamente os arquivos do núcleo anterior, embora o commit já contivesse 116.560 bytes Haskell; a atualização de estatísticas pode ser assíncrona. Não foi demonstrado que os nomes `build-*` causassem exclusão. `.gitattributes` declara essas pastas como código próprio não gerado/não vendorizado, mas exclui explicitamente a tabela Unicode realmente gerada. Não escondemos testes, pontes ou scripts Python ativos para fabricar uma migração estatística. Compare commits/reindexação concluída, não apenas a porcentagem momentânea.
 
 ## Próximas substituições
 
-1. Separação física das entradas editoriais restantes em `data/`, mantendo contratos/links e auditorias de distribuição.
-2. Eventual empacotador integral da distribuição, sem confundir cópia de documentos/pesquisa com geração de conteúdo.
+1. Eventual empacotador integral da distribuição, sem confundir o plano de recursos já fechado nem a cópia de documentos/pesquisa com geração de conteúdo.
 
 Testes técnicos não certificam filologia, domínio ou eficácia pedagógica. As contagens globais não viraram censo morfossintático; fora dos colchetes não significa edição crítica. O atlas continua retirado.

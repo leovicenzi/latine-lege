@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path('data/etymology/genesis-1-1.json')
+DATA = Path('documental/etymology/genesis-1-1.json')
 EXPECTED = ['In', 'princípio', 'creávit', 'Deus', 'cælum,', 'et', 'terram.']
 
 
@@ -25,6 +25,16 @@ def verify(root=ROOT):
         path = (root / rel).resolve()
         if rel.is_absolute() or not path.is_relative_to(root):
             raise ValueError('Caminho fora do projeto no manifesto')
+        # Snapshot paths are historical public routes, not current source locations.
+        # Resolve declared moves through the distribution contract, never a data/ fallback.
+        distribution = root / 'editorial/distribuicao.json'
+        if distribution.is_file():
+            resources = json.loads(distribution.read_text(encoding='utf-8'))['resources']
+            source = next((r['source'] for r in resources if r['target'] == item['path']), None)
+            if source is not None:
+                path = (root / source).resolve()
+                if not path.is_relative_to(root):
+                    raise ValueError('Caminho fora do projeto na distribuição')
         if hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
             raise ValueError('Bytes do corpus/insumo diferentes do snapshot: ' + str(rel))
     addressed = [o for o in data['occurrences'] if o['address'] is not None]

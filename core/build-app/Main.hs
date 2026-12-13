@@ -31,6 +31,10 @@ main = run `catch` failure
           plan <- prepare root
           synchronize (command == "sync-check") root plan
           putStrLn (if command == "sync-check" then "Leitor conferido (Haskell)." else "Leitor, bibliotecas e cálculos sincronizados (Haskell).")
+        ["resources",root] -> do
+          plan <- prepare root
+          synchronizeResources root plan
+          putStrLn "22 recursos públicos copiados sem transformação (Haskell); cálculos não escritos."
         ["flexions",root] -> flexionsBundle root >>= emit
         ["grammar",root] -> input >>= grammarBundle root >>= emit
         ["render",root] -> input >>= renderMaterial root >>= emit
@@ -53,7 +57,7 @@ main = run `catch` failure
           let counts = corpusCounts (planCorpus plan)
           putStrLn ("Construção Haskell " ++ (if command == "check" then "conferida" else "gerada") ++ ": " ++ show counts)
           putStrLn "Artefatos parciais em dist/: não uma distribuição completa do site."
-        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (sync|sync-check|verify-legacy|export|artifacts|report|flexions) ROOT | (grammar|render) ROOT < JSON | library | etymology | analyze | unicode" >> exitFailure
+        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (sync|sync-check|resources|verify-legacy|export|artifacts|report|flexions) ROOT | (grammar|render) ROOT < JSON | library | etymology | analyze | unicode" >> exitFailure
     emit = B.putStr . E.encodeUtf8 . (<> "\n") . J.renderJSON
     checked = either (ioError . userError) pure
     input = do

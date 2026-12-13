@@ -333,13 +333,13 @@ constructionTests = do
 -- Cabal runs in core/; direct GHC test execution also works from the repo root.
 -- Missing dossier input is a failure, never a reason to omit the real-data checks.
 readDossier :: IO (FilePath, BL.ByteString)
-readDossier = load "../data/etymology/genesis-1-1.json" `catch` fallback
+readDossier = load "../documental/etymology/genesis-1-1.json" `catch` fallback
   where
     load path = do
       bytes <- BL.readFile path
       BL.length bytes `seq` pure (path, bytes)
     fallback :: IOException -> IO (FilePath, BL.ByteString)
-    fallback _ = load "data/etymology/genesis-1-1.json"
+    fallback _ = load "documental/etymology/genesis-1-1.json"
 
 dossierTests :: IO ()
 dossierTests = do

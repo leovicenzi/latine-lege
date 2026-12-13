@@ -96,12 +96,11 @@ class Flexions(unittest.TestCase):
     def invalid(self,change):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
-            for name in ['corpus','data/adendos','data']:(root/name).mkdir(exist_ok=True,parents=True)
+            for name in ['corpus','editorial/adendos','documental/adendos','data']:(root/name).mkdir(exist_ok=True,parents=True)
             shutil.copytree(ROOT/'corpus/vulgate', root/'corpus/vulgate')
-            (root/'editorial').mkdir()
             for name in ['projeto.json','livros.tsv']:
                 shutil.copyfile(ROOT/'editorial'/name,root/'editorial'/name)
-            for name in ['data/catalogo.json','data/adendos/genesis-etimologias-fontes.json']:shutil.copyfile(ROOT/name,root/name)
+            for name in ['data/catalogo.json','documental/adendos/genesis-etimologias-fontes.json']:shutil.copyfile(ROOT/name,root/name)
             data=json.loads((ROOT/EDITORIAL).read_text());change(data)
             (root/EDITORIAL).write_text(json.dumps(data,ensure_ascii=False))
             with self.assertRaises(ValueError):build(root)

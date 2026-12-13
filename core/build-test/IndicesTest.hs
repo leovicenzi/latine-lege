@@ -110,7 +110,7 @@ realTests = do
     text <- TIO.readFile (root ++ "corpus/vulgate/" ++ T.unpack bid ++ ".txt")
     pure (bid,text)
   corpus <- expect (parseCorpus [(bid,bid) | bid <- ids] contents)
-  rules <- TIO.readFile (root ++ "data/familias.json") >>= expect . J.parseJSON
+  rules <- TIO.readFile (root ++ "editorial/familias.json") >>= expect . J.parseJSON
   result <- expect (buildIndexes corpus "test-hash" rules)
   let summary = field "summary" result
   mapM_ (\(key,n) -> assert ("real " ++ T.unpack key) (field key summary == num n))

@@ -45,12 +45,12 @@ section page = case T.breakOn "<section id=\"etimologia\">" page of
 
 runEtymologyTests :: IO ()
 runEtymologyTests = do
-  dat <- readJSON "data/adendos/genesis-etimologias.json"
-  sources <- readJSON "data/adendos/genesis-etimologias-fontes.json"
-  audit <- readJSON "data/adendos/genesis-etimologias-consultas.json"
-  extra <- readJSON "data/adendos/genesis-1-3-etimologias.json"
-  extraSources <- readJSON "data/adendos/genesis-1-3-etimologias-fontes.json"
-  extraAudit <- readJSON "data/adendos/genesis-1-3-etimologias-consultas.json"
+  dat <- readJSON "editorial/adendos/genesis-etimologias.json"
+  sources <- readJSON "documental/adendos/genesis-etimologias-fontes.json"
+  audit <- readJSON "documental/adendos/genesis-etimologias-consultas.json"
+  extra <- readJSON "editorial/adendos/genesis-1-3-etimologias.json"
+  extraSources <- readJSON "documental/adendos/genesis-1-3-etimologias-fontes.json"
+  extraAudit <- readJSON "documental/adendos/genesis-1-3-etimologias-consultas.json"
   let extension = (extra,extraSources,extraAudit)
   forM_ ["genesis-1-1","genesis-1-2","genesis-1-3"] $ \slug -> do
     let third = slug == "genesis-1-3"

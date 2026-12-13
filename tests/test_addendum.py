@@ -10,7 +10,7 @@ from urllib.parse import urlsplit,unquote
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from site_adapter import load_library as load, library_outputs as outputs
+from site_adapter import load_library as load, library_outputs as outputs, copy_documents, document_path
 
 class Document(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[];self.resources=[]
@@ -46,7 +46,7 @@ class AddendumTests(unittest.TestCase):
         self.assertTrue(all(r['limit'] and r['locus'] and r['sources'] for r in self.data['comments']))
 
     def test_original_witnesses_comments_and_sources_are_preserved(self):
-        original=json.loads((ROOT/'data/adendos/genesis-1-1.json').read_text())
+        original=json.loads((ROOT/'editorial/adendos/genesis-1-1.json').read_text())
         for key in ('editions','comments','sources'):
             self.assertEqual(self.data[key][:len(original[key])],original[key])
         for before,after in zip(original['words'],self.data['words']):
@@ -112,39 +112,35 @@ class AddendumTests(unittest.TestCase):
         self.assertTrue(any(row['status']!=200 for row in rows.values()))
 
     def test_rejects_unverified_fragment_source_audit_and_quote(self):
-        original=json.loads((ROOT/'data/adendos/genesis-1-1.json').read_text());variants=[]
+        original=json.loads((ROOT/'editorial/adendos/genesis-1-1.json').read_text());variants=[]
         wrong=copy.deepcopy(original);wrong['words'][0]['examples'][0][1]='Uma tradução inventada';variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['comments'][0]['sources']=['inexistente'];variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['editions'][0]['quote']='In principio…';variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['sources'][0]['sha256']='0'*64;variants.append(wrong)
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);(root/'data/adendos').mkdir(parents=True)
-            for name in ['genesis-1-1-consultas.json','genesis-1-1-medieval.json','genesis-1-1-medieval-fontes.json','genesis-1-1-medieval-consultas.json']:
-                shutil.copy(ROOT/'data/adendos'/name,root/'data/adendos'/name)
+            root=Path(directory);copy_documents(root)
             for i,data in enumerate(variants):
                 with self.subTest(i=i):
-                    (root/'data/adendos/genesis-1-1.json').write_text(json.dumps(data))
+                    (root/'editorial/adendos/genesis-1-1.json').write_text(json.dumps(data))
                     with self.assertRaises(ValueError):load(root,self.verse,self.matos)
 
     def test_rejects_invalid_expansion_quote_language_anchor_and_audit(self):
-        original=json.loads((ROOT/'data/adendos/genesis-1-1-medieval.json').read_text())
+        original=json.loads((ROOT/'editorial/adendos/genesis-1-1-medieval.json').read_text())
         variants=[]
         wrong=copy.deepcopy(original);wrong['comments'][0]['quote']='x'*251;variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['receptions'][0]['language']='invalid';variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['timeline_insertions'][0]['before']='absent';variants.append(wrong)
         wrong=copy.deepcopy(original);wrong['word_updates'][0]['examples'][0][1]='invenção';variants.append(wrong)
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);(root/'data/adendos').mkdir(parents=True)
-            for path in (ROOT/'data/adendos').glob('*.json'):
-                shutil.copy(path,root/'data/adendos'/path.name)
+            root=Path(directory);copy_documents(root)
             for i,data in enumerate(variants):
                 with self.subTest(i=i):
-                    (root/'data/adendos/genesis-1-1-medieval.json').write_text(json.dumps(data))
+                    (root/'editorial/adendos/genesis-1-1-medieval.json').write_text(json.dumps(data))
                     with self.assertRaises(ValueError):load(root,self.verse,self.matos)
-            (root/'data/adendos/genesis-1-1-medieval.json').write_text(json.dumps(original))
-            audit=json.loads((root/'data/adendos/genesis-1-1-medieval-consultas.json').read_text())
+            (root/'editorial/adendos/genesis-1-1-medieval.json').write_text(json.dumps(original))
+            audit=json.loads((root/'documental/adendos/genesis-1-1-medieval-consultas.json').read_text())
             next(r for r in audit['attempts'] if r['id']=='med-bede-page10')['sha256']='0'*64
-            (root/'data/adendos/genesis-1-1-medieval-consultas.json').write_text(json.dumps(audit))
+            (root/'documental/adendos/genesis-1-1-medieval-consultas.json').write_text(json.dumps(audit))
             with self.assertRaises(ValueError):load(root,self.verse,self.matos)
 
 if __name__=='__main__':unittest.main()

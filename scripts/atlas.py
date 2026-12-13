@@ -8,9 +8,9 @@ from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITORIAL = 'data/atlas-etimologico.json'
-SOURCES = 'data/atlas-fontes.json'
-LAND = 'data/cartografia/natural-earth-land.geojson'
+EDITORIAL = 'arquivo/atlas/atlas-etimologico.json'
+SOURCES = 'arquivo/atlas/atlas-fontes.json'
+LAND = 'arquivo/atlas/cartografia/natural-earth-land.geojson'
 KINDS = {'heritage': 'Herança / continuidade', 'borrowing': 'Empréstimo',
          'textual': 'Uso no texto bíblico', 'hypothesis': 'Intermediário discutido',
          'transmission': 'Transmissão latina · via não fixada'}

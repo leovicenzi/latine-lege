@@ -59,12 +59,12 @@ runGrammarTests = do
     pure (bid,T.pack (sha256 raw),B.length raw)
   let load p = TIO.readFile (root ++ p) >>= expect . J.parseJSON
       hashFile p = T.pack . sha256 <$> B.readFile (root ++ p)
-  editorial <- load "data/gramatica-contextual.json"
-  sources <- load "data/gramatica-fontes.json"
+  editorial <- load "editorial/gramatica-contextual.json"
+  sources <- load "documental/gramatica-fontes.json"
   flexions <- load "data/adendos/genesis-1-1-flexoes-contagens.json"
   expected <- load "data/gramatica-contagens.json"
-  esha <- hashFile "data/gramatica-contextual.json"
-  ssha <- hashFile "data/gramatica-fontes.json"
+  esha <- hashFile "editorial/gramatica-contextual.json"
+  ssha <- hashFile "documental/gramatica-fontes.json"
   let build d = buildGrammar corpus manifest esha ssha d sources flexions
       bad label change = assert label (isLeft (build (change editorial)))
   report <- expect (build editorial)

@@ -94,11 +94,13 @@ class NextAddendumTests(unittest.TestCase):
         ]:
             data=copy.deepcopy(self.data);mutate(data);variants.append(data)
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);(root/'data/adendos').mkdir(parents=True)
-            shutil.copy(ROOT/'data/adendos/genesis-1-2-consultas.json',root/'data/adendos')
+            root=Path(directory)
+            (root/'editorial/adendos').mkdir(parents=True)
+            (root/'documental/adendos').mkdir(parents=True)
+            shutil.copy(ROOT/'documental/adendos/genesis-1-2-consultas.json',root/'documental/adendos')
             for i,data in enumerate(variants):
                 with self.subTest(i=i):
-                    (root/'data/adendos/genesis-1-2.json').write_text(json.dumps(data))
+                    (root/'editorial/adendos/genesis-1-2.json').write_text(json.dumps(data))
                     with self.assertRaises(ValueError):load(root,self.verse,self.matos,'genesis-1-2')
         with self.assertRaises(ValueError):load(ROOT,self.verse,self.matos,'../../unexpected')
 

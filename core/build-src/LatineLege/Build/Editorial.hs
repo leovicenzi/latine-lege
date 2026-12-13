@@ -6,7 +6,7 @@ module LatineLege.Build.Editorial
   , objectFields, required, asText, asArray, asInteger, textField, intField, relativePath, analysisInputPath
   ) where
 
-import Control.Monad (unless, forM)
+import Control.Monad (unless, forM, (>=>))
 import Data.List (nub, sort)
 import qualified Data.Map.Strict as M
 import Data.Text (Text)
@@ -19,6 +19,7 @@ data Project = Project
   { sourceId :: Text, sourceDirectory :: FilePath, catalogPath :: FilePath
   , sourceLimitations :: Text, readingsPath :: FilePath, lessonsDirectory :: FilePath
   , analysesPaths :: Maybe AnalysesPaths, publicationPaths :: Maybe PublicationPaths
+  , distributionPath :: Maybe FilePath
   } deriving (Eq, Show)
 data AnalysesPaths = AnalysesPaths
   { flexionsPath :: FilePath, etymologySourcesPath :: FilePath
@@ -48,6 +49,9 @@ data Lesson = Lesson
 
 objectFields :: [Text] -> [Text] -> J.Value -> Either String [(Text,J.Value)]
 objectFields mandatory optional (J.Object fields) = do
+  -- Public pure callers can construct Objects without using the JSON parser.
+  unless (length (nub (map fst fields)) == length fields)
+    (Left "Duplicate editorial fields")
   unless (all (`elem` map fst fields) mandatory && all (`elem` (mandatory++optional)) (map fst fields))
     (Left ("Unexpected/missing editorial fields: " ++ show (map fst fields)))
   pure fields
@@ -80,20 +84,17 @@ relativePath t = do
           && all (`notElem` ["", ".", ".."]) (T.splitOn "/" t)) (Left "Unsafe project-relative path")
   pure (T.unpack t)
 
--- The remaining editorial data/ namespace is mixed: known generated reports
--- must not become inputs merely because they are also JSON under data/.
+-- Analytical inputs belong only to the active source layers. Public mirrors
+-- and archived experiments are never calculation inputs.
 analysisInputPath :: Text -> Either String FilePath
 analysisInputPath t = do
   path <- relativePath t
-  unless (any (`T.isPrefixOf` t) ["editorial/","data/"]) (Left "Analyses must use source/editorial data, not distribution paths")
-  unless (t `notElem` ["data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"
-                     ,"data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json"])
-    (Left "Calculated output cannot be an editorial input")
+  unless (any (`T.isPrefixOf` t) ["editorial/","documental/"]) (Left "Analyses must use editorial/ or documental/, never public mirrors or archives")
   pure path
 
 parseProject :: J.Value -> Either String Project
 parseProject v = do
-  fs <- objectFields ["schema_version","textual_source","editorial"] ["analyses","publication"] v
+  fs <- objectFields ["schema_version","textual_source","editorial"] ["analyses","publication","distribution"] v
   version <- intField fs "schema_version"
   unless (version == 1) (Left "Unsupported project schema")
   src <- required fs "textual_source" >>= objectFields ["id","directory","catalog","kind","limitations"] []
@@ -110,9 +111,15 @@ parseProject v = do
         _ -> Left "Invalid internal analysis paths"
   publication <- traverse parsePublication (lookup "publication" fs)
   unless (publication == Nothing || analyses /= Nothing) (Left "Publication requires freshly calculated analyses")
+  distribution <- traverse (asText >=> distributionConfig) (lookup "distribution" fs)
   Project <$> (textField src "id" >>= nonempty) <*> (textField src "directory" >>= relativePath)
           <*> (textField src "catalog" >>= relativePath) <*> textField src "limitations"
-          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath) <*> pure analyses <*> pure publication
+          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath) <*> pure analyses <*> pure publication <*> pure distribution
+  where
+    distributionConfig text = do
+      path <- relativePath text
+      unless (T.isPrefixOf "editorial/" text) (Left "Distribution configuration must be under editorial/")
+      pure path
 
 parsePublication :: J.Value -> Either String PublicationPaths
 parsePublication value = do

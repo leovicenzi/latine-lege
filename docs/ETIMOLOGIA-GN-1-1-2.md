@@ -17,16 +17,18 @@ O usuário pode entrar pelo item **Etimologia** da navegação, pelo link de cad
 
 ## Arquivos e reprodução
 
-- `data/adendos/genesis-etimologias.json`: análises compartilhadas e 25 registros de forma/contexto;
-- `genesis-etimologias-fontes.json`: **91 fontes utilizadas**, com tipo de acesso, URL, data e hash;
-- `genesis-etimologias-consultas.json`: **126 tentativas de obtenção**;
+- `editorial/adendos/genesis-etimologias.json`: análises compartilhadas e 25 registros de forma/contexto;
+- `documental/adendos/genesis-etimologias-fontes.json`: **91 fontes utilizadas**, com tipo de acesso, URL, data e hash;
+- `documental/adendos/genesis-etimologias-consultas.json`: **126 tentativas de obtenção**;
+- as URLs públicas anteriores `data/adendos/...` são cópias exatas reconstruíveis, não origens editáveis; a separação física preserva as auditorias e não constitui nova pesquisa;
 - `core/build-src/LatineLege/Build/Etymology.hs`: validação e renderização pura Haskell, integrada por `Site` às bibliotecas. O antigo renderizador Python foi retirado após paridade integral dos três fragmentos HTML, sem alterar dados/auditorias;
 - `templates/adendo-genesis.html` e `templates/adendo-genesis-1-2.html`: seção e navegação;
 - `tests/test_etymologies.py` e `tests/etymologies-browser.cjs`: integridade e uso no navegador.
 
 ```sh
-python3 scripts/construir.py
-python3 scripts/construir.py --check
+sh scripts/construir_haskell.sh resources # cópias públicas em checkout limpo
+sh scripts/construir_haskell.sh sync
+sh scripts/construir_haskell.sh sync-check
 sh scripts/construir_haskell.sh build
 sh scripts/construir_haskell.sh check
 python3 -m unittest discover -s tests -q

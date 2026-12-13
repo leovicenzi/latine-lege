@@ -55,7 +55,7 @@ def build_indexes(library, catalog, root=ROOT):
     """Adaptador para fixtures e consumidores ainda não migrados."""
     if Path(root).resolve() == ROOT and library is bundle(ROOT)['books']:
         return bundle(ROOT)['indexes']
-    source = Path(root) / 'data/familias.json'
+    source = Path(root) / 'editorial/familias.json'
     raw = source.read_bytes()
     request = {
         'catalog': [[b['id'], b.get('title', b['id'])] for b in catalog],

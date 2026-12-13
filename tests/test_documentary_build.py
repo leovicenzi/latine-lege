@@ -29,7 +29,7 @@ class DocumentaryBuildTests(unittest.TestCase):
     def test_real_dataset_without_path_and_without_input_mutation(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'document.json'
-            shutil.copyfile(ROOT / 'data/etymology/genesis-1-1.json', source)
+            shutil.copyfile(ROOT / 'documental/etymology/genesis-1-1.json', source)
             before = source.read_bytes(), source.stat().st_mtime_ns
             summary = json.loads(self.invoke('summary', source).stdout)
             self.assertEqual(summary['entityCounts']['dossiers'], 7)

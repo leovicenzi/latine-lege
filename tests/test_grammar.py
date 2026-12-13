@@ -11,7 +11,7 @@ from material_adapter import build_grammar as build, grammar_outputs as outputs,
 
 class GrammarTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):cls.data=json.loads((ROOT/'data/gramatica-contextual.json').read_text());cls.report=build()
+    def setUpClass(cls):cls.data=json.loads((ROOT/'editorial/gramatica-contextual.json').read_text());cls.report=build()
     def test_populations_are_separate(self):
         r=self.report
         self.assertEqual((r['tokens'],r['bracket_tokens'],len(r['books'])),(612431,479,73))
@@ -50,7 +50,7 @@ class GrammarTests(unittest.TestCase):
         self.assertEqual(next(f for f in vs['dico']['forms'] if f['form']=='dixitque')['count'],445)
     def test_all_book_hashes_and_editorial_hash(self):
         for book in self.report['books']:self.assertEqual(book['sha256'],hashlib.sha256((ROOT/f'corpus/vulgate/{book["book"]}.txt').read_bytes()).hexdigest())
-        self.assertEqual(self.report['editorial_sha256'],hashlib.sha256((ROOT/'data/gramatica-contextual.json').read_bytes()).hexdigest())
+        self.assertEqual(self.report['editorial_sha256'],hashlib.sha256((ROOT/'editorial/gramatica-contextual.json').read_bytes()).hexdigest())
     def invalid(self,fn):
         d=copy.deepcopy(self.data);fn(d)
         with self.assertRaises(ValueError):build(editorial=d)
@@ -142,7 +142,7 @@ class GrammarTests(unittest.TestCase):
             self.assertEqual(heat(value,maximum),'gm-h'+str(level))
 
     def test_audit_distinguishes_failures_unused_and_images(self):
-        a=json.loads((ROOT/'data/gramatica-fontes.json').read_text())['attempts']
+        a=json.loads((ROOT/'documental/gramatica-fontes.json').read_text())['attempts']
         self.assertEqual(len(a),24);self.assertEqual(Counter(x['assessment'] for x in a),Counter({'consultada e utilizada':21,'falha de acesso':2,'obtida sem uso':1}))
         extension=[x for x in a if x['id'].startswith('ls-')]
         self.assertEqual(sum(x['consultation_mode'].startswith('releitura local') for x in extension),8)

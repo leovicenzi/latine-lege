@@ -30,7 +30,7 @@ executable latine-lege-core
 -- New source/editorial/distribution pipeline: only packages shipped with GHC.
 library static-build
   hs-source-dirs: build-src
-  exposed-modules: LatineLege.Build.Corpus, LatineLege.Build.Editorial, LatineLege.Build.Hash, LatineLege.Build.JSON, LatineLege.Build.Pipeline, LatineLege.Build.Render, LatineLege.Build.Unicode, LatineLege.Build.Indices, LatineLege.Build.Frequency, LatineLege.Build.Flexions, LatineLege.Build.Grammar, LatineLege.Build.FlexionsRender, LatineLege.Build.GrammarRender, LatineLege.Build.Materials, LatineLege.Build.RenderSupport, LatineLege.Build.Reader, LatineLege.Build.Library, LatineLege.Build.Etymology, LatineLege.Build.Site
+  exposed-modules: LatineLege.Build.Corpus, LatineLege.Build.Editorial, LatineLege.Build.Hash, LatineLege.Build.JSON, LatineLege.Build.Pipeline, LatineLege.Build.Render, LatineLege.Build.Unicode, LatineLege.Build.Indices, LatineLege.Build.Frequency, LatineLege.Build.Flexions, LatineLege.Build.Grammar, LatineLege.Build.FlexionsRender, LatineLege.Build.GrammarRender, LatineLege.Build.Materials, LatineLege.Build.RenderSupport, LatineLege.Build.Reader, LatineLege.Build.Library, LatineLege.Build.Etymology, LatineLege.Build.Site, LatineLege.Build.Resources
   other-modules: LatineLege.Build.UnicodeTables, LatineLege.Build.Inputs
   build-depends: base >=4.18 && <5, latine-lege-core:json, text, containers, bytestring, directory, filepath
   default-language: Haskell2010
@@ -47,7 +47,7 @@ test-suite static-build-tests
   type: exitcode-stdio-1.0
   hs-source-dirs: build-test
   main-is: Main.hs
-  other-modules: CorpusTest, JSONTest, UnicodeTest, IndicesTest, FrequencyTest, FlexionsTest, GrammarTest, FlexionsRenderTest, GrammarRenderTest, ReaderTest, LibraryTest, EtymologyTest
+  other-modules: CorpusTest, JSONTest, UnicodeTest, IndicesTest, FrequencyTest, FlexionsTest, GrammarTest, FlexionsRenderTest, GrammarRenderTest, ReaderTest, LibraryTest, EtymologyTest, ResourceTest
   build-depends: base, latine-lege-core:static-build, bytestring, text, containers, directory, filepath
   default-language: Haskell2010
   ghc-options: -Wall

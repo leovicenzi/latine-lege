@@ -138,10 +138,10 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(len(above)+len(below), types)
 
     def test_family_rules_reject_conflicts_and_revision_matches_source(self):
-        self.assertEqual(self.data['family_revision'], hashlib.sha256((ROOT / 'data/familias.json').read_bytes()).hexdigest())
+        self.assertEqual(self.data['family_revision'], hashlib.sha256((ROOT / 'editorial/familias.json').read_bytes()).hexdigest())
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / 'data').mkdir()
+            (root / 'editorial').mkdir()
             invalid = [
                 [{'key':'a','label':'a','forms':['terra']},{'key':'b','label':'b','forms':['terra']}],
                 [{'key':'a','label':'a','forms':['Terra']}],
@@ -149,7 +149,7 @@ class IndexTests(unittest.TestCase):
                 [{'key':'a','label':'a','forms':['terra']},{'key':'a','label':'a','forms':['aqua']}],
             ]
             for families in invalid:
-                (root / 'data/familias.json').write_text(json.dumps({'families':families}))
+                (root / 'editorial/familias.json').write_text(json.dumps({'families':families}))
                 with self.assertRaises(ValueError):
                     build_indexes({'Genesis': {'1': [{'verse': 1, 'text': 'terra'}]}}, [{'id': 'Genesis'}], root)
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Strict project-local IO boundary shared by the build and diagnostic commands.
 module LatineLege.Build.Inputs
-  ( Input, checked, load, loadAnalysis, loadPresentation, decode, json, inside, loadProject, importProjectCorpus ) where
+  ( Input, checked, load, loadAnalysis, loadPresentation, sourcePath, decode, json, inside, loadProject, importProjectCorpus ) where
 
 import Control.Monad (forM, unless)
 import qualified Data.ByteString as B
@@ -33,21 +33,30 @@ load root rel = do
 
 loadAnalysis :: FilePath -> FilePath -> IO Input
 loadAnalysis root path = do
+  _ <- checked (analysisInputPath (T.pack path))
   canonicalRoot <- canonicalizePath root
   actual <- canonicalizePath (canonicalRoot </> path)
   unless (inside canonicalRoot actual) (ioError (userError "Analysis input resolves outside project"))
   _ <- checked (analysisInputPath (T.pack (makeRelative canonicalRoot actual)))
   load canonicalRoot path
 
--- Presentation sources must remain in their own namespace after resolving aliases.
+-- Files and directories must remain in their declared source namespace, even
+-- through aliases. Shared by editorial, corpus and presentation boundaries.
+sourcePath :: FilePath -> FilePath -> FilePath -> IO FilePath
+sourcePath root namespace path = do
+  _ <- checked (relativePath (T.pack path))
+  canonicalRoot <- canonicalizePath root
+  let prefix = namespace ++ "/"
+  actual <- canonicalizePath (canonicalRoot </> path)
+  unless (prefix `isPrefix` path && prefix `isPrefix` makeRelative canonicalRoot actual && inside canonicalRoot actual)
+    (ioError (userError "Source path resolves outside its source layer"))
+  pure actual
+  where isPrefix start value = take (length start) value == start
+
 loadPresentation :: FilePath -> FilePath -> FilePath -> IO Input
 loadPresentation root namespace path = do
-  let prefix = namespace ++ "/"
-  actual <- canonicalizePath (root </> path)
-  unless (prefix `isPrefix` path && prefix `isPrefix` makeRelative root actual && inside root actual)
-    (ioError (userError "Presentation source resolves outside its source layer"))
+  _ <- sourcePath root namespace path
   load root path
-  where isPrefix start value = take (length start) value == start
 
 decode :: Input -> IO Text
 decode (path,bytes) = either (\e -> ioError (userError (path ++ ": invalid UTF-8: " ++ show e))) pure (E.decodeUtf8' bytes)
@@ -58,7 +67,7 @@ json bytes = decode bytes >>= checked . J.parseJSON
 loadProject :: FilePath -> IO (FilePath,Project,Input)
 loadProject rootPath = do
   root <- canonicalizePath rootPath
-  input <- load root "editorial/projeto.json"
+  input <- loadPresentation root "editorial" "editorial/projeto.json"
   project <- json input >>= checked . parseProject
   unless ("corpus/" `prefix` sourceDirectory project && all ("editorial/" `prefix`) [catalogPath project,readingsPath project,lessonsDirectory project])
     (ioError (userError "Source/editorial layer paths must remain in corpus/ and editorial/"))
@@ -67,14 +76,13 @@ loadProject rootPath = do
 
 importProjectCorpus :: FilePath -> Project -> IO (Corpus,[Input],Input)
 importProjectCorpus root project = do
-  catalogInput <- load root (catalogPath project)
+  catalogInput <- loadPresentation root "editorial" (catalogPath project)
   meta <- decode catalogInput >>= checked . parseCatalog
-  directory <- canonicalizePath (root </> sourceDirectory project)
-  unless (inside root directory) (ioError (userError "Textual source directory resolves outside project"))
+  directory <- sourcePath root "corpus" (sourceDirectory project)
   actual <- listDirectory directory
   let names = sort [name | name <- actual, takeExtension name == ".txt"]
   unless (names == sort [T.unpack key <.> "txt" | (key,_) <- meta]) (ioError (userError "Catalogue and textual source files differ"))
-  textualInputs <- forM meta $ \(key,_) -> load root (sourceDirectory project </> T.unpack key <.> "txt")
+  textualInputs <- forM meta $ \(key,_) -> loadPresentation root "corpus" (sourceDirectory project </> T.unpack key <.> "txt")
   textual <- mapM decode textualInputs
   corpus <- checked (parseCorpus meta (zip (map fst meta) textual))
   pure (corpus,textualInputs,catalogInput)

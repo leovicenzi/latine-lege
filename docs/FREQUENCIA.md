@@ -58,7 +58,7 @@ A citação original nunca é normalizada na página. A anotação mantém grafi
 
 ## Fonte de verdade e geração
 
-Os cálculos agora são Haskell: `LatineLege.Build.Indices` e `LatineLege.Build.Frequency`. Os antigos `scripts/indices.py` e `scripts/frequencia.py` foram removidos. O Python ainda compõe o site completo, mas consome os cálculos por uma ponte local e requer GHC na construção. As saídas Haskell entram na publicação após conferência de equivalência; o site pronto continua sem dependências. Veja [contrato Unicode](unicode/README.md) e [migração](MIGRACAO-HASKELL.md).
+Os cálculos agora são Haskell: `LatineLege.Build.Indices` e `LatineLege.Build.Frequency`. Os antigos `scripts/indices.py` e `scripts/frequencia.py` foram removidos. O leitor e as três bibliotecas também são compostos em Haskell; as pontes de produção foram retiradas. Python permanece nos testes/oráculos e no empacotamento de documentos/pesquisa do CI, não na geração de conteúdo. As saídas Haskell entram na publicação após conferência de equivalência; o site pronto continua sem dependências. Veja [contrato Unicode](unicode/README.md) e [migração](MIGRACAO-HASKELL.md).
 
 - `editorial/leituras.json`: referências ordenadas e anotações manuais por ocorrência (grafia, lema, base opcional).
 - `editorial/licoes/*.json`: glosas, cenas, traduções e perguntas editoriais; as palavras e os metadados devem corresponder às anotações.

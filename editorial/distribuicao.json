@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "resources": [
+    {"source": "documental/adendos/genesis-1-1-consultas.json", "target": "data/adendos/genesis-1-1-consultas.json"},
+    {"source": "editorial/adendos/genesis-1-1-flexoes.json", "target": "data/adendos/genesis-1-1-flexoes.json"},
+    {"source": "documental/adendos/genesis-1-1-medieval-consultas.json", "target": "data/adendos/genesis-1-1-medieval-consultas.json"},
+    {"source": "documental/adendos/genesis-1-1-medieval-fontes.json", "target": "data/adendos/genesis-1-1-medieval-fontes.json"},
+    {"source": "editorial/adendos/genesis-1-1-medieval.json", "target": "data/adendos/genesis-1-1-medieval.json"},
+    {"source": "editorial/adendos/genesis-1-1.json", "target": "data/adendos/genesis-1-1.json"},
+    {"source": "documental/adendos/genesis-1-2-consultas.json", "target": "data/adendos/genesis-1-2-consultas.json"},
+    {"source": "editorial/adendos/genesis-1-2.json", "target": "data/adendos/genesis-1-2.json"},
+    {"source": "documental/adendos/genesis-1-3-consultas.json", "target": "data/adendos/genesis-1-3-consultas.json"},
+    {"source": "documental/adendos/genesis-1-3-etimologias-consultas.json", "target": "data/adendos/genesis-1-3-etimologias-consultas.json"},
+    {"source": "documental/adendos/genesis-1-3-etimologias-fontes.json", "target": "data/adendos/genesis-1-3-etimologias-fontes.json"},
+    {"source": "editorial/adendos/genesis-1-3-etimologias.json", "target": "data/adendos/genesis-1-3-etimologias.json"},
+    {"source": "editorial/adendos/genesis-1-3.json", "target": "data/adendos/genesis-1-3.json"},
+    {"source": "documental/adendos/genesis-etimologias-consultas.json", "target": "data/adendos/genesis-etimologias-consultas.json"},
+    {"source": "documental/adendos/genesis-etimologias-fontes.json", "target": "data/adendos/genesis-etimologias-fontes.json"},
+    {"source": "editorial/adendos/genesis-etimologias.json", "target": "data/adendos/genesis-etimologias.json"},
+    {"source": "arquivo/jornada/estudo-guiado.json", "target": "data/estudo-guiado.json"},
+    {"source": "documental/etymology/genesis-1-1-consultas.json", "target": "data/etymology/genesis-1-1-consultas.json"},
+    {"source": "documental/etymology/genesis-1-1.json", "target": "data/etymology/genesis-1-1.json"},
+    {"source": "editorial/familias.json", "target": "data/familias.json"},
+    {"source": "editorial/gramatica-contextual.json", "target": "data/gramatica-contextual.json"},
+    {"source": "documental/gramatica-fontes.json", "target": "data/gramatica-fontes.json"}
+  ]
+}

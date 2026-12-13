@@ -38,6 +38,7 @@ jobs:
           sh scripts/nucleo_haskell.sh compile
           export LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build"
           export LATINE_LEGE_CORE="$PWD/core/dist-build/latine-lege-core"
+          "$LATINE_LEGE_BUILD" resources .
           "$LATINE_LEGE_BUILD" sync-check .
           python3 -m unittest discover -s tests -v
           node tests/vocabulary-model.cjs
@@ -89,11 +90,11 @@ jobs:
           site.mkdir()
           # Atlas retirado: preservar o acervo no Git não autoriza publicá-lo.
           excluded = {
+              'corpus': ('matos-soares',),
               'assets': ('atlas.css', 'atlas.js'),
-              'data': ('atlas-etimologico.json', 'atlas-fontes.json', 'cartografia'),
               'docs': ('ATLAS-ETIMOLOGICO.md', 'GenerateTables.hs', 'UnicodeProbe.hs', 'verify_python.py'),
           }
-          for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'adendos', 'estatisticas', 'data', 'docs', 'corpus'):
+          for name in ('index.html', 'licoes.html', 'README.md', 'assets', 'adendos', 'estatisticas', 'docs', 'corpus'):
               source = Path(name)
               target = site / name
               if source.is_dir():
@@ -111,6 +112,16 @@ jobs:
                      'assets/app.js', 'assets/vocabulary.js', 'assets/indices.js', 'assets/ranking.js',
                      'assets/distribution.js', 'assets/adendo.css', 'assets/adendo.js', 'assets/theme.js',
                      'adendos/genesis-1-1/index.html', 'adendos/genesis-1-2/index.html', 'adendos/genesis-1-3/index.html'}
+          # data/ is assembled only from the Haskell plan: no broad source copy.
+          resources = json.loads(Path('editorial/distribuicao.json').read_text())['resources']
+          resource_routes = {entry['target'] for entry in resources}
+          assert len(resource_routes) == len(resources) == 22
+          assert all(route.startswith('data/') and '..' not in Path(route).parts
+                     and 'atlas' not in route and 'cartografia' not in route for route in resource_routes)
+          allowed |= resource_routes
+          output_routes = {entry['path'] for entry in manifest['outputs']}
+          assert resource_routes <= output_routes
+          assert {entry['target'] for entry in manifest['resource_copies']} == resource_routes
           assert {'index.html', 'adendos/genesis-1-1/index.html', 'adendos/genesis-1-2/index.html',
                   'adendos/genesis-1-3/index.html', 'data/gramatica-contagens.json', 'data/adendos/genesis-1-1-flexoes-contagens.json',
                   'estatisticas/gramatica/index.html'} <= {entry['path'] for entry in manifest['outputs']}
@@ -125,6 +136,9 @@ jobs:
           shutil.copy2(generated / 'manifest.json', site / 'calculados/manifest-build.json')
           assert not (site / 'editorial').exists()
           assert not (site / 'core').exists()
+          assert not (site / 'documental').exists()
+          assert not (site / 'arquivo').exists()
+          assert not (site / 'corpus/matos-soares').exists()
           research = Path('_research/pesquisa/indice-2-semantico')
           shutil.copytree(research, site / 'pesquisa/indice-2-semantico')
           (site / '.nojekyll').touch()

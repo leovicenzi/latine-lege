@@ -54,7 +54,7 @@ Foram lidas **seções pertinentes**, não alegada leitura integral de toda pág
 
 ## Implementação e verificação
 
-- Editar `data/atlas-etimologico.json`, `data/atlas-fontes.json`, `templates/atlas.html` e `assets/atlas.{css,js}`.
+- Para auditoria do protótipo retirado, as origens atuais são `arquivo/atlas/atlas-etimologico.json` e `arquivo/atlas/atlas-fontes.json`, com cartografia em `arquivo/atlas/cartografia/`; `templates/atlas.html` e `assets/atlas.{css,js}` permanecem acervo. Os antigos caminhos `data/...` citados no relato registram a pesquisa anterior. A mudança física preserva bytes e metadados; não autoriza republicação nem inclui dados/cartografia no plano de recursos públicos.
 - `scripts/atlas.py` valida citações/posições contra o corpus, IDs, fontes, relações, tipos de data, limites do recorte, cronologia e hash da cartografia; gera `atlas/index.html`. Integrado a `scripts/construir.py` e à publicação Pages. Não editar HTML gerado.
 - Dados embutidos e SVG local; sem bibliotecas de mapa, tiles, fetch de execução ou dependência de rede. Abre por `file://`.
 - Dial nativo de teclado, atalhos e anterior/próximo marco; sem animação automática. Nada interpola mudanças linguísticas em anos não anotados. Seleções e filtros ficam só na memória. Somente `latine-lege-theme` pode persistir.

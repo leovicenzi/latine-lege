@@ -19,7 +19,7 @@ class AtlasRevisionTests(unittest.TestCase):
     def test_inventory_is_current_and_preserves_original_records(self):
         actual = audit.inventory()
         self.assertEqual(json.loads((REVIEW / 'auditoria-metadados.json').read_text()), actual)
-        self.assertEqual(actual['input_sha256'], hashlib.sha256((ROOT / 'data/atlas-etimologico.json').read_bytes()).hexdigest())
+        self.assertEqual(actual['input_sha256'], hashlib.sha256((ROOT / 'arquivo/atlas/atlas-etimologico.json').read_bytes()).hexdigest())
         self.assertEqual(actual['summary']['lexical_records'], 33)
         self.assertEqual(actual['summary']['lexical_categories'], {
             'comparacao_moderna': 16,
@@ -45,9 +45,13 @@ class AtlasRevisionTests(unittest.TestCase):
         exclude = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'excluded' for t in n.targets))
         excluded = ast.literal_eval(exclude.value)
         self.assertTrue({'atlas.css', 'atlas.js'} <= set(excluded['assets']))
-        self.assertTrue({'atlas-etimologico.json', 'atlas-fontes.json', 'cartografia'} <= set(excluded['data']))
         loop = next(n for n in tree.body if isinstance(n, ast.For) and isinstance(n.target, ast.Name) and n.target.id == 'name')
-        self.assertNotIn('atlas', ast.literal_eval(loop.iter))
+        copied = set(ast.literal_eval(loop.iter))
+        self.assertTrue({'atlas', 'arquivo', 'documental', 'editorial', 'core', 'data'}.isdisjoint(copied))
+        resources = json.loads((ROOT / 'editorial/distribuicao.json').read_text())['resources']
+        self.assertFalse(any('atlas' in row['target'] or 'cartografia' in row['target'] for row in resources))
+        self.assertIn('allowed |= resource_routes', block)
+        self.assertIn('relative in allowed', block)
         self.assertNotIn('node tests/atlas-browser.cjs', workflow)
 
     def test_secondary_news_and_modern_comparison_are_not_origins(self):

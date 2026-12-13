@@ -128,9 +128,9 @@ realTests = do
     bytes <- B.readFile (root ++ "corpus/vulgate/" ++ T.unpack bid ++ ".txt")
     pure (bid,bytes)
   corpus <- expect (parseCorpus metadata [(bid,TE.decodeUtf8 bytes) | (bid,bytes) <- bodies])
-  bytes <- B.readFile (root ++ "data/adendos/genesis-1-1-flexoes.json")
+  bytes <- B.readFile (root ++ "editorial/adendos/genesis-1-1-flexoes.json")
   editorial <- expect (J.parseJSON (TE.decodeUtf8 bytes))
-  sources <- TIO.readFile (root ++ "data/adendos/genesis-etimologias-fontes.json") >>= expect . J.parseJSON
+  sources <- TIO.readFile (root ++ "documental/adendos/genesis-etimologias-fontes.json") >>= expect . J.parseJSON
   let manifest = [(bid,T.pack (sha256 body),B.length body) | (bid,body) <- bodies]
   report <- expect (buildFlexions corpus manifest (T.pack (sha256 bytes)) editorial sources)
   legacy <- TIO.readFile (root ++ "data/adendos/genesis-1-1-flexoes-contagens.json") >>= expect . J.parseJSON

@@ -73,10 +73,11 @@ Não contabilizamos uma resposta HTTP 200 como leitura, atribuição certificada
 
 ## Arquivos e reprodução
 
-- Base preservada: `data/adendos/genesis-1-1.json` e auditoria inicial.
-- Ampliação: `data/adendos/genesis-1-1-medieval.json`.
-- Fontes novas: `data/adendos/genesis-1-1-medieval-fontes.json`.
-- Auditoria nova: `data/adendos/genesis-1-1-medieval-consultas.json`.
+- Base preservada: `editorial/adendos/genesis-1-1.json` e auditoria inicial em `documental/adendos/genesis-1-1-consultas.json`.
+- Ampliação: `editorial/adendos/genesis-1-1-medieval.json`.
+- Fontes novas: `documental/adendos/genesis-1-1-medieval-fontes.json`.
+- Auditoria nova: `documental/adendos/genesis-1-1-medieval-consultas.json`.
+- As URLs públicas anteriores `data/adendos/...` são cópias exatas reconstruídas por `sh scripts/construir_haskell.sh resources` ou `sync`; não são arquivos de edição. A mudança física não altera consultas, hashes ou datas da pesquisa.
 - O módulo Haskell `Library`, integrado por `Site`, compõe as camadas de forma determinística, valida IDs, datas-âncora da cronologia, citações breves, fragmentos, idiomas e referências cruzadas com a auditoria. Não consulta a rede.
 
 ```sh
