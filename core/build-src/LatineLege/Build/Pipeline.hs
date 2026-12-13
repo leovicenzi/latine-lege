@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
-module LatineLege.Build.Pipeline (Plan(..), prepare, exportBundle, readingBundle, analyzeBundle, materialize, verifyLegacy, safeOutputDirectory) where
+module LatineLege.Build.Pipeline (Plan(..), prepare, exportBundle, readingBundle, analyzeBundle, materialize, synchronize, synchronizationFiles, artifactBundle, verifyLegacy, safeOutputDirectory) where
 
-import Control.Monad (forM, forM_, unless, when)
+import Control.Monad (foldM, forM, forM_, unless, when)
 import qualified Data.ByteString as B
 import Data.List (sort)
 import qualified Data.Map.Strict as M
@@ -18,6 +18,7 @@ import LatineLege.Build.Editorial
 import LatineLege.Build.Hash
 import LatineLege.Build.Inputs
 import LatineLege.Build.Materials
+import LatineLege.Build.Site
 import LatineLege.Build.Frequency
 import LatineLege.Build.Indices
 import LatineLege.Build.Unicode (unicodeVersion)
@@ -27,7 +28,7 @@ import LatineLege.Build.Render
 data Plan = Plan
   { planFiles :: [(FilePath,B.ByteString)], planCorpus :: Corpus
   , planIndexes :: J.Value, planFrequency :: J.Value, planReport :: J.Value, planLog :: Text
-  , planLessonPage :: Text, planMaterials :: Maybe Materials
+  , planLessonPage :: Text, planMaterials :: Maybe Materials, planPublication :: Maybe Publication
   } deriving Show
 
 exportBundle :: Plan -> J.Value
@@ -36,7 +37,8 @@ exportBundle plan = J.Object
   ,("catalog",catalogue (planCorpus plan)),("frequency",planFrequency plan)
   ,("indexes",planIndexes plan),("report",planReport plan),("log",J.String (planLog plan))
   ,("lesson_page",J.String (planLessonPage plan))
-  ,("materials",maybe J.Null materialsBundle (planMaterials plan))]
+  ,("materials",maybe J.Null materialsBundle (planMaterials plan))
+  ,("publication",maybe J.Null publicationBundle (planPublication plan))]
 
 -- A small pure JSON interface also permits synthetic fixtures without a filesystem
 -- project, and lets the remaining Python renderers consume Haskell calculations.
@@ -105,15 +107,21 @@ prepare rootPath = do
       jsonBytes value = E.encodeUtf8 (J.renderJSON value <> "\n")
       books = [("assets/books/" ++ pad n ++ ".js", E.encodeUtf8 ("window.LatineLegeBooks = window.LatineLegeBooks || {}; window.LatineLegeBooks[" <> J.jsJSON (J.String (bookId book)) <> "] = " <> J.jsJSON (bookPayload book) <> ";\n")) | (n,book) <- zip [1::Int ..] (corpusBooks corpus)]
       indexSummary = case indexes of J.Object fields -> J.Object [(key,v) | (key,v) <- fields, key `elem` ["schema_version","family_revision","summary","books"]]; _ -> J.Null
-      outputs = [("licoes.html",page),("assets/style.css",snd style),("data/catalogo.json",jsonBytes (catalogue corpus)),("calculados/frequencias-exatas.json",jsonBytes (exactReport corpus))
+      baseOutputs = [("licoes.html",page),("assets/style.css",snd style),("data/catalogo.json",jsonBytes (catalogue corpus)),("calculados/frequencias-exatas.json",jsonBytes (exactReport corpus))
         ,("assets/indices-data.js",E.encodeUtf8 ("window.LatineLegeIndexes = " <> J.jsJSON indexes <> ";\n"))
         ,("assets/corpus-frequency.js",E.encodeUtf8 ("window.LatineLegeCorpusFrequency = " <> J.jsJSON frequency <> ";\n"))
         ,("data/estatisticas-indices.json",jsonBytes indexSummary),("data/repeticoes.json",jsonBytes report)
         ,("docs/LOG-LEITURAS.md",E.encodeUtf8 logText)] ++ books ++ maybe [] materialsFiles materials
-      inputs = [("configuration",configInput),("editorial",catalogInput),("editorial",readingInput),("editorial",familyInput),("presentation",style)]
+      baseInputs = [("configuration",configInput),("editorial",catalogInput),("editorial",readingInput),("editorial",familyInput),("presentation",style)]
                ++ map ((,) "textual_source") textualInputs ++ map ((,) "editorial") lessonInputs
                ++ maybe [] materialsInputs materials
-      entry role (path,bytes) = J.Object [("role",J.String role),("path",J.String (T.pack path)),("sha256",J.String (T.pack (sha256 bytes)))]
+  publication <- case (publicationPaths project,materials) of
+    (Nothing,_) -> pure Nothing
+    (Just paths,Just m) -> Just <$> preparePublication root paths corpus readings prepared indexes frequency report m baseOutputs
+    _ -> ioError (userError "Publication requires freshly calculated materials")
+  outputs <- checked (uniqueFiles (baseOutputs ++ maybe [] publicationFiles publication))
+  inputs <- checked (uniqueInputs (baseInputs ++ maybe [] publicationInputs publication))
+  let entry role (path,bytes) = J.Object [("role",J.String role),("path",J.String (T.pack path)),("sha256",J.String (T.pack (sha256 bytes)))]
       manifest = J.Object
         [("schema_version",J.Number "1"),("producer",J.String "latine-lege-build; GHC boot libraries only")
         ,("unicode",J.String unicodeVersion)
@@ -124,8 +132,8 @@ prepare rootPath = do
         ,("outputs",J.Array [entry (if "calculados/" `prefix` path || "docs/" `prefix` path || ("data/" `prefix` path && path /= "data/catalogo.json") then "calculated" else "distribution") file | file@(path,_) <- outputs])
         ,("reference_checks",maybe (J.Array []) materialsReferences materials)
         ,("manifest_self_hash_included",J.Boolean False)
-        ,("status",J.String "Partial migration artefacts, not a complete deployable site. No atlas, network or inferred grammar.")]
-  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText materials)
+        ,("status",J.String "Reader/library pages and calculations only; audit/research distribution still assembled by whitelist. No atlas, network or inferred grammar.")]
+  pure (Plan (outputs ++ [("manifest.json",jsonBytes manifest)]) corpus indexes frequency report logText pageText materials publication)
   where
     prefix start value = take (length start) value == start
     pad n = replicate (3-length (show n)) '0' ++ show n
@@ -174,12 +182,64 @@ writeOne check target (relative,bytes) = do
     B.writeFile temporary bytes
     renameFile temporary path
 
+uniqueFiles :: [Input] -> Either String [Input]
+uniqueFiles files = fmap (reverse . snd) (foldM step (M.empty,[]) files)
+  where
+    step (seen,rows) file@(path,bytes) = case M.lookup path seen of
+      Nothing -> Right (M.insert path bytes seen,file:rows)
+      Just prior | prior == bytes -> Right (seen,rows)
+      _ -> Left ("Conflicting output bytes: " ++ path)
+
+uniqueInputs :: [(Text,Input)] -> Either String [(Text,Input)]
+uniqueInputs files = fmap (reverse . snd) (foldM step (M.empty,[]) files)
+  where
+    step (seen,rows) file@(role,(path,bytes)) = case M.lookup path seen of
+      Nothing -> Right (M.insert path (role,bytes) seen,file:rows)
+      Just prior | prior == (role,bytes) -> Right (seen,rows)
+      _ -> Left ("Conflicting input layer/bytes: " ++ path)
+
+-- Root synchronization is explicit and only for existing generated routes.
+-- Authored assets, textual/editorial inputs and the build manifest are excluded.
+synchronizationFiles :: Plan -> [Input]
+synchronizationFiles plan = filter (allowed . fst) (planFiles plan)
+  where
+    allowed path = path `elem`
+      ["index.html","licoes.html","data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json"
+      ,"data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"
+      ,"docs/LOG-LEITURAS.md","docs/FLEXOES-GN-1-1.md","estatisticas/gramatica/index.html"
+      ,"assets/indices-data.js","assets/corpus-frequency.js"]
+      || path `elem` ["adendos/genesis-1-" ++ show n ++ "/index.html" | n <- [1::Int ..3]]
+      || path `elem` ["assets/books/" ++ replicate (3-length (show n)) '0' ++ show n ++ ".js" | n <- [1..length (corpusBooks (planCorpus plan))]]
+
+artifactBundle :: Plan -> IO J.Value
+artifactBundle plan = J.Object <$> mapM (\file@(path,_) -> do text <- decode file; pure (T.pack path,J.String text)) (synchronizationFiles plan)
+
+synchronize :: Bool -> FilePath -> Plan -> IO ()
+synchronize check rootPath plan = do
+  root <- canonicalizePath rootPath
+  unless (case planPublication plan of Just _ -> True; Nothing -> False)
+    (ioError (userError "Root synchronization requires the complete reader/library configuration"))
+  let files = synchronizationFiles plan
+  forM_ files $ \(relative,_) -> do
+    parent <- canonicalizePath (root </> takeDirectory relative)
+    unless (dropTrailingPathSeparator parent == dropTrailingPathSeparator (normalise (root </> takeDirectory relative)))
+      (ioError (userError ("Generated root route traverses an aliased directory: " ++ relative)))
+  -- The same whole-plan preflight and per-file rename as dist/, but with a
+  -- closed route set: this operation cannot write corpus/editorial/source assets.
+  materialize check root (plan {planFiles=files})
+
 verifyLegacy :: FilePath -> Plan -> IO ()
 verifyLegacy root plan = do
-  forM_ (["licoes.html"] ++ ["estatisticas/gramatica/index.html" | Just _ <- [planMaterials plan]]) $ \path -> do
+  forM_ (["licoes.html"] ++ ["estatisticas/gramatica/index.html" | Just _ <- [planMaterials plan]]
+           ++ ["adendos/genesis-1-" ++ show n ++ "/index.html" | Just _ <- [planPublication plan], n <- [1::Int ..3]]) $ \path -> do
     original <- B.readFile (root </> path)
     generated <- maybe (ioError (userError "Missing planned lesson output")) pure (lookup path (planFiles plan))
     unless (original == generated) (ioError (userError ("Legacy byte parity failed: " ++ path)))
+  forM_ (planPublication plan) $ \_ -> do
+    original <- load root "index.html" >>= decode
+    generated <- maybe (ioError (userError "Missing reader output")) (decode . (,) "index.html") (lookup "index.html" (planFiles plan))
+    same <- checked (equivalentReader original generated)
+    unless same (ioError (userError "Reader HTML/bootstrap parity failed"))
   forM_ (planFiles plan) $ \(path,generated) ->
     when (path `elem` ["data/catalogo.json","data/repeticoes.json","data/estatisticas-indices.json","assets/indices-data.js","assets/corpus-frequency.js","data/gramatica-contagens.json","data/adendos/genesis-1-1-flexoes-contagens.json"] || takeDirectory path == "assets/books") $ do
       (_,original) <- load root path

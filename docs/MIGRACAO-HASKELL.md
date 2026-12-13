@@ -4,9 +4,9 @@
 
 Separar fonte textual/documental, interpretação editorial, cálculos e distribuição. Haskell importa as entradas, valida suas relações, calcula e gera material. A migração não altera o corpus, não amplia lições sem revisão e não republica o atlas.
 
-**Já substituído:** importação dos 73 livros, catálogo, posições, contagens gráficas exatas, três índices/concordâncias, frequência global normalizada, frequência/progressão do percurso anotado, lições estáticas, inventários flexionais, cálculos/HTML gramaticais e painel independente. **Ainda em Python:** composição da página principal e bibliotecas. O JavaScript de interação permanece JavaScript.
+**Já substituído:** importação dos 73 livros, catálogo, posições, contagens gráficas exatas, três índices/concordâncias, frequência global normalizada, frequência/progressão do percurso anotado, lições estáticas, inventários flexionais, cálculos/HTML gramaticais, painel independente, composição da página principal e as três bibliotecas históricas/etimológicas. **Não há mais gerador Python na construção de conteúdo publicada.** Python permanece nos testes/verificadores, na cópia de arquivos do workflow e em um exec de compatibilidade opcional. O JavaScript de interação permanece JavaScript.
 
-Os quatro geradores Python de índices, frequência, flexões e gramática foram removidos, não arquivados como implementações ativas paralelas. `scripts/construir.py` consome o Haskell por `scripts/haskell_build.py` e `scripts/material_bridge.py`, pontes de subprocesso/JSON/HTML, sem reimplementar cálculos ou templates migrados. O renderizador duplicado das lições estáticas também saiu. `scripts/legacy_text.py` foi retirado; seus auxiliares sobreviveram somente em `tests/text_oracle.py`, como comparação independente, nunca importados pela construção.
+Os seis geradores Python de índices, frequência, flexões, gramática, bibliotecas e etimologias foram removidos, não arquivados como implementações ativas paralelas. A composição principal foi substituída por `Reader`; `scripts/construir.py` só faz exec do comando Haskell para compatibilidade, não é necessário para construir. As antigas pontes saíram de `scripts/`: são adaptadores exclusivos de testes em `tests/{build,material,site}_adapter.py`, sem duplicar cálculos ou templates. O renderizador duplicado das lições estáticas também saiu. `scripts/legacy_text.py` foi retirado; seus auxiliares sobreviveram somente em `tests/text_oracle.py`, como comparação independente, nunca importados pela construção.
 
 ## Camadas e fluxo
 
@@ -55,7 +55,9 @@ Biblioteca interna `static-build`, em `core/build-src/LatineLege/Build/`:
 | `Render` | Catálogo, payloads dos livros, relatório exato e lições HTML |
 | `Flexions` / `Grammar` | Inventários, exclusões, casos/tempos decididos ou pendentes, finais gráficos e perfis parciais; sem inferência morfológica |
 | `FlexionsRender` / `GrammarRender` / `RenderSupport` | HTML/Markdown, URLs UTF-8, mapas e decimais reproduzíveis; ausência não é zero |
-| `Inputs` / `Materials` | IO estrito compartilhado, entradas declaradas, materiais calculados/renderizados e comandos de diagnóstico |
+| `Reader` | Leitor/apoio inicial, bootstrap tipado, log e versionamento de assets frescos |
+| `Library` / `Etymology` | Validação e renderização das três bibliotecas existentes; cronologia editorial explícita e auditorias preservadas |
+| `Inputs` / `Materials` / `Site` | IO estrito compartilhado, entradas declaradas, materiais calculados/renderizados e comandos de diagnóstico |
 | `Pipeline` | Manifesto, verificação, exportação, planejamento e escrita |
 
 `core/build-app/Main.hs` fornece `latine-lege-build`. Cálculos são puros; IO fica na borda. Tipos/datas/relações do núcleo documental anterior permanecem em `core/src/`, isolados deste construtor.
@@ -78,6 +80,20 @@ A verificação de `sources.reused` só comprova existência de caminhos confina
 
 Casos, tempos, declinações, número e decisões pendentes possuem tipos/somas próprios no motor; explicações editoriais não são recomputadas por terminações. HTML e JSON foram comparados integralmente com as saídas anteriores. Valores de mapas usam potências inteiras; casas decimais de apresentação usam arredondamento racional determinístico, sem libm. Isso não cria um censo morfossintático global.
 
+## Composição, publicação e sincronização
+
+O bloco opcional `publication` declara o template do leitor, as três bibliotecas, a base etimológica e as ampliações medieval/etimológica com seus próprios dados/fontes/auditorias. Exige `analyses` calculado na mesma execução. Projetos parciais sem esse bloco retornam `publication:null`; não podem sincronizar uma raiz como se fosse o site completo.
+
+`Reader`, `Library` e `Etymology` são renderizadores puros mantidos em Haskell, com records e funções nomeadas, sem intérprete de expressões Python. `Site` lê fontes UTF-8 confinadas às camadas apropriadas. Uma saída calculada ou um template gerado não pode se passar por fonte via alias. Repetições de entradas/saídas só são coalescidas se bytes e papéis concordarem; divergências falham antes de escrever.
+
+A composição preserva a ordem explícita dos marcos e das inserções, sem ordenar datas imprecisas nem fazer delas primeiras atestações. IDs/fontes/fragmentos/citações breves/auditorias são verificados conforme os contratos anteriores. Isso não confirma remotamente corpos citados nem inventa novas consultas ou datas de exame.
+
+Os assets são restritos ao runtime atual: atlas e Jornada continuam retirados. Hashes de JS gerado vêm do plano fresco, nunca do arquivo antigo na raiz. Assets autorais são copiados sem alteração. As três bibliotecas e os três fragmentos etimológicos são idênticos em bytes. No leitor, o único desvio autorizado é a ordem das chaves do JSON embutido: todo o payload é comparado semanticamente, preservando arrays, e cada byte fora desse script é igual. JSONs e payloads locais agora usam a mesma serialização compacta/ordenada publicada pelo Haskell; a ordem de capítulos vem do catálogo, não das chaves de um objeto JSON.
+
+`sync`/`sync-check` operam na raiz **somente** sobre rotas geradas conhecidas. Não escrevem corpus, editorial, templates, assets autorais ou manifesto sobre fontes. Preflight de todo o conjunto recusa arquivos/diretórios com aliases e temporários existentes antes da primeira escrita. `sync-check` não cria diretórios, não muda bytes ou mtimes. As limitações de rename por arquivo e de concorrência maliciosa continuam valendo; não é sandbox ou transação de diretório.
+
+Um teste integra um projeto completo contendo apenas as entradas declaradas e referências de existência, sem scripts: o binário sincroniza com `PATH` vazio. Todos os bytes/mtimes das entradas permanecem iguais; uma pasta de saída aliased ao corpus é recusada antes de qualquer arquivo gerado. O Pages testa as páginas do plano e as publica por whitelist/SHA-256. A montagem dos demais arquivos documentais e da pesquisa ainda é empacotamento separado, não geração por Python.
+
 ## Dependências e direitos
 
 O novo construtor utiliza somente os pacotes fornecidos com GHC: **base, text, containers, bytestring, directory, filepath**. Não usa Aeson, biblioteca Unicode adicional, shell de hash, Python, Cabal, backend ou rede na execução. O script oculta todos os outros pacotes e o package DB do usuário. Instalar o próprio GHC no desenvolvimento/CI pode exigir rede.
@@ -90,13 +106,15 @@ Tabelas Unicode são dados derivados licenciados por Unicode, com avisos preserv
 
 ## Executar
 
-Da raiz, com GHC 9.14.1, sem Cabal/Python para a camada migrada:
+Da raiz, com GHC 9.14.1, sem Cabal/Python para gerar o conteúdo:
 
 ```sh
 sh scripts/construir_haskell.sh test
 sh scripts/construir_haskell.sh build
 sh scripts/construir_haskell.sh check
 sh scripts/construir_haskell.sh verify-legacy
+sh scripts/construir_haskell.sh sync        # atualiza só rotas geradas na raiz
+sh scripts/construir_haskell.sh sync-check  # verifica a raiz sem escrita
 ```
 
 O script identifica a raiz pelo próprio caminho. Argumentos opcionais: `COMANDO ROOT OUTPUT`. `compile` apenas compila. Binários ficam em `core/dist-build/`, resultados em `dist/haskell/`, ambos ignorados pelo Git. Cabal também registra a biblioteca/executável por conveniência, mas não é necessário neste caminho.
@@ -105,7 +123,7 @@ O script identifica a raiz pelo próprio caminho. Argumentos opcionais: `COMANDO
 core/dist-build/latine-lege-build build . dist/haskell
 core/dist-build/latine-lege-build check . dist/haskell
 core/dist-build/latine-lege-build verify-legacy .
-core/dist-build/latine-lege-build export .   # JSON para o renderizador legado
+core/dist-build/latine-lege-build export .   # JSON para diagnósticos/testes
 core/dist-build/latine-lege-build report .   # apenas relatório/log anotado
 ```
 
@@ -115,16 +133,14 @@ core/dist-build/latine-lege-build report .   # apenas relatório/log anotado
 
 `check` do binário não cria diretórios nem altera arquivos/mtimes. O script pode atualizar artefatos do compilador antes da verificação. Escritas de conteúdo só ocorrem em subdiretórios de `dist/`, com preflight de rotas/symlinks, depois de validar entradas. Cada arquivo é substituído por rename; não há transação atômica do diretório inteiro nem sandbox contra alterações concorrentes maliciosas. Arquivos desconhecidos não são apagados: a publicação copia somente a whitelist/manifesto atual.
 
-O site completo ainda é integrado por:
+Testes independentes podem usar Python, sem torná-lo parte da geração:
 
 ```sh
-python3 scripts/construir.py
-python3 scripts/construir.py --check
 LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" \
   python3 -m unittest discover -s tests -v
 ```
 
-A ponte usa `LATINE_LEGE_BUILD`, se definido, ou compila o binário local com GHC quando ausente/desatualizado. Mantém cache só no processo de construção; novas execuções relêem as entradas. Portanto o construtor Python legado **agora também requer GHC**, mas o site publicado não requer nenhum dos dois.
+Os adaptadores de testes usam `LATINE_LEGE_BUILD` ou compilam o binário quando ausente/desatualizado; seus caches existem apenas naquele processo. Os comandos antigos `python3 scripts/construir.py [--check]` continuam como exec opcional de `sync`/`sync-check`, sem função de cálculo/renderização. `library`/`etymology` recebem fixtures JSON em stdin, sem acesso arbitrário ao sistema de arquivos, para testar validações antigas. `artifacts ROOT` exporta o texto das rotas sincronizáveis para os testes. Não são backend nem endpoints web.
 
 ## Evidência de equivalência
 
@@ -146,15 +162,14 @@ O CI estático compila apenas com pacotes boot, executa paridade e usa Python 3.
 
 ## Publicação e estatísticas do GitHub
 
-Pages publica as lições, catálogo, livros, índices, frequência global/anotada, inventários/relatórios flexionais e gramaticais, painel independente, resumos/log e CSS a partir da saída Haskell validada. Os fragmentos de flexões/gramática integrados ao leitor/biblioteca também são renderizados pelo Haskell; a composição HTML restante ainda vem do legado. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. `editorial/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
+Pages publica as lições, catálogo, livros, índices, frequência global/anotada, inventários/relatórios flexionais e gramaticais, painel independente, resumos/log e CSS a partir da saída Haskell validada. Leitor e as três bibliotecas completas também vêm do Haskell; nenhuma composição de conteúdo fica com o legado Python. Relatório exato e manifesto estão em `calculados/`. URLs e comportamento offline são preservados. `editorial/`, `core/`, ferramentas de desenvolvimento Unicode e atlas permanecem fora do pacote; avisos/licença Unicode continuam disponíveis na documentação.
 
 A barra de linguagens mede **bytes classificados**, não funcionalidades migradas. Na investigação, a API ainda retornava Haskell=58.042 bytes, exatamente os arquivos do núcleo anterior, embora o commit já contivesse 116.560 bytes Haskell; a atualização de estatísticas pode ser assíncrona. Não foi demonstrado que os nomes `build-*` causassem exclusão. `.gitattributes` declara essas pastas como código próprio não gerado/não vendorizado, mas exclui explicitamente a tabela Unicode realmente gerada. Não escondemos testes, pontes ou scripts Python ativos para fabricar uma migração estatística. Compare commits/reindexação concluída, não apenas a porcentagem momentânea.
 
 ## Próximas substituições
 
-1. Bibliotecas históricas e composição integral da página principal.
-2. Retirada das pontes Python após migrar os últimos consumidores de dados/fragmentos.
-3. Separação física das entradas editoriais restantes em `data/`.
-4. Migração do núcleo documental/Aeson, preservando suas validações e regressões temporais.
+1. Separação física das entradas editoriais restantes em `data/`, mantendo contratos/links e auditorias de distribuição.
+2. Migração do núcleo documental/Aeson, preservando suas validações e regressões temporais.
+3. Eventual empacotador integral da distribuição, sem confundir cópia de documentos/pesquisa com geração de conteúdo.
 
 Testes técnicos não certificam filologia, domínio ou eficácia pedagógica. As contagens globais não viraram censo morfossintático; fora dos colchetes não significa edição crítica. O atlas continua retirado.

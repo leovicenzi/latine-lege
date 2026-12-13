@@ -1,0 +1,145 @@
+{-# LANGUAGE OverloadedStrings #-}
+module ReaderTest (runReaderTests) where
+
+import Control.Monad (forM, unless)
+import qualified Data.ByteString as BS
+import Data.Either (isLeft)
+import Data.List (sort)
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
+import qualified Data.Text.IO as TIO
+import System.Directory (listDirectory)
+import LatineLege.Build.Corpus
+import LatineLege.Build.Editorial
+import LatineLege.Build.Frequency (buildReport)
+import LatineLege.Build.Hash (sha256)
+import LatineLege.Build.Indices (buildIndexes, globalFrequency)
+import qualified LatineLege.Build.JSON as J
+import LatineLege.Build.Reader
+
+assert :: String -> Bool -> IO ()
+assert label ok = unless ok (ioError (userError ("ReaderTest: " ++ label)))
+expect :: Either String a -> IO a
+expect = either (ioError . userError) pure
+jsonFile :: FilePath -> IO J.Value
+jsonFile path = TIO.readFile path >>= expect . J.parseJSON
+field :: T.Text -> J.Value -> Either String J.Value
+field key (J.Object fs) = required fs key
+field _ _ = Left "Expected object in reader test"
+
+-- Compare the COMPLETE surrounding HTML, not selected DOM nodes. Only object
+-- member order within the embedded JSON is allowed to differ; arrays retain
+-- their order and the entire decoded bootstrap must be equal.
+splitBootstrap :: T.Text -> Either String (T.Text,J.Value,T.Text)
+splitBootstrap html = do
+  let marker = "<script id=\"bootstrap\" type=\"application/json\">"
+      (before,start) = T.breakOn marker html
+      (payload,after) = T.breakOn "</script>" (T.drop (T.length marker) start)
+  unless (not (T.null start) && not (T.null after)) (Left "Missing bootstrap script")
+  value <- J.parseJSON payload
+  pure (before <> marker,value,after)
+
+reverseObjects :: J.Value -> J.Value
+reverseObjects (J.Object fs) = J.Object (reverse [(k,reverseObjects v) | (k,v) <- fs])
+reverseObjects (J.Array xs) = J.Array (map reverseObjects xs)
+reverseObjects scalar = scalar
+
+runReaderTests :: IO ()
+runReaderTests = do
+  metadata <- TIO.readFile "editorial/livros.tsv" >>= expect . parseCatalog
+  contents <- forM metadata $ \(bid,_) -> do
+    text <- TIO.readFile ("corpus/vulgate/" ++ T.unpack bid ++ ".txt")
+    pure (bid,text)
+  corpus <- expect (parseCorpus metadata contents)
+  readingJSON <- jsonFile "editorial/leituras.json"
+  readings <- expect (parseReadings readingJSON)
+  lessonFiles <- sort . filter (T.isSuffixOf ".json" . T.pack) <$> listDirectory "editorial/licoes"
+  lessonJSON <- mapM (jsonFile . ("editorial/licoes/" ++)) lessonFiles
+  lessons <- expect (parseLessons lessonJSON)
+  validated <- expect (validateLessons corpus readings lessons)
+  template <- TIO.readFile "templates/index.html"
+  golden <- TIO.readFile "index.html"
+  (goldBefore,goldBoot,goldAfter) <- expect (splitBootstrap golden)
+  let (grammarStart,grammarRest) = T.breakOn "<section id=\"grammar-dashboard\"" golden
+      (grammarBody,grammarEnd) = T.breakOn "</section>" grammarRest
+      grammar = grammarBody <> "</section>"
+  assert "grammar fixture present" (not (T.null grammarStart) && not (T.null grammarEnd))
+  familyBytes <- BS.readFile "data/familias.json"
+  families <- expect (TE.decodeUtf8' familyBytes `eitherDecode` J.parseJSON)
+  indexes <- expect (buildIndexes corpus (T.pack (sha256 familyBytes)) families)
+  scope <- expect (field "scope" readingJSON >>= asText)
+  report <- expect (buildReport corpus scope readings)
+  let frequency = globalFrequency corpus
+      freshFrequencyJS = "window.LatineLegeCorpusFrequency = " <> J.jsJSON frequency <> ";\n"
+  paths <- expect (assetReferences template)
+  hashes <- forM paths $ \path -> do
+    hash <- if path == "assets/corpus-frequency.js"
+      then pure (sha256 (TE.encodeUtf8 freshFrequencyJS))
+      else sha256 <$> BS.readFile (T.unpack path)
+    pure (path,T.pack hash)
+  page <- expect (readerPage template corpus readings validated indexes frequency report grammar hashes)
+  (before,boot,after) <- expect (splitBootstrap page)
+  assert "all HTML outside bootstrap identical in bytes" (before == goldBefore && after == goldAfter)
+  assert "complete bootstrap semantic equality, arrays ordered" (J.renderJSON boot == J.renderJSON goldBoot)
+  assert "complete report preserved" =<< (pure . (== J.renderJSON report) . J.renderJSON =<< expect (field "report" boot))
+  mapM_ (\reorder -> do
+    reordered <- expect (readerPage template corpus readings validated (reorder indexes)
+      (reorder frequency) (reorder report) grammar hashes)
+    assert "object-key-order independent reader" (reordered == page))
+    [reverseObjects, either error id . J.parseJSON . J.renderJSON]
+  prepared <- expect (preparedLessons readings lessons)
+  assert "all metadata/reviews/merged annotations preserved" =<<
+    (pure . (== J.renderJSON prepared) . J.renderJSON =<< expect (field "lessons" goldBoot))
+  (first,remainingLessons,firstVerse,remainingValidated) <- case (lessons,validated) of
+    (l:ls,(_,v):vs) -> pure (l,ls,v,vs)
+    _ -> ioError (userError "ReaderTest: missing initial lesson")
+  let injected = first {lessonIntro = "{{BOOTSTRAP}} <&\"'\x2028\x2029", lessonScene = "<p>{{UNKNOWN}}</p>"}
+      changed = (injected,firstVerse) : remainingValidated
+  injectedPage <- expect (readerPage template corpus readings changed indexes frequency report grammar hashes)
+  assert "single-pass substitution never interprets inserted markers"
+    ("<p>{{UNKNOWN}}</p>" `T.isInfixOf` injectedPage && "{{BOOTSTRAP}} &lt;&amp;&quot;&#x27;" `T.isInfixOf` injectedPage)
+  assert "JS-safe bootstrap escapes" ("\\u003c" `T.isInfixOf` injectedPage && "\\u2028" `T.isInfixOf` injectedPage && "\\u2029" `T.isInfixOf` injectedPage)
+  assert "unknown marker rejected" (isLeft (readerPage (template <> "{{UNKNOWN}}") corpus readings validated indexes frequency report grammar hashes))
+  assert "unclosed marker rejected" (isLeft (readerPage (template <> "{{BOOTSTRAP") corpus readings validated indexes frequency report grammar hashes))
+  let newAsset = first {lessonScene = "<script src=\"assets/new.js\"></script>"}
+  assert "new editorial asset must have fresh planned hash" (isLeft
+    (readerPage template corpus readings ((newAsset,firstVerse):remainingValidated) indexes frequency report grammar hashes))
+  assert "surface mismatch rejected" (isLeft (preparedLessons readings (first {lessonWords=[]}:remainingLessons)))
+  assert "metadata mismatch rejected" (isLeft (preparedLessons readings (first {lessonReference="wrong"}:remainingLessons)))
+  assert "missing annotation rejected" (isLeft (preparedLessons (drop 1 readings) lessons))
+  withoutPrimary <- expect (preparedLessons readings (first {lessonPrimaryReview=Nothing}:remainingLessons))
+  firstWithoutPrimary <- expect (field (lessonId first) withoutPrimary)
+  assert "absent primary_review is omitted, not null" (isLeft (field "primary_review" firstWithoutPrimary))
+  let withPrimary = first {lessonPrimaryReview=case lessonReviews first of r:_ -> Just (reviewId r); [] -> Nothing}
+  withPrimaryJSON <- expect (preparedLessons readings (withPrimary:remainingLessons))
+  firstWithPrimary <- expect (field (lessonId first) withPrimaryJSON >>= field "primary_review" >>= asText)
+  assert "explicit primary_review preserved" (Just firstWithPrimary == lessonPrimaryReview withPrimary)
+  assert "token disagreement rejected" (isLeft (readerPage template corpus readings validated indexes
+    (J.Object [("tokens",J.Number "0")]) report grammar hashes))
+  let freshIndexes = case indexes of
+        J.Object fs -> J.Object (("schema_version",J.Number "999") : filter ((/= "schema_version") . fst) fs)
+        other -> other
+  freshPage <- expect (readerPage template corpus readings validated freshIndexes frequency report grammar hashes)
+  (_,freshBoot,_) <- expect (splitBootstrap freshPage)
+  freshURL <- expect (field "indexes" freshBoot >>= field "src" >>= asText)
+  assert "index URL hash comes from freshly serialized planned JS"
+    (freshURL == "assets/indices-data.js?v=" <> T.pack (sha256 (TE.encodeUtf8
+      ("window.LatineLegeIndexes = " <> J.jsJSON freshIndexes <> ";\n"))))
+  assert "missing hash rejected" (isLeft (versionAssets [] "<script src=\"assets/a.js\"></script>"))
+  assert "unsafe asset paths rejected" (isLeft (assetReferences "<script src=\"assets/../a.js\"></script>"))
+  assert "duplicate asset hashes rejected" (isLeft (versionAssets [("assets/a.js",T.replicate 64 "0"),("assets/a.js",T.replicate 64 "0")] ""))
+  discovered <- expect (assetReferences "<link href=\"assets/a.css\"><script src=\"assets/b.js?v=old\"></script><script src=\"assets/a.css\"></script>")
+  assert "unique unversioned references only" (discovered == ["assets/a.css"])
+  versioned <- expect (versionAssets [("assets/a.css",T.replicate 64 "0")]
+    "<link href=\"assets/a.css\"><script src=\"assets/b.js?v=old\"></script>")
+  assert "already versioned URLs untouched" (versioned == "<link href=\"assets/a.css?v=" <> T.replicate 64 "0" <> "\"><script src=\"assets/b.js?v=old\"></script>")
+  assert "word buttons are zero-based, positions one-based, whole first chapter"
+    ("data-token=\"0\" data-position=\"1\"" `T.isInfixOf` page && "id=\"verse-31\"" `T.isInfixOf` page)
+  assert "initial review and library accessible"
+    ("data-mark-construction=" `T.isInfixOf` supportHTML first True
+      && not ("data-mark-construction=" `T.isInfixOf` supportHTML first False)
+      && "adendos/genesis-1-1/index.html\" target=\"_blank\"" `T.isInfixOf` page)
+  where
+    eitherDecode decoded parse = case decoded of
+      Left err -> Left (show err)
+      Right text -> parse text

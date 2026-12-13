@@ -1,7 +1,7 @@
-"""Ponte temporária dos renderizadores Python para os cálculos Haskell.
+"""Adaptador exclusivo dos testes aos diagnósticos Haskell.
 
-Não implementa índices, contagens ou normalização. Requer GHC na construção,
-mas não no site publicado. A ponte sai quando a composição HTML for migrada.
+Não implementa índices, contagens, normalização ou renderização. A construção
+publicada não depende deste módulo nem de Python. Mantém oráculos independentes.
 """
 from functools import lru_cache
 import hashlib
@@ -80,5 +80,5 @@ def build_report(root=ROOT):
 
 def frequency_outputs(root=ROOT):
     data = reading_data(root)
-    return {Path(root) / 'data/repeticoes.json': json.dumps(data['report'], ensure_ascii=False, indent=2) + '\n',
+    return {Path(root) / 'data/repeticoes.json': json.dumps(data['report'], ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n',
             Path(root) / 'docs/LOG-LEITURAS.md': data['log']}

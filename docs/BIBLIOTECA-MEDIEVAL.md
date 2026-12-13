@@ -77,7 +77,7 @@ Não contabilizamos uma resposta HTTP 200 como leitura, atribuição certificada
 - Ampliação: `data/adendos/genesis-1-1-medieval.json`.
 - Fontes novas: `data/adendos/genesis-1-1-medieval-fontes.json`.
 - Auditoria nova: `data/adendos/genesis-1-1-medieval-consultas.json`.
-- `scripts/adendo_genesis.py` compõe as camadas de forma determinística, valida IDs, datas-âncora da cronologia, citações breves, fragmentos, idiomas e referências cruzadas com a auditoria. Não consulta a rede.
+- O módulo Haskell `Library`, integrado por `Site`, compõe as camadas de forma determinística, valida IDs, datas-âncora da cronologia, citações breves, fragmentos, idiomas e referências cruzadas com a auditoria. Não consulta a rede.
 
 ```sh
 python3 scripts/construir.py

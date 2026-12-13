@@ -7,7 +7,7 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from material_bridge import build_grammar as build, grammar_outputs as outputs, grammar_html as render, heat, verb_cell
+from material_adapter import build_grammar as build, grammar_outputs as outputs, grammar_html as render, heat, verb_cell
 
 class GrammarTests(unittest.TestCase):
     @classmethod
@@ -130,7 +130,7 @@ class GrammarTests(unittest.TestCase):
         self.assertEqual(changed['nouns'], self.report['nouns'])
 
     def test_stale_or_forged_flexion_counts_cannot_enter_grammar(self):
-        from material_bridge import build_flexions
+        from material_adapter import build_flexions
         forged = copy.deepcopy(build_flexions())
         forged['entries'][1]['count'] += 1
         with self.assertRaisesRegex(ValueError, 'Relatório flexional diverge'):

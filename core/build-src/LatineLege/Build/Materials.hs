@@ -9,7 +9,7 @@ import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as E
 import System.Directory (canonicalizePath, doesFileExist)
-import System.FilePath ((</>), makeRelative)
+import System.FilePath ((</>))
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.Flexions
@@ -36,14 +36,6 @@ materialsBundle m = J.Object
 
 fingerprints :: Corpus -> [Input] -> [(Text,Text,Int)]
 fingerprints corpus inputs = [(bookId b,T.pack (sha256 bytes),B.length bytes) | (b,(_,bytes)) <- zip (corpusBooks corpus) inputs]
-
-loadAnalysis :: FilePath -> FilePath -> IO Input
-loadAnalysis root path = do
-  canonicalRoot <- canonicalizePath root
-  actual <- canonicalizePath (canonicalRoot </> path)
-  unless (inside canonicalRoot actual) (ioError (userError "Analysis input resolves outside project"))
-  _ <- checked (analysisInputPath (T.pack (makeRelative canonicalRoot actual)))
-  load canonicalRoot path
 
 calculateFlexions :: FilePath -> Corpus -> [(Text,Text,Int)] -> AnalysesPaths -> IO (J.Value,[(Text,Input)])
 calculateFlexions root corpus manifest paths = do

@@ -11,7 +11,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from material_bridge import FLEXION_EDITORIAL as EDITORIAL, FLEXION_REPORT as REPORT, build_flexions as build, flexion_markdown as markdown, flexion_html as render
+from material_adapter import FLEXION_EDITORIAL as EDITORIAL, FLEXION_REPORT as REPORT, build_flexions as build, flexion_markdown as markdown, flexion_html as render
 from text_oracle import exact_word, bracket_flags
 
 class Markup(HTMLParser):

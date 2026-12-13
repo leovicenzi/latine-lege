@@ -10,8 +10,7 @@ from urllib.parse import urlsplit,unquote
 from test_addendum import Document
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from adendo_genesis import load,outputs
-from etimologias_genesis import load as etym_load
+from site_adapter import load_library as load, library_outputs as outputs, load_etymology as etym_load
 
 class ThirdLibrary(unittest.TestCase):
     @classmethod

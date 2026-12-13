@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Typed editorial overlay. No lexical, grammatical or historical inference.
 module LatineLege.Build.Editorial
-  ( Project(..), AnalysesPaths(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
+  ( Project(..), AnalysesPaths(..), PublicationPaths(..), LibraryPaths(..), DocumentPaths(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
   , parseProject, parseCatalog, parseReadings, parseLessons, validateLessons
   , objectFields, required, asText, asArray, asInteger, textField, intField, relativePath, analysisInputPath
   ) where
@@ -18,11 +18,21 @@ import LatineLege.Build.Corpus
 data Project = Project
   { sourceId :: Text, sourceDirectory :: FilePath, catalogPath :: FilePath
   , sourceLimitations :: Text, readingsPath :: FilePath, lessonsDirectory :: FilePath
-  , analysesPaths :: Maybe AnalysesPaths
+  , analysesPaths :: Maybe AnalysesPaths, publicationPaths :: Maybe PublicationPaths
   } deriving (Eq, Show)
 data AnalysesPaths = AnalysesPaths
   { flexionsPath :: FilePath, etymologySourcesPath :: FilePath
   , grammarPath :: FilePath, grammarSourcesPath :: FilePath
+  } deriving (Eq,Show)
+data DocumentPaths = DocumentPaths
+  { documentDataPath :: FilePath, documentSourcesPath :: FilePath, documentAuditPath :: FilePath
+  } deriving (Eq,Show)
+data LibraryPaths = LibraryPaths
+  { librarySlug :: Text, libraryDataPath :: FilePath, libraryAuditPath :: FilePath, libraryTemplatePath :: FilePath
+  , libraryExpansion :: Maybe DocumentPaths, libraryEtymologyExtension :: Maybe DocumentPaths
+  } deriving (Eq,Show)
+data PublicationPaths = PublicationPaths
+  { publicationReaderTemplate :: FilePath, publicationEtymology :: DocumentPaths, publicationLibraries :: [LibraryPaths]
   } deriving (Eq,Show)
 data Annotation = Annotation { annotationSurface :: Text, annotationLemma :: Text, annotationBase :: Maybe Text } deriving (Eq,Show)
 data Reading = Reading { readingBook :: Text, readingChapter :: Int, readingVerse :: Int, readingReference :: Text, readingTokens :: [Annotation] } deriving (Eq,Show)
@@ -83,7 +93,7 @@ analysisInputPath t = do
 
 parseProject :: J.Value -> Either String Project
 parseProject v = do
-  fs <- objectFields ["schema_version","textual_source","editorial"] ["analyses"] v
+  fs <- objectFields ["schema_version","textual_source","editorial"] ["analyses","publication"] v
   version <- intField fs "schema_version"
   unless (version == 1) (Left "Unsupported project schema")
   src <- required fs "textual_source" >>= objectFields ["id","directory","catalog","kind","limitations"] []
@@ -98,9 +108,37 @@ parseProject v = do
       case paths of
         [a,b,c,d] -> Right (Just (AnalysesPaths a b c d))
         _ -> Left "Invalid internal analysis paths"
+  publication <- traverse parsePublication (lookup "publication" fs)
+  unless (publication == Nothing || analyses /= Nothing) (Left "Publication requires freshly calculated analyses")
   Project <$> (textField src "id" >>= nonempty) <*> (textField src "directory" >>= relativePath)
           <*> (textField src "catalog" >>= relativePath) <*> textField src "limitations"
-          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath) <*> pure analyses
+          <*> (textField ed "readings" >>= relativePath) <*> (textField ed "lessons" >>= relativePath) <*> pure analyses <*> pure publication
+
+parsePublication :: J.Value -> Either String PublicationPaths
+parsePublication value = do
+  fields <- objectFields ["reader_template","etymology","libraries"] [] value
+  template <- textField fields "reader_template" >>= templatePath
+  etymology <- required fields "etymology" >>= documents
+  libraries <- required fields "libraries" >>= asArray >>= mapM library
+  unless (map librarySlug libraries == ["genesis-1-1","genesis-1-2","genesis-1-3"])
+    (Left "Publication must declare the three existing libraries in order; no atlas or new lessons")
+  pure (PublicationPaths template etymology libraries)
+  where
+    documents v = do
+      fields <- objectFields ["data","sources","audit"] [] v
+      DocumentPaths <$> input fields "data" <*> input fields "sources" <*> input fields "audit"
+    input fields key = textField fields key >>= analysisInputPath
+    templatePath text = do
+      path <- relativePath text
+      unless (T.isPrefixOf "templates/" text && T.isSuffixOf ".html" text) (Left "Publication templates must be HTML sources under templates/")
+      pure path
+    optionalDocuments J.Null = Right Nothing
+    optionalDocuments v = Just <$> documents v
+    library v = do
+      fields <- objectFields ["slug","data","audit","template","expansion","etymology_extension"] [] v
+      LibraryPaths <$> textField fields "slug" <*> input fields "data" <*> input fields "audit"
+        <*> (textField fields "template" >>= templatePath)
+        <*> (required fields "expansion" >>= optionalDocuments) <*> (required fields "etymology_extension" >>= optionalDocuments)
 
 parseCatalog :: Text -> Either String [(Text,Text)]
 parseCatalog input = do

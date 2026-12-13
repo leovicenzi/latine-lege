@@ -35,6 +35,9 @@ class EditorialLayerTests(unittest.TestCase):
         self.assertFalse((ROOT / 'scripts/flexoes_genesis.py').exists())
         self.assertFalse((ROOT / 'scripts/gramatica.py').exists())
         self.assertFalse((ROOT / 'scripts/legacy_text.py').exists())
+        for retired in ['adendo_genesis.py', 'etimologias_genesis.py', 'haskell_build.py', 'material_bridge.py']:
+            self.assertFalse((ROOT / 'scripts' / retired).exists(), retired)
+        self.assertIn('os.execv', (ROOT / 'scripts/construir.py').read_text())
         for path in (ROOT / 'scripts').glob('*.py'):
             self.assertNotIn('text_oracle', path.read_text())
         self.assertTrue((ROOT / 'docs/unicode/GenerateTables.hs').exists())
@@ -176,12 +179,70 @@ class HaskellBuildTests(unittest.TestCase):
         folder = self.fixture()
         result = self.command('export', folder)
         self.assertIsNone(json.loads(result.stdout)['materials'])
+        self.assertIsNone(json.loads(result.stdout)['publication'])
+        self.command('sync-check', folder, ok=False)
+        self.assertFalse((folder / 'index.html').exists())
         self.assertFalse((folder / 'dist').exists())
 
     def test_cannot_overwrite_inputs(self):
         self.command('build', ROOT, ROOT / 'editorial', ok=False)
         self.command('build', ROOT, ROOT / 'corpus', ok=False)
         self.command('unknown', ROOT, self.out, ok=False)
+
+    def test_reader_libraries_and_source_dependencies_are_in_the_plan(self):
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        inputs = {entry['path'] for entry in manifest['inputs']}
+        self.assertEqual(len(inputs), len(manifest['inputs']))
+        self.assertIn('templates/index.html', inputs)
+        self.assertIn('data/adendos/genesis-1-1-medieval-consultas.json', inputs)
+        self.assertIn('data/adendos/genesis-1-3-etimologias-fontes.json', inputs)
+        self.assertNotIn('assets/indices-data.js', inputs)
+        self.assertNotIn('assets/books/001.js', inputs)
+        self.assertEqual((self.out / 'index.html').read_bytes(), (ROOT / 'index.html').read_bytes())
+        for n in (1, 2, 3):
+            path = f'adendos/genesis-1-{n}/index.html'
+            self.assertEqual((self.out / path).read_bytes(), (ROOT / path).read_bytes())
+
+    def test_sync_is_closed_to_sources_aliases_and_external_executables(self):
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        folder = Path(tempfile.mkdtemp(prefix='complete-', dir=self.tmp.name))
+        paths = {entry['path'] for entry in manifest['inputs']} | {entry['path'] for entry in manifest['reference_checks']}
+        for path in paths:
+            target = folder / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / path, target)
+        def inputs():
+            return {path: ((folder / path).read_bytes(), (folder / path).stat().st_mtime_ns) for path in paths}
+        before = inputs()
+        (folder / 'adendos').symlink_to('corpus/vulgate', target_is_directory=True)
+        failure = self.command('sync', folder, ok=False)
+        self.assertIn('aliased directory', failure.stderr)
+        self.assertFalse((folder / 'index.html').exists())
+        self.assertEqual(inputs(), before)
+        (folder / 'adendos').unlink()
+        result = subprocess.run([self.binary, 'sync', str(folder)], env=dict(os.environ, PATH=''),
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((folder / 'scripts').exists())
+        self.assertEqual((folder / 'index.html').read_bytes(), (self.out / 'index.html').read_bytes())
+        self.assertEqual(inputs(), before)
+        generated = {p: p.stat().st_mtime_ns for p in folder.rglob('*') if p.is_file()}
+        self.command('sync-check', folder)
+        self.assertEqual(generated, {p: p.stat().st_mtime_ns for p in generated})
+        self.assertEqual(inputs(), before)
+
+    def test_publication_cannot_use_distribution_templates_or_withdrawn_pages(self):
+        for mutation, diagnostic in [
+            (lambda c: c['publication'].update(reader_template='index.html'), 'templates/'),
+            (lambda c: c['publication']['libraries'][0].update(slug='atlas'), 'three existing libraries'),
+        ]:
+            folder = self.fixture()
+            config = json.loads((ROOT / 'editorial/projeto.json').read_text())
+            mutation(config)
+            (folder / 'editorial/projeto.json').write_text(json.dumps(config))
+            result = self.command('build', folder, 'dist/out', ok=False)
+            self.assertIn(diagnostic, result.stderr)
+            self.assertFalse((folder / 'dist').exists())
 
     def fixture(self):
         folder = Path(tempfile.mkdtemp(prefix='fixture-', dir=self.tmp.name))
@@ -192,6 +253,7 @@ class HaskellBuildTests(unittest.TestCase):
             shutil.copy2(ROOT / 'editorial' / name, folder / 'editorial' / name)
         config = json.loads((folder / 'editorial/projeto.json').read_text())
         config.pop('analyses')  # A valid partial project, with no grammatical claims.
+        config.pop('publication')  # No full reader/library claims either.
         (folder / 'editorial/projeto.json').write_text(json.dumps(config))
         (folder / 'editorial/livros.tsv').write_text('Genesis\tGênesis\n')
         readings = json.loads((folder / 'editorial/leituras.json').read_text())

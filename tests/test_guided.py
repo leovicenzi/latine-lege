@@ -8,8 +8,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from construir import corpus, lessons
-from haskell_build import build_indexes
+from site_adapter import corpus, lessons
+from build_adapter import build_indexes
 from estudo_guiado import build_guided, ROLES
 
 

@@ -10,7 +10,7 @@ from urllib.parse import urlsplit,unquote
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from adendo_genesis import load,outputs
+from site_adapter import load_library as load, library_outputs as outputs
 
 class Document(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[];self.resources=[]

@@ -16,5 +16,47 @@
     "etymology_sources": "data/adendos/genesis-etimologias-fontes.json",
     "grammar": "data/gramatica-contextual.json",
     "grammar_sources": "data/gramatica-fontes.json"
+  },
+  "publication": {
+    "reader_template": "templates/index.html",
+    "etymology": {
+      "data": "data/adendos/genesis-etimologias.json",
+      "sources": "data/adendos/genesis-etimologias-fontes.json",
+      "audit": "data/adendos/genesis-etimologias-consultas.json"
+    },
+    "libraries": [
+      {
+        "slug": "genesis-1-1",
+        "data": "data/adendos/genesis-1-1.json",
+        "audit": "data/adendos/genesis-1-1-consultas.json",
+        "template": "templates/adendo-genesis.html",
+        "expansion": {
+          "data": "data/adendos/genesis-1-1-medieval.json",
+          "sources": "data/adendos/genesis-1-1-medieval-fontes.json",
+          "audit": "data/adendos/genesis-1-1-medieval-consultas.json"
+        },
+        "etymology_extension": null
+      },
+      {
+        "slug": "genesis-1-2",
+        "data": "data/adendos/genesis-1-2.json",
+        "audit": "data/adendos/genesis-1-2-consultas.json",
+        "template": "templates/adendo-genesis-1-2.html",
+        "expansion": null,
+        "etymology_extension": null
+      },
+      {
+        "slug": "genesis-1-3",
+        "data": "data/adendos/genesis-1-3.json",
+        "audit": "data/adendos/genesis-1-3-consultas.json",
+        "template": "templates/adendo-genesis-1-3.html",
+        "expansion": null,
+        "etymology_extension": {
+          "data": "data/adendos/genesis-1-3-etimologias.json",
+          "sources": "data/adendos/genesis-1-3-etimologias-fontes.json",
+          "audit": "data/adendos/genesis-1-3-etimologias-consultas.json"
+        }
+      }
+    ]
   }
 }

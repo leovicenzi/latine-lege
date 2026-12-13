@@ -8,7 +8,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from etimologias_genesis import load,render
+from site_adapter import load_etymology as load, render_etymology as render
 
 class Markup(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[]

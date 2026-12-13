@@ -1,11 +1,11 @@
-"""Adaptadores temporários dos consumidores HTML para materiais Haskell.
+"""Adaptadores somente de testes aos materiais/formatadores Haskell.
 
 Nenhum inventário, contagem, classificação gramatical ou template vive aqui.
-A composição das bibliotecas/página principal ainda usa Python.
+Não é dependência da construção nem do site publicado.
 """
 import json
 from pathlib import Path
-from haskell_build import ROOT, bundle, invoke
+from build_adapter import ROOT, bundle, invoke
 
 FLEXION_EDITORIAL = 'data/adendos/genesis-1-1-flexoes.json'
 FLEXION_REPORT = 'data/adendos/genesis-1-1-flexoes-contagens.json'
@@ -32,7 +32,7 @@ def build_flexions(root=ROOT, library=None, catalog=None):
 
 
 def build_grammar(root=ROOT, flexions=None, editorial=None):
-    if flexions is not None and flexions != build_flexions(root):
+    if flexions is not None and json.dumps(flexions, sort_keys=True) != json.dumps(build_flexions(root), sort_keys=True):
         raise ValueError('Relatório flexional diverge do cálculo atual; não usar contagens antigas ou alteradas')
     if editorial is None and Path(root).resolve() == ROOT:
         return materials()['grammar']
@@ -54,7 +54,7 @@ def flexion_markdown(report):
 
 
 def flexion_outputs(root, report):
-    return {root / FLEXION_REPORT: json.dumps(report, ensure_ascii=False, indent=2) + '\n',
+    return {root / FLEXION_REPORT: json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n',
             root / 'docs/FLEXOES-GN-1-1.md': flexion_markdown(report)}
 
 
@@ -66,7 +66,7 @@ def grammar_html(report, prefix=''):
 def grammar_outputs(root, report):
     data = materials() if Path(root).resolve() == ROOT else None
     page = data['grammar_page'] if data is not None and report == data['grammar'] else formatted('grammar_page', report, root=root)
-    return {root / GRAMMAR_REPORT: json.dumps(report, ensure_ascii=False, indent=2) + '\n',
+    return {root / GRAMMAR_REPORT: json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n',
             root / 'estatisticas/gramatica/index.html': page}
 
 

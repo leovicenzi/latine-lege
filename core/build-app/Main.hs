@@ -12,6 +12,7 @@ import LatineLege.Build.Unicode (lowerText, normalize, wordsNormalized)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Pipeline
 import LatineLege.Build.Materials
+import LatineLege.Build.Site (libraryRequest, etymologyRequest)
 
 main :: IO ()
 main = run `catch` failure
@@ -23,6 +24,13 @@ main = run `catch` failure
       case args of
         ["export",root] -> prepare root >>= emit . exportBundle
         ["report",root] -> readingBundle root >>= emit
+        ["artifacts",root] -> prepare root >>= artifactBundle >>= emit
+        ["library"] -> input >>= checked . libraryRequest >>= emit
+        ["etymology"] -> input >>= checked . etymologyRequest >>= emit
+        [command,root] | command `elem` ["sync","sync-check"] -> do
+          plan <- prepare root
+          synchronize (command == "sync-check") root plan
+          putStrLn (if command == "sync-check" then "Leitor conferido (Haskell)." else "Leitor, bibliotecas e cálculos sincronizados (Haskell).")
         ["flexions",root] -> flexionsBundle root >>= emit
         ["grammar",root] -> input >>= grammarBundle root >>= emit
         ["render",root] -> input >>= renderMaterial root >>= emit
@@ -37,7 +45,7 @@ main = run `catch` failure
         ["verify-legacy",root] -> do
           plan <- prepare root
           verifyLegacy root plan
-          putStrLn "Paridade: HTML conferido em bytes; livros, índices, frequências e inventários comparados por conteúdo JSON."
+          putStrLn "Paridade: HTML em bytes (bootstrap por JSON); livros, índices, frequências e inventários por conteúdo JSON."
         [command,root,output] | command `elem` ["build","check"] -> do
           target <- safeOutputDirectory root output
           plan <- prepare root
@@ -45,7 +53,7 @@ main = run `catch` failure
           let counts = corpusCounts (planCorpus plan)
           putStrLn ("Construção Haskell " ++ (if command == "check" then "conferida" else "gerada") ++ ": " ++ show counts)
           putStrLn "Artefatos parciais em dist/: não uma distribuição completa do site."
-        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (verify-legacy|export|report|flexions) ROOT | (grammar|render) ROOT < JSON | analyze | unicode" >> exitFailure
+        _ -> hPutStrLn stderr "Uso: latine-lege-build (build|check) ROOT OUTPUT | (sync|sync-check|verify-legacy|export|artifacts|report|flexions) ROOT | (grammar|render) ROOT < JSON | library | etymology | analyze | unicode" >> exitFailure
     emit = B.putStr . E.encodeUtf8 . (<> "\n") . J.renderJSON
     checked = either (ioError . userError) pure
     input = do

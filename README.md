@@ -73,13 +73,13 @@ A pesquisa separa data da tradição e data do exemplar. Figueiredo foi conferid
 
 Os comentários distinguem tradução literal, interpretação teológica, sentido espiritual e discussão do hebraico. As sínteses em português são próprias e os loci estão identificados; não são citações portuguesas atribuídas aos santos. Isso é uma **amostra ampliável**, não levantamento exaustivo de todos os comentários ou todas as traduções.
 
-Edite `data/adendos/genesis-1-1.json`, a camada adicional `genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `genesis-1-1-medieval-fontes.json`. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). `scripts/adendo_genesis.py`, integrado ao gerador principal, produz a página estática. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
+Edite `data/adendos/genesis-1-1.json`, a camada adicional `genesis-1-1-medieval.json`, `templates/adendo-genesis.html` e os assets `adendo.*`; os registros de acesso são `genesis-1-1-consultas.json` e `genesis-1-1-medieval-consultas.json`, com novas fontes anotadas em `genesis-1-1-medieval-fontes.json`. A composição preserva as citações anteriores e distingue traduções, alusões das Cantigas 172/307 e notícias de tradições ainda sem a abertura conferida. Veja [relatório medieval e próximos cotejos](docs/BIBLIOTECA-MEDIEVAL.md). Os módulos Haskell `Library`/`Etymology`, integrados por `Site`, produzem a página estática a partir das entradas declaradas em `editorial/projeto.json`. O conteúdo funciona por `file://` e sem JavaScript; somente os links externos exigem rede. As fontes integrais obtidas durante a pesquisa não foram copiadas para a publicação.
 
 ## Biblioteca: Gn 1,2 — terra, trevas e Espírito
 
 No mesmo formato de Gn 1,1, a [biblioteca de Gn 1,2](adendos/genesis-1-2/index.html) reúne **22 testemunhos em nove línguas**, **18 fichas de palavras**, **13 comentários**, **três fichas de transmissão/comparação**, **dez exercícios com respostas ocultas**, **37 fontes utilizadas** e **42 tentativas de obtenção auditadas**. Inclui Beda em imagem da PL91 cols.15–16 e Figueiredo1885 em imagem, sem confundir Espírito/vento/sopro, `ferebátur/superferebatur`, presença/ausência de `erant`, tradução atribuída e comentário próprio.
 
-Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `python3 scripts/construir.py`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
+Selecionar Gn 1,2 no leitor muda o destino do link da biblioteca, sem acrescentar um painel nem perder marcações; a abertura continua em nova aba. As duas bibliotecas se interligam e também estão acessíveis em `licoes.html`. Edite `data/adendos/genesis-1-2.json`, sua auditoria `genesis-1-2-consultas.json` e `templates/adendo-genesis-1-2.html`; gere com `sh scripts/construir_haskell.sh sync`. Veja [fontes, controles e pendências](docs/BIBLIOTECA-GN-1-2.md). A biblioteca funciona offline, por `file://` e sem JavaScript; o jogo experimental permanece separado.
 
 ## Biblioteca: Gn 1,3 — a palavra e a luz
 
@@ -91,7 +91,7 @@ São **36 fontes textuais/bibliográficas**, com **14 novas obtenções e 22 rel
 
 A seção **Etimologia palavra por palavra** cobre as **25 posições de Gn 1,1–2**, com **18 análises de lemas**, formação, flexão, história dos sentidos e comparações classificadas entre português, espanhol, francês, italiano e inglês quando documentadas. Distingue herança, empréstimo, família, cognato distante e mera equivalência; a origem remota incerta de `inánis` e `cælum` permanece incerta.
 
-`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o renderizador `scripts/etimologias_genesis.py`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
+`Principium` é explicado pela família de `princeps`, primeiro/que ocupa a primeira posição. A leitura **no Filho** é apresentada com o argumento e o limite expresso de Jerônimo: interpretação cristológica, não etimologia, nem tradução literal do hebraico. A pesquisa tem **91 fontes utilizadas e 126 tentativas auditadas**, contadas separadamente das fontes anteriores. Veja [método, fontes e limites](docs/ETIMOLOGIA-GN-1-1-2.md). Edite `data/adendos/genesis-etimologias*.json` e o módulo Haskell `core/build-src/LatineLege/Build/Etymology.hs`; regenere as páginas com o gerador principal. Funciona offline e sem JavaScript.
 
 ## Núcleo Haskell e pesquisa documental de Gn 1,1
 
@@ -114,7 +114,7 @@ A [nova seção da biblioteca](adendos/genesis-1-1/index.html#flexoes) reúne **
 
 Formas livres e formas com a conjunção enclítica `-que` ficam separadas. Grafias sincréticas não recebem uma contagem duplicada para cada caso. Há revisão contextual dos 15 `creáta` (cinco femininos singulares/dez neutros plurais) e exclusões dos homógrafos de outros lemas. As contagens integrais incluem notas e outros trechos entre colchetes do corpus; cada ficha mostra essa parcela e a restante. Por exemplo, `princípium` tem 24 ocorrências integrais, mas 23 fora dos colchetes. O recorte fora de colchetes não é apresentado como edição crítica depurada.
 
-Edite `data/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexions`/`FlexionsRender`, integrados ao gerador principal por uma ponte local, produzem o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
+Edite `data/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexions`/`FlexionsRender`, integrados diretamente à composição Haskell, produzem o JSON de contagens e o [relatório completo](docs/FLEXOES-GN-1-1.md). Não edite esses resultados à mão. A análise não modifica o corpus, os índices, as lições ou o jogo experimental; fontes morfológicas são releituras dos verbetes já auditados, não novas obtenções HTTP.
 
 ## Camadas de apoio
 
@@ -159,10 +159,11 @@ scripts/construir_haskell.sh construtor usando só bibliotecas fornecidas com GH
 dist/haskell/               artefatos reconstruíveis (ignorados pelo Git)
 data/repeticoes.json        log e rankings do conteúdo preparado, gerados
 data/catalogo.json          catálogo de livros/capítulos, gerado
-scripts/construir.py        construção reproduzível de todo o leitor
+scripts/construir.py        exec opcional de compatibilidade para sync/sync-check
 core/build-src/LatineLege/Build/Frequency.hs contagens e progressão editoriais
-scripts/haskell_build.py    ponte dos renderizadores restantes para os cálculos Haskell
-scripts/material_bridge.py  adaptação dos materiais Haskell à composição restante
+tests/build_adapter.py     acesso exclusivo dos testes ao núcleo Haskell
+tests/material_adapter.py  diagnósticos gramaticais/flexionais dos testes
+tests/site_adapter.py      diagnósticos das bibliotecas, sem renderizador Python
 tests/text_oracle.py        comparação textual independente, só para testes
 docs/FREQUENCIA.md          critérios dos três recortes
 docs/LOG-LEITURAS.md         log editorial gerado por ocorrência
@@ -177,7 +178,7 @@ tests/                      testes de geração, conteúdo e navegador
 
 ## Migração: fontes, editorial e saídas Haskell
 
-Haskell já importa os 73 livros, valida as anotações, calcula os três índices/concordâncias, as frequências exatas/normalizadas e a progressão anotada, e gera lições estáticas, catálogo e payloads dos livros. Os antigos geradores Python de índices e frequência foram removidos; o renderizador restante consome o Haskell por uma ponte local. Unicode 15.0.0 fixa lowercase completo, NFD e remoção somente de Mn, sem aproximações nem alterações nas citações. Pages publica essas saídas após verificar a equivalência; IDs, posições e contagens anteriores são preservados. Flexões e gramática também são calculadas/renderizadas em Haskell: inventários, exclusões, pendências, colchetes, mapas e painel independente. `scripts/flexoes_genesis.py` e `scripts/gramatica.py` foram retirados, assim como a normalização Python da construção. Restam em Python a composição da página principal e os renderizadores das bibliotecas. Os cálculos recebem as entradas editoriais declaradas em `editorial/projeto.json`, nunca os relatórios gerados antigos.
+Haskell já importa os 73 livros, valida as anotações, calcula os três índices/concordâncias, as frequências exatas/normalizadas e a progressão anotada, e gera lições estáticas, catálogo e payloads dos livros. Os antigos geradores Python foram retirados; composição principal, bibliotecas e etimologias agora também usam funções Haskell, sem pontes de produção. Unicode 15.0.0 fixa lowercase completo, NFD e remoção somente de Mn, sem aproximações nem alterações nas citações. Pages publica essas saídas após verificar a equivalência; IDs, posições e contagens anteriores são preservados. Flexões e gramática também são calculadas/renderizadas em Haskell: inventários, exclusões, pendências, colchetes, mapas e painel independente. `scripts/flexoes_genesis.py` e `scripts/gramatica.py` foram retirados, assim como a normalização Python da construção. `Reader` compõe o leitor; `Library`/`Etymology` compõem as três bibliotecas. Seus HTMLs continuam iguais, exceto a ordem das chaves do JSON embutido no leitor (conteúdo e arrays iguais). Python permanece nos testes/verificadores e em uma chamada antiga opcional de compatibilidade, não na geração de conteúdo. Os cálculos recebem as entradas editoriais declaradas em `editorial/projeto.json`, nunca os relatórios gerados antigos.
 
 ```sh
 sh scripts/construir_haskell.sh test
@@ -194,13 +195,13 @@ Sem preferência salva, a página segue `prefers-color-scheme`, inclusive se o s
 
 ## Preparar conteúdo, gerar e testar
 
-As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings. A construção completa ainda usa Python e agora requer também GHC; o site pronto não exige nenhum deles. Execute `sh scripts/construir_haskell.sh build` antes de `check` se ainda não tiver as saídas em `dist/haskell/`.
+As lições são editadas em `editorial/licoes/`; as anotações, em `editorial/leituras.json`. O gerador confere as palavras contra o corpus, mantendo texto e análise separados. Não edite manualmente `index.html`, `licoes.html`, livros derivados ou rankings. A construção de conteúdo requer apenas GHC e suas bibliotecas boot; o site pronto não exige GHC nem Python. O bloco `publication` declara os templates e os dados/auditorias das bibliotecas. A publicação monta recursos documentais e de pesquisa adicionais por whitelist. Execute `sh scripts/construir_haskell.sh build` antes de `check` se ainda não tiver as saídas em `dist/haskell/`.
 
 ```sh
-python3 scripts/construir.py          # leitor, livros, versão estática e contagens
-python3 scripts/construir.py --check  # confere tudo, sem escrever
+sh scripts/construir_haskell.sh sync       # atualiza só os resultados gerados na raiz
+sh scripts/construir_haskell.sh sync-check # confere a raiz, sem escrever
 sh scripts/construir_haskell.sh check # confere saídas Haskell, JSON/log inclusos
-python3 -m unittest discover -s tests -v
+LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs       # teste do modelo, só Node, sem pacotes
 ```
 

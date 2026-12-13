@@ -11,7 +11,7 @@ Biblioteca opcional, no mesmo formato da de Gn 1,1: [abrir a página](../adendos
 - **37 fontes utilizadas**: 36 respostas externas e uma fonte local de proveniência.
 - **42 tentativas de obtenção**: 36 consultadas e utilizadas, cinco obtidas mas não utilizadas como evidência e uma resposta inadequada. Todas retornaram HTTP 200; não houve falha de transporte nesse conjunto. Isso não equivale a 42 fontes lidas/utilizadas.
 
-Arquivos editoriais: `data/adendos/genesis-1-2.json` e `genesis-1-2-consultas.json`. Estrutura em `templates/adendo-genesis-1-2.html`; renderização/validação compartilhada com Gn 1,1 em `scripts/adendo_genesis.py`. A API mantém Gn 1,1 como padrão e aceita explicitamente `slug='genesis-1-2'`. `scripts/construir.py` gera ambas as páginas.
+Arquivos editoriais: `data/adendos/genesis-1-2.json` e `genesis-1-2-consultas.json`. Estrutura em `templates/adendo-genesis-1-2.html`; renderização/validação compartilhada com Gn 1,1 no módulo Haskell `Library`, integrado por `Site`. O bloco `publication` de `editorial/projeto.json` declara explicitamente as três bibliotecas e seus caminhos. `sh scripts/construir_haskell.sh sync` gera as páginas; dados, auditorias e HTML da biblioteca foram preservados na migração.
 
 Os dados e as citações da biblioteca anterior permanecem intactos; foi acrescentado apenas um link de continuação à sua página. No leitor, o link da biblioteca aponta para Gn 1,2 ao selecionar esse versículo; nos demais contextos conserva a entrada de Gn 1,1. Continua abrindo em nova aba com `rel="noopener"`, sem apagar as marcas da aba original. `licoes.html` também dá acesso a ambas.
 

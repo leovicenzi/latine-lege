@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Strict project-local IO boundary shared by the build and diagnostic commands.
 module LatineLege.Build.Inputs
-  ( Input, checked, load, decode, json, inside, loadProject, importProjectCorpus ) where
+  ( Input, checked, load, loadAnalysis, loadPresentation, decode, json, inside, loadProject, importProjectCorpus ) where
 
 import Control.Monad (forM, unless)
 import qualified Data.ByteString as B
@@ -30,6 +30,24 @@ load root rel = do
   unless (inside root actual) (ioError (userError "Input resolves outside project"))
   bytes <- B.readFile actual
   pure (rel,bytes)
+
+loadAnalysis :: FilePath -> FilePath -> IO Input
+loadAnalysis root path = do
+  canonicalRoot <- canonicalizePath root
+  actual <- canonicalizePath (canonicalRoot </> path)
+  unless (inside canonicalRoot actual) (ioError (userError "Analysis input resolves outside project"))
+  _ <- checked (analysisInputPath (T.pack (makeRelative canonicalRoot actual)))
+  load canonicalRoot path
+
+-- Presentation sources must remain in their own namespace after resolving aliases.
+loadPresentation :: FilePath -> FilePath -> FilePath -> IO Input
+loadPresentation root namespace path = do
+  let prefix = namespace ++ "/"
+  actual <- canonicalizePath (root </> path)
+  unless (prefix `isPrefix` path && prefix `isPrefix` makeRelative root actual && inside root actual)
+    (ioError (userError "Presentation source resolves outside its source layer"))
+  load root path
+  where isPrefix start value = take (length start) value == start
 
 decode :: Input -> IO Text
 decode (path,bytes) = either (\e -> ioError (userError (path ++ ": invalid UTF-8: " ++ show e))) pure (E.decodeUtf8' bytes)

@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from bisect import bisect_right
-from haskell_build import build_indexes
+from build_adapter import build_indexes
 from text_oracle import exact_word, normalize
 
 

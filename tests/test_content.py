@@ -11,7 +11,7 @@ from urllib.parse import urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-import construir
+import site_adapter as construir
 from text_oracle import read_verse
 
 
@@ -117,9 +117,9 @@ class ContentTests(unittest.TestCase):
         for meta in catalog:
             data = (ROOT / meta['file']).read_text()
             chapters = json.loads(data.split('] = ', 1)[1].removesuffix(';\n'))
-            self.assertEqual(list(chapters), meta['chapters'])
+            self.assertEqual(sorted(chapters, key=int), meta['chapters'])
             self.assertEqual({k:len(v) for k,v in chapters.items()}, meta['verse_counts'])
-            regenerated = [f'{c}\t{v["verse"]}\t{v["text"]}' for c, rows in chapters.items() for v in rows]
+            regenerated = [f'{c}\t{v["verse"]}\t{v["text"]}' for c in meta['chapters'] for v in chapters[c]]
             original = [line for line in (ROOT / 'corpus/vulgate' / (meta['id'] + '.txt')).read_text().splitlines() if line.strip()]
             self.assertEqual(regenerated, original)
         global_data = (ROOT / 'assets/corpus-frequency.js').read_text()

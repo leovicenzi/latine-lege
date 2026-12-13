@@ -20,7 +20,7 @@ O usuário pode entrar pelo item **Etimologia** da navegação, pelo link de cad
 - `data/adendos/genesis-etimologias.json`: análises compartilhadas e 25 registros de forma/contexto;
 - `genesis-etimologias-fontes.json`: **91 fontes utilizadas**, com tipo de acesso, URL, data e hash;
 - `genesis-etimologias-consultas.json`: **126 tentativas de obtenção**;
-- `scripts/etimologias_genesis.py`: validação e renderização integrada ao renderizador das bibliotecas;
+- `core/build-src/LatineLege/Build/Etymology.hs`: validação e renderização pura Haskell, integrada por `Site` às bibliotecas. O antigo renderizador Python foi retirado após paridade integral dos três fragmentos HTML, sem alterar dados/auditorias;
 - `templates/adendo-genesis.html` e `templates/adendo-genesis-1-2.html`: seção e navegação;
 - `tests/test_etymologies.py` e `tests/etymologies-browser.cjs`: integridade e uso no navegador.
 
