@@ -1,33 +1,68 @@
 {-# LANGUAGE OverloadedStrings #-}
 module LatineLege.Query (QueryError(..), summary, counts, dossier, earliest) where
 
+import Data.List (find, sortOn)
+import qualified Data.List.NonEmpty as NE
 import Data.Text (Text)
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import Data.Maybe (mapMaybe)
 import LatineLege.Types
-import LatineLege.JSON
-import LatineLege.Validation
+import LatineLege.Document
+import LatineLege.Document.Codec
+import LatineLege.JSON.Primitives (Value(..), number)
+import LatineLege.Validation (Dataset, datasetDocument)
 
 newtype QueryError = UnknownLexeme Text deriving (Eq, Show)
-ensureLexeme :: Dataset -> Text -> Either QueryError Value
-ensureLexeme d l = maybe (Left (UnknownLexeme l)) Right (lookupEntity d "lexemes" l)
+
+-- Match the API's text before taking the validated, nominally typed ID into
+-- query logic. Malformed as well as absent IDs remain UnknownLexeme errors.
+ensureLexeme :: Dataset -> Text -> Either QueryError LexemeRecord
+ensureLexeme d l = maybe (Left (UnknownLexeme l)) Right
+  (find ((== l) . idText . lexemeId) (documentLexemes (datasetDocument d)))
+
+lookupRecord :: (record -> Id entity) -> [record] -> Id entity -> Maybe record
+lookupRecord key values wanted = find ((== wanted) . key) values
+
 scope :: Dataset -> Value
 scope d = Object
-  [("snapshot", field root "snapshot")
+  [("snapshot", snapshotJSON (documentSnapshot doc))
   ,("population", String "selected occurrences only; not a global census")
-  ,("selectedOccurrenceCount", number (length (records root "occurrences")))]
-  where root = datasetJSON d
+  ,("selectedOccurrenceCount", number (length (documentOccurrences doc)))]
+  where doc = datasetDocument d
 
 summary :: Dataset -> Value
 summary d = Object [("scope", scope d), ("entityCounts", Object totals)]
-  where root = datasetJSON d
-        totals = [(k, number (length (records root k))) | k <- entityLists]
+  where
+    doc = datasetDocument d
+    total name values = (name, number (length values))
+    totals =
+      [total "sources" (documentSources doc)
+      ,total "consultations" (documentConsultations doc)
+      ,total "evidence" (documentEvidence doc)
+      ,total "works" (documentWorks doc)
+      ,total "editions" (documentEditions doc)
+      ,total "witnesses" (documentWitnesses doc)
+      ,total "datings" (documentDatings doc)
+      ,total "lexemes" (documentLexemes doc)
+      ,total "forms" (documentForms doc)
+      ,total "occurrences" (documentOccurrences doc)
+      ,total "identifications" (documentIdentifications doc)
+      ,total "relations" (documentRelations doc)
+      ,total "attestationReports" (documentReports doc)
+      ,total "gaps" (documentGaps doc)
+      ,total "dossiers" (documentDossiers doc)]
 
-accepted :: Value -> Bool
-accepted i = textField i "status" == "reviewed" && textField (field i "decision") "type" == "assigned"
-mentions :: Text -> Value -> Bool
-mentions l i = let dec = field i "decision" in textField dec "lexeme" == l || l `elem` textList (field dec "lexemes")
+accepted :: IdentificationRecord -> Bool
+accepted i = identificationStatus i == Reviewed && case identificationDecision i of
+  Assigned _ -> True
+  _ -> False
+
+mentions :: Id Lexeme -> IdentificationRecord -> Bool
+mentions l i = case identificationDecision i of
+  Assigned assigned -> assigned == l
+  Candidates candidates -> l `elem` candidates
+  Unresolved _ -> False
 
 -- Count only explicitly selected records, preserving exact recorded strings.
 textCounts :: Text -> [Text] -> [Value]
@@ -37,70 +72,101 @@ textCounts key texts =
 
 counts :: Dataset -> Maybe Text -> Either QueryError Value
 counts d wanted = do
-  mapM_ (ensureLexeme d) wanted
-  let root = datasetJSON d
-      allOs = records root "occurrences"
-      allIs = records root "identifications"
-      selectedIs = filter (\i -> maybe True (`mentions` i) wanted) allIs
+  wantedLexeme <- traverse (ensureLexeme d) wanted
+  let doc = datasetDocument d
+      allOs = documentOccurrences doc
+      allIs = documentIdentifications doc
+      selectedIs = filter (\i -> maybe True (\l -> mentions (lexemeId l) i) wantedLexeme) allIs
       acceptedIs = filter accepted selectedIs
-      os = case wanted of
+      selectedOccurrences = S.fromList (map identificationOccurrence selectedIs)
+      os = case wantedLexeme of
         Nothing -> allOs
-        Just _ -> [o | o <- allOs, any (\i -> field i "occurrence" == field o "id") selectedIs]
-      spelling form = maybe Null (`field` "spelling") (lookupEntity d "forms" form)
-      formTotals = M.toAscList (M.fromListWith (+) [(textField o "form",1::Int) | o <- os])
-      formCounts = [Object [("form", String f), ("spelling", spelling f), ("count", number n)] | (f,n) <- formTotals]
-      assigned = textCounts "lexeme" [textField (field i "decision") "lexeme" | i <- acceptedIs]
-      reported i = textField i "status" == "reported" && textField (field i "decision") "type" == "assigned"
-      candidate i = textField i "status" /= "disputed" && textField (field i "decision") "type" == "candidates"
-      unresolved i = textField i "status" /= "disputed" && textField (field i "decision") "type" == "unresolved"
-      without = [field o "id" | o <- os, not (any (\i -> field i "occurrence" == field o "id") allIs)]
-      graphicForms = textCounts "text" [maybe "" (`textField` "spelling") (lookupEntity d "forms" (textField o "form")) | o <- os]
+        Just _ -> filter ((`S.member` selectedOccurrences) . occurrenceId) allOs
+      form = lookupRecord formId (documentForms doc)
+      -- The response's historical ordering is textual ID order, not an
+      -- incidental ordering of a future Id representation.
+      formTotals = sortOn (idText . fst) (M.toList (M.fromListWith (+)
+        [(occurrenceForm o,1::Int) | o <- os]))
+      formCounts = [Object [("form", String (idText f))
+        ,("spelling", maybe Null (String . formSpelling) (form f))
+        ,("count", number n)] | (f,n) <- formTotals]
+      assigned = textCounts "lexeme"
+        [idText l | i <- acceptedIs, Assigned l <- [identificationDecision i]]
+      reported i = identificationStatus i == Reported && case identificationDecision i of
+        Assigned _ -> True
+        _ -> False
+      candidate i = identificationStatus i /= Disputed && case identificationDecision i of
+        Candidates _ -> True
+        _ -> False
+      unresolved i = identificationStatus i /= Disputed && case identificationDecision i of
+        Unresolved _ -> True
+        _ -> False
+      identifiedOccurrences = S.fromList (map identificationOccurrence allIs)
+      without = [String (idText (occurrenceId o)) | o <- os
+        , occurrenceId o `S.notMember` identifiedOccurrences]
+      graphicForms = textCounts "text"
+        [maybe "" formSpelling (form (occurrenceForm o)) | o <- os]
+      renderIs = Array . map identificationJSON
   pure $ Object
     [("scope", scope d), ("lexemeFilter", maybe Null String wanted)
     ,("occurrencesInFilter", number (length os))
-    ,("graphicSurfaceCounts", Array (textCounts "text" (map (`textField` "surface") os)))
+    ,("graphicSurfaceCounts", Array (textCounts "text" (map occurrenceSurface os)))
     ,("graphicFormCounts", Array graphicForms), ("formCounts", Array formCounts)
-    ,("acceptedLexemeCounts", Array assigned), ("acceptedIdentifications", Array acceptedIs)
-    ,("reportedIdentifications", Array (filter reported selectedIs))
-    ,("candidateIdentifications", Array (filter candidate selectedIs))
-    ,("disputedIdentifications", Array (filter (\i -> textField i "status" == "disputed") selectedIs))
-    ,("unresolvedIdentifications", Array (filter unresolved selectedIs))
+    ,("acceptedLexemeCounts", Array assigned), ("acceptedIdentifications", renderIs acceptedIs)
+    ,("reportedIdentifications", renderIs (filter reported selectedIs))
+    ,("candidateIdentifications", renderIs (filter candidate selectedIs))
+    ,("disputedIdentifications", renderIs (filter ((== Disputed) . identificationStatus) selectedIs))
+    ,("unresolvedIdentifications", renderIs (filter unresolved selectedIs))
     ,("withoutIdentification", Array without)]
 
--- Evidence closure includes the consultation and bibliographic source, not just IDs.
-provenance :: Dataset -> [Text] -> Value
-provenance d ids = Object [("evidence", Array es), ("consultations", Array cs), ("sources", Array ss)]
+-- Resolve the closure by membership, retaining the original document order
+-- rather than traversal order (including repeated references).
+provenance :: Dataset -> [Id Evidence] -> Value
+provenance d ids = Object
+  [("evidence", Array (map evidenceJSON es))
+  ,("consultations", Array (map consultationJSON cs))
+  ,("sources", Array (map sourceJSON ss))]
   where
-    pick list keys = [v | v <- records (datasetJSON d) list, textField v "id" `S.member` S.fromList keys]
-    es = pick "evidence" ids
-    cs = pick "consultations" (map (`textField` "consultation") es)
-    ss = pick "sources" (map (`textField` "source") es)
+    doc = datasetDocument d
+    wantedEvidence = S.fromList ids
+    es = filter ((`S.member` wantedEvidence) . evidenceId) (documentEvidence doc)
+    wantedConsultations = S.fromList (map evidenceConsultation es)
+    cs = filter ((`S.member` wantedConsultations) . consultationId) (documentConsultations doc)
+    wantedSources = S.fromList (map evidenceSource es)
+    ss = filter ((`S.member` wantedSources) . sourceId) (documentSources doc)
 
 dossier :: Dataset -> Text -> Either QueryError Value
 dossier d l = do
   lexeme <- ensureLexeme d l
-  let ds = filter (\v -> textField v "lexeme" == l) (records (datasetJSON d) "dossiers")
-      links list key = mapMaybe (lookupEntity d list) (concatMap (textList . (`field` key)) ds)
-      rs = links "relations" "relations"
-      reports = links "attestationReports" "reports"
-      gs = links "gaps" "gaps"
-      evs = concatMap (textList . (`field` "evidence")) (concatMap (`records` "notes") ds ++ rs ++ reports)
+  let doc = datasetDocument d
+      ds = filter ((== lexemeId lexeme) . dossierLexeme) (documentDossiers doc)
+      rs = mapMaybe (lookupRecord relationId (documentRelations doc)) (concatMap dossierRelations ds)
+      reports = mapMaybe (lookupRecord reportId (documentReports doc)) (concatMap dossierReports ds)
+      gs = mapMaybe (lookupRecord gapId (documentGaps doc)) (concatMap dossierGaps ds)
+      evs = concatMap (NE.toList . noteEvidence) (concatMap dossierNotes ds)
+        ++ concatMap (NE.toList . relationEvidence) rs
+        ++ concatMap (NE.toList . reportEvidence) reports
   pure $ Object
-    [("scope", scope d), ("lexeme", lexeme), ("dossiers", Array ds)
-    ,("relations", Array rs), ("reports", Array reports), ("gaps", Array gs)
-    ,("provenance", provenance d evs)]
+    [("scope", scope d), ("lexeme", lexemeJSON lexeme), ("dossiers", Array (map dossierJSON ds))
+    ,("relations", Array (map relationJSON rs)), ("reports", Array (map reportJSON reports))
+    ,("gaps", Array (map gapJSON gs)), ("provenance", provenance d evs)]
 
--- A candidate has a conservative inclusive interval, or remains imprecise/undated.
--- Combining multiple dating claims uses their envelope, never an arbitrary minimum.
+-- Value is only an output payload: every chronological decision uses Date and
+-- Bounds directly, never a reparsed serialization of a documentary record.
 data Candidate = Candidate Value (Maybe Bounds)
-combineBounds :: [Value] -> Maybe Bounds
+
+-- Combining dating claims uses their envelope; any imprecise claim prevents
+-- a bounded result. Dates intentionally have no total ordering.
+combineBounds :: [Date] -> Maybe Bounds
 combineBounds [] = Nothing
-combineBounds values = do
-  bs <- mapM (\v -> either (const Nothing) bounds (parseDate v)) values
+combineBounds dates = do
+  bs <- mapM bounds dates
   pure (Bounds (minimum (map lower bs)) (maximum (map upper bs)))
+
 renderCandidate :: Candidate -> Value
 renderCandidate (Candidate value b) = Object [("entry", value), ("conservativeBounds", maybe Null boundsJSON b)]
   where boundsJSON (Bounds l u) = Object [("fromChronologicalYear", number l), ("toChronologicalYear", number u)]
+
 partitionCandidates :: [Candidate] -> Value
 partitionCandidates xs = Object
   [("frontier", Array (map renderCandidate frontier))
@@ -116,40 +182,48 @@ partitionCandidates xs = Object
 
 earliest :: Dataset -> Text -> Axis -> Either QueryError Value
 earliest d l axis = do
-  _ <- ensureLexeme d l
-  let root = datasetJSON d
-      ids = [i | i <- records root "identifications", accepted i, textField (field i "decision") "lexeme" == l]
-      os = [o | o <- records root "occurrences", any (\i -> field i "occurrence" == field o "id") ids]
+  lexeme <- ensureLexeme d l
+  let doc = datasetDocument d
+      selectedLexeme = lexemeId lexeme
+      ids = [i | i <- documentIdentifications doc, accepted i, mentions selectedLexeme i]
+      selectedOccurrences = S.fromList (map identificationOccurrence ids)
+      os = filter ((`S.member` selectedOccurrences) . occurrenceId) (documentOccurrences doc)
       occurrenceCandidate o =
-        let witness = maybe Null id (lookupEntity d "witnesses" (textField o "witness"))
-            target t = case axis of
-              WitnessAxis -> textField t "type" == "witness_production" && field t "witness" == field o "witness"
-              WorkAxis -> textField t "type" == "work_composition" && field witness "work" /= Null && field t "work" == field witness "work"
-              ReportedAxis -> False
-            dates = [dt | dt <- records root "datings", target (field dt "target")]
-            is = filter (\i -> field i "occurrence" == field o "id") ids
-            evs = concatMap (textList . (`field` "evidence")) (o:dates ++ is)
+        let witness = lookupRecord witnessId (documentWitnesses doc) (occurrenceWitness o)
+            target t = case (axis, t) of
+              (WitnessAxis, WitnessProduction w) -> w == occurrenceWitness o
+              (WorkAxis, WorkComposition w) -> (witness >>= witnessWork) == Just w
+              _ -> False
+            dates = filter (target . datingTarget) (documentDatings doc)
+            is = filter ((== occurrenceId o) . identificationOccurrence) ids
+            evs = NE.toList (occurrenceEvidence o)
+              ++ concatMap (NE.toList . datingEvidence) dates
+              ++ concatMap (NE.toList . identificationEvidence) is
             v = Object
-              [("occurrence", o), ("witness", witness), ("identifications", Array is)
-              ,("datings", Array dates), ("provenance", provenance d evs)]
-        in Candidate v (combineBounds (map (`field` "expression") dates))
-      reports = [r | r <- records root "attestationReports", textField r "lexeme" == l]
+              [("occurrence", occurrenceJSON o), ("witness", maybe Null witnessJSON witness)
+              ,("identifications", Array (map identificationJSON is))
+              ,("datings", Array (map datingJSON dates)), ("provenance", provenance d evs)]
+        in Candidate v (combineBounds (map datingExpression dates))
+      reports = filter ((== selectedLexeme) . reportLexeme) (documentReports doc)
       reportEligible r = case axis of
-        WitnessAxis -> textField r "dateRole" == "witness_production"
-        WorkAxis -> textField r "dateRole" == "work_composition"
-        ReportedAxis -> textField r "dateRole" /= "unresolved"
+        WitnessAxis -> reportDateRole r == WitnessProductionRole
+        WorkAxis -> reportDateRole r == WorkCompositionRole
+        ReportedAxis -> reportDateRole r /= UnresolvedRole
       reportCandidate r = Candidate
-        (Object [("report", r), ("provenance", provenance d (textList (field r "evidence")))])
-        (if reportEligible r then combineBounds [field r "reportedDate"] else Nothing)
+        (Object [("report", reportJSON r), ("provenance", provenance d (NE.toList (reportEvidence r)))])
+        (if reportEligible r then combineBounds [reportDate r] else Nothing)
       reportResults = case axis of
         ReportedAxis -> Object [("byDateRole", Object
-          [(role, partitionCandidates (map reportCandidate (filter (\r -> textField r "dateRole" == role) reports)))
-          | role <- ["work_composition","witness_production","edition_publication","unresolved"]])]
+          [(dateRoleText role, partitionCandidates (map reportCandidate (filter ((== role) . reportDateRole) reports)))
+          | role <- [WorkCompositionRole,WitnessProductionRole,EditionPublicationRole,UnresolvedRole]])]
         _ -> partitionCandidates (map reportCandidate (filter reportEligible reports))
-      reportedAssignments = [i | i <- records root "identifications", textField i "status" == "reported", textField (field i "decision") "type" == "assigned", textField (field i "decision") "lexeme" == l]
+      reportedAssignments = [i | i <- documentIdentifications doc, identificationStatus i == Reported
+        , Assigned assigned <- [identificationDecision i], assigned == selectedLexeme]
       reportedEntry i = Object
-        [("identification", i), ("occurrence", maybe Null id (lookupEntity d "occurrences" (textField i "occurrence")))
-        ,("provenance", provenance d (textList (field i "evidence")))]
+        [("identification", identificationJSON i)
+        ,("occurrence", maybe Null occurrenceJSON
+          (lookupRecord occurrenceId (documentOccurrences doc) (identificationOccurrence i)))
+        ,("provenance", provenance d (NE.toList (identificationEvidence i)))]
       ineligible = if axis == ReportedAxis then [] else map (renderCandidate . reportCandidate) (filter (not . reportEligible) reports)
       axisName = case axis of WitnessAxis -> "witness"; WorkAxis -> "work"; ReportedAxis -> "reported"
   pure $ Object

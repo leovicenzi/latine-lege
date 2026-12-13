@@ -1,113 +1,178 @@
 {-# LANGUAGE OverloadedStrings #-}
 module LatineLege.Validation
-  ( Dataset, datasetJSON, importDataset, validateDataset, exportDataset, lookupEntity ) where
+  ( Dataset, datasetDocument, datasetJSON, importDataset, validateDataset
+  , exportDataset, lookupEntity ) where
 
 import qualified Data.ByteString.Lazy as BL
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
+import Data.Foldable (toList)
 import Control.Monad (forM_, unless, when)
-import LatineLege.JSON
+import LatineLege.JSON.Primitives (Value(..), parseJSONBytes, canonicalJSON)
+import LatineLege.Document
+import LatineLege.Document.Codec
+import LatineLege.Types
 
--- Constructor intentionally private: queries cannot receive an unchecked dataset.
-newtype Dataset = Dataset { datasetJSON :: Value } deriving Show
--- Local Value retains object order and number lexemes. Dataset equality ignores
--- those incidental representations, as the previous documentary Value did.
--- The documentary encoder canonicalizes integral spellings without changing
--- strings or array order. This comparison never writes back to source files.
-instance Eq Dataset where
-  a == b = exportDataset a == exportDataset b
+-- The sole constructor is private, and the sole construction path passes both
+-- the strict documentary codec and typed reference/evidence validation.
+newtype Dataset = Dataset Document deriving (Eq, Show)
+
+-- An ordinary function, not an exported record selector: a selector would let
+-- clients bypass validation using record update despite the hidden constructor.
+datasetDocument :: Dataset -> Document
+datasetDocument (Dataset document) = document
+
+datasetJSON :: Dataset -> Value
+datasetJSON = documentJSON . datasetDocument
+
 importDataset :: BL.ByteString -> Either String Dataset
-importDataset bytes = decodeJSON bytes >>= validateDataset
+importDataset bytes = parseJSONBytes bytes >>= validateDataset
+
 exportDataset :: Dataset -> BL.ByteString
 exportDataset = canonicalJSON . datasetJSON
+
+-- Legacy output adapter only. Entity names never participate in validation;
+-- each branch selects a typed list and encodes the selected typed record.
 lookupEntity :: Dataset -> Text -> Text -> Maybe Value
-lookupEntity d list ident = findEntity (datasetJSON d) list ident
-findEntity :: Value -> Text -> Text -> Maybe Value
-findEntity root list ident = case filter (\v -> textField v "id" == ident) (records root list) of
-  [v] -> Just v
-  _ -> Nothing
+lookupEntity dataset list ident = case list of
+  "sources" -> select sourceId sourceJSON (documentSources d)
+  "consultations" -> select consultationId consultationJSON (documentConsultations d)
+  "evidence" -> select evidenceId evidenceJSON (documentEvidence d)
+  "works" -> select workId workJSON (documentWorks d)
+  "editions" -> select editionId editionJSON (documentEditions d)
+  "witnesses" -> select witnessId witnessJSON (documentWitnesses d)
+  "datings" -> select datingId datingJSON (documentDatings d)
+  "lexemes" -> select lexemeId lexemeJSON (documentLexemes d)
+  "forms" -> select formId formJSON (documentForms d)
+  "occurrences" -> select occurrenceId occurrenceJSON (documentOccurrences d)
+  "identifications" -> select identificationId identificationJSON (documentIdentifications d)
+  "relations" -> select relationId relationJSON (documentRelations d)
+  "attestationReports" -> select reportId reportJSON (documentReports d)
+  "gaps" -> select gapId gapJSON (documentGaps d)
+  _ -> Nothing -- Dossiers have no id; unknown lists likewise have no entity.
+  where
+    d = datasetDocument dataset
+    select key encode xs = case filter ((== ident) . idText . key) xs of
+      [record] -> Just (encode record)
+      _ -> Nothing
 
 validateDataset :: Value -> Either String Dataset
-validateDataset root = do
-  checkShape root
-  forM_ entityLists $ \list -> do
-    let key = if list == "dossiers" then "lexeme" else "id"
-        ids = map (`textField` key) (records root list)
-    unless (length ids == S.size (S.fromList ids)) (Left ("Duplicate " ++ T.unpack list ++ " " ++ T.unpack key))
-  let tables = M.fromList [(list,S.fromList [textField v "id" | v <- records root list]) | list <- entityLists]
-      ref list v = case v of
-        Null -> Right ()
-        String t | maybe False (S.member t) (M.lookup list tables) -> Right ()
-        _ -> Left ("Invalid reference to " ++ T.unpack list ++ ": " ++ show v)
-      refs list v = mapM_ (ref list . String) (textList v)
-      r list obj k = ref list (field obj k)
-      ev obj = refs "evidence" (field obj "evidence")
-      entity list t = maybe (Left ("Missing " ++ T.unpack list ++ ": " ++ T.unpack t)) Right (findEntity root list t)
-      primary obj = do
-        es <- mapM (entity "evidence") (textList (field obj "evidence"))
-        unless (any (\e -> textField e "mode" == "direct_reading") es) (Left "Actual occurrences require directly read evidence")
-      evidenceFor obj = ev obj >> primary obj
-  forM_ (records root "consultations") $ \v -> do
-    r "sources" v "source"
-    unless (field v "readAt" == Null || textField v "readState" == "examined") (Left "A reading timestamp requires examined readState")
-    unless (textField v "status" /= "used" || textField v "readState" == "examined") (Left "Used consultation requires an examined body, not an invented timestamp")
-  forM_ (records root "evidence") $ \v -> do
-    r "sources" v "source"; r "consultations" v "consultation"
-    c <- entity "consultations" (textField v "consultation")
-    unless (textField v "source" == textField c "source") (Left "Evidence/consultation source mismatch")
-    unless (textField c "status" == "used" && textField c "readState" == "examined") (Left "Evidence requires a used consultation with examined body (readState)")
-  forM_ (records root "witnesses") $ \v -> r "works" v "work" >> r "editions" v "edition"
-  forM_ (records root "datings") $ \v -> do
-    ev v
-    let t = field v "target"
-    case textField t "type" of
-      "work_composition" -> r "works" t "work"
-      "witness_production" -> r "witnesses" t "witness"
-      "edition_publication" -> r "editions" t "edition"
-      _ -> Left "Invalid date target"
-  forM_ (records root "occurrences") $ \v -> do
-    r "forms" v "form"; r "witnesses" v "witness"; evidenceFor v
-  let assignments = records root "identifications"
-      assignedOccurrences = map (`textField` "occurrence") assignments
-  unless (length assignedOccurrences == S.size (S.fromList assignedOccurrences)) (Left "Multiple current identifications for one occurrence")
-  forM_ assignments $ \v -> do
-    r "occurrences" v "occurrence"; ev v
-    let d = field v "decision"
-    case textField d "type" of
-      "assigned" -> do
-        r "lexemes" d "lexeme"
-        l <- entity "lexemes" (textField d "lexeme")
-        when (textField l "status" == "reconstructed") (Left "An occurrence cannot be assigned to an unattested reconstruction")
-      "candidates" -> refs "lexemes" (field d "lexemes")
-      _ -> pure ()
-  forM_ (records root "relations") $ \v -> do
-    ev v
-    let s = field v "statement"
-    case textField s "type" of
-      "inflection_of" -> r "forms" s "form" >> r "lexemes" s "lexeme"
-      "spelling_variant_of" -> r "forms" s "form" >> r "forms" s "variant"
-      "cognate_with" -> r "lexemes" s "left" >> r "lexemes" s "right"
-      "contrast_with" -> r "lexemes" s "left" >> r "lexemes" s "right"
-      _ -> r "lexemes" s "descendant" >> r "lexemes" s "ancestor"
-  forM_ (records root "attestationReports") $ \v -> do
-    r "lexemes" v "lexeme"; r "forms" v "form"; ev v
-    r "occurrences" v "verifiedOccurrence"
-    when (field v "verifiedOccurrence" /= Null) $ do
-      o <- entity "occurrences" (textField v "verifiedOccurrence")
-      unless (field v "form" == Null || field v "form" == field o "form") (Left "Report verified occurrence has different form")
-      let matching = [i | i <- assignments, field i "occurrence" == field v "verifiedOccurrence", textField i "status" == "reviewed", textField (field i "decision") "type" == "assigned", field (field i "decision") "lexeme" == field v "lexeme"]
-      unless (not (null matching)) (Left "Report verified occurrence lacks a reviewed matching lexeme identification")
-  forM_ (records root "gaps") $ \v -> r "lexemes" v "lexeme"
-  forM_ (records root "dossiers") $ \v -> do
-    r "lexemes" v "lexeme"
-    forM_ (records v "notes") ev
-    refs "relations" (field v "relations"); refs "attestationReports" (field v "reports"); refs "gaps" (field v "gaps")
-    forM_ (textList (field v "reports")) $ \i -> do
-      report <- entity "attestationReports" i
-      unless (field report "lexeme" == field v "lexeme") (Left "Dossier links report for a different lexeme")
-    forM_ (textList (field v "gaps")) $ \i -> do
-      gap <- entity "gaps" i
-      unless (field gap "lexeme" == Null || field gap "lexeme" == field v "lexeme") (Left "Dossier links gap for a different lexeme")
-  pure (Dataset root)
+validateDataset raw = do
+  document <- parseDocument raw
+  validateReferences document
+  pure (Dataset document)
+
+-- All maps retain their nominal Id tag. In particular, a lexeme ID cannot be
+-- looked up in a form table even when their original strings happen to agree.
+uniqueTable :: Text -> Text -> (a -> Id tag) -> [a]
+            -> Either String (M.Map (Id tag) a)
+uniqueTable list key getId xs = do
+  let table = M.fromList [(getId x, x) | x <- xs]
+  unless (length xs == M.size table)
+    (Left ("Duplicate " ++ T.unpack list ++ " " ++ T.unpack key))
+  pure table
+
+reference :: Text -> M.Map (Id tag) a -> Id tag -> Either String a
+reference list table ident = case M.lookup ident table of
+  Just record -> Right record
+  Nothing -> Left ("Invalid reference to " ++ T.unpack list ++ ": " ++ show (String (idText ident)))
+
+validateReferences :: Document -> Either String ()
+validateReferences d = do
+  sources <- uniqueTable "sources" "id" sourceId (documentSources d)
+  consultations <- uniqueTable "consultations" "id" consultationId (documentConsultations d)
+  evidence <- uniqueTable "evidence" "id" evidenceId (documentEvidence d)
+  works <- uniqueTable "works" "id" workId (documentWorks d)
+  editions <- uniqueTable "editions" "id" editionId (documentEditions d)
+  witnesses <- uniqueTable "witnesses" "id" witnessId (documentWitnesses d)
+  _ <- uniqueTable "datings" "id" datingId (documentDatings d)
+  lexemes <- uniqueTable "lexemes" "id" lexemeId (documentLexemes d)
+  forms <- uniqueTable "forms" "id" formId (documentForms d)
+  occurrences <- uniqueTable "occurrences" "id" occurrenceId (documentOccurrences d)
+  _ <- uniqueTable "identifications" "id" identificationId (documentIdentifications d)
+  relations <- uniqueTable "relations" "id" relationId (documentRelations d)
+  reports <- uniqueTable "attestationReports" "id" reportId (documentReports d)
+  gaps <- uniqueTable "gaps" "id" gapId (documentGaps d)
+  _ <- uniqueTable "dossiers" "lexeme" dossierLexeme (documentDossiers d)
+  let ref list table ident = reference list table ident >> pure ()
+      ev = mapM_ (ref "evidence" evidence)
+  forM_ (documentConsultations d) $ \c -> do
+    ref "sources" sources (consultationSource c)
+    unless (consultationReadAt c == Nothing || consultationReadState c == Examined)
+      (Left "A reading timestamp requires examined readState")
+    unless (consultationStatus c /= Used || consultationReadState c == Examined)
+      (Left "Used consultation requires an examined body, not an invented timestamp")
+  forM_ (documentEvidence d) $ \e -> do
+    ref "sources" sources (evidenceSource e)
+    c <- reference "consultations" consultations (evidenceConsultation e)
+    unless (evidenceSource e == consultationSource c)
+      (Left "Evidence/consultation source mismatch")
+    unless (consultationStatus c == Used && consultationReadState c == Examined)
+      (Left "Evidence requires a used consultation with examined body (readState)")
+  forM_ (documentWitnesses d) $ \w -> do
+    mapM_ (ref "works" works) (witnessWork w)
+    mapM_ (ref "editions" editions) (witnessEdition w)
+  forM_ (documentDatings d) $ \dating -> do
+    ev (datingEvidence dating)
+    case datingTarget dating of
+      WorkComposition work -> ref "works" works work
+      WitnessProduction witness -> ref "witnesses" witnesses witness
+      EditionPublication edition -> ref "editions" editions edition
+  forM_ (documentOccurrences d) $ \o -> do
+    ref "forms" forms (occurrenceForm o)
+    ref "witnesses" witnesses (occurrenceWitness o)
+    es <- mapM (reference "evidence" evidence) (toList (occurrenceEvidence o))
+    unless (any ((== DirectReading) . evidenceMode) es)
+      (Left "Actual occurrences require directly read evidence")
+  let assignments = documentIdentifications d
+      assignedOccurrences = map identificationOccurrence assignments
+  unless (length assignedOccurrences == S.size (S.fromList assignedOccurrences))
+    (Left "Multiple current identifications for one occurrence")
+  forM_ assignments $ \i -> do
+    ref "occurrences" occurrences (identificationOccurrence i)
+    ev (identificationEvidence i)
+    case identificationDecision i of
+      Assigned lexeme -> do
+        l <- reference "lexemes" lexemes lexeme
+        when (lexemeStatus l == Reconstructed)
+          (Left "An occurrence cannot be assigned to an unattested reconstruction")
+      Candidates candidates -> mapM_ (ref "lexemes" lexemes) candidates
+      Unresolved _ -> pure ()
+  forM_ (documentRelations d) $ \r -> do
+    ev (relationEvidence r)
+    case relationStatement r of
+      InheritedFrom descendant ancestor -> ref "lexemes" lexemes descendant >> ref "lexemes" lexemes ancestor
+      BorrowedFrom descendant ancestor -> ref "lexemes" lexemes descendant >> ref "lexemes" lexemes ancestor
+      DerivedFrom descendant ancestor -> ref "lexemes" lexemes descendant >> ref "lexemes" lexemes ancestor
+      CognateWith left right -> ref "lexemes" lexemes left >> ref "lexemes" lexemes right
+      ContrastWith left right -> ref "lexemes" lexemes left >> ref "lexemes" lexemes right
+      InflectionOf form lexeme -> ref "forms" forms form >> ref "lexemes" lexemes lexeme
+      SpellingVariantOf form variant -> ref "forms" forms form >> ref "forms" forms variant
+  forM_ (documentReports d) $ \r -> do
+    ref "lexemes" lexemes (reportLexeme r)
+    mapM_ (ref "forms" forms) (reportForm r)
+    ev (reportEvidence r)
+    forM_ (reportVerifiedOccurrence r) $ \ident -> do
+      o <- reference "occurrences" occurrences ident
+      unless (maybe True (== occurrenceForm o) (reportForm r))
+        (Left "Report verified occurrence has different form")
+      let matching i = identificationOccurrence i == ident
+            && identificationStatus i == Reviewed
+            && identificationDecision i == Assigned (reportLexeme r)
+      unless (any matching assignments)
+        (Left "Report verified occurrence lacks a reviewed matching lexeme identification")
+  forM_ (documentGaps d) $ \g -> mapM_ (ref "lexemes" lexemes) (gapLexeme g)
+  forM_ (documentDossiers d) $ \dossier -> do
+    ref "lexemes" lexemes (dossierLexeme dossier)
+    forM_ (dossierNotes dossier) (ev . noteEvidence)
+    mapM_ (ref "relations" relations) (dossierRelations dossier)
+    linkedReports <- mapM (reference "attestationReports" reports) (dossierReports dossier)
+    linkedGaps <- mapM (reference "gaps" gaps) (dossierGaps dossier)
+    forM_ linkedReports $ \r ->
+      unless (reportLexeme r == dossierLexeme dossier)
+        (Left "Dossier links report for a different lexeme")
+    forM_ linkedGaps $ \g ->
+      unless (maybe True (== dossierLexeme dossier) (gapLexeme g))
+        (Left "Dossier links gap for a different lexeme")

@@ -14,7 +14,8 @@ library json
 
 library
   hs-source-dirs: src
-  exposed-modules: LatineLege.Types, LatineLege.JSON, LatineLege.Validation, LatineLege.Query
+  exposed-modules: LatineLege.Types, LatineLege.Document, LatineLege.Document.Codec, LatineLege.JSON, LatineLege.Validation, LatineLege.Query
+  other-modules: LatineLege.JSON.Primitives
   build-depends: base >=4.18 && <5, latine-lege-core:json, text, containers, bytestring, time
   default-language: Haskell2010
   ghc-options: -Wall
@@ -55,6 +56,7 @@ test-suite core-tests
   type: exitcode-stdio-1.0
   hs-source-dirs: test
   main-is: Main.hs
+  other-modules: DocumentTest
   build-depends: base, latine-lege-core, latine-lege-core:json, bytestring, text, containers
   default-language: Haskell2010
   ghc-options: -Wall

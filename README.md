@@ -106,7 +106,7 @@ cabal test all --test-show-details=direct
 cabal run latine-lege-core -- dossier ../data/etymology/genesis-1-1.json la-principium
 ```
 
-GHC/Cabal são ferramentas de desenvolvimento, sem nova dependência de execução no site, backend ou estado pessoal persistido. Instalação inicial de dependências pode usar rede; consultas são offline. Parte do modelo bibliográfico ainda é JSON validado; IDs, datas, relações e decisões têm ADTs Haskell. Pesquisa filológica externa e identificação de testemunhos continuam pendentes.
+GHC/Cabal são ferramentas de desenvolvimento, sem nova dependência de execução no site, backend ou estado pessoal persistido. Instalar o GHC pode usar rede; compilar com suas bibliotecas boot e consultar os dados não exige downloads. O schema documental v1 agora tem records/ADTs explícitos para todos os registros; o `Dataset` opaco só aceita dados após validação de campos, referências e evidências. Pesquisa filológica externa e identificação de testemunhos continuam pendentes.
 
 ## Flexões e contagens das sete palavras de Gn 1,1
 
@@ -187,7 +187,7 @@ sh scripts/construir_haskell.sh check
 sh scripts/construir_haskell.sh verify-legacy
 ```
 
-O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental também deixou de usar Aeson e compartilha o parser JSON local, sem depender da orquestração do site. `sh scripts/nucleo_haskell.sh compile|test` o compila somente com bibliotecas do GHC; a tipagem integral de seus registros documentais ainda está pendente. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
+O construtor novo não usa Cabal, Python, Aeson, executáveis de hash ou rede: apenas GHC e bibliotecas que o acompanham. JSON e SHA-256 foram integrados ao código, com testes. O núcleo documental também deixou de usar Aeson e compartilha o parser JSON local, sem depender da orquestração do site. `sh scripts/nucleo_haskell.sh compile|test` o compila somente com bibliotecas do GHC; os registros do schema documental v1 estão tipados e as consultas não releem campos JSON. Resultados e manifestos ficam em `dist/haskell/`; não é ainda uma distribuição completa do site. Leia [a migração e seus limites](docs/MIGRACAO-HASKELL.md) e [a distinção das camadas](editorial/README.md). Contagens exatas não são lemas, e uma transcrição local não é um autógrafo.
 
 ## Tema
 

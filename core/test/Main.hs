@@ -14,6 +14,7 @@ import LatineLege.Types
 import LatineLege.JSON
 import LatineLege.Validation
 import LatineLege.Query
+import DocumentTest (documentTests)
 
 set :: Text -> Value -> Value -> Value
 set k x (Object o) = Object ((k,x) : filter ((/= k) . fst) o)
@@ -224,6 +225,7 @@ main = do
     assert ("bounded uncertainty envelope " ++ show (a,b)) (fmap bounds (parseDate (interval (year a) (year b))) == Right (Just (Bounds a b)))
   jsonTests
   constructionTests
+  documentTests (set "datings" (Array [wd 1 (year 100)]) rich)
   dossierTests
   putStrLn "All core tests passed."
 

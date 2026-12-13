@@ -116,7 +116,21 @@ O transporte agora exige UTF-8 e escalares válidos e o limite compartilhado de 
 
 A revisão independente detectou uma lacuna na API pura: um `Value` construído diretamente podia ultrapassar 128 containers, ser aceito como `Dataset` e falhar ao reimportar seu próprio export. A validação agora aplica o mesmo limite compartilhado ao documento inteiro antes de validar o schema, com testes nos limites 128/129, datas profundamente aninhadas, chaves duplicadas construídas e igualdade independente da ordem de objetos/grafia numérica. A ordem dos arrays continua significativa.
 
-A retirada do Aeson **não conclui a tipagem integral dos payloads**: registros bibliográficos/documentais ainda são JSON estritamente validado, enquanto IDs, datas e somas já têm ADTs. A separação física das entradas em `data/` também continua pendente.
+A retirada do Aeson, isoladamente, **não concluía a tipagem dos payloads**. Essa etapa posterior está descrita a seguir. A separação física das entradas em `data/` continua pendente.
+
+### Registros documentais tipados
+
+`core/src/LatineLege/Document.hs` agora descreve toda a árvore do schema v1 com records explícitos: snapshot/arquivos, fontes, consultas, evidências, obras, edições, testemunhos, datações, lexemas, formas, endereços, ocorrências, identificações, relações, notícias, lacunas, notas e dossiês. Não há payload `Value` nesse modelo. IDs e referências possuem tags nominais; evidências obrigatórias usam `NonEmpty`; campos anuláveis usam `Maybe`; estados de consulta/leitura, modos de evidência, tipos de testemunho, uso e papéis cronológicos têm ADTs. Vocabulários editoriais abertos continuam texto, sem inventar categorias fechadas. Timestamps e SHA preservam a grafia exata, sem normalização para UTC ou conversão em ano histórico.
+
+`Document.Codec` é a única autoridade dos campos dos registros. A tabela anterior de schemas foi removida; `JSON.checkShape` delega ao decodificador tipado. `JSON.Primitives` concentra escalares e somas existentes, sem duplicar parser ou domínio. `Dataset` guarda somente `Document`; sua validação usa mapas `Map (Id entidade) registro` e pattern matching nas relações/datas/decisões, não busca de campos JSON. As consultas também usam apenas records/ADTs para decidir contagens, fechamento de proveniência e fronteiras cronológicas; JSON aparece na saída, não como substrato do cálculo.
+
+A revisão independente identificou uma falha de encapsulamento herdada: exportar um **seletor de record** permitia substituir o conteúdo de `Dataset` com record update, apesar do construtor oculto. O construtor agora é posicional e `datasetDocument` é função comum, somente de leitura. A mesma correção protege `Id`: `idText` também é função comum, impedindo alterar o texto de um ID sem passar por `mkId`. Testes de compilação rejeitam record update de `Dataset`/`Id`, coerção de `Document` para `Dataset`, consulta de documento não validado e troca/coerção de IDs de entidades diferentes. Os construtores do DTO `Document` continuam públicos/editáveis; isso não significa que seus valores já tenham referências/escalares válidos. Somente a importação validada autoriza consultas.
+
+O contrato JSON e as respostas CLI foram preservados: **236 saídas completas idênticas em bytes** ao baseline `8cab091`. O schema tipado concordou com o anterior em **62.819 variantes**; a revisão comparou ainda **2.680 mutações CLI**, incluindo **1.936 respostas completas** de variantes aceitas, sem divergências. A suíte retida passou **567 asserções documentais e 142 testes Python sem skips**, incluindo todos os campos obrigatórios, duplicatas, roundtrips reais/sintéticos, timestamps literais e limites de profundidade. Não houve mudança no corpus, nos dossiês, nas auditorias ou nas páginas geradas, nem novas dependências.
+
+A compatibilidade prometida é dos dados/CLI canônicos, não do `Show` derivado ou da ordem interna de objetos JSON. Uma correção estreita da API antiga ficou explícita: `lookupEntity` só atende listas com ID; dossiês e listas desconhecidas retornam `Nothing`. O antigo encontro acidental por ID vazio quando havia exatamente um dossiê não é preservado; use a consulta `dossier` ou o acesso tipado. Isso não afeta as 236 respostas CLI comparadas.
+
+Tipos/validação não certificam filologia, exame real de documentos, autenticidade ou completude; o transporte continua sujeito às limitações de recursos descritas acima. A migração cobre o schema documental v1, não todos os JSONs editoriais do projeto.
 
 ## Executar
 
@@ -183,7 +197,6 @@ A barra de linguagens mede **bytes classificados**, não funcionalidades migrada
 ## Próximas substituições
 
 1. Separação física das entradas editoriais restantes em `data/`, mantendo contratos/links e auditorias de distribuição.
-2. Tipagem integral dos payloads do núcleo documental, já sem Aeson, preservando validações e regressões temporais.
-3. Eventual empacotador integral da distribuição, sem confundir cópia de documentos/pesquisa com geração de conteúdo.
+2. Eventual empacotador integral da distribuição, sem confundir cópia de documentos/pesquisa com geração de conteúdo.
 
 Testes técnicos não certificam filologia, domínio ou eficácia pedagógica. As contagens globais não viraram censo morfossintático; fora dos colchetes não significa edição crítica. O atlas continua retirado.

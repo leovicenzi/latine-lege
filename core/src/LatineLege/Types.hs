@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RoleAnnotations #-}
 module LatineLege.Types
-  ( Id, mkId, idText, Source, Consultation, Evidence, Work, Edition, Witness, Lexeme, Form, Occurrence, Relation
+  ( Id, mkId, idText, Source, Consultation, Evidence, Work, Edition, Witness, Lexeme, Form, Occurrence, Relation, Dating, Identification, Report, Gap
   , Era(..), Year(..), Part(..), IntervalMeaning(..), Date(..), Bounds(..), bounds, chronologicalYear
   , Decision(..), Statement(..), DatingTarget(..), Axis(..), Status(..)
   ) where
@@ -12,7 +12,10 @@ import Data.Char (isAscii, isAlpha, isAlphaNum)
 
 -- Phantom types prevent mixing entity references in client code.
 type role Id nominal
-newtype Id a = Id { idText :: Text } deriving (Eq, Ord, Show)
+newtype Id a = Id Text deriving (Eq, Ord, Show)
+-- Ordinary read access, not a record selector that could bypass mkId.
+idText :: Id a -> Text
+idText (Id text) = text
 data Source
 data Consultation
 data Evidence
@@ -23,6 +26,10 @@ data Lexeme
 data Form
 data Occurrence
 data Relation
+data Dating
+data Identification
+data Report
+data Gap
 
 mkId :: Text -> Either String (Id a)
 mkId t | not (T.null t) && asciiAlpha (T.head t) && T.all valid t = Right (Id t)
