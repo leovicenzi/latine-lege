@@ -160,6 +160,8 @@ Os 26 arquivos movidos foram comparados com os blobs Git de `8e9d86d` e seus has
 
 A revisão independente identificou e depois confirmou a correção de quatro lacunas: sincronização completa sem distribuição, aliases de entradas de leitura/catálogo/lições/corpus, colisões estruturais descobertas tarde e importação de módulo interno pelos testes Cabal. O teste empacotado usa as APIs públicas sem expor `Inputs`; há regressões retidas para os limites corrigidos.
 
+A primeira execução desta etapa no CI Linux identificou uma diferença que os testes locais em macOS não revelaram: sob `LC_ALL=C`, a codificação de nomes de arquivos do GHC não reconhecia as ligaturas dos dez nomes de livros não ASCII, e o diagnóstico português podia falhar na própria impressão. O executável estático agora configura explicitamente UTF-8 para nomes de arquivos e stdout/stderr antes de ler argumentos. Os testes de camadas mantêm `PATH` vazio e `LC_ALL=C`, incluindo a construção integral e o diagnóstico UTF-8; não se contornou o problema trocando o locale do teste ou renomeando livros. O CLI documental e os bytes do corpus permanecem inalterados.
+
 O plano de recursos não é ainda um empacotador integral: documentos/pesquisa continuam com montagem separada no CI. Python permanece em testes/oráculos e no empacotamento desses arquivos, nunca na geração de conteúdo. Imagens, licenças e avisos não são alterados.
 
 ## Executar

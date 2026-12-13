@@ -4,7 +4,8 @@ module Main (main) where
 import Control.Exception (IOException, catch, displayException)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
-import System.IO (hPutStrLn, stderr)
+import System.IO (hPutStrLn, hSetEncoding, stdout, stderr, utf8)
+import GHC.IO.Encoding (setFileSystemEncoding)
 import qualified Data.ByteString as B
 import qualified Data.Text.Encoding as E
 import qualified LatineLege.Build.JSON as J
@@ -15,7 +16,13 @@ import LatineLege.Build.Materials
 import LatineLege.Build.Site (libraryRequest, etymologyRequest)
 
 main :: IO ()
-main = run `catch` failure
+main = do
+  -- Corpus filenames contain literal ligatures too. POSIX's C locale must not
+  -- decode them as byte escapes or make Portuguese diagnostics unprintable.
+  setFileSystemEncoding utf8
+  hSetEncoding stdout utf8
+  hSetEncoding stderr utf8
+  run `catch` failure
   where
     failure :: IOException -> IO ()
     failure e = hPutStrLn stderr ("Falha na construção Haskell: " ++ displayException e) >> exitFailure

@@ -133,6 +133,7 @@ class SourceLayerTests(unittest.TestCase):
         config_path.write_text(json.dumps(config, ensure_ascii=False))
         result = self.command('sync', root, ok=False)
         self.assertIn(b'complete distribution configuration', result.stderr)
+        self.assertTrue(result.stderr.decode('utf-8').startswith('Falha na construção Haskell: '))
         self.assertFalse((root / 'data').exists())
         self.assertFalse((root / 'index.html').exists())
 
