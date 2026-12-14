@@ -23,6 +23,28 @@ const {chromium} = require('playwright');
     await page.click('#tab-statistics');
     await page.waitForSelector('#ranking-chart rect');
     const bars = ()=>page.locator('#ranking-chart .ranking-bar').evaluateAll(nodes=>nodes.map(node=>({rank:Number(node.dataset.rank),frequency:Number(node.dataset.frequency),types:Number(node.dataset.types)})));
+    // Fresh state must be useful without opting into exact orthography.
+    for (const id of ['index-kind','distribution-kind','ranking-kind']) {
+      assert.equal(await page.locator(`#${id}`).inputValue(),'lowercase');
+      assert.equal(await page.locator(`#${id} option[value="exact"]`).evaluate(node=>node.disabled),true);
+      assert.equal(await page.locator(`#${id} option[value="exact"]`).evaluate(node=>node.hidden),true);
+    }
+    assert.deepEqual(await bars(),lowercase);
+    // Native keyboard navigation cannot reach the disabled advanced option.
+    await page.focus('#ranking-kind');
+    for(let n=0;n<4;n++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    assert.notEqual(await page.locator('#ranking-kind').inputValue(),'exact');
+    await page.selectOption('#ranking-kind','lowercase');
+    assert.equal(await page.locator('#exact-analysis').isChecked(),false);
+    assert.equal(await page.locator('#exact-analysis-details').getAttribute('open'),null);
+    await page.locator('#exact-analysis-details > summary').focus();
+    await page.keyboard.press('Enter');
+    await page.check('#exact-analysis');
+    assert.deepEqual(await bars(),lowercase); // Enabling is not selecting.
+    await page.locator('#exact-analysis-details > summary').click();
+    assert.equal(await page.locator('#exact-analysis').isChecked(),true);
+    await page.selectOption('#ranking-kind','exact');
     assert.deepEqual(await bars(),exact);
     assert.equal(exact.reduce((sum,row)=>sum+row.types,0),51272);
     assert.equal(exact.reduce((sum,row)=>sum+row.types*row.frequency,0),612431);
@@ -65,7 +87,34 @@ const {chromium} = require('playwright');
     assert.equal(await page.locator('#ranking-position').inputValue(),'460');
     await page.fill('#ranking-position','200');
     assert.equal(await page.locator('#ranking-slider').inputValue(),'200');
-    await page.selectOption('#ranking-kind','lowercase');
+    // Reset all three exact selections, including an active range and member page.
+    await page.selectOption('#index-kind','exact');
+    await page.selectOption('#distribution-kind','exact');
+    await page.locator('#distribution-classes [data-band="1"]').click();
+    await page.click('#index-next');
+    await page.click('#ranking-last');
+    await page.click('#ranking-members-next');
+    const changes = await page.evaluate(()=>{
+      window.kindChanges=[];
+      for(const id of ['index-kind','distribution-kind','ranking-kind']) document.getElementById(id).addEventListener('change',()=>window.kindChanges.push(id));
+      return window.kindChanges;
+    });
+    assert.deepEqual(changes,[]);
+    await page.locator('#exact-analysis-details > summary').click();
+    await page.uncheck('#exact-analysis');
+    for(const id of ['index-kind','distribution-kind','ranking-kind']) assert.equal(await page.locator(`#${id}`).inputValue(),'lowercase');
+    assert.deepEqual(await page.evaluate(()=>window.kindChanges.sort()),['distribution-kind','index-kind','ranking-kind']);
+    assert.equal(await page.locator('#index-frequency').inputValue(),'all');
+    assert.equal(await page.locator('#index-previous').isDisabled(),true);
+    assert.match(await page.locator('#index-results').textContent(),/^1–40 de 46\.570/);
+    assert.equal(await page.locator('#ranking-slider').getAttribute('max'),String(lowercase.length));
+    assert.equal(await page.locator('#ranking-position').inputValue(),'1');
+    assert.match(await page.locator('#ranking-selection-summary').textContent(),/Posição 1\/465: 1 forma empatada, com 51\.038 ocorrências por entrada/);
+    assert.equal(await page.locator('#ranking-members-previous').isDisabled(),true);
+    assert.match(await page.locator('#ranking-members-count').textContent(),/^1–/);
+    assert.equal(await page.locator('#statistics-exact-summary').isVisible(),false);
+    assert.equal(await page.locator('[data-exact-column]:visible').count(),0);
+    assert.match(await page.locator('#mean-equation').textContent(),/46\.570/);
     assert.deepEqual(await bars(),lowercase);
     assert.equal(lowercase.reduce((sum,row)=>sum+row.types,0),46570);
     assert.equal(lowercase.reduce((sum,row)=>sum+row.types*row.frequency,0),612431);
@@ -89,7 +138,7 @@ const {chromium} = require('playwright');
     await page.waitForFunction(()=>location.hash==='#Genesis/1/1/6' && document.activeElement?.dataset.position==='6');
     assert.equal(await page.locator('#view-reader').isVisible(),true);
     // A escala permanece dentro de uma área rolável, sem estourar a página móvel.
-    const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
+    const phone = await browser.newPage({viewport:{width:320,height:844},hasTouch:true});
     phone.on('pageerror',e=>errors.push(e.message));
     await phone.goto(url);
     await phone.click('#tab-statistics');
@@ -97,9 +146,15 @@ const {chromium} = require('playwright');
     assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.ok(await phone.locator('#ranking-dashboard .ranking-chart-wrap').evaluate(node=>node.scrollWidth>node.clientWidth));
     await phone.click('#ranking-last');
-    assert.match(await phone.locator('#ranking-selection-summary').textContent(),/24\.942 grafias empatadas/);
+    assert.match(await phone.locator('#ranking-selection-summary').textContent(),/21\.741 formas empatadas/);
     assert.ok(await phone.locator('#ranking-dashboard .ranking-chart-wrap').evaluate(node=>node.scrollLeft>0));
     assert.deepEqual(await phone.evaluate(()=>Object.keys(localStorage)),[]);
+    await phone.locator('#exact-analysis-details > summary').click();await phone.check('#exact-analysis');
+    await phone.selectOption('#ranking-kind','exact');
+    assert.match(await phone.locator('#ranking-selection-summary').textContent(),/grafia/);
+    await phone.reload();await phone.click('#tab-statistics');await phone.waitForSelector('#ranking-chart rect');
+    assert.equal(await phone.locator('#exact-analysis').isChecked(),false);
+    for(const id of ['index-kind','distribution-kind','ranking-kind']) assert.equal(await phone.locator(`#${id}`).inputValue(),'lowercase');
     assert.deepEqual(errors,[]);
     console.log('Ranking visual: todas as posições e empates, somas integrais, escalas log/linear, seleção, teclado, tabela, palavras empatadas, filtros independentes e celular: OK.');
   } finally {await browser.close();}

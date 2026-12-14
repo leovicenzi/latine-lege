@@ -2,7 +2,7 @@
 (() => {
   // Camada comum de dados, sem rede ou persistência. IDs são sempre por primeira aparição.
   const cache = new WeakMap();
-  const names = Object.freeze({exact:'1 · Grafias exatas', lowercase:'2 · Grafias sem distinção de caixa', group:'3 · Agrupamentos lexicais provisórios'});
+  const names = Object.freeze({exact:'Grafias exatas · avançado', lowercase:'Formas · sem distinção de caixa', group:'Agrupamentos lexicais provisórios'});
   function store(data) { if (!cache.has(data)) cache.set(data, {rows:{}, analysis:{}}); return cache.get(data); }
   function rows(data, kind) {
     if (!Object.hasOwn(names, kind)) throw new Error('Índice desconhecido.');

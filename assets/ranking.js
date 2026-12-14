@@ -12,8 +12,9 @@
   const rows = () => vocabulary.rows(data,kind());
   const tiers = () => vocabulary.analysis(data,kind()).tiers;
   const lexical = () => kind()==='group';
-  const unit = () => lexical()?'grupos provisórios':kind()==='lowercase'?'grafias sem distinção de caixa':'grafias exatas';
-  const tied = n => quantity(n,lexical()?'grupo empatado':'grafia empatada',lexical()?'grupos empatados':'grafias empatadas');
+  const unit = () => lexical()?'grupos provisórios':kind()==='lowercase'?'formas sem distinção de caixa':'grafias exatas';
+  const tied = n => quantity(n,lexical()?'grupo empatado':kind()==='lowercase'?'forma empatada':'grafia empatada',lexical()?'grupos empatados':kind()==='lowercase'?'formas empatadas':'grafias empatadas');
+  const tiesHeading = () => lexical()?'Grupos empatados':kind()==='lowercase'?'Formas empatadas':'Grafias empatadas';
   const chartX = (rank,total) => plot.left+(rank-.5)*plot.width/total;
   function drawChart(values) {
     const logarithmic=$('ranking-scale').value==='log', maximum=Math.max(...values.map(row=>row.types));
@@ -24,7 +25,7 @@
     const step=plot.width/values.length;
     const bars=values.map(row=>`<rect class="ranking-bar" data-rank="${row.rank}" data-types="${row.types}" data-frequency="${row.frequency}" data-selected="${row.rank===selected}" x="${plot.left+(row.rank-1)*step+.15}" y="${y(row.types)}" width="${Math.max(.2,step-.3)}" height="${plot.top+plot.height-y(row.types)}"><title>Posição ${row.rank}/${values.length}: ${tied(row.types)}; ${quantity(row.frequency,'ocorrência','ocorrências')} por entrada.</title></rect>`).join('');
     const labels=[...new Set([1,...Array.from({length:Math.floor(values.length/100)},(_,i)=>(i+1)*100),values.length])].map(rank=>`<text class="ranking-axis" x="${chartX(rank,values.length)}" y="301" text-anchor="middle">${rank}</text>`).join('');
-    $('ranking-chart').innerHTML=`<title id="ranking-chart-title">Empates por posição no ranking de ${unit()}</title><desc id="ranking-chart-description">${values.length} posições. Cada barra conta ${unit()} com a mesma frequência. Escala ${logarithmic?'logarítmica, usando log(1 + quantidade)':'linear'}. Use os controles ou a tabela para consultar valores exatos.</desc><text class="ranking-axis ranking-axis-title" x="${plot.left}" y="18">${lexical()?'Grupos empatados':'Grafias empatadas'}</text>${grid}${bars}<line id="ranking-marker" class="ranking-marker" x1="${chartX(selected,values.length)}" x2="${chartX(selected,values.length)}" y1="${plot.top}" y2="${plot.top+plot.height}"/>${labels}<text class="ranking-axis" x="${plot.left+plot.width/2}" y="330" text-anchor="middle">Posição no ranking denso · 1 = mais frequente</text>`;
+    $('ranking-chart').innerHTML=`<title id="ranking-chart-title">Empates por posição no ranking de ${unit()}</title><desc id="ranking-chart-description">${values.length} posições. Cada barra conta ${unit()} com a mesma frequência. Escala ${logarithmic?'logarítmica, usando log(1 + quantidade)':'linear'}. Use os controles ou a tabela para consultar valores exatos.</desc><text class="ranking-axis ranking-axis-title" x="${plot.left}" y="18">${tiesHeading()}</text>${grid}${bars}<line id="ranking-marker" class="ranking-marker" x1="${chartX(selected,values.length)}" x2="${chartX(selected,values.length)}" y1="${plot.top}" y2="${plot.top+plot.height}"/>${labels}<text class="ranking-axis" x="${plot.left+plot.width/2}" y="330" text-anchor="middle">Posição no ranking denso · 1 = mais frequente</text>`;
     chartKey=`${kind()}:${$('ranking-scale').value}`;
   }
   function highlight(values) {
@@ -53,7 +54,7 @@
   function renderTable(values) {
     const page=Math.floor((selected-1)/PAGE),start=page*PAGE;
     $('ranking-table-caption').textContent=`Ranking denso · ${unit()} · Bíblia inteira`;
-    $('ranking-ties-heading').textContent=lexical()?'Grupos empatados':'Grafias empatadas';
+    $('ranking-ties-heading').textContent=tiesHeading();
     $('ranking-rows').innerHTML=values.slice(start,start+PAGE).map(row=>`<tr data-selected="${row.rank===selected}"><td><button class="secondary" data-select-rank="${row.rank}" aria-pressed="${row.rank===selected}" aria-label="Selecionar posição ${row.rank} de ${values.length}">${row.rank}/${values.length}</button></td><td>${number(row.frequency)}</td><td>${number(row.types)}</td><td>${percent(100*row.tokens/data.summary.tokens)}</td></tr>`).join('');
     $('ranking-tier-page').textContent=`Posições ${start+1}–${Math.min(start+PAGE,values.length)} de ${values.length}`;
     $('ranking-previous').disabled=page===0;$('ranking-next').disabled=start+PAGE>=values.length;
@@ -80,7 +81,8 @@
   $('ranking-slider').addEventListener('input',()=>select(Number($('ranking-slider').value)));
   $('ranking-position').addEventListener('input',()=>{if(!data) return;const value=$('ranking-position').valueAsNumber;if(Number.isInteger(value)&&value>=1&&value<=tiers().length) select(value);});
   $('ranking-position').addEventListener('change',()=>select($('ranking-position').valueAsNumber||selected));
-  for(const id of ['ranking-kind','ranking-scale']) $(id).addEventListener('change',render);
+  $('ranking-kind').addEventListener('change',()=>{selected=1;memberPage=0;memberKey='';render();});
+  $('ranking-scale').addEventListener('change',render);
   $('ranking-first').addEventListener('click',()=>select(1));$('ranking-last').addEventListener('click',()=>{if(data) select(tiers().length);});
   $('ranking-chart').addEventListener('click',event=>{const bar=event.target.closest('[data-rank]');if(bar) select(Number(bar.dataset.rank));});
   $('ranking-rows').addEventListener('click',event=>{const button=event.target.closest('[data-select-rank]');if(button) select(Number(button.dataset.selectRank),true);});

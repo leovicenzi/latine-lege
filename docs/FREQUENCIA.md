@@ -8,7 +8,9 @@ O leitor separa três recortes, sem misturar preparação editorial com aprendiz
 2. **Marcado como lido nesta sessão:** somente versículos explicitamente marcados pelo leitor. Navegar ou consultar uma palavra não marca leitura. As formas são contadas a partir do texto; lemas/bases cobrem apenas as passagens que também têm anotação editorial. Desmarcar remove o versículo; marcar novamente não duplica. Tudo fica na memória da página e desaparece ao recarregar.
 3. **Vulgata inteira:** contagem reproduzível de **formas**, sem lematização global ou inferência de bases. Os 73 livros atuais têm 35.809 linhas de versículo, 612.431 ocorrências e 46.316 formas. `et` aparece 51.038 vezes com esta normalização.
 
-A aba **Estatísticas** mantém três índices de primeira aparição: **51.272 grafias exatas**, **46.570 grafias após somente minúsculas** e **46.259 agrupamentos provisórios**. Esses IDs não são posições nos rankings. O índice 1 preserva caixa/acentos/ligaturas; o 2 aplica apenas `str.lower()`, sem a normalização abaixo; o 3 conserva a análise lexical parcial do antigo índice 2, não uma lematização integral. Veja `INDICES.md` para os critérios, a cobertura das famílias propostas e a concordância completa.
+A aba **Estatísticas** apresenta duas escolhas principais: **Formas · sem distinção de caixa** (padrão, `lowercase`) e **Agrupamentos lexicais provisórios** (`group`). **Grafias exatas · avançado** (`exact`) exige habilitação explícita no aprofundamento nativo; habilitar não troca a seleção e fechar o detalhe não desabilita a opção. Ao desmarcar, seletores em exato voltam a formas, os painéis são atualizados e intervalos incompatíveis/paginação da lista são limpos. Não há persistência. O resumo principal e os gráficos por livro usam 46.570 formas e 21.741 hapax; dados exatos ficam no resumo/colunas avançados. Na palavra, formas vêm primeiro e agrupamentos depois, com a grafia exata num detalhe inicialmente fechado.
+
+A camada técnica mantém três índices de primeira aparição: **51.272 grafias exatas**, **46.570 grafias após somente minúsculas** e **46.259 agrupamentos provisórios**. Esses IDs não são posições nos rankings. O índice 1 preserva caixa/acentos/ligaturas; o 2 aplica apenas lowercase completo Unicode 15.0.0 em Haskell (equivalente a `str.lower()` de Python 3.12), sem a normalização abaixo; o 3 conserva a análise lexical parcial do antigo índice 2, não uma lematização integral. Veja `INDICES.md` para os critérios, a cobertura das famílias propostas e a concordância completa.
 
 Os rankings exibem recorte e cobertura. Ocorrência não significa compreensão, memorização ou domínio. Não há perfil pessoal persistido, rastreamento, agenda de revisão ou mistura das respostas com as contagens.
 
@@ -70,11 +72,12 @@ Os cálculos agora são Haskell: `LatineLege.Build.Indices` e `LatineLege.Build.
 - `index.html`: gerado de `templates/index.html`; incorpora as lições e o relatório editorial para a interface. `licoes.html` conserva todo o apoio em uma alternativa sem JavaScript.
 
 ```sh
-python3 scripts/construir.py          # gera todo o leitor, inclusive contagens
-python3 scripts/construir.py --check  # confere todos os derivados sem escrever
-sh scripts/construir_haskell.sh build # gera índices/frequências/log e outras saídas migradas
-sh scripts/construir_haskell.sh check # confere dist/haskell, sem escrever conteúdo
-python3 -m unittest discover -s tests -v
+sh scripts/construir_haskell.sh test
+sh scripts/construir_haskell.sh build # gera conteúdo em dist/haskell
+sh scripts/construir_haskell.sh check # confere dist/haskell
+sh scripts/construir_haskell.sh sync  # sincroniza derivados publicados na raiz
+sh scripts/construir_haskell.sh sync-check
+LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -v
 ```
 
 Não existe mais região `FREQUENCY` editável no HTML. Traduções, glosas e explicações permanecem editoriais em JSON. Reexecutar a construção não duplica ocorrências nem depende de relógio, rede ou estado de sessão. O ranking de leitura da sessão é calculado em memória pela interface, nunca escrito nos arquivos gerados.
@@ -95,12 +98,14 @@ Rankings usam contagem decrescente; empates têm a mesma posição e ordem alfab
 1. Conferir o corpus e criar `editorial/licoes/Livro-capitulo-versiculo.json`, seguindo as lições existentes. Preservar IDs de perguntas e usar IDs novos únicos.
 2. Acrescentar exatamente uma entrada ordenada em `editorial/leituras.json` e anotar cada token em contexto.
 3. Revisar ambiguidades de lema e base; não usar apenas semelhança gráfica. Bases desconhecidas ficam `null`. Não transferir glosas automaticamente de outra ocorrência.
-4. Executar `python3 scripts/construir.py` e os testes; conferir texto, totais e reencontros no diff. A construção inclui o gerador de frequência.
+4. Executar `sh scripts/construir_haskell.sh sync` e os testes; conferir texto, totais e reencontros no diff. A construção Haskell inclui o cálculo de frequência.
 5. Não confundir o número de ocorrências no recorte com frequência no corpus integral ou desempenho do estudante.
 
 ## Diagnósticos de frequência em Estatísticas
 
 A pesquisa separada sobre Zipf, Pareto e Mandelbrot motivou dois diagnósticos **exploratórios** para os três índices. Eles não modificam IDs, frequências, rankings ou anotações das lições. Não geram rótulos certificados de raridade, dificuldade ou domínio.
+
+A média principal é calculada sobre as formas sem distinção de caixa: **612.431 ÷ 46.570 ≈ 13,15076**. Acima significa 14 ou mais ocorrências; abaixo, 13 ou menos. A busca e as páginas de 40 desse painel não mudam a população global. As comparações são inteiras (`frequência × 46.570 > 612.431`), nunca contra o valor arredondado. A média exata **11,94475**, com **5.217** tipos acima e **46.055** abaixo, permanece evidência do cálculo avançado, não o padrão da interface.
 
 ### Variante operacional inspirada em head/tail breaks
 
@@ -112,7 +117,7 @@ A pesquisa separada sobre Zipf, Pareto e Mandelbrot motivou dois diagnósticos *
 
 Esta política é inspirada em Jiang, mas usa regra de parada explicitamente operacional. **Não é teste estatístico de cauda pesada nem classificação universal.** Na pesquisa, limites de cabeça <30% geraram seis classes exatas, enquanto <40% e <50% geraram sete; esse resultado revela sensibilidade à escolha. Não adotamos nomes arbitrários como “muito raro” ou “essencial”.
 
-Para o índice 1, as sete faixas são:
+Como referência técnica da análise exata avançada (índice 1), as sete faixas são:
 
 | Ocorrências por grafia | Grafias distintas |
 |---|---:|
@@ -132,7 +137,7 @@ As antigas faixas expositivas fixas (1, 2, 3–5, 6–10, 11–100, >100) foram 
 
 As metas **50/80/90/95/99%** são cenários editoriais de cobertura, não números deduzidos de uma lei. Percorremos as frequências da maior para a menor e incluímos **todo o empate** que alcança a meta. Os núcleos são cumulativos, não classes disjuntas. Não separam artificialmente entradas igualmente frequentes; podem ultrapassar a meta ou coincidir.
 
-No índice 1, 80% exigem **4.226 grafias**, incluindo todos os empatados em 15 ocorrências: **8,24% dos tipos**, cobrindo **80,15% das ocorrências**. Para 99%, o empate dos hapax obriga incluir todas as 51.272 grafias, atingindo 100%. Um cálculo que divide o empate daria um número menor, mas não é a política das consultas.
+Na análise exata avançada (índice 1), 80% exigem **4.226 grafias**, incluindo todos os empatados em 15 ocorrências: **8,24% dos tipos**, cobrindo **80,15% das ocorrências**. Para 99%, o empate dos hapax obriga incluir todas as 51.272 grafias, atingindo 100%. Um cálculo que divide o empate daria um número menor, mas não é a política das consultas.
 
 As primeiras 10.255 grafias, aproximadamente 20% dos tipos, cobrem **88,52%**, não 80%. Esse ponto descritivo pode atravessar um empate e é identificado como tal. Pareto não implica a regra universal 80/20. Cobrir tokens não implica compreender essa parcela do texto; grafias não são necessariamente lexemas ou sentidos.
 

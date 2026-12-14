@@ -15,11 +15,30 @@ const {chromium}=require('playwright');
     await page.goto(url);await page.click('#tab-statistics');await page.waitForSelector('#distribution-content:not([hidden])');
     const mean=await page.locator('#mean-equation').textContent();
     const ranking=await page.locator('#ranking-selection-summary').textContent();
-    assert.deepEqual(await page.locator('#distribution-classes th').allTextContents(),['1–11','12–96','97–536','537–1.914','1.915–6.078','6.079–15.927','15.928–44.453']);
-    assert.deepEqual(await page.locator('#distribution-coverage tr td:first-of-type').allTextContents(),['254 (0,50%)','4.226 (8,24%)','14.117 (27,53%)','26.330 (51,35%)','51.272 (100,00%)']);
-    assert.match(await page.locator('#distribution-pareto').textContent(),/88,52%/);
+    for(const id of ['index-kind','distribution-kind','ranking-kind']) {
+      assert.equal(await page.locator(`#${id}`).inputValue(),'lowercase');
+      assert.equal(await page.locator(`#${id} option[value="exact"]`).evaluate(node=>node.disabled),true);
+      assert.equal(await page.locator(`#${id} option[value="exact"]`).evaluate(node=>node.hidden),true);
+    }
+    // Independent cumulative coverage fixture; preserve whole ties at each target.
+    const initialSorted=[...counts.lowercase].sort((a,b)=>b-a);
+    const initialCoverage=[50,80,90,95,99].map(target=>{
+      let n=0,sum=0;
+      while(sum*100<target*612431)sum+=initialSorted[n++];
+      while(n<initialSorted.length&&initialSorted[n]===initialSorted[n-1])sum+=initialSorted[n++];
+      return `${n.toLocaleString('pt-BR')} (${(100*n/initialSorted.length).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%)`;
+    });
+    assert.deepEqual(await page.locator('#distribution-coverage tr td:first-of-type').allTextContents(),initialCoverage);
+    await page.locator('#exact-analysis-details > summary').click();
+    await page.check('#exact-analysis');
+    assert.equal(await page.locator('#distribution-kind').inputValue(),'lowercase');
     for(const kind of ['exact','lowercase','group']) {
       await page.selectOption('#distribution-kind',kind);
+      if(kind==='exact') {
+        assert.deepEqual(await page.locator('#distribution-classes th').allTextContents(),['1–11','12–96','97–536','537–1.914','1.915–6.078','6.079–15.927','15.928–44.453']);
+        assert.deepEqual(await page.locator('#distribution-coverage tr td:first-of-type').allTextContents(),['254 (0,50%)','4.226 (8,24%)','14.117 (27,53%)','26.330 (51,35%)','51.272 (100,00%)']);
+        assert.match(await page.locator('#distribution-pareto').textContent(),/88,52%/);
+      }
       const ranges=await page.locator('#distribution-classes th').allTextContents();
       const parsed=ranges.map(value=>value.split('–').map(part=>Number(part.replaceAll('.',''))));
       const displayed=await page.locator('#distribution-classes tr').evaluateAll(nodes=>nodes.map(node=>({types:Number(node.children[1].textContent.split(' ')[0].replaceAll('.','')),tokens:Number(node.children[2].textContent.replaceAll('.',''))})));
@@ -72,6 +91,8 @@ const {chromium}=require('playwright');
     assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[]);
     const phone=await context.newPage();await phone.setViewportSize({width:375,height:812});phone.on('pageerror',error=>errors.push(error.message));
     await phone.goto(url);await phone.click('#tab-statistics');await phone.waitForSelector('#distribution-content:not([hidden])');
+    assert.equal(await phone.locator('#distribution-kind').inputValue(),'lowercase');
+    await phone.locator('#exact-analysis-details > summary').click();await phone.check('#exact-analysis');
     for(const kind of ['exact','lowercase','group']) {
       await phone.selectOption('#distribution-kind',kind);
       assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -1,5 +1,13 @@
 # Três índices de primeira aparição e concordância integral
 
+## Apresentação principal e análise avançada
+
+A interface começa em **Formas · sem distinção de caixa** (`lowercase`). A outra escolha principal é **Agrupamentos lexicais provisórios** (`group`). **Grafias exatas · avançado** (`exact`) só fica disponível ao marcar a opção de análise exata no controle nativo de aprofundamento. Habilitar a opção não seleciona o índice; fechar o aprofundamento não desmarca a escolha. Desmarcar volta todos os seletores que estavam em `exact` para `lowercase`, atualiza os painéis e limpa intervalos específicos/paginação da lista. Nada disso persiste ao recarregar.
+
+O resumo, a riqueza gráfica por livro, as dez entradas mais frequentes e a média principal usam as **46.570 formas** sem distinção de caixa (**21.741 hapax**). Os **51.272 tipos exatos** e **24.942 hapax exatos** continuam disponíveis no resumo avançado e nas colunas exatas opcionais. A caixa da palavra apresenta primeiro formas e depois agrupamentos; ID, contagem, ranking e próximo encontro exatos ficam em um `<details>` nativo inicialmente fechado, separado das variantes de origem.
+
+A simplificação da apresentação não renumera os três cálculos históricos nem seus IDs técnicos. Não acrescenta análise morfológica.
+
 ## Unidades diferentes, contagens diferentes
 
 Os três índices cobrem as mesmas **612.431 ocorrências** dos 73 livros, mas não contam a mesma unidade:
@@ -50,11 +58,11 @@ Não se devem confundir exemplos hipotéticos de igualdade com grafias realmente
 
 ## Índice 2: só minúsculas
 
-O gerador compara `grafia_exata.lower()`, usando a conversão Unicode para minúsculas do Python. **Não** usa `casefold`, NFC, NFD, remoção de acentos, expansão de æ/œ, regras morfológicas ou equivalência semântica.
+O gerador Haskell aplica lowercase completo padrão Unicode 15.0.0, equivalente a `grafia_exata.lower()` de Python 3.12 (o oráculo de paridade, não o gerador de produção). **Não** usa `casefold`, NFC, NFD, remoção de acentos, expansão de æ/œ, regras morfológicas ou equivalência semântica.
 
 Assim, o exemplo real `cælum + Cælum` soma **180 ocorrências** em uma entrada. Essa fusão gráfica não afirma que todas as ocorrências tenham o mesmo sentido. Grafias como `terra` e `terram` continuam distintas; homógrafos também não são desambiguados.
 
-Os rótulos minúsculos pertencem à camada analítica: o texto latino exibido e as grafias de origem permanecem intactos. As decisões são geradas no Python, não recalculadas pelo navegador com uma normalização diferente. Testes sintéticos verificam separadamente acentos, ligaturas, Unicode composto/decomposto e a distinção entre lowercase e casefold (`ß`/`ss`, `ſ`/`s`).
+Os rótulos minúsculos pertencem à camada analítica: o texto latino exibido e as grafias de origem permanecem intactos. As decisões são geradas em Haskell com as tabelas Unicode fixadas, não recalculadas pelo navegador com uma normalização diferente. Testes sintéticos verificam separadamente acentos, ligaturas, Unicode composto/decomposto e a distinção entre lowercase e casefold (`ß`/`ss`, `ſ`/`s`).
 
 ## Índice 3: famílias propostas, não raízes deduzidas
 
@@ -88,9 +96,9 @@ A caixa da palavra e o painel de empates usam **ranking denso**: contagens 10, 8
 
 O gráfico de Zipf usa outra ordenação: posições **ordinais 1…N**, com posições consecutivas na mesma altura para os empates. Não usa IDs de primeira aparição nem o denominador do ranking denso. O ranking anterior de Explorar continua de competição (1, 2, 2, 4).
 
-A média exata permanece **612.431 ÷ 51.272 ≈ 11,94475**: **5.217** grafias acima (12 ou mais), **46.055** abaixo (1–11), nenhuma igual. É média aritmética, não a frequência de cada palavra ou uma medida de aprendizado. Comparações usam inteiros: `frequência × tipos > ocorrências` ou `<`, sem arredondar o limiar.
+A média principal é **612.431 ÷ 46.570 ≈ 13,15076** ocorrências por forma sem distinção de caixa; acima significa 14 ou mais e abaixo 13 ou menos. O limiar usa a fração integral, não seu arredondamento. Como evidência da camada avançada, a média exata permanece **612.431 ÷ 51.272 ≈ 11,94475**: **5.217** grafias acima (12 ou mais), **46.055** abaixo (1–11), nenhuma igual. É média aritmética, não a frequência de cada palavra ou uma medida de aprendizado. Comparações usam inteiros: `frequência × tipos > ocorrências` ou `<`, sem arredondar o limiar.
 
-O painel original da média continua restrito ao índice 1, com busca, links e páginas de 40. O novo painel de diagnósticos pode analisar qualquer um dos três índices, cada qual com sua própria média, faixas e cobertura. Veja as regras e fontes em [FREQUENCIA.md](FREQUENCIA.md).
+O painel principal da média usa o índice técnico `lowercase`, com busca, links e páginas de 40; trocar os seletores dos diagnósticos não muda essa população. O painel de diagnósticos pode analisar qualquer um dos três índices (exato mediante opção avançada), cada qual com sua própria média, faixas e cobertura. Veja as regras e fontes em [FREQUENCIA.md](FREQUENCIA.md).
 
 ## Faixas, cobertura e presença em livros
 
@@ -129,7 +137,7 @@ Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema p
 - `corpus/vulgate/`: originais imutáveis, conferidos pelo manifest.
 - `editorial/familias.json`: regras propostas e seus limites; editar aqui, nunca na cópia pública gerada `data/familias.json`.
 - `core/build-src/LatineLege/Build/Indices.hs`: extração, numeração, partições e estatísticas; `Unicode.hs` fixa a política analítica.
-- `scripts/construir.py`: integração à construção do leitor.
+- `scripts/construir_haskell.sh`: construção e sincronização do leitor; `scripts/construir.py` é apenas um exec opcional de compatibilidade.
 - `assets/indices-data.js`, schema **2**: `forms` = `[grafia, ID do grupo provisório, posições]`; `groups` conserva o índice 3 legado. `lowercase_groups` guarda `{label, forms}` do índice 2; `lowercase_ids[fid-1]` aponta para seu ID. IDs são índice do array + 1. `locations` = `[posição inicial, índice do livro, capítulo, versículo, número de palavras]`.
 - `data/estatisticas-indices.json`: resumo gerado dos três índices, contagens por livro e SHA-256 das regras.
 - `assets/books/*.js`: livros com `word_start`, posição global inicial do versículo.
@@ -137,11 +145,12 @@ Não persistimos consultas, filtros, respostas ou estado de estudo. Só o tema p
 - `assets/indices.js`, `assets/ranking.js`, `assets/distribution.js`: apresentação sem bibliotecas externas.
 
 ```sh
-python3 scripts/construir.py
-python3 scripts/construir.py --check
+sh scripts/construir_haskell.sh test
 sh scripts/construir_haskell.sh build
 sh scripts/construir_haskell.sh check
-python3 -m unittest discover -s tests -v
+sh scripts/construir_haskell.sh resources
+sh scripts/construir_haskell.sh sync-check
+LATINE_LEGE_BUILD="$PWD/core/dist-build/latine-lege-build" python3 -m unittest discover -s tests -v
 node tests/vocabulary-model.cjs # Node nativo; sem pacotes
 # Opcionais, com Playwright disponível:
 PLAYWRIGHT_CHANNEL=chrome node tests/indices-browser.cjs
