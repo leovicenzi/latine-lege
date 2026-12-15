@@ -1,6 +1,6 @@
 # Recursos latinos: triagem técnica e documental
 
-Foram examinados arquivos oficiais de revisões fixas ([consultas e hashes](consultas.json)), não apenas páginas de apresentação. A etapa foi documental: não compilamos analisadores, importamos bancos, rodamos treino ou medimos acurácia. Nenhum pacote, dado externo ou serviço entrou na distribuição. “Pode funcionar localmente” não significa “pronto para embutir” nem “licença aprovada”.
+Foram examinados arquivos oficiais de revisões fixas ([consultas e hashes](consultas.json)), não apenas páginas de apresentação. Esta triagem foi documental: nela não compilamos analisadores, importamos bancos, rodamos treino ou medimos acurácia. A execução posterior e isolada de Whitaker em cinco consultas está relatada no [piloto](PILOTO.md). Nenhum pacote, dado externo ou serviço entrou na distribuição. “Pode funcionar localmente” não significa “pronto para embutir” nem “licença aprovada”.
 
 | Recurso | Papel útil | Integração local possível | Condição antes de incorporar |
 |---|---|---|---|
