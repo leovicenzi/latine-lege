@@ -193,8 +193,8 @@ reservedRows = do
       _ -> die "Linha da reserva inválida"
     normalKey x = checkedGraphicalWord x == Right x && normalize x == x
 
-reportReserve :: [Reference] -> IO ()
-reportReserve previous = do
+reportReserve :: Bool -> [Reference] -> IO ()
+reportReserve export previous = do
   reserved <- reservedRows
   seen <- S.fromList <$> mapM (\(_,s,_) -> query s) previous
   keys <- mapM (\(_,s,_) -> query s) reserved
@@ -205,8 +205,15 @@ reportReserve previous = do
       distinct = S.fromList keys
       counts = [length reserved,assigned,length reserved-assigned,S.size distinct
                ,length (filter (`S.notMember` seen) keys),S.size (S.difference distinct seen)]
-  putStrLn "[ocorrências, alvos atribuídos, pendentes, chaves distintas, ocorrências de chaves novas, chaves novas distintas]"
-  print counts
+  if export then do
+    TIO.putStrLn "recorte\tlivro\tcapitulo\tversiculo\tpalavra\tconsulta\talvo"
+    forM_ (zip reserved keys) $ \(((v,w),_,decision),k) -> do
+      let slice = if S.member k seen then "reserva-vista" else "reserva-nova"
+          target = case decision of Withheld -> "-"; Assigned l _ -> l
+      TIO.putStrLn (T.intercalate "\t" [slice,"Genesis","2",T.pack (show v),T.pack (show w),k,target])
+  else do
+    putStrLn "[ocorrências, alvos atribuídos, pendentes, chaves distintas, ocorrências de chaves novas, chaves novas distintas]"
+    print counts
 
 main :: IO ()
 main = do
@@ -228,5 +235,6 @@ main = do
         forM_ rows $ \((b,c,v,w),s,l) -> do
           k <- query s
           TIO.putStrLn (T.intercalate "\t" ([slice,b] ++ map (T.pack . show) [c,v,w] ++ [k,l]))
-    ["--reserva"] -> reportReserve (development ++ control)
-    _ -> die "Uso: Piloto.hs [--referencia | --reserva]"
+    ["--reserva"] -> reportReserve False (development ++ control)
+    ["--reserva-tsv"] -> reportReserve True (development ++ control)
+    _ -> die "Uso: Piloto.hs [--referencia | --reserva | --reserva-tsv]"

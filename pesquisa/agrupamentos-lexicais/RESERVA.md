@@ -24,7 +24,7 @@ Congelada em 2026-12-16 UTC, a partir do corpus da revisão `e07a479`. Os cinco 
 - `Phison` e `Hévilath` são nomes próprios na passagem. Os rótulos editoriais `phison` e `hevilath` servem à avaliação do reconhecimento, sem identificar rios, povos, lugares ou tradições históricas.
 - `visu` em `pulchrum visu` fica pendente: a leitura de supino de `video` é plausível, mas a análise nominal de `visus` não será descartada automaticamente. Em `in médio paradísi`, fica em aberto o tratamento lexical da forma substantivada (`medius` ou `medium` como entrada própria). Em `sciéntiæ boni et mali`, o sentido geral é inteligível; a convenção entre adjetivo substantivado e entrada nominal independente não está decidida. Esses quatro casos ficam dentro das 78 ocorrências. Não há classificação global de caso ou sentido.
 
-## Protocolo da próxima avaliação
+## Protocolo congelado antes da avaliação
 
 1. Guardar a revisão congelada e emitir as 62 chaves usando o mesmo pré-processamento empregado no desenvolvimento. Consultar a forma inteira nos três perfis, mesmo com hospedeiro declarado; se houver um ensaio com consulta suplementar do hospedeiro, reportá-lo separadamente.
 2. Reportar presença e número de entradas reportadas para **78 tokens**. Calcular recuperação do alvo editorial nos **74 atribuídos**, exibindo também os quatro pendentes e a faixa de chaves já vistas versus novas. Não usar os pendentes como acertos, erros nem ausência de saída do analisador.
@@ -40,4 +40,4 @@ runghc -Wall -Werror -icore/build-src -icore/json-src \
   pesquisa/agrupamentos-lexicais/Piloto.hs --reserva
 ```
 
-O verificador exige o SHA-256 da referência (`cddfeb038e3c28cad85f10ce5c93942766ca51a476bd817465859f6bfab67ceb`) e da transcrição de Gênesis (`91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481`), verifica a sequência integral dos tokens e as duas declarações de hospedeiro, e calcula os denominadores. Nesta etapa **não foram executados analisadores externos sobre a reserva**. Não houve mudança nas lições, no índice ou na distribuição.
+O verificador exige o SHA-256 da referência (`cddfeb038e3c28cad85f10ce5c93942766ca51a476bd817465859f6bfab67ceb`) e da transcrição de Gênesis (`91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481`), verifica a sequência integral dos tokens e as duas declarações de hospedeiro, e calcula os denominadores. Nenhum analisador externo foi executado sobre a reserva antes do commit de congelamento `448cf35`. A [avaliação posterior](RESULTADO-RESERVA.md) preserva este protocolo e o TSV original. Não houve mudança nas lições, no índice ou na distribuição.

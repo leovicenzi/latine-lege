@@ -16,15 +16,23 @@ data Source = Words | Collatinus deriving Eq
 data Entry = Entry Text Text Text deriving (Eq, Ord)
 data Row = Row Text Text Text Text -- recorte, endereço, consulta, alvo
 
-rows :: Text -> Either String [Row]
-rows input = case T.lines input of
+data Sample = Development | Reserved deriving Eq
+
+rows :: Sample -> Text -> Either String [Row]
+rows sample input = case T.lines input of
   "recorte\tlivro\tcapitulo\tversiculo\tpalavra\tconsulta\talvo":rest -> do
     rs <- mapM row rest
     let ids = S.fromList [i | Row _ i _ _ <- rs]
         count s = length [() | Row p _ _ _ <- rs, p == s]
-    if count "desenvolvimento" == 91 && count "contrastes" == 6
-        && S.size ids == 97 && length rs == 97
-      then Right rs else Left "Recorte ou endereços divergentes"
+        keys = S.fromList [q | Row _ _ q _ <- rs]
+        pending = length [() | Row _ _ _ "-" <- rs]
+        valid = case sample of
+          Development -> count "desenvolvimento" == 91 && count "contrastes" == 6
+            && length rs == 97 && pending == 0
+          Reserved -> count "reserva-nova" == 61 && count "reserva-vista" == 17
+            && length rs == 78 && pending == 4 && S.size keys == 62
+            && all (\(Row _ i _ _) -> "Genesis/2/" `T.isPrefixOf` i) rs
+    if valid && S.size ids == length rs then Right rs else Left "Recorte ou endereços divergentes"
   _ -> Left "Cabeçalho da referência inválido"
   where
     row line = case T.splitOn "\t" line of
@@ -100,19 +108,58 @@ report reference (source,name,table) =
     forM_ xs $ \(i,q,l,es) -> unless (hit True l es) $
       TIO.putStrLn (T.intercalate "\t" [i,q,l,if S.null es then "sem entrada" else "sem alvo mapeado"])
 
-main :: IO ()
-main = do
-  args <- getArgs
-  case args of
-    [ref,ww,base,ext] -> do
-      rs <- TIO.readFile ref >>= either die pure . rows
+-- Na reserva, o relativo tem de ser identificado como tal. O cabeçalho
+-- anônimo de Words não basta; não identificamos um lema pela glosa.
+reservedMatch :: Source -> Bool -> Text -> Entry -> Bool
+reservedMatch Collatinus _ "qui" (Entry ident _ _) = ident == "qui2"
+reservedMatch Words _ "qui" (Entry _ _ description) = "qui, quae, quod  PRON" `T.isPrefixOf` description
+reservedMatch source remap target e = matches source remap target e
+
+reservedSlices :: [Row] -> [(Text,[Row])]
+reservedSlices rs = ("reserva",rs) : [(k, [r | r@(Row s _ _ _) <- rs, s == k])
+                                    | k <- ["reserva-nova","reserva-vista"]]
+
+reportReserved :: [Row] -> Output -> IO ()
+reportReserved reference (source,name,table) = do
+  forM_ (reservedSlices reference) $ \(slice,rs) -> do
+    let xs = [(l,table M.! q) | Row _ _ q l <- rs]
+        assigned = [(l,es) | (l,es) <- xs, l /= "-"]
+        hit remap = length [(l,es) | (l,es) <- assigned, any (reservedMatch source remap l) es]
+    putStrLn $ name ++ " / " ++ T.unpack slice ++ ": " ++ show
+      [length xs, length assigned, length xs-length assigned, length (filter (S.null . snd) xs)
+      ,length (filter ((== 1) . S.size . snd) xs), length (filter ((> 1) . S.size . snd) xs)
+      ,hit False, hit True]
+  forM_ reference $ \(Row _ i q l) -> do
+    let es = table M.! q
+    unless (l == "-" || any (reservedMatch source True l) es) $
+      TIO.putStrLn (T.intercalate "\t" [i,q,l,if S.null es then "sem entrada" else "sem alvo mapeado"])
+
+compareFiles :: Sample -> FilePath -> FilePath -> FilePath -> FilePath -> IO ()
+compareFiles sample ref ww base ext = do
+  rs <- TIO.readFile ref >>= either die pure . rows sample
+  let keys = S.fromList [q | Row _ _ q _ <- rs]
+  outputs <- mapM (load keys)
+    [(Words,"Words",ww),(Collatinus,"Collatinus base",base),(Collatinus,"Collatinus extensão",ext)]
+  case sample of
+    Development -> do
       putStrLn "[ocorrências, sem entrada, uma entrada, várias entradas, alvo direto, alvo após equivalências]"
-      let keys = S.fromList [q | Row _ _ q _ <- rs]
-      outputs <- mapM (load keys)
-        [(Words,"Words",ww),(Collatinus,"Collatinus base",base),(Collatinus,"Collatinus extensão",ext)]
       mapM_ (report rs) outputs
       let covered q l (source,_,es) = any (matches source True l) (es M.! q)
       forM_ ["desenvolvimento","contrastes"] $ \slice -> do
         let n = length [() | Row s _ q l <- rs, s == slice, any (covered q l) outputs]
         TIO.putStrLn ("Ao menos um perfil / " <> slice <> ": " <> T.pack (show n))
-    _ -> die "Uso: Comparar.hs referencia.tsv words.txt collatinus.txt collatinus-ext.txt"
+    Reserved -> do
+      putStrLn "[ocorrências, atribuídas, pendentes, sem entrada, uma entrada, várias entradas, alvo direto, alvo após equivalências]"
+      mapM_ (reportReserved rs) outputs
+      let covered q l (source,_,es) = any (reservedMatch source True l) (es M.! q)
+      forM_ (reservedSlices rs) $ \(slice,subset) -> do
+        let n = length [() | Row _ _ q l <- subset, l /= "-", any (covered q l) outputs]
+        TIO.putStrLn ("Ao menos um perfil / " <> slice <> ": " <> T.pack (show n))
+
+main :: IO ()
+main = do
+  args <- getArgs
+  case args of
+    [ref,ww,base,ext] -> compareFiles Development ref ww base ext
+    ["--reserva",ref,ww,base,ext] -> compareFiles Reserved ref ww base ext
+    _ -> die "Uso: Comparar.hs [--reserva] referencia.tsv words.txt collatinus.txt collatinus-ext.txt"
