@@ -9,7 +9,7 @@ const prototype = path.join(root,'dist/ux-leitura/index.html');
 const library = 'adendos/genesis-1-1/index.html';
 const publicSite = 'https://leovicenzi.github.io/latine-lege/';
 
-async function check(browser,url,destination,isolated) {
+async function check(browser,url,destination,isolated,{anchor,label,alternative,gloss}) {
   const context = await browser.newContext({offline:!isolated,viewport:{width:320,height:740}});
   try {
     if (isolated) {
@@ -26,13 +26,17 @@ async function check(browser,url,destination,isolated) {
     await page.click('#mark');
     await page.click('#more summary');
     assert.equal(await page.isVisible('#external-note'),isolated);
-    if (!isolated) assert.equal(await page.locator('#flexion-fallback a').getAttribute('href'),publicSite+library+'#flexoes-3');
-    const [popup] = await Promise.all([page.waitForEvent('popup'),page.getByRole('link',{name:/^Consultar flexões/}).click()]);
-    await popup.waitForFunction(()=>document.getElementById('flexoes-3')?.open);
-    assert.equal(popup.url(),destination+'#flexoes-3');
+    if (!isolated) {
+      await page.click('#library-fallback summary');
+      const fallback = page.locator('#public-word-links').getByRole('link',{name:alternative});
+      assert.equal(await fallback.getAttribute('href'),publicSite+library+'#'+anchor);
+    }
+    const [popup] = await Promise.all([page.waitForEvent('popup'),page.locator('#word-links').getByRole('link',{name:label}).click()]);
+    await popup.waitForFunction(id=>document.getElementById(id)?.open,anchor);
+    assert.equal(popup.url(),destination+'#'+anchor);
     assert.equal(await popup.evaluate(()=>window.opener),null);
     await popup.close();
-    assert.match(await page.textContent('#gloss'),/criou/i);
+    assert.equal(await page.textContent('#gloss'),gloss);
     assert.equal(await page.getAttribute('#mark','aria-pressed'),'true');
   } finally { await context.close(); }
 }
@@ -45,14 +49,18 @@ async function check(browser,url,destination,isolated) {
   try {
     const browser = await chromium.launch();
     try {
-      for(const prefix of ['','continuo/']) {
-        const hash = '#'+prefix+'Genesis/1/1/3';
-        await check(browser,pathToFileURL(prototype).href+hash,pathToFileURL(path.join(root,library)).href,false);
-        const preview = `http://127.0.0.1:${server.address().port}`;
-        assert.equal((await fetch(preview+'/'+library)).status,404);
-        await check(browser,preview+'/index.html'+hash,publicSite+library,true);
+      const cases = [
+        {position:3,anchor:'flexoes-3',label:/^Consultar flexões/,alternative:/^Flexões/,gloss:'criou'},
+        {position:1,anchor:'etimologia-1',label:/^Investigar a etimologia/,alternative:/^Etimologia/,gloss:'em'}
+      ];
+      const preview = `http://127.0.0.1:${server.address().port}`;
+      assert.equal((await fetch(preview+'/'+library)).status,404);
+      for(const prefix of ['','continuo/']) for(const sample of cases) {
+        const hash = '#'+prefix+'Genesis/1/1/'+sample.position;
+        await check(browser,pathToFileURL(prototype).href+hash,pathToFileURL(path.join(root,library)).href,false,sample);
+        await check(browser,preview+'/index.html'+hash,publicSite+library,true,sample);
       }
-      console.log('Flexões: ficha aberta, nova aba e marca preservada em file:// e na prévia HTTP isolada, nos dois modos.');
+      console.log('Flexões e etimologia: fichas abertas, nova aba e marca preservada em file:// e na prévia HTTP isolada, nos dois modos.');
     } finally { await browser.close(); }
   } finally { server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

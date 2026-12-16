@@ -136,15 +136,17 @@
       const earlier = [...previous.words].reverse().find(w=>w.lemma === word.lemma);
       $('encounter').append(node('small',`Mesmo lema em ${previous.reference}`),quotation(previous,earlier));
     }
-    const links = [link('Investigar a etimologia',library(`etimologia-${index+1}`)),
-      link('Comparar traduções desta palavra',library(`palavra-${index+1}`))];
-    const flexion = `flexoes-${index+1}`;
-    if (current.verse === 1) links.unshift(link('Consultar flexões',library(flexion)));
-    const fallback = $('flexion-fallback');
-    fallback.hidden = isolated || current.verse !== 1;
-    fallback.replaceChildren();
-    if (!fallback.hidden) fallback.append('Se a cópia local não abrir: ',
-      link('ver a ficha no site público',publicSite+`adendos/genesis-1-1/index.html#${flexion}`));
+    const sections = [
+      ['Investigar a etimologia', `etimologia-${index+1}`, 'Etimologia'],
+      ['Comparar traduções desta palavra', `palavra-${index+1}`, 'Traduções']
+    ];
+    if (current.verse === 1) sections.unshift(['Consultar flexões', `flexoes-${index+1}`, 'Flexões']);
+    const links = sections.map(([label,section])=>link(label,library(section)));
+    const fallback = $('library-fallback');
+    fallback.hidden = isolated;
+    fallback.open = false;
+    $('public-word-links').replaceChildren(...sections.map(([,section,label])=>
+      link(label,publicSite+`adendos/genesis-1-${current.verse}/index.html#${section}`)));
     links.push(link('Consultar ocorrências no leitor completo',route('index.html'+address(current,index))));
     $('word-links').replaceChildren(...links,node('small','↗ Nova aba. Feche-a para voltar a esta palavra.'));
     if (continuous) revealInline(trigger,word.surface);
