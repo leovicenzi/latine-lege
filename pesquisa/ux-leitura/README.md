@@ -1,0 +1,57 @@
+# Reformulação do Latine Lege — plano de trabalho
+
+Objetivo: conseguir ler um trecho da Vulgata com progressivamente menos ajuda. **Não é necessário visitar uma biblioteca, fazer um exercício nem interpretar uma estatística para passar ao versículo seguinte.** A auditoria toma como base `782c297`. Esta pasta é de pesquisa; não está na lista de publicação do Pages.
+
+## Sequência, entregas e critérios de passagem
+
+### 1. Inventariar antes de mover — realizado para a experiência ativa
+
+1. Abrir o leitor em `file://`, sem rede. Listar entradas, controles, destinos, estados vazios, saídas secundárias e alternativas sem JS. Não tratar protótipos arquivados como funcionalidades.
+2. Rastrear cada família de conteúdo até a fonte editorial, o gerador e a superfície. Separar texto, glosa, tradução, observação gramatical e interpretação. Identificar as diferenças de cobertura entre livros, lições e bibliotecas.
+3. Conferir o DOM gerado, inclusive conteúdo recolhido. Entrega: [inventário](INVENTARIO-CONTEUDO.md). Critério: cada superfície tem tarefa, procedência, limites e responsável pela informação.
+
+### 2. Classificar sobreposições — primeira passagem realizada
+
+1. Comparar passagens correspondentes, não só títulos. Procurar coincidências literais e comparar a finalidade das explicações e perguntas. Anotar casos em que uma diferença é intencional.
+2. Distinguir fonte duplicada, acesso duplicado, repetição pedagógica, alternativa acessível e material complementar. Não deduplicar por semelhança algorítmica.
+3. Definir a apresentação principal e o acesso secundário. Entrega: [matriz de redundâncias](AUDITORIA-REDUNDANCIAS.md). A colação de cada ficha histórica e de seus direitos permanece uma tarefa editorial anterior a qualquer exclusão, não uma conclusão deste diagnóstico.
+
+### 3. Percorrer tarefas — linha de base técnica realizada
+
+1. Testar início, consulta de palavra, frase, tradução, avanço, retorno, revisão e passagem sem apoio. Repetir no computador e em telas estreitas; inspecionar foco e rolagem.
+2. Distinguir ação necessária, distância visual e mudança de página. Registrar onde a referência, o leitor ou uma seleção podem se perder.
+3. Entrega: [15 trajetos e medições](JORNADAS-UX.md). São observações técnicas, não entrevistas nem prova de que alguém aprendeu.
+
+### 4. Projetar a arquitetura — hipótese para comparação
+
+1. Usar a passagem como endereço central. O caminho principal é **ler → pedir uma pista se necessário → reler → avançar**. Da palavra, voltar à mesma palavra. Da revisão, voltar à leitura sem perder a seleção. Da biblioteca, fechar a nova aba e reencontrar a passagem intacta.
+2. Testar três intenções: **Ler** (início), **Revisar** (seleção da sessão) e **Explorar** (aprofundamento contextual). A biblioteca é um destino de Explorar, não uma etapa. Não decidir ainda se merece também uma quarta entrada global. Comparar com as quatro abas atuais.
+3. Definir profundidade: 0 texto; 1 glosa e pista; 2 tradução, construção, contraste e recuperação; 3 flexão, concordância e etimologia; 4 edições, comentários e fontes. Profundidade não significa número obrigatório de cliques.
+4. Preservar duas estratégias: o iniciante recebe uma instrução curta de uso; o leitor autônomo pode seguir sem ajuda. Sem escolha de perfil, pontuação, cadastro ou percurso compulsório.
+5. Definir contrato de navegação: referência visível, URL copiável, ações compatíveis com a cobertura real, nomes explícitos para saídas e volta por teclado. Versículo sem apoio: continuar a ler, sem substituir o conteúdo por outro versículo. Dados da sessão não passam entre páginas.
+
+### 5. Prototipar Gn 1,1–3 — primeira implementação separada
+
+1. Validar a mesma transcrição, anotações e lições com os módulos Haskell existentes. Gerar em `dist/ux-leitura/`, sem `sync`, sem mudar o leitor público, sem trazer pesquisas ou o atlas para a página.
+2. Mostrar primeiro o latim. Expor tradução própria e construção separadamente; manter Matos Soares identificado. Concentrar significado, pista, encontro anterior e marca de revisão numa única consulta de palavra. Não carregar índices globais por mero foco.
+3. Usar os lemas anotados e a ordem real do texto para apontar encontros anteriores no recorte. Não confundir “apareceu antes” com “você leu” ou “aprendeu”. Não preencher glosas automaticamente.
+4. Oferecer saídas ancoradas à palavra ou à seção da biblioteca, revisão com respostas recolhidas e continuação explícita para Gn 1,4 no leitor completo. Preservar o original para comparação e saída de emergência.
+5. Exercitar o protótipo em arquivo local, teclado, celular, tema, impressão, bloqueio de armazenamento e sem JS. Registrar o que **não** foi incorporado, em vez de chamar o piloto de substituto do leitor.
+
+### 6. Comparar e observar com leitores — aprovação pendente
+
+1. Comparar a versão de referência e o protótipo nas mesmas larguras e tarefas; incluir também texto ampliado, navegador alternativo e leitor de tela. Não tratar menos cliques como sinônimo de compreensão.
+2. Fazer sessões consentidas, sem coleta automática. Alternar a ordem das versões entre participantes. Pedir a principiantes e leitores experientes que encontrem a primeira frase, expliquem `Dei` com ajuda, retornem do comentário, revejam uma palavra e prossigam. Perguntar o que parecia obrigatório e o que esperavam de cada controle. Não ensinar o caminho antes da tarefa.
+3. Anotar, com consentimento, conclusão sem ajuda, hesitações, erros de destino e retorno ao ponto correto. Para aprendizagem, observar separadamente se conseguem reler e reconhecer uma forma em outro contexto. Não inferir domínio de cliques ou de uma sessão.
+4. Decidir entre uma passagem focal e capítulo contínuo, entre três e quatro entradas globais e entre painel e diálogo móvel. Critério mínimo: sem regressão no retorno, texto íntegro, funções essenciais alcançáveis por teclado e sem exigir estudo da biblioteca. Divergências devem gerar nova iteração.
+
+### 7. Migrar gradualmente — não iniciado na produção
+
+1. Só depois da comparação, decidir o que incorporar. Começar pelo vínculo correto de biblioteca e retorno por referência. Preservar URLs e fragmentos históricos, incluindo `licoes.html`.
+2. Consolidar consulta de palavra e acesso à tradução. Revalidar seleção de livro/capítulo, todos os 73 livros, estados sem apoio e transição Gn 1,3 → 1,4 → 1,8. Não remover modos de leitura por não aparecerem no piloto.
+3. Integrar revisão e Explorar sem perder as marcas em memória. Se houver mudança de arquitetura, manter acesso explícito a estatísticas, índices avançados, gramática independente e documentação.
+4. Só consolidar textos com equivalência e procedência confirmadas. Regenerar pelo Haskell, conferir diffs, paridade de dados e rotas, executar testes e validar o pacote do Pages. Verificar a versão publicada. Cada fatia precisa de commit reversível, sem misturar revisão de conteúdo ou mudança de corpus.
+
+## Limites da decisão
+
+O piloto não autoriza apagar páginas, tornar o percurso linear obrigatório, expandir lições, alterar índices ou publicar uma nova arquitetura automaticamente. O resultado desejável é uma ajuda mais fácil de encontrar e de dispensar, sem empobrecer o estudo aprofundado.
