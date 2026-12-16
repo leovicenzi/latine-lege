@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Research baseline only; no contextual disambiguation or production output.
+module Main where
+
 import Control.Monad (forM_, unless)
 import qualified Data.ByteString as B
 import qualified Data.Map.Strict as M

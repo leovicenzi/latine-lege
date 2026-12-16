@@ -1,12 +1,15 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Avaliação de saídas locais, não componente de produção. Não escolhe lemas.
-import Control.Monad (forM_, unless)
+import Control.Monad (forM_, unless, when)
+import qualified Data.ByteString as B
 import Data.Char (isAsciiUpper)
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import Data.Text (Text)
 import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
 import qualified Data.Text.IO as TIO
+import LatineLege.Build.Hash (sha256)
 import LatineLege.Build.Unicode (normalize)
 import System.Environment (getArgs)
 import System.Exit (die)
@@ -156,10 +159,55 @@ compareFiles sample ref ww base ext = do
         let n = length [() | Row _ _ q l <- subset, l /= "-", any (covered q l) outputs]
         TIO.putStrLn ("Ao menos um perfil / " <> slice <> ": " <> T.pack (show n))
 
+-- Auditoria pós-avaliação. Não participa de matches nem de reservedMatch.
+data Profile = Whitaker | Base | Extended deriving (Eq, Show)
+data Reason = VerbVariant | NumeralSpelling | ProviderKey deriving Show
+
+data Crosswalk = Crosswalk Profile Text Text Text Reason (Entry -> Bool)
+
+crosswalks :: [Crosswalk]
+crosswalks =
+  [ Crosswalk Whitaker "Genesis/2/11/7" "circuit" "circumeo" VerbVariant
+      (\(Entry _ label pos) -> label == "circueo" && "  V" `T.isInfixOf` pos)
+  , Crosswalk Whitaker "Genesis/2/10/14" "quatuor" "quattuor" NumeralSpelling
+      (\(Entry _ label pos) -> label == "quatuor" && "  NUM" `T.isInfixOf` pos)
+  , Crosswalk Extended "Genesis/2/12/12" "onychinus" "onychinus" ProviderKey
+      (\(Entry ident label pos) -> ident == "onychinus" && label == "on\x0443\&chinus" && pos == "a")
+  ] ++ [Crosswalk profile "Genesis/2/11/7" "circuit" "circumeo" VerbVariant
+          (\(Entry ident label pos) -> ident == "circueo" && label == ident && pos == "v")
+       | profile <- [Base,Extended]]
+
+snapshot :: FilePath -> String -> IO Text
+snapshot path digest = do
+  bytes <- B.readFile path
+  unless (sha256 bytes == digest) (die ("Arquivo fora do ensaio congelado: " ++ path))
+  either (die . show) pure (TE.decodeUtf8' bytes)
+
+inspectCrosswalks :: FilePath -> FilePath -> FilePath -> FilePath -> IO ()
+inspectCrosswalks ref ww base ext = do
+  rs <- snapshot ref "761181905984d66666b3f5b3cd7239eefdf6c36f253f540610f92ac7f05bf605"
+    >>= either die pure . rows Reserved
+  let profiles =
+        [(Whitaker,Words,ww,"80307c4c07ec75ddf13e6db09cbfcd40d1cb068fd658db550ca9df7b9f77de14")
+        ,(Base,Collatinus,base,"f2c4f2b346d56b729197291fc8cda82fd7af070f2757d33d9181343b2175ef6a")
+        ,(Extended,Collatinus,ext,"0c6471791e447bddcf9a22c10ffde64bd8effb0df7595dc3214bd350312e4e73")]
+  putStrLn "Hipóteses posteriores ao teste; não são decisões nem novo placar."
+  forM_ profiles $ \(profile,source,path,digest) -> do
+    table <- snapshot path digest >>= either die pure . blocks source
+    forM_ crosswalks $ \(Crosswalk owner address key target reason accepts) ->
+      when (profile == owner) $ do
+        let anchored = any (\(Row _ a k l) -> (a,k,l) == (address,key,target) && l /= "-") rs
+            entries = M.findWithDefault S.empty key table
+        unless (anchored && S.size (S.filter accepts entries) == 1
+                && not (any (reservedMatch source True target) entries))
+          (die ("Remissão incompatível com a reserva: " ++ T.unpack address))
+        TIO.putStrLn (T.intercalate "\t" [T.pack (show profile),address,key,target,T.pack (show reason)])
+
 main :: IO ()
 main = do
   args <- getArgs
   case args of
     [ref,ww,base,ext] -> compareFiles Development ref ww base ext
     ["--reserva",ref,ww,base,ext] -> compareFiles Reserved ref ww base ext
-    _ -> die "Uso: Comparar.hs [--reserva] referencia.tsv words.txt collatinus.txt collatinus-ext.txt"
+    ["--remissoes",ref,ww,base,ext] -> inspectCrosswalks ref ww base ext
+    _ -> die "Uso: Comparar.hs [--reserva | --remissoes] referencia.tsv words.txt collatinus.txt collatinus-ext.txt"
