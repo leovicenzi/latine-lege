@@ -37,7 +37,7 @@ Foi compilado o checkout `e958a5bbc17327884dacfcfe8ec5df789a30eaa4` de `mk270/wh
 | `creata` | Devolve `creo`, um substantivo e um adjetivo; a leitura verbal está entre os candidatos. |
 | `creator` | Devolve tanto `creator` substantivo quanto `creo` (análise verbal homógrafa); não resolve a ocorrência em Judite. |
 
-O alvo contextual está presente nos **seis contrastes** (cinco consultas distintas). Isso não significa seis identificações corretas: o programa recebeu formas isoladas e não efetuou nenhuma decisão contextual. A sonda não foi estendida às 91 ocorrências; **Collatinus não foi executado**. Não há resultado comparativo entre analisadores nem alegação de cobertura além dessas sondas.
+O alvo contextual está presente nos **seis contrastes** (cinco consultas distintas). Isso não significa seis identificações corretas: o programa recebeu formas isoladas e não efetuou nenhuma decisão contextual. Nesta primeira sonda isolada não executamos os 91 tokens nem Collatinus. A execução posterior sobre todo o recorte e os três perfis está na [comparação](COMPARACAO.md).
 
 ### Reprodução da sonda
 

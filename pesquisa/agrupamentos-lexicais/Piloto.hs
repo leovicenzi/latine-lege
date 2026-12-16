@@ -12,6 +12,7 @@ import LatineLege.Build.Corpus (checkedGraphicalWord)
 import LatineLege.Build.Hash (sha256)
 import LatineLege.Build.Unicode (normalize)
 import qualified LatineLege.JSON.Value as J
+import System.Environment (getArgs)
 import System.Exit (die)
 import Text.Read (readMaybe)
 
@@ -150,17 +151,30 @@ compareSlice title refs candidates = do
     putStrLn ("  não recuperado com candidato: " ++ show (a,s,l,S.toList cs))
   where
     classify (a,s,l) = do
-      k <- normalize <$> either die pure (checkedGraphicalWord s)
+      k <- query s
       pure (a,s,l,M.findWithDefault S.empty k candidates)
+
+query :: Text -> IO Text
+query surface = normalize <$> either die pure (checkedGraphicalWord surface)
 
 main :: IO ()
 main = do
   development <- localReference
   control <- contrasts
   validateReference (development ++ control)
-  family <- familyCandidates
-  inventory <- M.unionWith S.union family <$> inventoryCandidates
-  putStrLn "[ocorrências, referência recuperada, sem candidato, candidato único, vários candidatos, com candidato mas sem referência]"
-  forM_ [("Gn 1,1–7",development),("Contrastes",control)] $ \(name,rows) -> do
-    compareSlice (name ++ " / famílias") rows family
-    compareSlice (name ++ " / famílias + inventário") rows inventory
+  args <- getArgs
+  case args of
+    [] -> do
+      family <- familyCandidates
+      inventory <- M.unionWith S.union family <$> inventoryCandidates
+      putStrLn "[ocorrências, referência recuperada, sem candidato, candidato único, vários candidatos, com candidato mas sem referência]"
+      forM_ [("Gn 1,1–7",development),("Contrastes",control)] $ \(name,rows) -> do
+        compareSlice (name ++ " / famílias") rows family
+        compareSlice (name ++ " / famílias + inventário") rows inventory
+    ["--referencia"] -> do
+      TIO.putStrLn "recorte\tlivro\tcapitulo\tversiculo\tpalavra\tconsulta\talvo"
+      forM_ [("desenvolvimento",development),("contrastes",control)] $ \(slice,rows) ->
+        forM_ rows $ \((b,c,v,w),s,l) -> do
+          k <- query s
+          TIO.putStrLn (T.intercalate "\t" ([slice,b] ++ map (T.pack . show) [c,v,w] ++ [k,l]))
+    _ -> die "Uso: Piloto.hs [--referencia]"

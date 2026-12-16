@@ -1,0 +1,118 @@
+{-# LANGUAGE OverloadedStrings #-}
+-- Avaliação de saídas locais, não componente de produção. Não escolhe lemas.
+import Control.Monad (forM_, unless)
+import Data.Char (isAsciiUpper)
+import qualified Data.Map.Strict as M
+import qualified Data.Set as S
+import Data.Text (Text)
+import qualified Data.Text as T
+import qualified Data.Text.IO as TIO
+import LatineLege.Build.Unicode (normalize)
+import System.Environment (getArgs)
+import System.Exit (die)
+
+data Source = Words | Collatinus deriving Eq
+-- Identificador, rótulo visível, categoria ou descrição estrutural.
+data Entry = Entry Text Text Text deriving (Eq, Ord)
+data Row = Row Text Text Text Text -- recorte, endereço, consulta, alvo
+
+rows :: Text -> Either String [Row]
+rows input = case T.lines input of
+  "recorte\tlivro\tcapitulo\tversiculo\tpalavra\tconsulta\talvo":rest -> do
+    rs <- mapM row rest
+    let ids = S.fromList [i | Row _ i _ _ <- rs]
+        count s = length [() | Row p _ _ _ <- rs, p == s]
+    if count "desenvolvimento" == 91 && count "contrastes" == 6
+        && S.size ids == 97 && length rs == 97
+      then Right rs else Left "Recorte ou endereços divergentes"
+  _ -> Left "Cabeçalho da referência inválido"
+  where
+    row line = case T.splitOn "\t" line of
+      [s,b,c,v,w,q,l] | all (not . T.null) [s,b,c,v,w,q,l] -> Right (Row s (T.intercalate "/" [b,c,v,w]) q l)
+      _ -> Left "Linha da referência inválida"
+
+blocks :: Source -> Text -> Either String (M.Map Text (S.Set Entry))
+blocks source input = go M.empty (dropWhile T.null (T.lines input))
+  where
+    go found [] = Right found
+    go found (marker:xs) = do
+      q <- maybe (Left "Bloco sem marcador") Right (T.stripPrefix "=== " marker >>= T.stripSuffix " ===")
+      unless (not (T.null q) && M.notMember q found) (Left "Consulta vazia ou repetida")
+      let (body, rest) = break (T.isPrefixOf "=== ") xs
+      entries <- case source of
+        Collatinus -> mapM coll (filter (not . T.null) body)
+        Words -> do
+          let es = concatMap whitaker body
+          unless (not (null es) || any (T.isInfixOf "UNKNOWN") body)
+            (Left ("Saída Words sem entrada nem indicação de desconhecido: " ++ T.unpack q))
+          unless (not (any (T.isInfixOf "MORE - hit RETURN") body)) (Left "Saída paginada de Words")
+          pure es
+      go (M.insert q (S.fromList entries) found) rest
+    coll line = case T.splitOn "\t" line of
+      [key,label,pos] | not (T.null key || T.null label) -> Right (Entry key (normalizedLabel label) pos)
+      _ -> Left "Linha de Collatinus inválida"
+    whitaker line = case result of
+      (description, code) | T.length code == 7 && T.head code == '[' && T.last code == ']'
+        && T.all isAsciiUpper (T.take 5 (T.drop 1 code)) ->
+          let signature = T.strip description
+          in [Entry (signature <> " " <> code) (normalizedLabel signature) signature]
+      _ -> []
+      where
+        result = let (desc,tailText) = T.breakOn "[" line in (desc,T.take 7 tailText)
+
+normalizedLabel :: Text -> Text
+normalizedLabel = normalize . T.takeWhile (\c -> c /= ',' && c /= ' ') . T.strip
+
+matches :: Source -> Bool -> Text -> Entry -> Bool
+matches source reconciled target (Entry ident label pos) = case (source,target) of
+  (Collatinus,"os:osso") -> ident == "os"
+  (Collatinus,"os:boca") -> ident == "os2"
+  (Words,"os:osso") -> "os, ossis  N" `T.isPrefixOf` pos
+  (Words,"os:boca") -> "os, oris  N" `T.isPrefixOf` pos
+  (Collatinus,"princeps") -> label == target && pos == "n"
+  (Words,"princeps") -> label == target && "  N " `T.isInfixOf` pos
+  (Collatinus,"creator") -> label == target && pos == "n"
+  (Words,"creator") -> label == target && "  N " `T.isInfixOf` pos
+  (Collatinus,"a") -> label == target && pos == "r"
+  (Words,"a") -> (label == target || (reconciled && label == "ab")) && "PREP  ABL" `T.isInfixOf` pos
+  (Collatinus,"quod") -> label == target && T.isInfixOf "c" pos
+  (Words,"quod") -> label == target && "  CONJ" `T.isInfixOf` pos
+  (Words,"tenebrae") -> label == target || (reconciled && label == "tenebra" && "  N " `T.isInfixOf` pos)
+  _ -> label == target
+
+type Output = (Source, String, M.Map Text (S.Set Entry))
+
+load :: S.Set Text -> (Source, String, FilePath) -> IO Output
+load keys (source,name,path) = do
+  table <- TIO.readFile path >>= either die pure . blocks source
+  unless (M.keysSet table == keys) (die (name ++ ": consultas faltantes ou inesperadas"))
+  pure (source,name,table)
+
+report :: [Row] -> Output -> IO ()
+report reference (source,name,table) =
+  forM_ ["desenvolvimento","contrastes"] $ \slice -> do
+    let xs = [(i,q,l,table M.! q) | Row s i q l <- reference, s == slice]
+        count p = length (filter (\(_,_,l,es) -> p l es) xs)
+        hit allow l = any (matches source allow l)
+    putStrLn $ name ++ " / " ++ T.unpack slice ++ ": " ++ show
+      [length xs, count (\_ -> S.null), count (\_ es -> S.size es == 1)
+      , count (\_ es -> S.size es > 1), count (hit False), count (hit True)]
+    forM_ xs $ \(i,q,l,es) -> unless (hit True l es) $
+      TIO.putStrLn (T.intercalate "\t" [i,q,l,if S.null es then "sem entrada" else "sem alvo mapeado"])
+
+main :: IO ()
+main = do
+  args <- getArgs
+  case args of
+    [ref,ww,base,ext] -> do
+      rs <- TIO.readFile ref >>= either die pure . rows
+      putStrLn "[ocorrências, sem entrada, uma entrada, várias entradas, alvo direto, alvo após equivalências]"
+      let keys = S.fromList [q | Row _ _ q _ <- rs]
+      outputs <- mapM (load keys)
+        [(Words,"Words",ww),(Collatinus,"Collatinus base",base),(Collatinus,"Collatinus extensão",ext)]
+      mapM_ (report rs) outputs
+      let covered q l (source,_,es) = any (matches source True l) (es M.! q)
+      forM_ ["desenvolvimento","contrastes"] $ \slice -> do
+        let n = length [() | Row s _ q l <- rs, s == slice, any (covered q l) outputs]
+        TIO.putStrLn ("Ao menos um perfil / " <> slice <> ": " <> T.pack (show n))
+    _ -> die "Uso: Comparar.hs referencia.tsv words.txt collatinus.txt collatinus-ext.txt"
