@@ -8,14 +8,23 @@
   let continuous = false;
   const inline = $('inline');
   const address = (lesson,index) => `#Genesis/1/${lesson.verse}${index === undefined ? '' : `/${index+1}`}`;
-  const library = section => `../../adendos/genesis-1-${current.verse}/index.html#${section}`;
+  // Prévia HTTP isolada: os arquivos irmãos ficam fora da raiz servida.
+  const isolated = /^https?:$/.test(location.protocol) &&
+    !/\/dist\/ux-leitura\/(?:index\.html)?$/.test(location.pathname);
+  const publicSite = 'https://leovicenzi.github.io/latine-lege/';
+  const route = path => (isolated ? publicSite : '../../')+path;
+  const library = section => route(`adendos/genesis-1-${current.verse}/index.html#${section}`);
+  if (isolated) {
+    $('external-note').hidden = false;
+    $('continue').href = route('index.html#Genesis/1/4');
+  }
   const node = (tag,text) => {
     const el = document.createElement(tag);
     el.textContent = text;
     return el;
   };
   const link = (label,href) => {
-    const el = node('a',label+' ↗');
+    const el = node('a',label+(isolated ? ' · site público ↗' : ' ↗'));
     el.href = href;
     el.target = '_blank';
     el.rel = 'noopener';
@@ -27,7 +36,7 @@
     if (location.hash !== hash) {
       try { history.replaceState(null,'',hash); } catch { /* URL opcional no modo arquivo. */ }
     }
-    $('full').href = '../../index.html'+target;
+    $('full').href = route('index.html'+target);
   }
   function openSection(id,heading,trigger) {
     origin = trigger;
@@ -129,8 +138,14 @@
     }
     const links = [link('Investigar a etimologia',library(`etimologia-${index+1}`)),
       link('Comparar traduções desta palavra',library(`palavra-${index+1}`))];
-    if (current.verse === 1) links.unshift(link('Consultar flexões',library(`flexoes-${index+1}`)));
-    links.push(link('Consultar ocorrências no leitor completo','../../index.html'+address(current,index)));
+    const flexion = `flexoes-${index+1}`;
+    if (current.verse === 1) links.unshift(link('Consultar flexões',library(flexion)));
+    const fallback = $('flexion-fallback');
+    fallback.hidden = isolated || current.verse !== 1;
+    fallback.replaceChildren();
+    if (!fallback.hidden) fallback.append('Se a cópia local não abrir: ',
+      link('ver a ficha no site público',publicSite+`adendos/genesis-1-1/index.html#${flexion}`));
+    links.push(link('Consultar ocorrências no leitor completo',route('index.html'+address(current,index))));
     $('word-links').replaceChildren(...links,node('small','↗ Nova aba. Feche-a para voltar a esta palavra.'));
     if (continuous) revealInline(trigger,word.surface);
     else openSection('word',word.surface,trigger);
@@ -233,7 +248,7 @@
     $('previous').disabled = lesson.verse === 1;
     $('next').hidden = continuous || lesson.verse === lessons.length;
     $('continue').hidden = !$('next').hidden;
-    $('static').href = `../../licoes.html#Genesis-1-${lesson.verse}`;
+    $('static').href = route(`licoes.html#Genesis-1-${lesson.verse}`);
     for (const d of document.querySelectorAll('#reader details')) d.open = false;
     $('reading').textContent = lesson.reading;
     $('matos').textContent = lesson.translation;

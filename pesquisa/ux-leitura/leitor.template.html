@@ -12,7 +12,7 @@
   <nav aria-label="Consultas da leitura" hidden><button id="review">Revisar <span id="count"></span></button><button id="explore">Explorar</button></nav>
 </header>
 <main>
-  <noscript>{{LATIM}}<a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript</a></noscript>
+  <noscript>{{LATIM}}<p><a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript na cópia local</a> · <a href="https://leovicenzi.github.io/latine-lege/licoes.html#Genesis-1-1" target="_blank" rel="noopener">Lições no site público (internet, nova aba)</a></p></noscript>
   <article id="reader" hidden>
     <div class="locator"><h1 id="reference" tabindex="-1"></h1><button id="mode">Ler em sequência</button></div>
     <p class="latin" id="latin" lang="la"></p>
@@ -35,6 +35,7 @@
   <footer><a id="full" href="../../index.html" target="_blank" rel="noopener">Leitor completo ↗</a>
     <a id="static" href="../../licoes.html" target="_blank" rel="noopener">Lições sem JavaScript ↗</a>
     <small>↗ Abre em nova aba. Feche-a para retomar a leitura aqui.</small>
+    <small id="external-note" hidden>Nesta prévia isolada, bibliotecas e lições abrem no site público e precisam de internet.</small>
   </footer>
 </main>
 <dialog aria-labelledby="heading" id="panel">
@@ -43,7 +44,7 @@
     <p id="gloss"></p><p id="hint"></p>
     <button id="mark" aria-pressed="false"></button>
     <p id="encounter"></p>
-    <details id="more"><summary>Aprofundar esta palavra</summary><p id="lemma"></p><div id="word-links" class="links"></div></details>
+    <details id="more"><summary>Aprofundar esta palavra</summary><p id="lemma"></p><div id="word-links" class="links"></div><small id="flexion-fallback" hidden></small></details>
   </section>
   <section id="cards" hidden></section>
   <section id="library" hidden><div class="links" id="passage-links"></div></section>
