@@ -157,6 +157,57 @@ compareSlice title refs candidates = do
 query :: Text -> IO Text
 query surface = normalize <$> either die pure (checkedGraphicalWord surface)
 
+data ReservedDecision = Withheld | Assigned Text (Maybe Text)
+
+type ReservedRow = ((Int,Int), Text, ReservedDecision)
+
+reservedRows :: IO [ReservedRow]
+reservedRows = do
+  raw <- frozen (scope ++ "reserva-gn2.tsv")
+    "cddfeb038e3c28cad85f10ce5c93942766ca51a476bd817465859f6bfab67ceb"
+  rs <- case T.lines raw of
+    "versiculo\tpalavra\tsuperficie\tdecisao\tlema\thospedeiro":xs -> mapM parse xs
+    _ -> die "Cabeçalho da reserva inválido"
+  source <- frozen "corpus/vulgate/Genesis.txt"
+    "91fa21537870772741d8cae263ffddbcfa1673e0bd8b8be70a9c7cedfb7e6481"
+  let verses = [(v,T.words s) | line <- T.lines source
+               , ["2",n,s] <- [T.splitOn "\t" line], Just v <- [readMaybe (T.unpack n)], v `elem` [8..12]]
+      tokens = [((v,i),s) | (v,ss) <- verses, (i,s) <- zip [1..] ss]
+      hosts = [(a,h) | (a,_,Assigned _ (Just h)) <- rs]
+  unless (map fst verses == [8..12] && length rs == 78 && [(a,s) | (a,s,_) <- rs] == tokens)
+    (die "A reserva não reproduz os versículos completos em ordem")
+  unless (hosts == [((9,1),"produxit"),((9,20),"lignum")])
+    (die "Segmentações da reserva divergiram das duas declarações")
+  pure rs
+  where
+    parse line = case T.splitOn "\t" line of
+      [v,w,s,decision,l,h] -> do
+        addr <- (,) <$> positive v <*> positive w
+        k <- query s
+        d <- case decision of
+          "pendente" | l == "-" && h == "-" -> pure Withheld
+          "atribuido" | normalKey l && (h == "-" || normalKey h && k == h <> "que") ->
+            pure (Assigned l (if h == "-" then Nothing else Just h))
+          _ -> die "Decisão da reserva incompatível com lema ou hospedeiro"
+        pure (addr,s,d)
+      _ -> die "Linha da reserva inválida"
+    normalKey x = checkedGraphicalWord x == Right x && normalize x == x
+
+reportReserve :: [Reference] -> IO ()
+reportReserve previous = do
+  reserved <- reservedRows
+  seen <- S.fromList <$> mapM (\(_,s,_) -> query s) previous
+  keys <- mapM (\(_,s,_) -> query s) reserved
+  let addresses = S.fromList [a | (a,_,_) <- previous]
+      reservedAddresses = S.fromList [("Genesis",2,v,w) | ((v,w),_,_) <- reserved]
+  unless (S.null (S.intersection addresses reservedAddresses)) (die "A reserva repete endereços do piloto")
+  let assigned = length [() | (_,_,Assigned _ _) <- reserved]
+      distinct = S.fromList keys
+      counts = [length reserved,assigned,length reserved-assigned,S.size distinct
+               ,length (filter (`S.notMember` seen) keys),S.size (S.difference distinct seen)]
+  putStrLn "[ocorrências, alvos atribuídos, pendentes, chaves distintas, ocorrências de chaves novas, chaves novas distintas]"
+  print counts
+
 main :: IO ()
 main = do
   development <- localReference
@@ -177,4 +228,5 @@ main = do
         forM_ rows $ \((b,c,v,w),s,l) -> do
           k <- query s
           TIO.putStrLn (T.intercalate "\t" ([slice,b] ++ map (T.pack . show) [c,v,w] ++ [k,l]))
-    _ -> die "Uso: Piloto.hs [--referencia]"
+    ["--reserva"] -> reportReserve (development ++ control)
+    _ -> die "Uso: Piloto.hs [--referencia | --reserva]"
