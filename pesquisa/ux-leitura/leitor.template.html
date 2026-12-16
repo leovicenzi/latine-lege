@@ -14,19 +14,23 @@
 <main>
   <noscript>{{LATIM}}<a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript</a></noscript>
   <article id="reader" hidden>
-    <div class="locator"><h1 id="reference" tabindex="-1"></h1><span class="muted">Gênesis 1,1–3 · piloto</span></div>
+    <div class="locator"><h1 id="reference" tabindex="-1"></h1><button id="mode">Ler em sequência</button></div>
     <p class="latin" id="latin" lang="la"></p>
+    <div id="sequence" hidden></div>
+    <aside id="inline" aria-labelledby="inline-title" hidden>
+      <div class="bar"><h2 id="inline-title" tabindex="-1"></h2><button id="dismiss">Voltar ao texto</button></div>
+    </aside>
     <p class="muted" id="help">Selecione uma palavra para ver o sentido aqui.</p>
     <div class="steps"><button id="previous">← Anterior</button><button class="primary" id="next">Próximo →</button>
       <a class="primary" id="continue" href="../../index.html#Genesis/1/4" target="_blank" rel="noopener" hidden>Continuar em Gn 1,4 ↗ <small>leitor completo · nova aba</small></a></div>
-    <details id="translation"><summary>Conferir a tradução</summary>
+    <div id="support"><details id="translation"><summary>Conferir a tradução</summary>
       <p class="label">Leitura própria</p><p id="reading"></p>
       <details><summary>Ver a tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
     </details>
     <details id="construction"><summary>Entender a frase</summary>
       <h2 id="title"></h2><p id="novelty"></p><p id="intro"></p><div id="scene"></div>
       <div id="notes"></div><button id="mark-construction" aria-pressed="false">Marcar construção para rever</button>
-    </details>
+    </details></div>
   </article>
   <footer><a id="full" href="../../index.html" target="_blank" rel="noopener">Leitor completo ↗</a>
     <a id="static" href="../../licoes.html" target="_blank" rel="noopener">Lições sem JavaScript ↗</a>

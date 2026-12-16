@@ -4,7 +4,9 @@
   const lessons = Object.values(JSON.parse($('lessons').textContent)).sort((a,b)=>a.verse-b.verse);
   const panel = $('panel');
   const marks = new Map(); // Endereço da ocorrência ou ID da pergunta, apenas nesta página.
-  let current, activeWord, origin;
+  let current, activeWord, origin, inlineOrigin;
+  let continuous = false;
+  const inline = $('inline');
   const address = (lesson,index) => `#Genesis/1/${lesson.verse}${index === undefined ? '' : `/${index+1}`}`;
   const library = section => `../../adendos/genesis-1-${current.verse}/index.html#${section}`;
   const node = (tag,text) => {
@@ -20,15 +22,16 @@
     return el;
   };
   function saveLocation(index) {
-    const hash = address(current,index);
+    const target = address(current,index);
+    const hash = continuous ? '#continuo/'+target.slice(1) : target;
     if (location.hash !== hash) {
       try { history.replaceState(null,'',hash); } catch { /* URL opcional no modo arquivo. */ }
     }
-    $('full').href = '../../index.html'+hash;
+    $('full').href = '../../index.html'+target;
   }
   function openSection(id,heading,trigger) {
     origin = trigger;
-    for (const key of ['word','cards','library']) $(key).hidden = key !== id;
+    for (const section of panel.querySelectorAll(':scope > section')) section.hidden = section.id !== id;
     $('outbound').hidden = id !== 'library';
     $('heading').textContent = heading;
     $('heading').lang = id === 'word' ? 'la' : 'pt-BR';
@@ -37,12 +40,13 @@
   }
   $('close').onclick = () => panel.close();
   panel.addEventListener('close',()=>{
-    if (activeWord !== undefined) {
+    if (!continuous && activeWord !== undefined) {
       origin.setAttribute('aria-expanded','false');
       activeWord = undefined;
       saveLocation();
     }
-    if (origin?.isConnected) origin.focus();
+    if (inlineOrigin) inlineOrigin.focus();
+    else if (origin?.isConnected) origin.focus();
   });
   function updateMark(button,key,kind) {
     button.setAttribute('aria-pressed',String(marks.has(key)));
@@ -65,10 +69,49 @@
     });
     return quote;
   }
+  function dismissInline(restoreFocus) {
+    if (!inlineOrigin) return;
+    const trigger = inlineOrigin;
+    inlineOrigin = undefined;
+    trigger.setAttribute('aria-expanded','false');
+    inline.hidden = true;
+    activeWord = undefined;
+    if (restoreFocus) {
+      saveLocation();
+      trigger.focus();
+    }
+  }
+  $('dismiss').onclick = () => dismissInline(true);
+  document.addEventListener('keydown',event=>{
+    if (event.key === 'Escape' && !panel.open && inlineOrigin) {
+      event.preventDefault();
+      dismissInline(true);
+    }
+  });
+  function revealInline(trigger,title) {
+    inlineOrigin = trigger;
+    trigger.setAttribute('aria-expanded','true');
+    trigger.closest('.passage').append(inline);
+    $('inline-title').textContent = title;
+    $('inline-title').lang = activeWord === undefined ? 'pt-BR' : 'la';
+    $('word').hidden = activeWord === undefined;
+    $('support').hidden = activeWord !== undefined;
+    inline.hidden = false;
+    $('inline-title').focus({preventScroll:true});
+    // Manter a ocorrência e a primeira ação juntas quando couberem na tela.
+    const top = trigger.getBoundingClientRect().top;
+    const last = activeWord === undefined ? $('support') : $('mark');
+    const bottom = last.getBoundingClientRect().bottom;
+    if (bottom-top > innerHeight-24) {
+      // Com zoom ou pouca altura, priorizar o título focado e o botão de retorno.
+      inline.scrollIntoView({block:'start'});
+    } else if (top < 12) window.scrollBy(0,top-12);
+    else if (bottom > innerHeight-12) window.scrollBy(0,bottom-innerHeight+12);
+  }
   function showWord(index,trigger) {
     const word = current.words[index];
     activeWord = index;
-    saveLocation(index);
+    if (!continuous) saveLocation(index);
     trigger.setAttribute('aria-expanded','true');
     $('gloss').textContent = word.gloss;
     $('hint').textContent = word.hint;
@@ -89,7 +132,8 @@
     if (current.verse === 1) links.unshift(link('Consultar flexões',library(`flexoes-${index+1}`)));
     links.push(link('Consultar ocorrências no leitor completo','../../index.html'+address(current,index)));
     $('word-links').replaceChildren(...links,node('small','↗ Nova aba. Feche-a para voltar a esta palavra.'));
-    openSection('word',word.surface,trigger);
+    if (continuous) revealInline(trigger,word.surface);
+    else openSection('word',word.surface,trigger);
   }
   $('explore').onclick = () => {
     $('passage-links').replaceChildren(...[
@@ -121,21 +165,73 @@
     }
     openSection('cards','Revisar',$('review'));
   };
-  function render(lesson,focus) {
-    current = lesson;
-    $('reference').textContent = lesson.reference;
-    document.title = `Latine Lege · ${lesson.reference} · Protótipo`;
-    $('latin').replaceChildren();
+  function selectInline(lesson,trigger,index) {
+    if (trigger === inlineOrigin) return dismissInline(true);
+    dismissInline(false);
+    render(lesson,false,index);
+    if (index === undefined) revealInline(trigger,lesson.reference);
+    else showWord(index,trigger);
+  }
+  function expandable(button) {
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls',continuous ? 'inline' : 'panel');
+    if (!continuous) button.setAttribute('aria-haspopup','dialog');
+    return button;
+  }
+  function fillLatin(container,lesson) {
+    container.replaceChildren();
     lesson.words.forEach((word,i)=>{
-      const button = node('button',word.surface);
-      button.setAttribute('aria-haspopup','dialog');
-      button.setAttribute('aria-expanded','false');
-      button.onclick = () => showWord(i,button);
-      if (i) $('latin').append(' ');
-      $('latin').append(button);
+      const button = expandable(node('button',word.surface));
+      button.onclick = () => continuous ? selectInline(lesson,button,i) : showWord(i,button);
+      if (i) container.append(' ');
+      container.append(button);
     });
+  }
+  function layout() {
+    $('mode').textContent = continuous ? 'Um versículo por vez' : 'Ler em sequência';
+    $('sequence').hidden = !continuous;
+    $('latin').hidden = continuous;
+    $('previous').hidden = continuous;
+    $('support').hidden = continuous;
+    $('word').hidden = true;
+    $('reader').append(inline);
+    $('sequence').replaceChildren();
+    if (!continuous) {
+      panel.insertBefore($('word'),$('cards'));
+      $('reader').append($('support'));
+      $('reader').insertBefore($('help'),document.querySelector('.steps'));
+      $('help').textContent = 'Selecione uma palavra para ver o sentido aqui.';
+      return;
+    }
+    $('latin').replaceChildren();
+    inline.append($('word'),$('support'));
+    $('sequence').before($('help'));
+    $('help').textContent = 'Selecione uma palavra para ver o sentido ou o número para entender a frase.';
+    for (const lesson of lessons) {
+      const row = node('div','');
+      row.className = 'passage';
+      const number = expandable(node('button',lesson.verse));
+      number.setAttribute('aria-label',`Tradução e construção de ${lesson.reference}`);
+      number.onclick = () => selectInline(lesson,number);
+      const latin = node('p','');
+      latin.className = 'latin';
+      latin.lang = 'la';
+      fillLatin(latin,lesson);
+      row.append(number,latin);
+      $('sequence').append(row);
+    }
+  }
+  function render(lesson,focus,index) {
+    current = lesson;
+    $('reference').textContent = continuous ? 'Gn 1,1–3' : lesson.reference;
+    $('explore').textContent = continuous ? `Explorar ${lesson.reference}` : 'Explorar';
+    document.title = `Latine Lege · ${lesson.reference} · Protótipo`;
+    if (continuous) {
+      const rows = $('sequence').children;
+      for (const row of rows) row.firstChild.setAttribute('aria-current',String(row === rows[lesson.verse-1]));
+    } else fillLatin($('latin'),lesson);
     $('previous').disabled = lesson.verse === 1;
-    $('next').hidden = lesson.verse === lessons.length;
+    $('next').hidden = continuous || lesson.verse === lessons.length;
     $('continue').hidden = !$('next').hidden;
     $('static').href = `../../licoes.html#Genesis-1-${lesson.verse}`;
     for (const d of document.querySelectorAll('#reader details')) d.open = false;
@@ -151,7 +247,7 @@
     const [question] = lesson.reviews;
     $('mark-construction').hidden = !question;
     if (question) bindMark($('mark-construction'),question.id,{lesson,question},'construção');
-    saveLocation();
+    saveLocation(lesson.words[index] ? index : undefined);
     if (focus) {
       $('reference').focus({preventScroll:true});
       window.scrollTo(0,0);
@@ -160,12 +256,24 @@
   $('previous').onclick = () => render(lessons[current.verse-2],true);
   $('next').onclick = () => render(lessons[current.verse],true);
   function fromAddress() {
-    const match = /^#Genesis\/1\/([123])(?:\/([1-9]\d*))?$/.exec(location.hash);
-    const verse = match ? Number(match[1]) : 1;
-    const i = Number(match?.[2])-1;
-    render(lessons[verse-1],false);
-    if (current.words[i]) showWord(i,$('latin').children[i]);
+    const match = /^#(continuo\/)?Genesis\/1\/([123])(?:\/([1-9]\d*))?$/.exec(location.hash);
+    dismissInline(false);
+    continuous = Boolean(match?.[1]);
+    const verse = match ? Number(match[2]) : 1;
+    const i = Number(match?.[3])-1;
+    layout();
+    render(lessons[verse-1],false,i);
+    const target = continuous ? $('sequence').children[verse-1].querySelector('.latin') : $('latin');
+    if (current.words[i]) showWord(i,target.children[i]);
+    else if (continuous && verse > 1) target.scrollIntoView({block:'nearest'});
   }
+  $('mode').onclick = () => {
+    dismissInline(false);
+    continuous = !continuous;
+    layout();
+    render(current,!continuous);
+    if (continuous) $('sequence').children[current.verse-1].firstChild.focus();
+  };
   $('reader').hidden = false;
   document.querySelector('nav').hidden = false;
   fromAddress();

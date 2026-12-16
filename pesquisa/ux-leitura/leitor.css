@@ -63,7 +63,17 @@ dialog::backdrop { background:#07181266; }
   .steps { margin:1rem 0; }
   dialog { padding-inline:.85rem; }
 }
+.passage { display:grid; grid-template-columns:2.5rem minmax(0,1fr); align-items:start; gap:.4rem; margin:1.25rem 0; }
+.passage > button { padding:.3rem; background:transparent; }
+.passage > button[aria-current=true] { background:var(--tint); border-color:var(--accent); }
+.passage .latin { margin:0; text-wrap:wrap; font-size:clamp(1.4rem,2.5vw,1.9rem); }
+#inline { grid-column:1/-1; border-inline-start:3px solid var(--accent); background:var(--surface); padding:0 1rem .75rem; }
+#inline .bar { position:static; }
+#inline-title { scroll-margin-top:1rem; }
+#inline #translation { border-top:none; }
 @media print {
+  #mode,#inline { display:none!important; }
+  .passage > button { border:0; }
   :root,:root[data-theme] { color-scheme:light; --paper:white; --surface:white; --ink:black; --accent:black; --muted:#333; --tint:white; }
   header,footer,.steps,dialog,#help,#mark-construction { display:none!important; }
   dialog::backdrop { background:transparent; }

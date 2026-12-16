@@ -11,9 +11,13 @@ runghc -Wall -Werror -icore/build-src -icore/json-src pesquisa/ux-leitura/Protot
 open dist/ux-leitura/index.html  # macOS; ou abrir o arquivo no navegador
 ```
 
-Para experimentar o retorno direto à ocorrência, acrescente `#Genesis/1/2/15` à URL. A geração não requer Playwright. Para a comparação automatizada, com `playwright` e Chromium disponíveis no ambiente de desenvolvimento, execute `node pesquisa/ux-leitura/auditar.cjs` e `node pesquisa/ux-leitura/testar.cjs`. As páginas vinculadas usam a árvore do site; em checkout novo, preparar as cópias públicas com `sh scripts/construir_haskell.sh resources`.
+Use **Ler em sequência** para ver os três versículos juntos. Selecione uma palavra para consultar a glosa logo abaixo do versículo ou o número para abrir tradução e construção. **Esc** ou **Voltar ao texto** devolve o foco ao ponto selecionado. **Um versículo por vez** volta à leitura focal do versículo ativo. A troca conserva as marcas, não as ajudas abertas. O controle Explorar indica a última passagem selecionada, não uma suposição baseada na rolagem.
 
-O protótipo oferece a primeira pergunta editorial por versículo na marca de construção e cartões por ocorrência. Só consulta a preferência de tema existente. Não contém seletor de tema, alinhamento completo, capítulo contínuo, todas as perguntas, busca global, histórico persistente ou painel estatístico. O leitor completo permanece acessível em outra aba, **sem transferência de marcas**.
+Para abrir diretamente `Dei`, acrescente `#Genesis/1/2/15` (focal) ou `#continuo/Genesis/1/2/15` (sequência) à URL. O prefixo é exclusivo do protótipo. O leitor completo recebe o endereço original. A escolha só aparece no fragmento da URL e não é salva como preferência.
+
+Veja a [comparação das duas opções](COMPARACAO.md). A geração não requer Playwright. Para a comparação automatizada, com `playwright` e Chromium disponíveis no ambiente de desenvolvimento, execute `node pesquisa/ux-leitura/auditar.cjs` (produção), `node pesquisa/ux-leitura/testar.cjs` (focal) e `node pesquisa/ux-leitura/comparar.cjs` (dois arranjos). As páginas vinculadas usam a árvore do site; em checkout novo, preparar as cópias públicas com `sh scripts/construir_haskell.sh resources`.
+
+O protótipo oferece a primeira pergunta editorial por versículo na marca de construção e cartões por ocorrência. Só consulta a preferência de tema existente. Não contém seletor de tema, alinhamento completo, capítulo inteiro, todas as perguntas, busca global, histórico persistente ou painel estatístico. O leitor completo permanece acessível em outra aba, **sem transferência de marcas**.
 
 ## Sequência, entregas e critérios de passagem
 
@@ -51,7 +55,7 @@ O protótipo oferece a primeira pergunta editorial por versículo na marca de co
 4. Oferecer saídas ancoradas à palavra ou à seção da biblioteca, revisão com respostas recolhidas e continuação explícita para Gn 1,4 no leitor completo. Preservar o original para comparação e saída de emergência.
 5. Exercitar o protótipo em arquivo local, teclado, celular, tema, impressão, bloqueio de armazenamento e sem JS. Registrar o que **não** foi incorporado, em vez de chamar o piloto de substituto do leitor.
 
-### 6. Comparar e observar com leitores — aprovação pendente
+### 6. Comparar e observar com leitores — comparação técnica inicial feita; avaliação humana pendente
 
 1. Comparar a versão de referência e o protótipo nas mesmas larguras e tarefas; incluir também texto ampliado, navegador alternativo e leitor de tela. Não tratar menos cliques como sinônimo de compreensão.
 2. Fazer sessões consentidas, sem coleta automática. Alternar a ordem das versões entre participantes. Pedir a principiantes e leitores experientes que encontrem a primeira frase, expliquem `Dei` com ajuda, retornem do comentário, revejam uma palavra e prossigam. Perguntar o que parecia obrigatório e o que esperavam de cada controle. Não ensinar o caminho antes da tarefa.
