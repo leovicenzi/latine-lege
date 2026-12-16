@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latine Lege · Gênesis 1,1–3 · Protótipo</title>
+<script>try {const t=localStorage.getItem('latine-lege-theme'); if(['dark','light'].includes(t)) document.documentElement.dataset.theme=t;} catch {}</script>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><span class="brand" lang="la">Latine Lege</span>
+  <nav aria-label="Consultas da leitura" hidden><button id="review">Revisar <span id="count"></span></button><button id="explore">Explorar</button></nav>
+</header>
+<main>
+  <noscript>{{LATIM}}<a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript</a></noscript>
+  <article id="reader" hidden>
+    <div class="locator"><h1 id="reference" tabindex="-1"></h1><span class="muted">Gênesis 1,1–3 · piloto</span></div>
+    <p class="latin" id="latin" lang="la"></p>
+    <p class="muted" id="help">Selecione uma palavra para ver o sentido aqui.</p>
+    <div class="steps"><button id="previous">← Anterior</button><button class="primary" id="next">Próximo →</button>
+      <a class="primary" id="continue" href="../../index.html#Genesis/1/4" target="_blank" rel="noopener" hidden>Continuar em Gn 1,4 ↗ <small>leitor completo · nova aba</small></a></div>
+    <details id="translation"><summary>Conferir a tradução</summary>
+      <p class="label">Leitura própria</p><p id="reading"></p>
+      <details><summary>Ver a tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
+    </details>
+    <details id="construction"><summary>Entender a frase</summary>
+      <h2 id="title"></h2><p id="novelty"></p><p id="intro"></p><div id="scene"></div>
+      <div id="notes"></div><button id="mark-construction" aria-pressed="false">Marcar construção para rever</button>
+    </details>
+  </article>
+  <footer><a id="full" href="../../index.html" target="_blank" rel="noopener">Leitor completo ↗</a>
+    <a id="static" href="../../licoes.html" target="_blank" rel="noopener">Lições sem JavaScript ↗</a>
+    <small>↗ Abre em nova aba. Feche-a para retomar a leitura aqui.</small>
+  </footer>
+</main>
+<dialog aria-labelledby="heading" id="panel">
+  <div class="bar"><h2 id="heading"></h2><button id="close" autofocus>Voltar ao texto</button></div>
+  <section id="word" hidden>
+    <p id="gloss"></p><p id="hint"></p>
+    <button id="mark" aria-pressed="false"></button>
+    <p id="encounter"></p>
+    <details id="more"><summary>Aprofundar esta palavra</summary><p id="lemma"></p><div id="word-links" class="links"></div></details>
+  </section>
+  <section id="cards" hidden></section>
+  <section id="library" hidden><div class="links" id="passage-links"></div></section>
+  <p id="outbound" class="muted">↗ Nova aba. Feche-a para voltar a este ponto.</p>
+</dialog>
+<script type="application/json" id="lessons">{{APOIOS}}</script>
+<script>{{JS}}</script>
+</body></html>

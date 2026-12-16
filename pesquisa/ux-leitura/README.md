@@ -2,6 +2,19 @@
 
 Objetivo: conseguir ler um trecho da Vulgata com progressivamente menos ajuda. **Não é necessário visitar uma biblioteca, fazer um exercício nem interpretar uma estatística para passar ao versículo seguinte.** A auditoria toma como base `782c297`. Esta pasta é de pesquisa; não está na lista de publicação do Pages.
 
+## Experimentar localmente
+
+Na raiz do repositório com GHC e a árvore completa (não copiar só o HTML para testar os vínculos):
+
+```sh
+runghc -Wall -Werror -icore/build-src -icore/json-src pesquisa/ux-leitura/Prototipo.hs
+open dist/ux-leitura/index.html  # macOS; ou abrir o arquivo no navegador
+```
+
+Para experimentar o retorno direto à ocorrência, acrescente `#Genesis/1/2/15` à URL. A geração não requer Playwright. Para a comparação automatizada, com `playwright` e Chromium disponíveis no ambiente de desenvolvimento, execute `node pesquisa/ux-leitura/auditar.cjs` e `node pesquisa/ux-leitura/testar.cjs`. As páginas vinculadas usam a árvore do site; em checkout novo, preparar as cópias públicas com `sh scripts/construir_haskell.sh resources`.
+
+O protótipo oferece a primeira pergunta editorial por versículo na marca de construção e cartões por ocorrência. Só consulta a preferência de tema existente. Não contém seletor de tema, alinhamento completo, capítulo contínuo, todas as perguntas, busca global, histórico persistente ou painel estatístico. O leitor completo permanece acessível em outra aba, **sem transferência de marcas**.
+
 ## Sequência, entregas e critérios de passagem
 
 ### 1. Inventariar antes de mover — realizado para a experiência ativa

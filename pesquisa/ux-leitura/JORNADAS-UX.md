@@ -31,6 +31,12 @@ A biblioteca aparece antes da seleção de passagem. A 320 px, a última aba nã
 | 14. Celular | Painel fixo cobre parte da leitura | Sem obstrução do latim no início; ações táteis, foco visível, sem rolagem horizontal da página |
 | 15. Sem JavaScript | Capítulo inicial, link de lições completas | Latim e consulta estática sem depender da interação; não mostrar controles mortos |
 
+## Primeira comparação técnica com o piloto
+
+Nas mesmas dimensões, `testar.cjs` mediu o topo de `#latin`: 172 px em 1280, 158 px em 375 e 158 px em 320. Em todas, a marca de `Dei` coube no diálogo sem rolar. Foram conferidos o texto dos três versículos, as 33 glosas e pistas, os destinos das fichas e as quatro saídas por passagem. O roteiro abriu a etimologia de `Dei` e os comentários de Gn 1,3 em outra aba, fechou-a e testou a continuidade do piloto; também verificou a referência ativa de Gn 1,4 no leitor completo. Esc devolveu o foco a `Dei`. A revisão mostrou o versículo com a ocorrência destacada, ocultou respostas na reabertura e perdeu as marcas ao recarregar, como previsto.
+
+Também houve execução offline com armazenamento bloqueado, tema de sistema escuro em 375, verificação do fundo branco em mídia de impressão e acesso às sete lições sem JS. O teste não avalia o resultado em papel ou compreensão humana. A comparação de altura tem um custo: o piloto mostra apenas um versículo por vez e deixa a escolha de outros livros para o leitor completo. Um diálogo pode esconder a frase durante a consulta; testar uma alternativa em linha antes da migração.
+
 ## Protocolo de observação humana
 
 Anotar versão, aparelho, tarefa, destino esperado, ações, rolagens, necessidade de instrução, conclusão, retorno e comentário espontâneo. Não registrar identificadores pessoais. Repetir com textos diferentes ou alternar a ordem para reduzir o efeito de familiaridade. Se só uma versão expõe determinada função, registrar “fora do escopo” em vez de computar vantagem. Separar três resultados: achar ajuda, entender a explicação e conseguir reler sem ela. Só o primeiro é parcialmente verificável por este roteiro automatizado.
