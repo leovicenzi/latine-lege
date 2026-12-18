@@ -7,7 +7,7 @@ Objetivo: conseguir ler um trecho da Vulgata com progressivamente menos ajuda. *
 Na raiz do repositório com GHC e a árvore completa (não copiar só o HTML para testar os vínculos):
 
 ```sh
-runghc -Wall -Werror -icore/build-src -icore/json-src pesquisa/ux-leitura/Prototipo.hs
+runghc -Wall -Werror -ipesquisa/ux-leitura -icore/build-src -icore/json-src pesquisa/ux-leitura/Prototipo.hs
 open dist/ux-leitura/index.html  # macOS; ou abrir o arquivo no navegador
 ```
 
@@ -20,6 +20,22 @@ Veja a [comparação das duas opções](COMPARACAO.md). A geração não requer 
 **Se uma ficha de flexões, etimologia ou traduções não abrir:** para acesso offline, abra `dist/ux-leitura/index.html` **dentro da árvore do repositório** (ou sirva a raiz e visite `/dist/ux-leitura/`). O HTML do protótipo contém o texto e as glosas; as fichas detalhadas ficam na biblioteca, fora de `dist/ux-leitura/`. Uma prévia HTTP que serve só a pasta do protótipo usa o site público para esses destinos e avisa que precisam de internet. Em **Aprofundar esta palavra → A ficha local não abriu?**, há vínculos para a mesma posição no site público. `node pesquisa/ux-leitura/flexao-browser.cjs` testa a abertura da flexão de `creávit` e da etimologia de `In`, assim como a conservação da marca nos dois modos, tanto em arquivo local quanto em uma prévia isolada com o destino público simulado.
 
 O protótipo oferece a primeira pergunta editorial por versículo na marca de construção e cartões por ocorrência. Só consulta a preferência de tema existente. Não contém seletor de tema, alinhamento completo, capítulo inteiro, todas as perguntas, busca global, histórico persistente ou painel estatístico. O leitor completo permanece acessível em outra aba, **sem transferência de marcas**.
+
+## Experimento: transferir uma pista de terminação
+
+Abra **Praticar: o que a terminação diz na frase?** depois do texto. O bloco usa cinco ocorrências de versículos posteriores, mas não expande a cobertura das lições. As explicações vêm fechadas; cada item distingue acertar o papel de justificar o papel. Sem JS é possível escolher e abrir a explicação, sem feedback automático. Para rodar a regressão específica: `node pesquisa/ux-leitura/terminacoes-browser.cjs`.
+
+As cinco perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere número do versículo, posição, grafia e caso contra a transcrição e `editorial/gramatica-contextual.json`. Não há busca por sufixos para inferir análise. O dado editorial de caso valida a seleção, não garante automaticamente a explicação nem a qualidade dos distratores.
+
+| Gn | Forma | Contraste |
+|---|---|---|
+| 1,4 | primeira `lucem` | Também objeto direto, apesar de `-em` no lugar de `-am` |
+| 1,11 | `herbam` | Outra palavra em `-am`; reconhecer o objeto e o sujeito `terra` |
+| 1,11 | `terram.` | Mesmo acusativo de Gn 1,1; complemento de `super`, não objeto direto |
+| 1,14 | `cæli,` | Genitivo ligado a `firmaménto`, assim como `Dei` se liga a `Spíritus` |
+| 1,16 | `diéi:` | Também acaba em `-i`, mas aqui é dativo ligado a `præésset` |
+
+Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra que sustenta a interpretação. Só depois mostre escolhas. Registre separadamente: papel correto, justificativa correta e generalização precipitada (por exemplo, “todo `-i` é genitivo”). Para testar transferência, faça uma nova pergunta sem opções, com outra passagem que a pessoa ainda não praticou. Este piloto não mede retenção nem permite inferir domínio a partir de acertos.
 
 ## Sequência, entregas e critérios de passagem
 

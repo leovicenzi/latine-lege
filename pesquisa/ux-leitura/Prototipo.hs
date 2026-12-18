@@ -13,6 +13,7 @@ import LatineLege.Build.Render (escapeHTML)
 import System.Directory (createDirectoryIfMissing, pathIsSymbolicLink, renameFile)
 import System.IO (hClose, openBinaryTempFile)
 import System.IO.Error (catchIOError, isDoesNotExistError)
+import Terminacoes (exerciseHTML)
 import System.Exit (die)
 import System.FilePath ((</>))
 
@@ -55,7 +56,10 @@ main = do
   template <- readText (source </> "leitor.template.html")
   css <- readText (source </> "leitor.css")
   js <- readText (source </> "leitor.js")
-  page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js)] template)
+  inventory <- readJSON "editorial/gramatica-contextual.json"
+  exercises <- readJSON (source </> "terminacoes.json")
+  transfer <- checked (exerciseHTML corpus inventory exercises)
+  page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js),("TRANSFERENCIA",transfer)] template)
   let target = output </> "index.html"
   mapM_ rejectAlias ["dist",output,target]
   createDirectoryIfMissing True output

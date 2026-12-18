@@ -1,6 +1,23 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
+  for (const card of document.querySelectorAll('.transfer-card')) {
+    const answer = card.querySelector('.transfer-answer');
+    const feedback = card.querySelector('.transfer-feedback');
+    const choices = [...card.querySelectorAll('select')];
+    for (const select of choices) select.selectedIndex = 0;
+    answer.addEventListener('toggle',()=>{
+      if (!answer.open) return;
+      const complete = choices.every(select=>select.value);
+      feedback.hidden = !complete;
+      if (!complete) return;
+      const [role,clue] = choices.map(select=>select.value === select.dataset.key);
+      feedback.textContent = role && clue ? 'Suas duas escolhas são coerentes com a leitura proposta.' :
+        role ? 'O papel está certo; a pista escolhida não o justifica.' :
+        clue ? 'A pista é pertinente; reveja o papel que ela indica.' : 'Reveja o papel e a pista à luz da explicação.';
+    });
+    for (const select of choices) select.addEventListener('change',()=>{ answer.open = false; });
+  }
   const lessons = Object.values(JSON.parse($('lessons').textContent)).sort((a,b)=>a.verse-b.verse);
   const panel = $('panel');
   const marks = new Map(); // Endereço da ocorrência ou ID da pergunta, apenas nesta página.

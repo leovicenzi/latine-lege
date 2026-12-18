@@ -71,6 +71,13 @@ dialog::backdrop { background:#07181266; }
 #inline .bar { position:static; }
 #inline-title { scroll-margin-top:1rem; }
 #inline #translation { border-top:none; }
+#transfer { margin-top:1.5rem; }
+.transfer-card { background:var(--surface); border:1px solid var(--line); padding:1rem; margin-top:1rem; }
+.transfer-card h3 { margin:0; font-size:1rem; }
+.transfer-latin { font:1.25rem/1.6 Georgia,serif; }
+.transfer-card mark { background:var(--tint); color:inherit; text-decoration:underline; font-weight:bold; }
+.transfer-card label { display:block; margin:1rem 0; }
+.transfer-card select { display:block; width:100%; min-height:44px; margin-top:.35rem; font:inherit; }
 @media print {
   #mode,#inline { display:none!important; }
   .passage > button { border:0; }

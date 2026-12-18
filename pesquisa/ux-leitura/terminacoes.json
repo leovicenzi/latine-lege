@@ -1,0 +1,37 @@
+[
+  {
+    "id":"lucem", "verse":4, "word":4, "surface":"lucem", "case":"acc", "family":"Mesmo papel, outra terminação",
+    "role":["Aquilo que Deus vê.","Quem vê Deus.","O nome ligado a outro substantivo por ‘de’."],
+    "clue":["Deus vem imediatamente antes, e a ordem das palavras decide.","Vidit (‘viu’) liga quem vê ao que é visto; Deus é quem vê.","Como não termina em -am, não pode ter o papel de terram."],
+    "keys":[1,2],
+    "explanation":"Em vidit Deus lucem, Deus vê a luz. Lucem é objeto direto de vidit e está no acusativo singular, como terram em Gn 1,1. Mas é da terceira declinação: o acusativo aqui aparece em -em, não em -am. A segunda ocorrência de lucem no mesmo versículo é objeto de divísit."
+  },
+  {
+    "id":"herbam", "verse":11, "word":5, "surface":"herbam", "case":"acc", "family":"A pista funciona com outra palavra",
+    "role":["Aquilo que a terra faz brotar.","O sujeito de gérminet.","A superfície sobre a qual está a semente."],
+    "clue":["A primeira palavra depois do verbo é sempre sujeito.","Toda palavra em -am tem a mesma função, sem precisar ler a frase.","Gérminet tem aqui o sentido de ‘faça brotar’: terra é o sujeito, e herbam indica o que brota."],
+    "keys":[1,3],
+    "explanation":"Em Gérminet terra herbam, a terra é o sujeito de ‘faça brotar’. Herbam indica o que a terra deve fazer brotar: é objeto direto. Herbam e terram têm -am no acusativo singular da primeira declinação. A forma ajuda; a construção confirma."
+  },
+  {
+    "id":"super-terram", "verse":11, "word":24, "surface":"terram.", "case":"acc", "family":"Mesma forma, papel diferente",
+    "role":["Objeto direto de sit (‘esteja’).","Parte da expressão que diz onde está a semente.","Sujeito de sit (‘esteja’)."],
+    "clue":["É o mesmo terram de Gn 1,1, por isso só pode ser objeto direto.","O termo mais próximo no texto deve ser o sujeito.","Super (‘sobre’) introduz terram; semen é o sujeito de sit."],
+    "keys":[2,3],
+    "explanation":"Terram continua no acusativo, mas aqui depende da preposição super. A expressão super terram indica lugar (‘sobre a terra’); não é objeto direto. A forma não mudou; o papel na frase mudou."
+  },
+  {
+    "id":"caeli", "verse":14, "word":8, "surface":"cæli,", "case":"gen", "family":"A pista de Dei em outro nome",
+    "role":["Quem fala no versículo.","O lugar introduzido diretamente por in.","O nome que especifica de que firmamento se fala."],
+    "clue":["Cæli segue firmaménto e depende desse nome: ‘firmamento do céu’.","Toda palavra em -i é genitivo.","In rege diretamente cæli: ‘no céu’."],
+    "keys":[3,1],
+    "explanation":"Em in firmaménto cæli, in introduz firmaménto; cæli, genitivo singular, especifica ‘do céu’. Assim como Dei esclarece de quem é o Spíritus em Gn 1,2, o genitivo aqui completa um nome. Não se trata de posse literal."
+  },
+  {
+    "id":"diei", "verse":16, "word":10, "surface":"diéi:", "case":"dat", "family":"A grafia em -i não basta",
+    "role":["Aquilo sobre o que o luzeiro maior deve presidir.","O nome que especifica de quem é o luzeiro maior.","Quem deve presidir."],
+    "clue":["Diéi termina em -i, logo deve depender do nome lumináre.","Præésset (‘presidisse’) pede aqui um complemento no dativo: ‘presidisse ao dia’.","Diéi aparece depois de præésset, e o sujeito sempre vem depois do verbo."],
+    "keys":[1,2],
+    "explanation":"Em ut præésset diéi, diéi completa o verbo præésset: ‘para que presidisse ao dia’. É dativo singular de dies (quinta declinação), não genitivo. A forma diéi por si só admite genitivo ou dativo; é a construção do verbo que decide aqui."
+  }
+]
