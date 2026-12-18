@@ -33,5 +33,19 @@
     "clue":["Diéi termina em -i, logo deve depender do nome lumináre.","Præésset (‘presidisse’) pede aqui um complemento no dativo: ‘presidisse ao dia’.","Diéi aparece depois de præésset, e o sujeito sempre vem depois do verbo."],
     "keys":[1,2],
     "explanation":"Em ut præésset diéi, diéi completa o verbo præésset: ‘para que presidisse ao dia’. É dativo singular de dies (quinta declinação), não genitivo. A forma diéi por si só admite genitivo ou dativo; é a construção do verbo que decide aqui."
+  },
+  {
+    "id":"semen-objeto", "verse":11, "word":9, "surface":"semen,", "case":"acc", "family":"A primeira ocorrência de semen",
+    "role":["Aquilo que a erva produz.","O que está sobre a terra.","Aquilo que a terra é chamada."],
+    "clue":["A erva não pode produzir porque a cena não nomeia quem planta.","A vírgula depois da palavra indica que ela é sujeito.","Faciéntem caracteriza a erva e introduz o que ela produz."],
+    "keys":[1,3],
+    "explanation":"Em (herbam) faciéntem semen, faciéntem caracteriza a erva: ela produz semente. O primeiro semen é objeto direto do particípio, no acusativo singular. Não é objeto direto de gérminet: nesse trecho, o objeto de gérminet é herbam."
+  },
+  {
+    "id":"semen-sujeito", "verse":11, "word":19, "surface":"semen", "case":"nom", "family":"A mesma forma, agora como sujeito",
+    "role":["Aquilo que a erva produz, como no trecho anterior.","A semente da qual se diz que está sobre a terra.","O lugar onde algo está."],
+    "clue":["Semen é aquilo que está (sit); super terram diz onde.","Como a grafia é a mesma da primeira ocorrência, a função também é.","Semen vem depois de cujus; por isso está no genitivo."],
+    "keys":[2,1],
+    "explanation":"Em cujus semen in semetípso sit super terram, o segundo semen é sujeito de sit e está no nominativo singular. No neutro semen, nominativo e acusativo singulares têm a mesma forma. A diferença aparece na construção, não na terminação."
   }
 ]

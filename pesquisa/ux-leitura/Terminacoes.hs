@@ -45,10 +45,10 @@ exerciseHTML corpus inventory exercises = do
       [r,c] -> do
         role <- choices "Qual é o papel da palavra destacada?" roles r
         clue <- choices "Que pista da frase sustenta a resposta?" clues c
-        pure $ "<article class=\"transfer-card\" id=\"transfer-" <> ident <> "\"><h3>" <> escapeHTML family <> " · Gn 1," <> number verse <> "</h3>"
+        pure $ "<article class=\"transfer-card\" id=\"transfer-" <> ident <> "\"><h3 tabindex=\"-1\">Gn 1," <> number verse <> "</h3>"
           <> "<p class=\"transfer-latin\" lang=\"la\">" <> quote word tokens <> "</p>"
           <> role <> clue <> "<details class=\"transfer-answer\"><summary>Conferir a explicação</summary>"
-          <> "<p class=\"transfer-feedback\" aria-live=\"polite\" hidden></p><p>" <> escapeHTML explanation <> "</p></details></article>"
+          <> "<p><strong>" <> escapeHTML family <> "</strong></p><p>" <> escapeHTML explanation <> "</p></details></article>"
       _ -> Left "Esperadas duas chaves (papel e pista)"
   pure (T.concat rendered)
   where

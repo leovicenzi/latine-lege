@@ -23,9 +23,9 @@ O protótipo oferece a primeira pergunta editorial por versículo na marca de co
 
 ## Experimento: transferir uma pista de terminação
 
-Abra **Praticar: o que a terminação diz na frase?** depois do texto. O bloco usa cinco ocorrências de versículos posteriores, mas não expande a cobertura das lições. As explicações vêm fechadas; cada item distingue acertar o papel de justificar o papel. Sem JS é possível escolher e abrir a explicação, sem feedback automático. Para rodar a regressão específica: `node pesquisa/ux-leitura/terminacoes-browser.cjs`.
+Abra **Praticar: o que a terminação diz na frase?** depois do texto. O percurso mostra uma de sete fases de cada vez, sem expandir a cobertura das lições. A barra mede só as fases resolvidas. **Conferir respostas** indica se é preciso rever o papel ou a pista, sem revelar a solução. Só o acerto das duas escolhas revela a explicação e libera **Próxima fase**. Não há pontos, tempo, limite de tentativas ou progresso persistente. Fechar a prática conserva a fase na página; recarregar ou escolher **Recomeçar a prática** reinicia o percurso. Sem JS, as perguntas ficam disponíveis em lista com explicações recolhidas, sem bloqueio ou feedback automático. Para rodar a regressão específica: `node pesquisa/ux-leitura/terminacoes-browser.cjs`.
 
-As cinco perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere número do versículo, posição, grafia e caso contra a transcrição e `editorial/gramatica-contextual.json`. Não há busca por sufixos para inferir análise. O dado editorial de caso valida a seleção, não garante automaticamente a explicação nem a qualidade dos distratores.
+As sete perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere número do versículo, posição, grafia e caso contra a transcrição e `editorial/gramatica-contextual.json`. Não há busca por sufixos para inferir análise. O dado editorial de caso valida a seleção, não garante automaticamente a explicação nem a qualidade dos distratores.
 
 | Gn | Forma | Contraste |
 |---|---|---|
@@ -34,6 +34,8 @@ As cinco perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere númer
 | 1,11 | `terram.` | Mesmo acusativo de Gn 1,1; complemento de `super`, não objeto direto |
 | 1,14 | `cæli,` | Genitivo ligado a `firmaménto`, assim como `Dei` se liga a `Spíritus` |
 | 1,16 | `diéi:` | Também acaba em `-i`, mas aqui é dativo ligado a `præésset` |
+| 1,11 | primeiro `semen,` | Acusativo: objeto de `faciéntem` |
+| 1,11 | segundo `semen` | Mesmo substantivo e mesma forma nominal: nominativo, sujeito de `sit` |
 
 Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra que sustenta a interpretação. Só depois mostre escolhas. Registre separadamente: papel correto, justificativa correta e generalização precipitada (por exemplo, “todo `-i` é genitivo”). Para testar transferência, faça uma nova pergunta sem opções, com outra passagem que a pessoa ainda não praticou. Este piloto não mede retenção nem permite inferir domínio a partir de acertos.
 

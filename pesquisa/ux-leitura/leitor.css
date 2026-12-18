@@ -72,6 +72,12 @@ dialog::backdrop { background:#07181266; }
 #inline-title { scroll-margin-top:1rem; }
 #inline #translation { border-top:none; }
 #transfer { margin-top:1.5rem; }
+#transfer-header { margin-top:1rem; }
+#transfer-position { margin:0; font-weight:650; }
+#transfer-progress { display:block; width:100%; height:1rem; accent-color:var(--accent); }
+#transfer-feedback:not(:empty) { padding:.65rem .8rem; border-inline-start:3px solid var(--accent); background:var(--tint); }
+#transfer-end { margin-top:1rem; }
+#transfer-end button { margin:.25rem .25rem 0 0; }
 .transfer-card { background:var(--surface); border:1px solid var(--line); padding:1rem; margin-top:1rem; }
 .transfer-card h3 { margin:0; font-size:1rem; }
 .transfer-latin { font:1.25rem/1.6 Georgia,serif; }
@@ -79,7 +85,7 @@ dialog::backdrop { background:#07181266; }
 .transfer-card label { display:block; margin:1rem 0; }
 .transfer-card select { display:block; width:100%; min-height:44px; margin-top:.35rem; font:inherit; }
 @media print {
-  #mode,#inline { display:none!important; }
+  #mode,#inline,#transfer-controls,#transfer-end button { display:none!important; }
   .passage > button { border:0; }
   :root,:root[data-theme] { color-scheme:light; --paper:white; --surface:white; --ink:black; --accent:black; --muted:#333; --tint:white; }
   header,footer,.steps,dialog,#help,#mark-construction { display:none!important; }

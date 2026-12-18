@@ -34,12 +34,28 @@
   </article>
   <details id="transfer">
     <summary>Praticar: o que a terminação diz na frase?</summary>
-    <p>Depois de Gn 1,1–2, experimente outros versículos. Antes de olhar as opções, tente dizer com suas palavras de que outra palavra o termo destacado depende. Depois escolha o papel e a pista que justifica sua leitura. Confira quando quiser: não há nota nem registro de respostas.</p>
+    <p>Depois de Gn 1,1–2, experimente outros versículos. Antes de olhar as opções, tente dizer com suas palavras de que outra palavra o termo destacado depende. Depois escolha o papel e a pista que justifica sua leitura. Não há nota nem registro de respostas.</p>
     <details><summary>Relembrar os dois pares</summary>
       <p><i lang="la">terram</i> é o que Deus cria em Gn 1,1 (objeto direto); <i lang="la">Terra</i> é aquilo cujo estado se descreve em Gn 1,2 (sujeito). É a mesma terra, com papéis diferentes.</p>
       <p><i lang="la">Deus</i> é sujeito de <i lang="la">creávit</i>. Em <i lang="la">Spíritus Dei</i> (Gn 1,2), <i lang="la">Dei</i> completa o nome <i lang="la">Spíritus</i>: «Espírito de Deus». Não é o sujeito.</p>
     </details>
+    <div id="transfer-header" hidden>
+      <p id="transfer-position"></p>
+      <progress id="transfer-progress" aria-label="Fases resolvidas" value="0"></progress>
+    </div>
+    <noscript><p>Sem JavaScript, consulte as perguntas e as explicações livremente, sem desbloqueio por fases.</p></noscript>
     {{TRANSFERENCIA}}
+    <div id="transfer-controls" hidden>
+      <p id="transfer-feedback" role="status"></p>
+      <button id="transfer-check" class="primary" type="button">Conferir respostas</button>
+      <button id="transfer-next" class="primary" type="button" hidden>Próxima fase →</button>
+    </div>
+    <section id="transfer-end" hidden>
+      <h3 tabindex="-1">Percurso concluído</h3>
+      <p>Você resolveu todas as fases deste percurso. Ao voltar ao latim, experimente explicar o papel de uma palavra nova antes de pedir ajuda.</p>
+      <button id="transfer-return" type="button">Voltar à leitura</button>
+      <button id="transfer-restart" type="button">Recomeçar a prática</button>
+    </section>
   </details>
   <footer><a id="full" href="../../index.html" target="_blank" rel="noopener">Leitor completo ↗</a>
     <a id="static" href="../../licoes.html" target="_blank" rel="noopener">Lições sem JavaScript ↗</a>

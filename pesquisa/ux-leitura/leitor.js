@@ -1,23 +1,85 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
-  for (const card of document.querySelectorAll('.transfer-card')) {
-    const answer = card.querySelector('.transfer-answer');
-    const feedback = card.querySelector('.transfer-feedback');
-    const choices = [...card.querySelectorAll('select')];
-    for (const select of choices) select.selectedIndex = 0;
-    answer.addEventListener('toggle',()=>{
-      if (!answer.open) return;
-      const complete = choices.every(select=>select.value);
-      feedback.hidden = !complete;
-      if (!complete) return;
+  function startPractice() {
+    const phases = [...document.querySelectorAll('.transfer-card')].map(card=>({
+      card, answer:card.querySelector('.transfer-answer'), choices:[...card.querySelectorAll('select')]
+    }));
+    const progress = $('transfer-progress');
+    const feedback = $('transfer-feedback');
+    const check = $('transfer-check');
+    const next = $('transfer-next');
+    let index = 0, solved = false;
+    progress.max = phases.length;
+    $('transfer-header').hidden = false;
+    function render(focus) {
+      const phase = phases[index];
+      $('transfer-end').hidden = Boolean(phase);
+      $('transfer-controls').hidden = !phase;
+      next.hidden = true;
+      check.hidden = false;
+      feedback.textContent = '';
+      progress.value = index;
+      $('transfer-position').textContent = phase ? `Fase ${index+1} de ${phases.length} · ${index} resolvidas` : `${index} de ${phases.length} fases resolvidas`;
+      for (const entry of phases) entry.card.hidden = entry !== phase;
+      if (focus) (phase?.card || $('transfer-end')).querySelector('h3').focus();
+    }
+    function reset(focus) {
+      index = 0;
+      solved = false;
+      for (const {answer,choices} of phases) {
+        answer.hidden = true;
+        answer.open = false;
+        for (const select of choices) {
+          select.disabled = false;
+          select.selectedIndex = 0;
+          select.onchange = () => { feedback.textContent = ''; };
+        }
+      }
+      render(focus);
+    }
+    check.onclick = () => {
+      if (solved || index >= phases.length) return;
+      const {answer,choices} = phases[index];
+      const missing = choices.find(choice=>!choice.value);
+      if (missing) {
+        feedback.textContent = 'Escolha um papel e uma pista antes de conferir.';
+        missing.focus();
+        return;
+      }
       const [role,clue] = choices.map(select=>select.value === select.dataset.key);
-      feedback.textContent = role && clue ? 'Suas duas escolhas são coerentes com a leitura proposta.' :
-        role ? 'O papel está certo; a pista escolhida não o justifica.' :
-        clue ? 'A pista é pertinente; reveja o papel que ela indica.' : 'Reveja o papel e a pista à luz da explicação.';
-    });
-    for (const select of choices) select.addEventListener('change',()=>{ answer.open = false; });
+      if (!role || !clue) {
+        feedback.textContent = role ? 'O papel está certo. Releia a frase e tente outra pista.' :
+          clue ? 'A pista é pertinente. Que papel ela indica?' : 'Tente de novo: encontre a palavra que rege ou completa o trecho destacado.';
+        choices[role ? 1 : 0].focus();
+        return;
+      }
+      solved = true;
+      progress.value = index+1;
+      $('transfer-position').textContent = `Fase ${index+1} de ${phases.length} · ${index+1} resolvidas`;
+      feedback.textContent = 'Fase resolvida: o papel e a pista estão corretos.';
+      for (const choice of choices) choice.disabled = true;
+      answer.hidden = false;
+      answer.open = true;
+      check.hidden = true;
+      next.textContent = index+1 === phases.length ? 'Concluir percurso' : 'Próxima fase →';
+      next.hidden = false;
+      answer.querySelector('summary').focus();
+    };
+    next.onclick = () => {
+      if (!solved) return;
+      index++;
+      solved = false;
+      render(true);
+    };
+    $('transfer-restart').onclick = () => reset(true);
+    $('transfer-return').onclick = () => {
+      $('transfer').open = false;
+      $('reference').focus();
+    };
+    reset(false);
   }
+  startPractice();
   const lessons = Object.values(JSON.parse($('lessons').textContent)).sort((a,b)=>a.verse-b.verse);
   const panel = $('panel');
   const marks = new Map(); // Endereço da ocorrência ou ID da pergunta, apenas nesta página.
