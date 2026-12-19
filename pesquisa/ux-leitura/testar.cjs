@@ -135,7 +135,7 @@ async function allLinks(browser) {
         assert.ok(dst.pathname.endsWith(`/adendos/genesis-1-${n}/index.html`));
         assert.ok(fs.readFileSync(fileURLToPath(dst),'utf8').includes(`id="${dst.hash.slice(1)}"`),dst.href);
       }
-      await page.click('#close');
+      await page.click(n === 1 ? '#dismiss' : '#close');
       await page.waitForFunction(()=>location.hash.split('/').length===3);
     }
     await page.evaluate(()=>document.querySelectorAll('#reader details').forEach(d=>d.open=true));

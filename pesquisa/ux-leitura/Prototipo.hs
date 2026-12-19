@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Protótipo local, independente do plano de publicação. Gerar a partir da raiz.
+import Arvores (trees)
 import Control.Monad (unless, when)
 import qualified Data.ByteString as B
 import Data.Text (Text)
@@ -59,7 +60,14 @@ main = do
   inventory <- readJSON "editorial/gramatica-contextual.json"
   exercises <- readJSON (source </> "terminacoes.json")
   transfer <- checked (exerciseHTML corpus inventory exercises)
-  page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js),("TRANSFERENCIA",transfer)] template)
+  verseOne <- case validated of
+    ((_,v):_) -> pure v
+    [] -> die "Gn 1,1 ausente"
+  etym <- readJSON "editorial/adendos/genesis-etimologias.json"
+  examples <- readJSON (source </> "arvores-gn-1-1.json")
+  (wordTrees,staticTrees) <- checked (trees verseOne etym examples)
+  page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js),
+    ("TRANSFERENCIA",transfer),("ARVORES",wordTrees),("ARVORES_ESTATICAS",staticTrees)] template)
   let target = output </> "index.html"
   mapM_ rejectAlias ["dist",output,target]
   createDirectoryIfMissing True output

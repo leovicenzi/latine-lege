@@ -128,7 +128,7 @@
   }
   $('close').onclick = () => panel.close();
   panel.addEventListener('close',()=>{
-    if (!continuous && activeWord !== undefined) {
+    if (!inlineOrigin && activeWord !== undefined) {
       origin.setAttribute('aria-expanded','false');
       activeWord = undefined;
       saveLocation();
@@ -179,11 +179,12 @@
   function revealInline(trigger,title) {
     inlineOrigin = trigger;
     trigger.setAttribute('aria-expanded','true');
-    trigger.closest('.passage').append(inline);
+    if (continuous) trigger.closest('.passage').append(inline);
+    else $('latin').after(inline);
     $('inline-title').textContent = title;
     $('inline-title').lang = activeWord === undefined ? 'pt-BR' : 'la';
     $('word').hidden = activeWord === undefined;
-    $('support').hidden = activeWord !== undefined;
+    if (continuous) $('support').hidden = activeWord !== undefined;
     inline.hidden = false;
     $('inline-title').focus({preventScroll:true});
     // Manter a ocorrência e a primeira ação juntas quando couberem na tela.
@@ -228,8 +229,17 @@
       link(label,publicSite+`adendos/genesis-1-${current.verse}/index.html#${section}`)));
     links.push(link('Consultar ocorrências no leitor completo',route('index.html'+address(current,index))));
     $('word-links').replaceChildren(...links,node('small','↗ Nova aba. Feche-a para voltar a esta palavra.'));
-    if (continuous) revealInline(trigger,word.surface);
-    else openSection('word',word.surface,trigger);
+    const tree = current.verse === 1 ? $('word-trees').content.children[index] : null;
+    $('word-tree').hidden = !tree;
+    $('word-tree').replaceChildren(...(tree ? [tree.cloneNode(true)] : []));
+    if (continuous || tree) {
+      inline.classList.toggle('with-tree',Boolean(tree));
+      inline.append($('word'));
+      revealInline(trigger,word.surface);
+    } else {
+      panel.insertBefore($('word'),$('cards'));
+      openSection('word',word.surface,trigger);
+    }
   }
   $('explore').onclick = () => {
     $('passage-links').replaceChildren(...[
@@ -264,21 +274,22 @@
   function selectInline(lesson,trigger,index) {
     if (trigger === inlineOrigin) return dismissInline(true);
     dismissInline(false);
-    render(lesson,false,index);
+    if (continuous) render(lesson,false,index);
     if (index === undefined) revealInline(trigger,lesson.reference);
     else showWord(index,trigger);
   }
-  function expandable(button) {
+  function expandable(button,inPlace) {
     button.setAttribute('aria-expanded','false');
-    button.setAttribute('aria-controls',continuous ? 'inline' : 'panel');
-    if (!continuous) button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls',inPlace ? 'inline' : 'panel');
+    if (!inPlace) button.setAttribute('aria-haspopup','dialog');
     return button;
   }
   function fillLatin(container,lesson) {
     container.replaceChildren();
     lesson.words.forEach((word,i)=>{
-      const button = expandable(node('button',word.surface));
-      button.onclick = () => continuous ? selectInline(lesson,button,i) : showWord(i,button);
+      const inPlace = continuous || lesson.verse === 1;
+      const button = expandable(node('button',word.surface),inPlace);
+      button.onclick = () => inPlace ? selectInline(lesson,button,i) : showWord(i,button);
       if (i) container.append(' ');
       container.append(button);
     });
@@ -306,7 +317,7 @@
     for (const lesson of lessons) {
       const row = node('div','');
       row.className = 'passage';
-      const number = expandable(node('button',lesson.verse));
+      const number = expandable(node('button',lesson.verse),true);
       number.setAttribute('aria-label',`Tradução e construção de ${lesson.reference}`);
       number.onclick = () => selectInline(lesson,number);
       const latin = node('p','');
@@ -349,8 +360,12 @@
       window.scrollTo(0,0);
     }
   }
-  $('previous').onclick = () => render(lessons[current.verse-2],true);
-  $('next').onclick = () => render(lessons[current.verse],true);
+  function step(delta) {
+    dismissInline(false);
+    render(lessons[current.verse-1+delta],true);
+  }
+  $('previous').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
   function fromAddress() {
     const match = /^#(continuo\/)?Genesis\/1\/([123])(?:\/([1-9]\d*))?$/.exec(location.hash);
     dismissInline(false);

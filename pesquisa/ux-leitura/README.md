@@ -39,13 +39,15 @@ As sete perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere número
 
 Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra que sustenta a interpretação. Só depois mostre escolhas. Registre separadamente: papel correto, justificativa correta e generalização precipitada (por exemplo, “todo `-i` é genitivo”). Para testar transferência, faça uma nova pergunta sem opções, com outra passagem que a pessoa ainda não praticou. Este piloto não mede retenção nem permite inferir domínio a partir de acertos.
 
-## Experimento: árvore etimológica de terra
+## Experimento: sete árvores no versículo
 
-Abra **Ver a árvore etimológica de terra**, abaixo da prática. A figura é HTML com conectores SVG decorativos: abre por teclado sem JavaScript, não precisa de rede e preserva o texto mesmo sem os conectores. O tronco representa o lema, não o versículo como fonte dos descendentes. Os nomes românicos nos galhos são uma seleção de continuadores, não uma cronologia nem uma lista exaustiva. As raízes com asterisco e contorno pontilhado mostram a hipótese `*ters-` → `*tersā` → `terra`, não atestações.
+Toque em qualquer palavra de **Gn 1,1**, nos dois modos. A árvore abre sob a linha latina, no mesmo painel translúcido da glosa; não há cortina sobre o texto. É possível escolher diretamente outra palavra ou fechar com **Voltar ao texto** / Esc. Em Gn 1,2–3 fica a ajuda anterior, sem árvores. No modo sem JS, as mesmas figuras são consultáveis em detalhes recolhidos. O protótipo não está no Pages.
 
-A figura resume o [dossiê já existente](../etimologia-gn-1-1/DEUS-CAELUM-ET-TERRA.md#5-terra--terra-solo-regi%C3%A3o-n%C3%A3o-humus-ou-earth-por-etimologia), com os mesmos níveis de evidência: português e italiano reconhecidos nas fontes de chegada, espanhol com a referência secundária do dossiê, e De Vaan citado indiretamente. O francês não foi incluído: a consulta ao CNRTL neste teste não retornou texto etimológico utilizável, como na pesquisa anterior. Não acrescentar equivalentes de tradução como ramos de descendência; um parentesco remoto ou empréstimo precisaria de outro tipo de ligação. Nenhuma ficha, texto ou data documental foi alterada.
+`arvores-gn-1-1.json` é uma seleção editorial para essa imagem. `Arvores.hs` valida as sete posições, formas exatas e remissões a entradas, contra o corpus e `editorial/adendos/genesis-etimologias.json`. Os galhos não são todos da mesma categoria: rótulos distinguem herança, origem latina sem via decidida e empréstimo. Raiz com asterisco e contorno pontilhado é reconstrução, não forma documentada; `deivos` é forma antiga relatada, não uma inscrição examinada. `principium` mostra formação dentro do latim; `creō` e `caelum` mantêm a origem remota em aberto. SVG é só o conector visual; os nomes e distinções também estão em texto HTML.
 
-`node pesquisa/ux-leitura/arvore-browser.cjs` verifica a figura em arquivo local, incluindo modo escuro, teclado e 320 px sem JS. O protótipo não está no Pages.
+A seleção reaproveita os dossiês de [In, principium e creo](../etimologia-gn-1-1/IN-PRINCIPIUM-CREO.md) e de [deus, caelum, et e terra](../etimologia-gn-1-1/DEUS-CAELUM-ET-TERRA.md). As ligações de `tierra`, `cielo` (espanhol) e `criar/crear` no espanhol usam as fontes secundárias registradas ali; os verbetes bloqueados da RAE não são tratados como examinados. A ficha completa continua em **Aprofundar esta palavra**. Nenhuma fonte, data documental ou lição de produção foi alterada.
+
+`node pesquisa/ux-leitura/arvore-browser.cjs` testa as sete seleções, troca direta, retorno por teclado, endereço, larguras desktop/mobile, modo escuro e alternativa offline sem JS.
 
 ## Sequência, entregas e critérios de passagem
 
