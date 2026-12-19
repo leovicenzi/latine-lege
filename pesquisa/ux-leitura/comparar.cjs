@@ -95,10 +95,19 @@ async function compare(browser,width) {
   for (const [v,line] of source.entries()) {
     for (const [i,surface] of line.split(' ').entries()) {
       const sel = word(v+1,i+1);
+      await p.locator(sel).scrollIntoViewIfNeeded();
       await p.click(sel);
-      assert.equal(await p.textContent('#inline-title'),surface);
       assert.equal(new URL(p.url()).hash,`${base}${v+1}/${i+1}`);
-      for (const item of [sel,'#gloss','#hint','#mark']) assert.ok(await exposed(p,item),`${width}: ${surface} ${item}`);
+      if (v === 0) {
+        assert.equal(await p.textContent('#word-tree figcaption i'),surface);
+        assert.ok(await p.locator(sel).evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        }),`${width}: ${surface} deve continuar acessível`);
+      } else {
+        assert.equal(await p.textContent('#inline-title'),surface);
+        for (const item of [sel,'#gloss','#hint','#mark']) assert.ok(await exposed(p,item),`${width}: ${surface} ${item}`);
+      }
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
   }

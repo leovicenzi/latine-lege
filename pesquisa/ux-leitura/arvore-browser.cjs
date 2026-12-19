@@ -24,6 +24,8 @@ async function check(browser,width,continuous) {
   const latin=page.locator(continuous ? '.passage:first-child .latin' : '#latin');
   for (const sample of examples) {
     const trigger = latin.locator('button').nth(sample.word-1);
+    await trigger.scrollIntoViewIfNeeded();
+    const before = await trigger.boundingBox();
     if (sample.word===1) {
       await trigger.focus();
       await page.keyboard.press('Enter');
@@ -34,6 +36,12 @@ async function check(browser,width,continuous) {
     assert.equal(await page.locator('.etym-figure:visible').count(),1);
     assert.equal(new URL(page.url()).hash,start+'/'+sample.word);
     await figureMatches(page.locator('#word-tree figure'),sample);
+    assert.deepEqual(await trigger.boundingBox(),before);
+    assert.ok(await page.locator('#tree-paint .bark').evaluate(el=>Number(getComputedStyle(el).opacity)<1));
+    assert.equal(await page.locator('#word-tree h4:visible').count(),0);
+    const leafBounds = await page.locator('#word-tree .etym-canopy').boundingBox();
+    const latinBounds = await latin.boundingBox();
+    assert.ok(leafBounds.y+leafBounds.height<=latinBounds.y,'os rótulos da copa não cobrem a linha latina');
     assert.ok(await trigger.evaluate(el=>{
       const r=el.getBoundingClientRect();
       return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
@@ -41,11 +49,17 @@ async function check(browser,width,continuous) {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   await page.keyboard.press('Escape');
-  assert.equal(await page.isVisible('#inline'),false);
+  assert.equal(await page.isVisible('#tree-overlay'),false);
   assert.equal(await latin.locator('button').last().evaluate(el=>document.activeElement===el),true);
   await page.goto(url+start+'/5');
   await page.waitForSelector('#word-tree figure:visible');
   await figureMatches(page.locator('#word-tree figure'),examples[4]);
+  await page.click('#tree-help');
+  assert.equal(await page.isVisible('#tree-overlay'),false);
+  assert.match(await page.textContent('#tree-context'),/homônimo/);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.activeElement.textContent==='cælum,');
+  await latin.locator('button').nth(4).click();
   // Avançar com ficha ainda aberta não deixa uma árvore fora do seu endereço.
   if (!continuous) await page.click('#next');
   else await page.locator('.passage:nth-child(2) .latin button').first().click();

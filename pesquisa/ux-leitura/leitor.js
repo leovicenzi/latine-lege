@@ -83,7 +83,8 @@
   const lessons = Object.values(JSON.parse($('lessons').textContent)).sort((a,b)=>a.verse-b.verse);
   const panel = $('panel');
   const marks = new Map(); // Endereço da ocorrência ou ID da pergunta, apenas nesta página.
-  let current, activeWord, origin, inlineOrigin;
+  let current, activeWord, origin, inlineOrigin, treeOrigin;
+  const treeOverlay = $('tree-overlay');
   let continuous = false;
   const inline = $('inline');
   const address = (lesson,index) => `#Genesis/1/${lesson.verse}${index === undefined ? '' : `/${index+1}`}`;
@@ -128,7 +129,7 @@
   }
   $('close').onclick = () => panel.close();
   panel.addEventListener('close',()=>{
-    if (!inlineOrigin && activeWord !== undefined) {
+    if (!inlineOrigin && !treeOrigin && activeWord !== undefined) {
       origin.setAttribute('aria-expanded','false');
       activeWord = undefined;
       saveLocation();
@@ -171,10 +172,10 @@
   }
   $('dismiss').onclick = () => dismissInline(true);
   document.addEventListener('keydown',event=>{
-    if (event.key === 'Escape' && !panel.open && inlineOrigin) {
-      event.preventDefault();
-      dismissInline(true);
-    }
+    if (event.key !== 'Escape' || panel.open) return;
+    if (treeOrigin || inlineOrigin) event.preventDefault();
+    if (treeOrigin) dismissTree(true);
+    else if (inlineOrigin) dismissInline(true);
   });
   function revealInline(trigger,title) {
     inlineOrigin = trigger;
@@ -197,11 +198,101 @@
     } else if (top < 12) window.scrollBy(0,top-12);
     else if (bottom > innerHeight-12) window.scrollBy(0,bottom-innerHeight+12);
   }
-  function showWord(index,trigger) {
+  function paintTree() {
+    if (!treeOrigin) return;
+    const r = treeOrigin.getBoundingClientRect();
+    const line = treeOrigin.parentElement.getBoundingClientRect();
+    const top = line.top-104;
+    const yAnchor = r.top+r.height/2-top;
+    const yBase = line.bottom-top+6;
+    const width = Math.min(385,document.documentElement.clientWidth-12);
+    const center = r.left+r.width/2;
+    const left = Math.max(6,Math.min(center-width/2,document.documentElement.clientWidth-width-6));
+    const x = center-left;
+    treeOverlay.style.setProperty('--tree-width',width+'px');
+    treeOverlay.style.setProperty('--tree-left',left+'px');
+    treeOverlay.style.setProperty('--tree-top',top+'px');
+    treeOverlay.style.setProperty('--tree-roots',(yBase+23)+'px');
+    treeOverlay.style.setProperty('--tree-height',(yBase+128)+'px');
+    treeOverlay.style.visibility = r.bottom < 0 || r.top >= innerHeight ? 'hidden' : 'visible';
+    const svg = $('tree-paint');
+    svg.replaceChildren();
+    svg.setAttribute('viewBox',`0 0 ${width} ${yBase+128}`);
+    function shape(kind,d,stroke) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('class',kind);
+      path.setAttribute('d',d);
+      if (stroke) path.setAttribute('stroke-width',String(stroke));
+      svg.append(path);
+    }
+    shape('bark',`M${x-16} ${yBase} Q${x-8} ${yAnchor+15} ${x-6} ${yAnchor-9} Q${x-8} 84 ${x-2} 65 Q${x+3} 88 ${x+7} ${yAnchor-9} Q${x+8} ${yAnchor+16} ${x+19} ${yBase+2} Q${x} ${yBase-4} ${x-16} ${yBase}Z`);
+    const leaves = $('word-tree').querySelectorAll('.etym-canopy li');
+    leaves.forEach((_,i)=>{
+      const end = width*(i+.5)/leaves.length;
+      const mid = x*.45+end*.55;
+      const side = end < x ? -1 : 1;
+      const y = i%2 ? 39 : 34;
+      shape('limb',`M${x} ${yAnchor-10-i*5} Q${x+side*12} 82 ${mid} 69 T${end} ${y}`,i%2 ? 3.4 : 4.5);
+      shape('limb',`M${mid} 69 Q${end-side*8} 58 ${end+side*20} 50`,1.6);
+      shape('foliage',`M${end-31} 47 Q${end-46} 34 ${end-26} 24 Q${end-14} 6 ${end+4} 18 Q${end+28} 10 ${end+35} 32 Q${end+47} 51 ${end+19} 57 Q${end-4} 73 ${end-31} 47Z`);
+    });
+    const roots = $('word-tree').querySelectorAll('.etym-roots li');
+    const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed');
+    const kind = conjecture ? 'root conjecture' : 'root';
+    for (const side of [-1,1]) {
+      const end = Math.max(4,Math.min(width-4,x+side*76));
+      shape(kind,`M${x+5*side} ${yBase-4} Q${x+side*21} ${yBase+9} ${end-side*19} ${yBase+13} Q${end-side*9} ${yBase+12} ${end} ${yBase+24}`,3.2);
+      shape(kind,`M${x+12*side} ${yBase+2} Q${x+side*20} ${yBase+18} ${x+side*27} ${yBase+24}`,1.7);
+    }
+  }
+  let paintPending = false;
+  function queueTreePaint() {
+    if (!treeOrigin || paintPending) return;
+    paintPending = true;
+    requestAnimationFrame(()=>{ paintPending = false; paintTree(); });
+  }
+  window.addEventListener('scroll',queueTreePaint,{passive:true});
+  window.addEventListener('resize',queueTreePaint);
+  window.visualViewport?.addEventListener('resize',queueTreePaint);
+  function dismissTree(restoreFocus) {
+    if (!treeOrigin) return;
+    const trigger = treeOrigin;
+    treeOrigin = undefined;
+    trigger.parentElement.classList.remove('has-tree-anchor');
+    trigger.setAttribute('aria-expanded','false');
+    treeOverlay.hidden = true;
+    activeWord = undefined;
+    if (restoreFocus) {
+      saveLocation();
+      trigger.focus({preventScroll:true});
+    }
+  }
+  function openTree(index,trigger,figure) {
+    treeOrigin = trigger;
+    activeWord = index;
+    saveLocation(index);
+    trigger.setAttribute('aria-expanded','true');
+    trigger.parentElement.classList.add('has-tree-anchor');
+    trigger.parentElement.after(treeOverlay);
+    $('word-tree').replaceChildren(figure.cloneNode(true));
+    treeOverlay.hidden = false;
+    paintTree();
+  }
+  $('tree-help').onclick = () => {
+    if (!treeOrigin) return;
+    const trigger = treeOrigin, index = activeWord;
+    dismissTree(false);
+    showWord(index,trigger,true);
+  };
+  function showWord(index,trigger,detailsOnly=false) {
+    const tree = current.verse === 1 && $('word-trees').content.children[index];
+    if (tree && !detailsOnly) return openTree(index,trigger,tree);
+    $('tree-context').hidden = !tree;
+    $('tree-context').textContent = tree ? tree.querySelector('.etym-note').textContent : '';
     const word = current.words[index];
     activeWord = index;
-    if (!continuous) saveLocation(index);
-    trigger.setAttribute('aria-expanded','true');
+    saveLocation(index);
+    if (!detailsOnly) trigger.setAttribute('aria-expanded','true');
     $('gloss').textContent = word.gloss;
     $('hint').textContent = word.hint;
     $('lemma').textContent = `Lema nesta passagem: ${word.lemma}.`;
@@ -229,11 +320,7 @@
       link(label,publicSite+`adendos/genesis-1-${current.verse}/index.html#${section}`)));
     links.push(link('Consultar ocorrências no leitor completo',route('index.html'+address(current,index))));
     $('word-links').replaceChildren(...links,node('small','↗ Nova aba. Feche-a para voltar a esta palavra.'));
-    const tree = current.verse === 1 ? $('word-trees').content.children[index] : null;
-    $('word-tree').hidden = !tree;
-    $('word-tree').replaceChildren(...(tree ? [tree.cloneNode(true)] : []));
-    if (continuous || tree) {
-      inline.classList.toggle('with-tree',Boolean(tree));
+    if (continuous && !detailsOnly) {
       inline.append($('word'));
       revealInline(trigger,word.surface);
     } else {
@@ -272,7 +359,9 @@
     openSection('cards','Revisar',$('review'));
   };
   function selectInline(lesson,trigger,index) {
+    if (trigger === treeOrigin) return dismissTree(true);
     if (trigger === inlineOrigin) return dismissInline(true);
+    dismissTree(false);
     dismissInline(false);
     if (continuous) render(lesson,false,index);
     if (index === undefined) revealInline(trigger,lesson.reference);
@@ -289,6 +378,7 @@
     lesson.words.forEach((word,i)=>{
       const inPlace = continuous || lesson.verse === 1;
       const button = expandable(node('button',word.surface),inPlace);
+      if (lesson.verse === 1) button.setAttribute('aria-controls','tree-overlay');
       button.onclick = () => inPlace ? selectInline(lesson,button,i) : showWord(i,button);
       if (i) container.append(' ');
       container.append(button);
@@ -301,7 +391,7 @@
     $('previous').hidden = continuous;
     $('support').hidden = continuous;
     $('word').hidden = true;
-    $('reader').append(inline);
+    $('reader').append(inline,treeOverlay);
     $('sequence').replaceChildren();
     if (!continuous) {
       panel.insertBefore($('word'),$('cards'));
@@ -361,6 +451,7 @@
     }
   }
   function step(delta) {
+    dismissTree(false);
     dismissInline(false);
     render(lessons[current.verse-1+delta],true);
   }
@@ -368,6 +459,7 @@
   $('next').onclick = () => step(1);
   function fromAddress() {
     const match = /^#(continuo\/)?Genesis\/1\/([123])(?:\/([1-9]\d*))?$/.exec(location.hash);
+    dismissTree(false);
     dismissInline(false);
     continuous = Boolean(match?.[1]);
     const verse = match ? Number(match[2]) : 1;
@@ -379,6 +471,7 @@
     else if (continuous && verse > 1) target.scrollIntoView({block:'nearest'});
   }
   $('mode').onclick = () => {
+    dismissTree(false);
     dismissInline(false);
     continuous = !continuous;
     layout();

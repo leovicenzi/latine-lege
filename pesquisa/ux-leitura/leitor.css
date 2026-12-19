@@ -84,8 +84,35 @@ dialog::backdrop { background:#07181266; }
 .transfer-card mark { background:var(--tint); color:inherit; text-decoration:underline; font-weight:bold; }
 .transfer-card label { display:block; margin:1rem 0; }
 .transfer-card select { display:block; width:100%; min-height:44px; margin-top:.35rem; font:inherit; }
-#inline.with-tree { border-radius:.85rem; border:1px solid var(--line); background:var(--surface); background:color-mix(in srgb,var(--surface) 84%,transparent); }
-#inline.with-tree .bar { background:transparent; }
+/* A camada desenha ao redor da ocorrência sem ocupar espaço na linha. */
+.latin.has-tree-anchor { position:relative; z-index:3; }
+.latin.has-tree-anchor button[aria-expanded=true] { background:none; text-decoration-color:var(--accent); }
+#tree-overlay { position:fixed; z-index:2; width:var(--tree-width); left:var(--tree-left); top:var(--tree-top); height:var(--tree-height); pointer-events:none; }
+#tree-paint { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+#tree-paint .bark { fill:var(--accent); opacity:.22; }
+#tree-paint .limb { fill:none; stroke:var(--accent); stroke-linecap:round; opacity:.64; }
+#tree-paint .root { fill:none; stroke:var(--muted); stroke-linecap:round; opacity:.62; }
+#tree-paint .conjecture { stroke-dasharray:3 4; }
+#tree-paint .foliage { fill:var(--accent); opacity:.19; }
+#word-tree,#tree-overlay figure { height:100%; }
+#tree-overlay figure { margin:0; padding:0; }
+#reader:has(.has-tree-anchor) #help { visibility:hidden; }
+#tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note { display:none; }
+#tree-overlay figcaption,#tree-overlay .etym-trunk { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#tree-overlay .etym-canopy { position:absolute; inset:10px 0 auto; }
+#tree-overlay .etym-canopy ul { margin:0; align-items:center; }
+#tree-overlay .etym-canopy li { width:96%; max-width:none; border:0; border-radius:65% 30% 60% 35% / 48% 60% 45% 58%; background:var(--tint); background:color-mix(in srgb,var(--tint) 88%, transparent); padding:.38rem .13rem; }
+#tree-overlay .etym-canopy li span { line-height:1.16; }
+#tree-overlay .branches-4 strong { font-size:clamp(.9rem,3.9vw,1.12rem); }
+#tree-overlay .etym-canopy li:nth-child(even) { border-radius:35% 65% 30% 65% / 58% 48% 58% 45%; }
+#tree-overlay .etym-roots { position:absolute; inset:var(--tree-roots) 0 auto; }
+#tree-overlay .etym-roots::before { content:none; }
+#tree-overlay .etym-roots ol { display:flex; justify-content:center; gap:.3rem; }
+#tree-overlay .etym-roots li { flex:1; margin:0; max-width:11rem; background:var(--surface); background:color-mix(in srgb,var(--surface) 85%,transparent); padding:.18rem .2rem; }
+#tree-overlay .etym-roots li strong { font-size:.96rem; }
+#tree-overlay .etym-roots li span { font-size:.69rem; line-height:1.12; }
+#tree-overlay .etym-unknown { display:inline-block; padding:.15rem .5rem; background:var(--surface); border-radius:.5rem; color:var(--muted); font-size:.78rem; }
+#tree-help { position:absolute; top:calc(var(--tree-roots) + 55px); left:6px; min-height:36px; white-space:nowrap; font-size:.85rem; padding:.3rem .65rem; pointer-events:auto; }
 .etym-figure { margin:1rem 0; padding:.6rem 0; text-align:center; }
 .etym-figure figcaption { margin-bottom:1.2rem; color:var(--muted); }
 .etym-figure figcaption strong { color:var(--ink); }
@@ -111,7 +138,7 @@ dialog::backdrop { background:#07181266; }
 .etym-canopy .branches-4 strong { font-size:clamp(.91rem,3.6vw,1.4rem); }
 .etym-canopy .branches-4 span { font-size:.72rem; }
 @media print {
-  #mode,#inline,#transfer-controls,#transfer-end button { display:none!important; }
+  #mode,#inline,#tree-overlay,#transfer-controls,#transfer-end button { display:none!important; }
   .passage > button { border:0; }
   :root,:root[data-theme] { color-scheme:light; --paper:white; --surface:white; --ink:black; --accent:black; --muted:#333; --tint:white; }
   header,footer,.steps,dialog,#help,#mark-construction { display:none!important; }

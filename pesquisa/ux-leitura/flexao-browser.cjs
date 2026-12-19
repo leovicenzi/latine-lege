@@ -23,6 +23,7 @@ async function check(browser,url,destination,isolated,{anchor,label,alternative,
     }
     const page = await context.newPage();
     await page.goto(url);
+    await page.click('#tree-help');
     await page.click('#mark');
     await page.click('#more summary');
     assert.equal(await page.isVisible('#external-note'),isolated);

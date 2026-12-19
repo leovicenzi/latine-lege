@@ -69,13 +69,18 @@
     <p id="gloss"></p><p id="hint"></p>
     <button id="mark" aria-pressed="false"></button>
     <p id="encounter"></p>
-    <div id="word-tree" hidden></div>
+    <p id="tree-context" hidden></p>
     <details id="more"><summary>Aprofundar esta palavra</summary><p id="lemma"></p><div id="word-links" class="links"></div><details id="library-fallback" hidden><summary>A ficha local não abriu?</summary><p>Abra a mesma ficha no site público (requer internet).</p><div id="public-word-links" class="links"></div></details></details>
   </section>
   <section id="cards" hidden></section>
   <section id="library" hidden><div class="links" id="passage-links"></div></section>
   <p id="outbound" class="muted">↗ Nova aba. Feche-a para voltar a este ponto.</p>
 </dialog>
+<div id="tree-overlay" hidden>
+  <svg id="tree-paint" aria-hidden="true" focusable="false"></svg>
+  <div id="word-tree"></div>
+  <button type="button" id="tree-help">Sentido e fontes</button>
+</div>
 <template id="word-trees">{{ARVORES}}</template>
 <script type="application/json" id="lessons">{{APOIOS}}</script>
 <script>{{JS}}</script>

@@ -32,7 +32,7 @@ trees verse etym examples = do
         heading = "<figcaption>Árvore etimológica · <i lang=\"la\">" <> escapeHTML surface <> "</i></figcaption>"
         canopy = "<div class=\"etym-canopy\"><h4>Galhos · formas românicas</h4><ul class=\"branches-" <> tshow n <> "\">" <> T.concat branches <> "</ul></div>"
         stem = "<div class=\"etym-trunk\"><h4>Tronco · latim</h4><p lang=\"la\">" <> escapeHTML trunk <> "</p></div>"
-        below = if null roots then "<div class=\"etym-roots\"><h4>Raízes · origem remota em aberto</h4></div>"
+        below = if null roots then "<div class=\"etym-roots\"><p class=\"etym-unknown\">Origem remota em aberto</p></div>"
           else "<div class=\"etym-roots\"><h4>Raízes · origem e formação</h4><ol>" <> T.concat roots <> "</ol></div>"
         figure = "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
           <> "<p class=\"etym-note\">" <> escapeHTML note <> "</p></figure>"

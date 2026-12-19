@@ -41,13 +41,13 @@ Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra 
 
 ## Experimento: sete árvores no versículo
 
-Toque em qualquer palavra de **Gn 1,1**, nos dois modos. A árvore abre sob a linha latina, no mesmo painel translúcido da glosa; não há cortina sobre o texto. É possível escolher diretamente outra palavra ou fechar com **Voltar ao texto** / Esc. Em Gn 1,2–3 fica a ajuda anterior, sem árvores. No modo sem JS, as mesmas figuras são consultáveis em detalhes recolhidos. O protótipo não está no Pages.
+Toque em qualquer palavra de **Gn 1,1**, nos dois modos. A árvore é uma sobreposição ancorada na ocorrência: o tronco translúcido passa por trás da própria palavra, a copa fica acima do versículo e as raízes se abrem abaixo. Nenhuma linha é empurrada para abrir a árvore. Os títulos das partes ficam fora da representação visual; as etiquetas mostram os termos, as línguas e as relações. Toque na mesma palavra ou pressione Esc para fechar, ou toque em outra para mudar o ponto de ancoragem. **Sentido e fontes** abre a ficha já existente. Em Gn 1,2–3 fica a ajuda anterior, sem árvores. No modo sem JS, as mesmas figuras são consultáveis em detalhes recolhidos. O protótipo não está no Pages.
 
 `arvores-gn-1-1.json` é uma seleção editorial para essa imagem. `Arvores.hs` valida as sete posições, formas exatas e remissões a entradas, contra o corpus e `editorial/adendos/genesis-etimologias.json`. Os galhos não são todos da mesma categoria: rótulos distinguem herança, origem latina sem via decidida e empréstimo. Raiz com asterisco e contorno pontilhado é reconstrução, não forma documentada; `deivos` é forma antiga relatada, não uma inscrição examinada. `principium` mostra formação dentro do latim; `creō` e `caelum` mantêm a origem remota em aberto. SVG é só o conector visual; os nomes e distinções também estão em texto HTML.
 
 A seleção reaproveita os dossiês de [In, principium e creo](../etimologia-gn-1-1/IN-PRINCIPIUM-CREO.md) e de [deus, caelum, et e terra](../etimologia-gn-1-1/DEUS-CAELUM-ET-TERRA.md). As ligações de `tierra`, `cielo` (espanhol) e `criar/crear` no espanhol usam as fontes secundárias registradas ali; os verbetes bloqueados da RAE não são tratados como examinados. A ficha completa continua em **Aprofundar esta palavra**. Nenhuma fonte, data documental ou lição de produção foi alterada.
 
-`node pesquisa/ux-leitura/arvore-browser.cjs` testa as sete seleções, troca direta, retorno por teclado, endereço, larguras desktop/mobile, modo escuro e alternativa offline sem JS.
+`node pesquisa/ux-leitura/arvore-browser.cjs` testa as sete seleções, coordenadas da palavra antes e depois do clique, posição das etiquetas da copa fora da linha latina, troca direta, retorno por teclado, endereço, larguras desktop/mobile, modo escuro e alternativa offline sem JS.
 
 ## Sequência, entregas e critérios de passagem
 
