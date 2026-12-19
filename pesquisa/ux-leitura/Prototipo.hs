@@ -60,12 +60,10 @@ main = do
   inventory <- readJSON "editorial/gramatica-contextual.json"
   exercises <- readJSON (source </> "terminacoes.json")
   transfer <- checked (exerciseHTML corpus inventory exercises)
-  verseOne <- case validated of
-    ((_,v):_) -> pure v
-    [] -> die "Gn 1,1 ausente"
   etym <- readJSON "editorial/adendos/genesis-etimologias.json"
-  examples <- readJSON (source </> "arvores-gn-1-1.json")
-  (wordTrees,staticTrees) <- checked (trees verseOne etym examples)
+  extension <- readJSON "editorial/adendos/genesis-1-3-etimologias.json"
+  examples <- readJSON (source </> "arvores-gn-1-3.json")
+  (wordTrees,staticTrees) <- checked (trees (map snd validated) etym extension examples)
   page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js),
     ("TRANSFERENCIA",transfer),("ARVORES",wordTrees),("ARVORES_ESTATICAS",staticTrees)] template)
   let target = output </> "index.html"

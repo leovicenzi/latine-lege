@@ -112,13 +112,16 @@ dialog::backdrop { background:#07181266; }
 #tree-overlay .etym-roots li strong { font-size:.96rem; }
 #tree-overlay .etym-roots li span { font-size:.69rem; line-height:1.12; }
 #tree-overlay .etym-unknown { display:inline-block; padding:.15rem .5rem; background:var(--surface); border-radius:.5rem; color:var(--muted); font-size:.78rem; }
-#tree-help { position:absolute; top:calc(var(--tree-roots) + 55px); left:6px; min-height:36px; white-space:nowrap; font-size:.85rem; padding:.3rem .65rem; pointer-events:auto; }
+#tree-help { position:absolute; top:var(--tree-help-top); left:6px; min-height:36px; white-space:nowrap; font-size:.85rem; padding:.3rem .65rem; pointer-events:auto; }
+#tree-overlay.help-above #tree-help { left:auto; right:6px; }
 .etym-figure { margin:1rem 0; padding:.6rem 0; text-align:center; }
 .etym-figure figcaption { margin-bottom:1.2rem; color:var(--muted); }
 .etym-figure figcaption strong { color:var(--ink); }
 .etym-figure h4 { margin:.4rem 0; font:650 .875rem/1.4 system-ui,sans-serif; }
 .etym-figure li span { color:var(--muted); }
 .etym-canopy ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:.55rem 0 0; }
+.etym-canopy .branches-1 { grid-template-columns:1fr; }
+#tree-overlay .branches-1 li { max-width:10rem; }
 .etym-canopy .branches-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .etym-canopy .branches-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .etym-canopy li { justify-self:center; width:94%; max-width:9rem; padding:.45rem .1rem; border-radius:.8rem; background:var(--tint); border:1px solid var(--line); }

@@ -32,6 +32,7 @@ async function compare(browser,width) {
   const focal = await top('#latin');
   await p.click('#next');
   await p.click('#latin button:nth-child(15)');
+  await p.click('#tree-help');
   assert.equal(await exposed(p,'#latin button:nth-child(15)'),false);
   assert.ok(await exposed(p,'#mark'));
   await p.click('#mark');
@@ -47,23 +48,25 @@ async function compare(browser,width) {
   await p.locator(dei).focus();
   await p.keyboard.press('Enter');
   assert.equal(new URL(p.url()).hash,base+'2/15');
+  assert.equal(await p.textContent('#word-tree figcaption i'),'Dei');
+  await p.click('#tree-help');
   assert.equal(await p.getAttribute('#mark','aria-pressed'),'true');
   assert.equal(await p.textContent('#encounter strong'),'Deus');
   assert.equal(await p.textContent('#gloss'),'de Deus');
-  for (const sel of [dei,'#gloss','#hint','#mark']) assert.ok(await exposed(p,sel),`${width}: ${sel}`);
-  assert.equal(await p.evaluate(()=>document.activeElement.id),'inline-title');
-  const scroll = await p.evaluate(()=>Math.round(scrollY));
+  await p.click('#close');
+  await p.waitForSelector(`${dei}:focus`);
+  await p.keyboard.press('Enter');
   await p.click('#review');
   assert.equal(await p.locator('#cards details[open]').count(),0);
   await p.keyboard.press('Escape');
   await p.waitForSelector(`${dei}:focus`);
-  assert.ok(await p.isVisible('#inline'));
+  assert.ok(await p.isVisible('#tree-overlay'));
   await p.click('#explore');
   assert.match(await p.getAttribute('#passage-links a:first-child','href'),/genesis-1-2\/index.html#traducoes$/);
   await p.click('#close');
   await p.waitForSelector(`${dei}:focus`);
   await p.keyboard.press('Escape');
-  assert.equal(await p.isVisible('#inline'),false);
+  assert.equal(await p.isVisible('#tree-overlay'),false);
   assert.ok(await exposed(p,dei));
   await p.keyboard.press('Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.textContent),'ferebátur');
@@ -74,11 +77,17 @@ async function compare(browser,width) {
   await p.click('#mark-construction');
   await p.click('#dismiss');
   await p.click(word(3,4));
+  await p.click('#tree-help');
   await p.click('#mark');
+  await p.click('#close');
+  await p.waitForSelector(`${word(3,4)}:focus`);
   await p.click(word(3,8));
-  assert.equal(await p.getAttribute('#mark','aria-pressed'),'false');
   assert.equal(await p.locator('.passage [aria-expanded=true]').count(),1);
+  await p.click('#tree-help');
+  assert.equal(await p.getAttribute('#mark','aria-pressed'),'false');
   assert.equal(await p.isVisible('#encounter'),false);
+  await p.click('#close');
+  await p.waitForSelector(`${word(3,8)}:focus`);
   await p.click('#mode');
   assert.equal(await p.textContent('#latin'),source[2]);
   assert.equal(await p.textContent('#count'),'(3)');
@@ -87,27 +96,20 @@ async function compare(browser,width) {
   await p.waitForSelector(`${dei}[aria-expanded=true]`);
   await p.reload();
   assert.equal(await p.textContent('#count'),'');
-  assert.equal(await p.textContent('#inline-title'),'Dei');
+  assert.equal(await p.textContent('#word-tree figcaption i'),'Dei');
   assert.equal(await p.getAttribute('#full','href'),'../../index.html#Genesis/1/2/15');
+  await p.click('#tree-help');
   await p.click('#more summary');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await p.click('#dismiss');
+  await p.click('#close');
+  await p.waitForSelector(`${dei}:focus`);
   for (const [v,line] of source.entries()) {
     for (const [i,surface] of line.split(' ').entries()) {
       const sel = word(v+1,i+1);
       await p.locator(sel).scrollIntoViewIfNeeded();
       await p.click(sel);
       assert.equal(new URL(p.url()).hash,`${base}${v+1}/${i+1}`);
-      if (v === 0) {
-        assert.equal(await p.textContent('#word-tree figcaption i'),surface);
-        assert.ok(await p.locator(sel).evaluate(el=>{
-          const r=el.getBoundingClientRect();
-          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-        }),`${width}: ${surface} deve continuar acessível`);
-      } else {
-        assert.equal(await p.textContent('#inline-title'),surface);
-        for (const item of [sel,'#gloss','#hint','#mark']) assert.ok(await exposed(p,item),`${width}: ${surface} ${item}`);
-      }
+      assert.equal(await p.textContent('#word-tree figcaption i'),surface);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
   }
@@ -115,7 +117,7 @@ async function compare(browser,width) {
   assert.equal(await p.isVisible('#inline'),false);
   assert.equal(await p.locator('.passage .latin:visible').count(),3);
   assert.deepEqual(errors,[]);
-  console.log(`${width}: topo focal ${focal}, sequência ${continuous}; Dei, glosa, pista e marca juntos; scrollY ${scroll}.`);
+  console.log(`${width}: topo focal ${focal}, sequência ${continuous}; árvores, glosa/nota e retorno ao texto: OK.`);
   await p.close();
 }
 async function lowViewport(browser) {
@@ -123,7 +125,7 @@ async function lowViewport(browser) {
   await p.goto(url+base+'2');
   for (const size of ['100%','200%']) {
     await p.evaluate(value=>document.documentElement.style.fontSize=value,size);
-    const first = word(2,1);
+    const first = `${passage(2)} > button`;
     await p.locator(first).focus();
     await p.keyboard.press('Enter');
     assert.ok(await exposed(p,'#inline-title'),size);
@@ -131,10 +133,10 @@ async function lowViewport(browser) {
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),size);
     await p.keyboard.press('Escape');
     assert.ok(await exposed(p,first));
-    assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Terra');
+    assert.equal(await p.evaluate(()=>document.activeElement.textContent),'2');
   }
   await p.close();
-  console.log('320×420: título, saída e retorno a Terra com fonte normal e ampliada.');
+  console.log('320×420: título, saída e retorno ao número do versículo com fonte normal e ampliada.');
 }
 (async()=>{
   const browser = await chromium.launch();

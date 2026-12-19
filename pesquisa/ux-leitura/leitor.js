@@ -134,7 +134,8 @@
       activeWord = undefined;
       saveLocation();
     }
-    if (inlineOrigin) inlineOrigin.focus();
+    if (treeOrigin) treeOrigin.focus();
+    else if (inlineOrigin) inlineOrigin.focus();
     else if (origin?.isConnected) origin.focus();
   });
   function updateMark(button,key,kind) {
@@ -214,6 +215,9 @@
     treeOverlay.style.setProperty('--tree-top',top+'px');
     treeOverlay.style.setProperty('--tree-roots',(yBase+23)+'px');
     treeOverlay.style.setProperty('--tree-height',(yBase+128)+'px');
+    const below = top+yBase+116 < innerHeight;
+    treeOverlay.style.setProperty('--tree-help-top',(below ? yBase+78 : Math.max(8-top,67))+'px');
+    treeOverlay.classList.toggle('help-above',!below);
     treeOverlay.style.visibility = r.bottom < 0 || r.top >= innerHeight ? 'hidden' : 'visible';
     const svg = $('tree-paint');
     svg.replaceChildren();
@@ -285,7 +289,7 @@
     showWord(index,trigger,true);
   };
   function showWord(index,trigger,detailsOnly=false) {
-    const tree = current.verse === 1 && $('word-trees').content.children[index];
+    const tree = $('word-trees').content.children[current.verse-1]?.children[index];
     if (tree && !detailsOnly) return openTree(index,trigger,tree);
     $('tree-context').hidden = !tree;
     $('tree-context').textContent = tree ? tree.querySelector('.etym-note').textContent : '';
@@ -376,10 +380,10 @@
   function fillLatin(container,lesson) {
     container.replaceChildren();
     lesson.words.forEach((word,i)=>{
-      const inPlace = continuous || lesson.verse === 1;
-      const button = expandable(node('button',word.surface),inPlace);
-      if (lesson.verse === 1) button.setAttribute('aria-controls','tree-overlay');
-      button.onclick = () => inPlace ? selectInline(lesson,button,i) : showWord(i,button);
+      const button = node('button',word.surface);
+      button.setAttribute('aria-expanded','false');
+      button.setAttribute('aria-controls','tree-overlay');
+      button.onclick = () => selectInline(lesson,button,i);
       if (i) container.append(' ');
       container.append(button);
     });
@@ -397,13 +401,13 @@
       panel.insertBefore($('word'),$('cards'));
       $('reader').append($('support'));
       $('reader').insertBefore($('help'),document.querySelector('.steps'));
-      $('help').textContent = 'Selecione uma palavra para ver o sentido aqui.';
+      $('help').textContent = 'Toque ou selecione uma palavra para ver sua árvore. A ficha de sentido fica no botão abaixo dela.';
       return;
     }
     $('latin').replaceChildren();
     inline.append($('word'),$('support'));
     $('sequence').before($('help'));
-    $('help').textContent = 'Selecione uma palavra para ver o sentido ou o número para entender a frase.';
+    $('help').textContent = 'Selecione uma palavra para ver sua árvore ou o número para entender a frase.';
     for (const lesson of lessons) {
       const row = node('div','');
       row.className = 'passage';

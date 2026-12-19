@@ -52,6 +52,7 @@ async function run(browser,width) {
   const dei = page.locator('#latin button').nth(14);
   await dei.focus(); await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash,'#Genesis/1/2/15');
+  await page.click('#tree-help');
   assert.equal(await page.textContent('#gloss'),lesson(2).words[14].gloss);
   assert.equal(await page.textContent('#encounter strong'),'Deus');
   assert.equal(await page.textContent('#encounter span'),source[0]);
@@ -96,6 +97,7 @@ async function run(browser,width) {
   assert.equal(await page.textContent('#count'),'');
   assert.equal(await page.textContent('#latin'),source[1]);
   await page.goto(url+'#Genesis/1/2/15');
+  await page.click('#tree-help');
   await page.waitForSelector('#panel[open]');
   assert.equal(await page.textContent('#heading'),'Dei');
   await page.click('#close');
@@ -124,7 +126,7 @@ async function allLinks(browser) {
     assert.equal(await latin.count(),words.length);
     for(let i=0;i<words.length;i++) {
       await latin.nth(i).click();
-      if(n===1) await page.click('#tree-help');
+      await page.click('#tree-help');
       assert.equal(await page.textContent('#gloss'),words[i].gloss);
       assert.equal(await page.textContent('#hint'),words[i].hint);
       const links = await page.locator('#word-links a').evaluateAll(xs=>xs.map(a=>a.href));
