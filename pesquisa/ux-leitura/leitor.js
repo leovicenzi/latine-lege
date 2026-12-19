@@ -241,9 +241,15 @@
       shape('foliage',`M${end-31} 47 Q${end-46} 34 ${end-26} 24 Q${end-14} 6 ${end+4} 18 Q${end+28} 10 ${end+35} 32 Q${end+47} 51 ${end+19} 57 Q${end-4} 73 ${end-31} 47Z`);
     });
     const roots = $('word-tree').querySelectorAll('.etym-roots li');
-    const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed');
+    const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed,.root-hypothesis');
     const kind = conjecture ? 'root conjecture' : 'root';
-    for (const side of [-1,1]) {
+    const lateral = $('word-tree').querySelector('.etym-side');
+    if (lateral) {
+      const fork = width*.40;
+      shape(kind,`M${x} ${yBase-3} Q${x} ${yBase+12} ${fork} ${yBase+17} L${width*.25} ${yBase+27}`,3.2);
+      shape('root conjecture',`M${fork} ${yBase+17} Q${width*.55} ${yBase+12} ${width*.75} ${yBase+27}`,2.5);
+    }
+    for (const side of lateral ? [] : [-1,1]) {
       const end = Math.max(4,Math.min(width-4,x+side*76));
       shape(kind,`M${x+5*side} ${yBase-4} Q${x+side*21} ${yBase+9} ${end-side*19} ${yBase+13} Q${end-side*9} ${yBase+12} ${end} ${yBase+24}`,3.2);
       shape(kind,`M${x+12*side} ${yBase+2} Q${x+side*20} ${yBase+18} ${x+side*27} ${yBase+24}`,1.7);
@@ -293,6 +299,9 @@
     if (tree && !detailsOnly) return openTree(index,trigger,tree);
     $('tree-context').hidden = !tree;
     $('tree-context').textContent = tree ? tree.querySelector('.etym-note').textContent : '';
+    const refs = tree && tree.querySelector('.etym-sources');
+    $('tree-remissions').hidden = !refs;
+    $('tree-remissions').replaceChildren(...(refs ? [refs.cloneNode(true)] : []));
     const word = current.words[index];
     activeWord = index;
     saveLocation(index);

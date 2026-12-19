@@ -157,7 +157,7 @@ async function allLinks(browser) {
     await plain.goto(url);
     assert.deepEqual(await plain.locator('noscript .latin').allTextContents(),source);
     assert.equal(await plain.locator('button:visible').count(),0);
-    await plain.click('noscript a');
+    await plain.getByRole('link',{name:'Consultar as lições sem JavaScript na cópia local'}).click();
     assert.equal(await plain.locator('main section').count(),7);
     assert.equal(await plain.locator('details.review[open]').count(),0);
     console.log('33 palavras, destinos das bibliotecas, sem persistência e modo sem JS: OK.');

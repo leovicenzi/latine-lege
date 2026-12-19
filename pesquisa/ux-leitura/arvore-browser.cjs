@@ -18,7 +18,14 @@ async function figureMatches(figure,position) {
   assert.deepEqual(await figure.locator('.etym-canopy strong').allTextContents(),sample.branches.map(x=>x[1]));
   assert.deepEqual(await figure.locator('.etym-roots li strong').allTextContents(),sample.roots.map(x=>x[0]));
   assert.equal(await figure.locator('.root-reconstructed').count(),sample.roots.filter(x=>x[2]==='reconstructed').length);
-  if(!sample.roots.length) assert.match(await figure.locator('.etym-roots').textContent(),/em aberto/);
+  assert.equal(await figure.locator('.root-hypothesis').count(),sample.roots.filter(x=>x[2]==='hypothesis').length);
+  if(!sample.roots.length) assert.equal(await figure.locator('.etym-roots .etym-unknown').textContent(),sample.gap || 'Origem remota em aberto nesta árvore');
+  if(sample.side) {
+    assert.equal(await figure.locator('.etym-side strong').textContent(),sample.side[1]);
+    assert.match(await figure.locator('.etym-side').textContent(),/cognato/);
+    assert.equal(await figure.locator('.etym-canopy [lang=en]').count(),0);
+  }
+  assert.deepEqual(await figure.locator('.etym-sources a').evaluateAll(xs=>xs.map(x=>x.getAttribute('href'))),(sample.sources || []).map(x=>x[1]));
   if(!sample.branches.length) assert.match(await figure.locator('.etym-canopy').textContent(),/Sem descendente/);
   assert.ok(await figure.locator('.etym-canopy li').evaluateAll(xs=>xs.every(x=>x.scrollWidth<=x.clientWidth+1)));
 }
@@ -68,6 +75,7 @@ async function check(browser,width,continuous) {
   await page.click('#tree-help');
   assert.equal(await page.isVisible('#tree-overlay'),false);
   assert.match(await page.textContent('#tree-context'),/perfeito passivo/);
+  assert.equal(await page.locator('#tree-remissions a:visible[target=_blank][rel=noopener]').count(),1);
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.activeElement.textContent==='facta');
   assert.ok(requests.every(request=>request.startsWith('file:')));

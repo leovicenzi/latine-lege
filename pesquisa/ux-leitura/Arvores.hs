@@ -40,22 +40,27 @@ trees selected base extension examples = do
 
 renderTree :: Text -> Text -> Value -> Either String Text
 renderTree surface contextual card = do
-  fs <- objectFields ["trunk","branches","roots","note"] [] card
+  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources"] card
   trunk <- textField fs "trunk"
   note <- textField fs "note"
   branches <- required fs "branches" >>= asArray >>= mapM branch
   roots <- required fs "roots" >>= asArray >>= mapM root
+  gap <- maybe (Right "Origem remota em aberto nesta árvore") asText (lookup "gap" fs)
+  lateral <- maybe (Right "") side (lookup "side" fs)
+  refs <- maybe (Right []) (\v -> asArray v >>= mapM sourceLink) (lookup "sources" fs)
   let n = length branches
-  unless (n <= 4) (Left "Árvore: no máximo quatro galhos")
+  unless (n <= 4 && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo quatro galhos e ramo lateral com uma raiz explícita")
   let heading = "<figcaption>Árvore etimológica · <i lang=\"la\">" <> escapeHTML surface <> "</i></figcaption>"
       canopy = "<div class=\"etym-canopy\">" <> (if null branches
         then "<p class=\"etym-unknown\">Sem descendente românico selecionado</p>"
         else "<h4>Galhos · formas românicas</h4><ul class=\"branches-" <> tshow n <> "\">" <> T.concat branches <> "</ul>") <> "</div>"
       stem = "<div class=\"etym-trunk\"><h4>Tronco · latim</h4><p lang=\"la\">" <> escapeHTML trunk <> "</p></div>"
-      below = if null roots then "<div class=\"etym-roots\"><p class=\"etym-unknown\">Origem remota em aberto nesta árvore</p></div>"
-        else "<div class=\"etym-roots\"><h4>Raízes · origem e formação</h4><ol>" <> T.concat roots <> "</ol></div>"
+      below = if null roots then "<div class=\"etym-roots\"><p class=\"etym-unknown\">" <> escapeHTML gap <> "</p></div>"
+        else "<div class=\"etym-roots" <> (if T.null lateral then "" else " lateral") <> "\"><h4>Raízes · origem e formação</h4><ol>"
+          <> T.concat roots <> "</ol>" <> lateral <> "</div>"
+      links = if null refs then "" else "<ul class=\"etym-sources\">" <> T.concat refs <> "</ul>"
   pure $ "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
-    <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p></figure>"
+    <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> links <> "</figure>"
   where
     branch value = do
       parts <- asArray value >>= mapM asText
@@ -64,11 +69,23 @@ renderTree surface contextual card = do
           name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("es","espanhol"),("fr","francês"),("it","italiano")]
           pure $ "<li><strong lang=\"" <> code <> "\">" <> escapeHTML term <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span></li>"
         _ -> Left "Galho inválido"
+    side value = do
+      parts <- asArray value >>= mapM asText
+      case parts of
+        ["en",term,label] -> Right $ "<p class=\"etym-side\"><strong lang=\"en\">" <> escapeHTML term
+          <> "</strong><span>inglês · " <> escapeHTML label <> "</span></p>"
+        _ -> Left "Ramo lateral inválido"
+    sourceLink value = do
+      parts <- asArray value >>= mapM asText
+      case parts of
+        [label,url] | "https://" `T.isPrefixOf` url -> Right $ "<li><a href=\"" <> escapeHTML url
+          <> "\" target=\"_blank\" rel=\"noopener\">" <> escapeHTML label <> "</a></li>"
+        _ -> Left "Remissão etimológica inválida"
     root value = do
       parts <- asArray value >>= mapM asText
       case parts of
-        [term,label,kind] | kind `elem` ["reconstructed","reported","formation","borrowed"]
-          && T.isPrefixOf "*" term == (kind == "reconstructed") ->
+        [term,label,kind] | kind `elem` ["reconstructed","hypothesis","reported","formation","borrowed"]
+          && T.isPrefixOf "*" term == (kind `elem` ["reconstructed","hypothesis"]) ->
             let language = if kind == "borrowed" then " lang=\"grc\"" else ""
             in Right $ "<li class=\"root-" <> kind <> "\"><strong" <> language <> ">" <> escapeHTML term <> "</strong><span>" <> escapeHTML label <> "</span></li>"
         _ -> Left "Raiz inválida"
