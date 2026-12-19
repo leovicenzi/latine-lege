@@ -84,6 +84,26 @@ dialog::backdrop { background:#07181266; }
 .transfer-card mark { background:var(--tint); color:inherit; text-decoration:underline; font-weight:bold; }
 .transfer-card label { display:block; margin:1rem 0; }
 .transfer-card select { display:block; width:100%; min-height:44px; margin-top:.35rem; font:inherit; }
+#etym-tree { margin-top:1.5rem; }
+.etym-figure { margin:1rem 0; padding:clamp(.65rem,3vw,1.5rem); border:1px solid var(--line); border-radius:1rem; background:var(--surface); text-align:center; }
+.etym-figure figcaption { margin-bottom:1.2rem; color:var(--muted); }
+.etym-figure figcaption strong { color:var(--ink); }
+.etym-figure h3 { margin:.4rem 0; font:650 .875rem/1.4 system-ui,sans-serif; }
+.etym-figure h3 span,.etym-figure li span { color:var(--muted); }
+.etym-canopy ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:.7rem 0 0; }
+.etym-canopy li { justify-self:center; width:94%; max-width:9rem; padding:.45rem .1rem; border-radius:.8rem; background:var(--tint); border:1px solid var(--line); }
+.etym-figure li strong { display:block; font:700 clamp(1.1rem,4vw,1.5rem)/1.2 Georgia,serif; color:var(--accent); }
+.etym-figure li span { display:block; font-size:.8rem; }
+.etym-branches { display:block; width:100%; height:clamp(2.6rem,8vw,4.5rem); }
+.etym-branches path { stroke:var(--accent); stroke-width:3; fill:none; vector-effect:non-scaling-stroke; }
+.etym-trunk { max-width:10rem; margin:auto; padding:.2rem .5rem; border:2px solid var(--accent); border-radius:.6rem; }
+.etym-trunk p { margin:.3rem 0; font:700 2rem/1.2 Georgia,serif; color:var(--accent); }
+.etym-roots::before { content:''; display:block; width:0; height:1.8rem; margin:auto; border-left:2px dashed var(--muted); }
+.etym-roots { max-width:25rem; margin:auto; }
+.etym-roots ol { list-style:none; margin:0; padding:0; }
+.etym-roots li { max-width:20rem; margin:auto; padding:.4rem; border:1px dashed var(--muted); border-radius:.5rem; }
+.etym-roots li+li { margin-top:.55rem; }
+.etym-roots p { color:var(--muted); font-size:.85rem; }
 @media print {
   #mode,#inline,#transfer-controls,#transfer-end button { display:none!important; }
   .passage > button { border:0; }

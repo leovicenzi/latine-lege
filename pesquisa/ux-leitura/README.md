@@ -39,6 +39,14 @@ As sete perguntas estão em `terminacoes.json`; `Terminacoes.hs` confere número
 
 Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra que sustenta a interpretação. Só depois mostre escolhas. Registre separadamente: papel correto, justificativa correta e generalização precipitada (por exemplo, “todo `-i` é genitivo”). Para testar transferência, faça uma nova pergunta sem opções, com outra passagem que a pessoa ainda não praticou. Este piloto não mede retenção nem permite inferir domínio a partir de acertos.
 
+## Experimento: árvore etimológica de terra
+
+Abra **Ver a árvore etimológica de terra**, abaixo da prática. A figura é HTML com conectores SVG decorativos: abre por teclado sem JavaScript, não precisa de rede e preserva o texto mesmo sem os conectores. O tronco representa o lema, não o versículo como fonte dos descendentes. Os nomes românicos nos galhos são uma seleção de continuadores, não uma cronologia nem uma lista exaustiva. As raízes com asterisco e contorno pontilhado mostram a hipótese `*ters-` → `*tersā` → `terra`, não atestações.
+
+A figura resume o [dossiê já existente](../etimologia-gn-1-1/DEUS-CAELUM-ET-TERRA.md#5-terra--terra-solo-regi%C3%A3o-n%C3%A3o-humus-ou-earth-por-etimologia), com os mesmos níveis de evidência: português e italiano reconhecidos nas fontes de chegada, espanhol com a referência secundária do dossiê, e De Vaan citado indiretamente. O francês não foi incluído: a consulta ao CNRTL neste teste não retornou texto etimológico utilizável, como na pesquisa anterior. Não acrescentar equivalentes de tradução como ramos de descendência; um parentesco remoto ou empréstimo precisaria de outro tipo de ligação. Nenhuma ficha, texto ou data documental foi alterada.
+
+`node pesquisa/ux-leitura/arvore-browser.cjs` verifica a figura em arquivo local, incluindo modo escuro, teclado e 320 px sem JS. O protótipo não está no Pages.
+
 ## Sequência, entregas e critérios de passagem
 
 ### 1. Inventariar antes de mover — realizado para a experiência ativa
