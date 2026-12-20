@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Latine Lege · Gênesis 1,1–3 · Protótipo</title>
+<title>Latine Lege · Gênesis 1 · Protótipo</title>
 <script>try {const t=localStorage.getItem('latine-lege-theme'); if(['dark','light'].includes(t)) document.documentElement.dataset.theme=t;} catch {}</script>
 <style>{{CSS}}</style>
 </head>
@@ -12,20 +12,21 @@
   <nav aria-label="Consultas da leitura" hidden><button id="review">Revisar <span id="count"></span></button><button id="explore">Explorar</button></nav>
 </header>
 <main>
-  <noscript>{{LATIM}}<div aria-label="Árvores de Gn 1,1–3">{{ARVORES_ESTATICAS}}</div><p><a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript na cópia local</a> · <a href="https://leovicenzi.github.io/latine-lege/licoes.html#Genesis-1-1" target="_blank" rel="noopener">Lições no site público (internet, nova aba)</a></p></noscript>
+  <noscript>{{LATIM}}<div aria-label="Árvores preparadas de Gn 1">{{ARVORES_ESTATICAS}}</div><p><a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript na cópia local</a> · <a href="https://leovicenzi.github.io/latine-lege/licoes.html#Genesis-1-1" target="_blank" rel="noopener">Lições no site público (internet, nova aba)</a></p></noscript>
   <article id="reader" hidden>
-    <h1 id="reference" tabindex="-1">Gênesis 1,1–3</h1>
-    <p class="muted" id="help">Toque no <strong>número</strong> para ver a tradução e a gramática. Toque numa <strong>palavra</strong> para abrir a árvore; toque de novo para recolher.</p>
+    <h1 id="reference" tabindex="-1">Gênesis 1</h1>
+    <p class="muted" id="help">Toque no <strong>número</strong> para ver a tradução e a gramática. Toque numa <strong>palavra</strong> para abrir a ajuda disponível; toque de novo para recolher a árvore.</p>
+    <p id="tree-coverage" class="muted"></p>
     <div id="sequence"></div>
     <aside id="inline" aria-labelledby="inline-title" hidden>
       <div class="bar"><h2 id="inline-title" tabindex="-1"></h2><button id="dismiss">Voltar ao texto</button></div>
     </aside>
-    <div class="steps"><a id="continue" href="../../index.html#Genesis/1/4" target="_blank" rel="noopener">Ler a partir de Gn 1,4 no leitor completo ↗</a></div>
+    <div class="steps"><a id="continue" href="../../index.html#Genesis/2/1" target="_blank" rel="noopener">Ler Gênesis 2 no leitor completo ↗</a></div>
     <div id="support" hidden>
       <div id="translation"><p class="label">Leitura própria</p><p id="reading"></p></div>
       <div id="construction"><h3>Como o latim constrói o sentido</h3><div id="sentence-guide"></div></div>
-      <details><summary>Detalhes da lição</summary><p id="novelty"></p><p id="intro"></p><div id="scene"></div><div id="notes"></div></details>
-      <details><summary>Tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
+      <details id="lesson-detail"><summary>Detalhes da lição</summary><p id="novelty"></p><p id="intro"></p><div id="scene"></div><div id="notes"></div></details>
+      <details id="matos-detail"><summary>Tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
       <button id="mark-construction" aria-pressed="false">Marcar construção para rever</button>
     </div>
   </article>

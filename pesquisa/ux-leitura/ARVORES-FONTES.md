@@ -1,6 +1,6 @@
 # Ampliação dos dados das árvores de Gn 1,1–3
 
-O ponto de partida foram os conteúdos e as trilhas de consulta já existentes em `editorial/adendos/genesis-etimologias.json`, `editorial/adendos/genesis-1-3-etimologias.json`, `documental/adendos/` e nos [dossiês de Gn 1,1](../etimologia-gn-1-1/). A seleção para o desenho está em `arvores-gn-1-3.json`. Não muda o acervo documental das bibliotecas. As formas com `*` são propostas de reconstrução, não ocorrências em manuscritos ou inscrições.
+O ponto de partida foram os conteúdos e as trilhas de consulta já existentes em `editorial/adendos/genesis-etimologias.json`, `editorial/adendos/genesis-1-3-etimologias.json`, `documental/adendos/` e nos [dossiês de Gn 1,1](../etimologia-gn-1-1/). A seleção do desenho, agora ampliada para o capítulo, está em `arvores-gn-1.json`. Não muda o acervo documental das bibliotecas. As formas com `*` são propostas de reconstrução, não ocorrências em manuscritos ou inscrições.
 
 ## Decisões para a visualização
 
@@ -29,6 +29,21 @@ O ponto de partida foram os conteúdos e as trilhas de consulta já existentes e
 | [Priberam · terrestre](https://dicionario.priberam.org/terrestre) | `8b478641216802a9f11850a455146417bb7389c858f1620d735e62b9fa510f1a` |
 
 Horas de inspeção não registradas. Priberam *inanir* (200, lido; controle, não novo galho). Tentativas *inanição* e *inanir* na Infopédia devolveram 403; pesquisa da Academia e endpoints de *inanio* e *inanitio* em Alatius responderam 200, sem extrato etimológico aproveitado nesta sessão. Não foram consultados os textos antigos citados pelo TLFi.
+
+## Primeira ampliação além de Gn 1,3 (20 dez. 2026 UTC)
+
+| Família | Caminho seguido e uso | Fontes efetivamente usadas |
+|---|---|---|
+| *terra* | Na seção galego-portuguesa antiga, a lista de descendentes indica *terra* em galego e português. Confere-se a forma moderna em ambos. Isso sustenta o nó compartilhado neste desenho; a lista é fonte secundária, não leitura direta das cantigas que cita. | [Wiktionary, seção medieval](https://en.wiktionary.org/wiki/terra#Old_Galician-Portuguese) (`c01f30997aac81877320e9477ede1a5b5984ab1c1a2dcaa8f5ed0c3a6019aaec`); [RAG, forma galega](https://academia.gal/dicionario/-/termo/busca/terra) (`c5ca8967848f6e0da4c7735d7c806442bd5b80f40ba8aeaeceb6248cac00dedd`); [Priberam, forma portuguesa e origem latina](https://dicionario.priberam.org/terra) (`ac3016c277012bd65854efb791a347d964277005cf8c61961e5f7866f5da0705`). |
+| *inānis* | *inānīre* → *inānītiō* vira caminho visível compartilhado. Não se altera o diagnóstico de origem remota. | Consultas da etapa de *inanição* acima e [prova de navegação da skill](../../.pi/skills/familias-etimologicas-versiculo/references/inanis.md). |
+| *firmāmentum* | A forma moderna portuguesa confirma a base; o verbete francês dá o empréstimo do latim cristão e a relação com *firmāre*. | [Priberam](https://dicionario.priberam.org/firmamento) (`516773bb7f8185c3a2278280dec6149d86da8f7cfd632b603e22d491fe2c0f7b`); [TLFi](https://www.cnrtl.fr/etymologie/firmament) (`09f573c035df490d4eaf61637b968e1e2f5be5954d6b0dc264e85d1a5176c936`). |
+| *diēs, nox* | Busca reversa em *dia*, *noite* e *nuit*. O TLFi explicita *noctem* para o francês. | [Priberam, dia](https://dicionario.priberam.org/dia) (`67c27961abddf2eaaa685adcb2a2c4931a7ef76f137922b9ef2a1ea6c3585bb1`); [Priberam, noite](https://dicionario.priberam.org/noite) (`6eb979d9988be3e398d71cbeab1eca069b9a036ab6681324e45478ff650e4033`); [TLFi, nuit](https://www.cnrtl.fr/etymologie/nuit) (`447f2ba4e34f0a7adec27b8d801a44ef83e3480a30822bc741b9303280005956`). |
+| *videō* | De *ver* e *voir* a *vidēre*; de *visão* a *vīsiō*. A busca do intermediário retoma *vīsus*, particípio de *videō*. | [Priberam, ver](https://dicionario.priberam.org/ver); [Priberam, visão](https://dicionario.priberam.org/vis%C3%A3o); [TLFi, voir](https://www.cnrtl.fr/etymologie/voir); [Wiktionary, vīsiō](https://en.wiktionary.org/wiki/visio#Latin) (`9316b540dfb97e5933dc6ca0ebbed6ea754bb2282e6a5545c2c0b7798ef792d2`), [vīsus](https://en.wiktionary.org/wiki/visus#Latin) (`8ffd30b076111bcc7ba2b5211ec1c1def832c5b24dd5fefd24be8db0d56d2d70`). |
+| *mare* | *mar* e *mer* retornam a *mare*. *Marinho* leva a *marīnus*, cujo verbete explicita a formação sobre *mare*. | [Priberam, mar](https://dicionario.priberam.org/mar); [Priberam, marinho](https://dicionario.priberam.org/marinho); [TLFi, mer](https://www.cnrtl.fr/etymologie/mer); [Wiktionary, marīnus](https://en.wiktionary.org/wiki/marinus#Latin) (`1bc4e433b053bea2551fdebaf262ad9b085ac0db5874e3320b3c2a4963b48610`). |
+| *herba* | *erva* e *herbe* retornam a *herba*. *Herbário* foi seguido até *herbarium* no Priberam, mas a trilha adicional ainda não entrou na copa. | [Priberam, erva](https://dicionario.priberam.org/erva); [TLFi, herbe](https://www.cnrtl.fr/etymologie/herbe); [Priberam, herbário](https://dicionario.priberam.org/herb%C3%A1rio). |
+| *sēmentis* | O Dicio remete *semente* a *sementis*. O verbete latino foi lido para a forma e acepção, não como prova de derivação direta de *sēmen*. | [Dicio](https://www.dicio.com.br/semente/) (`2bece81670506e5f1a63aeb79dd6bece9b149e01297caa0405290ec11cb83988`); [Wiktionary](https://en.wiktionary.org/wiki/sementis#Latin). |
+
+Os verbetes usados acima responderam HTTP 200 e foram examinados nas seções pertinentes; a hora de leitura não foi registrada. Tentativas não aproveitadas: DLE *día* (403), Britannica sobre as línguas românicas (403), ILG/TMILG (404/403) e a rota geral da RAG `/real-academia-galega/a-lingua/o-idioma-galego` (404). Não são evidência negativa linguística. O verbete de *semente* do Priberam não ofereceu origem no conteúdo verificado e não foi usado para a seta.
 
 ## Consultas para a ampliação anterior
 

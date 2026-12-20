@@ -95,7 +95,7 @@
   const library = section => route(`adendos/genesis-1-${current.verse}/index.html#${section}`);
   if (isolated) {
     $('external-note').hidden = false;
-    $('continue').href = route('index.html#Genesis/1/4');
+    $('continue').href = route('index.html#Genesis/2/1');
   }
   const node = (tag,text) => {
     const el = document.createElement(tag);
@@ -191,7 +191,7 @@
     if (!treeOrigin) return;
     const r = treeOrigin.getBoundingClientRect();
     const line = treeOrigin.parentElement.getBoundingClientRect();
-    const top = line.top-157;
+    const top = line.top-164;
     const yAnchor = r.top+r.height/2-top;
     const yBase = line.bottom-top+6;
     const width = Math.min(385,document.documentElement.clientWidth-12);
@@ -219,39 +219,44 @@
       svg.append(path);
     }
     const leaves = [...$('word-tree').querySelectorAll('.etym-canopy li')];
-    // Posições relativas apenas: oeste ibérico, França acima, Itália a leste.
-    const place = {pt:[.125,59],es:[.375,59],fr:[.625,4],it:[.875,56]};
-    const hub = width*.79;
-    if (leaves.length) {
-      const u = p=>p*width;
-      shape('coast',`M${u(.09)} 84 L${u(.13)} 56 L${u(.32)} 51 L${u(.46)} 60 L${u(.54)} 43 L${u(.5)} 25 L${u(.59)} 12 L${u(.72)} 24 L${u(.77)} 43 L${u(.88)} 48 L${u(.85)} 67 L${u(.94)} 86 L${u(.9)} 96 L${u(.84)} 84 L${u(.76)} 69 L${u(.65)} 69 L${u(.52)} 82 L${u(.37)} 87 L${u(.28)} 108 L${u(.11)} 103Z`);
-    }
-    const crown = leaves.length ? hub : x;
+    const crown = leaves.length ? (x+width*.5)/2 : x;
     shape('bark',`M${x-16} ${yBase} Q${x-8} ${yAnchor+15} ${x-6} ${yAnchor-9} Q${x} 118 ${crown-3} 106 Q${x+8} 127 ${x+7} ${yAnchor-9} Q${x+8} ${yAnchor+16} ${x+19} ${yBase+2} Q${x} ${yBase-4} ${x-16} ${yBase}Z`);
-    const counts = Object.create(null);
-    leaves.forEach((leaf,i)=>{
-      const lang = leaf.querySelector('strong').lang;
-      const [part,south] = place[lang];
-      const extra = counts[lang] || 0;
-      counts[lang] = extra+1;
-      const y = extra ? (lang === 'fr' ? 59 : 3) : south;
-      const end = width*part;
-      leaf.style.setProperty('--leaf-x',`${part*100}%`);
+    const branches = new Map();
+    const tips = leaves.map((leaf,i)=>{
+      const end = width*(i+.5)/leaves.length;
+      const y = 6+(i%2)*7;
+      const route = leaf.dataset.path ? leaf.dataset.path.split('|') : [];
+      let parent = '';
+      route.forEach((name,depth)=>{
+        const id = parent+'|'+name;
+        if (!branches.has(id)) branches.set(id,{name,parent,depth,ends:[]});
+        branches.get(id).ends.push(end);
+        parent = id;
+      });
+      leaf.style.setProperty('--leaf-width',`${Math.min(45,96/leaves.length)}%`);
+      leaf.style.setProperty('--leaf-x',`${end*100/width}%`);
       leaf.style.setProperty('--leaf-y',`${y}px`);
-      const mid = hub*.40+end*.60;
-      const side = end < hub ? -1 : 1;
-      shape('limb',`M${hub} 105 Q${hub+side*16} ${y+57} ${mid} ${y+48} T${end} ${y+27}`,i%2 ? 2.6 : 3.6);
-      shape('twig',`M${mid} ${y+48} Q${end-side*4} ${y+42} ${end+side*17} ${y+35}`,1.4);
-      shape('foliage',`M${end-25} ${y+33} Q${end-43} ${y+21} ${end-22} ${y+14} Q${end-13} ${y+3} ${end+3} ${y+10} Q${end+24} ${y+5} ${end+32} ${y+24} Q${end+42} ${y+38} ${end+17} ${y+42} Q${end-3} ${y+55} ${end-25} ${y+33}Z`);
+      return {end,y,parent};
     });
-    if (leaves.length) {
-      shape('limb',`M${x} ${yAnchor-6} Q${x} ${yAnchor-28} ${hub} 105`,4.6);
-      const mark = document.createElementNS('http://www.w3.org/2000/svg','text');
-      mark.setAttribute('x',String(hub));
-      mark.setAttribute('y','124');
-      mark.setAttribute('class','tree-hub');
-      mark.textContent = 'ITÁLIA · LATIM';
-      svg.append(mark);
+    const junction = {x:crown,y:128};
+    const twig = (from,to,size) => shape('limb',`M${from.x} ${from.y} C${from.x} ${(from.y+to.y)/2} ${to.x} ${(from.y+to.y)/2} ${to.x} ${to.y}`,size);
+    if(leaves.length) twig({x,y:yAnchor-5},junction,4.8);
+    for (const node of branches.values()) {
+      node.x = node.ends.reduce((a,b)=>a+b,0)/node.ends.length;
+      node.y = node.depth===0 ? 106 : 81;
+      twig(branches.get(node.parent) || junction,node,3.4);
+    }
+    for (const {end,y,parent} of tips) {
+      twig(branches.get(parent) || junction,{x:end,y:y+41},2.6);
+      shape('foliage',`M${end-24} ${y+37} Q${end-40} ${y+17} ${end-16} ${y+13} Q${end-5} ${y+2} ${end+10} ${y+13} Q${end+38} ${y+13} ${end+32} ${y+35} Q${end+15} ${y+55} ${end-24} ${y+37}Z`);
+    }
+    for (const {name,x:tx,y} of branches.values()) {
+      const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+      label.setAttribute('x',String(Math.max(39,Math.min(width-39,tx))));
+      label.setAttribute('y',String(y));
+      label.setAttribute('class','tree-intermediary');
+      label.textContent = name;
+      svg.append(label);
     }
     const roots = $('word-tree').querySelectorAll('.etym-roots li');
     const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed,.root-hypothesis');
@@ -315,7 +320,8 @@
     showWord(index,trigger,true);
   };
   function showWord(index,trigger,detailsOnly=false) {
-    const tree = $('word-trees').content.children[current.verse-1]?.children[index];
+    const candidate = $('word-trees').content.children[current.verse-1]?.children[index];
+    const tree = candidate?.matches('figure') ? candidate : null;
     if (tree && !detailsOnly) return openTree(index,trigger,tree);
     $('tree-context').hidden = !tree;
     $('tree-context').textContent = tree ? tree.querySelector('.etym-note').textContent : '';
@@ -326,13 +332,14 @@
     activeWord = index;
     saveLocation(index);
     if (!detailsOnly) trigger.setAttribute('aria-expanded','true');
-    $('gloss').textContent = word.gloss;
+    $('gloss').textContent = word.gloss || 'Glosa de palavra ainda não preparada';
     $('hint').textContent = word.hint;
-    $('lemma').textContent = `Lema nesta passagem: ${word.lemma}.`;
+    $('lemma').textContent = word.lemma ? `Lema nesta passagem: ${word.lemma}.` : 'Lema não decidido nesta ocorrência.';
     $('more').open = false;
-    bindMark($('mark'),address(current,index),{lesson:current,word},'palavra');
+    $('mark').hidden = !word.gloss;
+    if (word.gloss) bindMark($('mark'),address(current,index),{lesson:current,word},'palavra');
     // Apenas versículos anteriores neste piloto, nunca inferência de domínio.
-    const previous = lessons.filter(l=>l.verse < current.verse).reverse()
+    const previous = word.lemma && lessons.filter(l=>l.verse < current.verse).reverse()
       .find(l=>l.words.some(w=>w.lemma === word.lemma));
     $('encounter').hidden = !previous;
     $('encounter').replaceChildren();
@@ -340,14 +347,14 @@
       const earlier = [...previous.words].reverse().find(w=>w.lemma === word.lemma);
       $('encounter').append(node('small',`Mesmo lema em ${previous.reference}`),quotation(previous,earlier));
     }
-    const sections = [
+    const sections = current.verse > 3 ? [] : [
       ['Investigar a etimologia', `etimologia-${index+1}`, 'Etimologia'],
       ['Comparar traduções desta palavra', `palavra-${index+1}`, 'Traduções']
     ];
     if (current.verse === 1) sections.unshift(['Consultar flexões', `flexoes-${index+1}`, 'Flexões']);
     const links = sections.map(([label,section])=>link(label,library(section)));
     const fallback = $('library-fallback');
-    fallback.hidden = isolated;
+    fallback.hidden = isolated || !sections.length;
     fallback.open = false;
     $('public-word-links').replaceChildren(...sections.map(([,section,label])=>
       link(label,publicSite+`adendos/genesis-1-${current.verse}/index.html#${section}`)));
@@ -356,10 +363,15 @@
     openSection('word',word.surface,trigger);
   }
   $('explore').onclick = () => {
-    $('passage-links').replaceChildren(...[
+    const sections = [
       ['Comparar traduções','traducoes'],['Ler comentários','comentarios'],
       ['Investigar as palavras','etimologia'],['Consultar fontes e limites','fontes']
-    ].map(([label,id])=>link(label,library(id))));
+    ];
+    $('passage-links').replaceChildren(...(current.verse <= 3 ? sections.map(([label,id])=>link(label,library(id))) : [
+      node('p','Não há biblioteca histórica própria para este versículo.'),
+      link('Ver a mesma passagem no leitor completo',route('index.html'+address(current))),
+      link('Consultar o inventário gramatical do capítulo',route('estatisticas/gramatica/index.html'))
+    ]));
     openSection('library','Explorar · '+current.reference,$('explore'));
   };
   $('review').onclick = () => {
@@ -399,13 +411,19 @@
     lesson.words.forEach((word,i)=>{
       const button = node('button',word.surface);
       button.setAttribute('aria-expanded','false');
-      button.setAttribute('aria-controls','tree-overlay');
+      const candidate = $('word-trees').content.children[lesson.verse-1]?.children[i];
+      const hasTree = candidate?.matches('figure');
+      button.setAttribute('aria-controls',hasTree ? 'tree-overlay' : 'panel');
+      if (!hasTree) button.setAttribute('aria-haspopup','dialog');
       button.onclick = () => selectInline(lesson,button,i);
       if (i) container.append(' ');
       container.append(button);
     });
   }
   function layout() {
+    const illustrated = $('word-trees').content.querySelectorAll('figure').length;
+    const occurrences = lessons.reduce((sum,l)=>sum+l.words.length,0);
+    $('tree-coverage').textContent = `Árvores disponíveis em ${illustrated} de ${occurrences} ocorrências; pesquisa em andamento.`;
     $('support').hidden = false;
     inline.append($('support'));
     for (const lesson of lessons) {
@@ -436,14 +454,16 @@
     $('static').href = route(`licoes.html#Genesis-1-${lesson.verse}`);
     for (const d of document.querySelectorAll('#reader details')) d.open = false;
     $('reading').textContent = lesson.reading;
-    $('matos').textContent = lesson.translation;
+    $('matos-detail').hidden = !lesson.translation;
+    $('lesson-detail').hidden = !lesson.scene_html;
+    $('matos').textContent = lesson.translation || '';
     $('citation').textContent = `Matos Soares · ${lesson.reference} · breve citação`;
     $('sentence-guide').replaceChildren($('constructions').content.children[lesson.verse-1].cloneNode(true));
     for (const key of ['novelty','intro']) {
-      $(key).textContent = lesson[key];
+      $(key).textContent = lesson[key] || '';
       $(key).hidden = !lesson[key];
     }
-    $('scene').innerHTML = lesson.scene_html;
+    $('scene').innerHTML = lesson.scene_html || '';
     $('notes').innerHTML = lesson.notes_html.join('');
     const [question] = lesson.reviews;
     $('mark-construction').hidden = !question;
@@ -451,7 +471,7 @@
     saveLocation(lesson.words[index] ? index : undefined);
   }
   function fromAddress() {
-    const match = /^#(continuo\/)?Genesis\/1\/([123])(?:\/([1-9]\d*))?$/.exec(location.hash);
+    const match = /^#(continuo\/)?Genesis\/1\/([1-9]|[12]\d|3[01])(?:\/([1-9]\d*))?$/.exec(location.hash);
     dismissTree(false);
     dismissInline(false);
     const verse = match ? Number(match[2]) : 1;

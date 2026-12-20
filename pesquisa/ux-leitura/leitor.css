@@ -63,7 +63,7 @@ dialog::backdrop { background:#07181266; }
   .steps { margin:1rem 0; }
   dialog { padding-inline:.85rem; }
 }
-.passage { display:grid; grid-template-columns:2.5rem minmax(0,1fr); align-items:start; gap:.4rem; margin:1.25rem 0; }
+.passage { display:grid; grid-template-columns:2.75rem minmax(0,1fr); align-items:start; gap:.4rem; margin:1.25rem 0; }
 .passage > button { padding:.25rem 0; background:var(--tint); border-color:var(--accent); font-weight:650; display:grid; place-content:center; line-height:1.05; }
 .passage > button span { display:block; font-size:.73rem; }
 .passage > button[aria-expanded=true] span { transform:rotate(180deg); }
@@ -100,26 +100,26 @@ dialog::backdrop { background:#07181266; }
 #tree-paint { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 #tree-paint .bark { fill:var(--accent); opacity:.22; }
 #tree-paint :is(.limb,.twig) { fill:none; stroke:var(--accent); stroke-linecap:round; opacity:.64; }
-#tree-paint .coast { fill:var(--tint); fill-opacity:.50; stroke:var(--line); stroke-width:1.1; stroke-opacity:.65; }
-#tree-paint .tree-hub { fill:var(--accent); font:700 8px system-ui,sans-serif; letter-spacing:.06em; text-anchor:middle; paint-order:stroke; stroke:var(--paper); stroke-width:2px; }
+#tree-paint .tree-intermediary { fill:var(--ink); font:650 10px system-ui,sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round; }
+#tree-overlay .etym-via { display:none; }
 #tree-paint .root { fill:none; stroke:var(--muted); stroke-linecap:round; opacity:.62; }
 #tree-paint .conjecture { stroke-dasharray:3 4; }
 #tree-paint .foliage { fill:var(--accent); opacity:.19; }
 #word-tree,#tree-overlay figure { height:100%; }
 #tree-overlay figure { margin:0; padding:0; }
-#reader:has(.has-tree-anchor) #help { visibility:hidden; }
+#reader:has(.has-tree-anchor) :is(#help,#tree-coverage) { visibility:hidden; }
 #tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note,#tree-overlay .etym-sources { display:none; }
 #tree-overlay figcaption,#tree-overlay .etym-trunk { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 #tree-overlay .etym-canopy { position:absolute; inset:0 0 auto; }
 #tree-overlay .etym-canopy ul { margin:0; display:block; position:relative; height:123px; }
-#tree-overlay .etym-canopy li { position:absolute; top:var(--leaf-y); left:var(--leaf-x); transform:translateX(-50%); width:24%; max-width:none; border:1px solid var(--line); border-radius:65% 30% 60% 35% / 48% 60% 45% 58%; background:var(--tint); background:color-mix(in srgb,var(--tint) 94%, transparent); padding:.3rem .14rem; }
+#tree-overlay .etym-canopy li { position:absolute; top:var(--leaf-y); left:var(--leaf-x); transform:translateX(-50%); width:var(--leaf-width); max-width:none; border:1px solid var(--line); border-radius:65% 30% 60% 35% / 48% 60% 45% 58%; background:var(--tint); background:color-mix(in srgb,var(--tint) 94%, transparent); padding:.3rem .14rem; }
 #tree-overlay .etym-canopy li span { font-size:.68rem; line-height:1.12; }
 #tree-overlay .etym-canopy li strong { font-size:clamp(.86rem,3.8vw,1.14rem); }
 #tree-overlay .etym-canopy .branches-1 li { width:29%; }
 @media (prefers-reduced-motion:no-preference) {
   #tree-overlay.growing .bark { animation:etym-in .20s ease-out both; }
   #tree-overlay.growing .limb { stroke-dasharray:1; animation:etym-grow .4s ease-out both; }
-  #tree-overlay.growing :is(.etym-canopy,.foliage,.twig,.coast,.tree-hub,.etym-roots) { animation:etym-in .23s .17s ease-out backwards; }
+  #tree-overlay.growing :is(.etym-canopy,.foliage,.twig,.tree-intermediary,.etym-roots) { animation:etym-in .23s .17s ease-out backwards; }
   @keyframes etym-grow { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
   @keyframes etym-in { from { opacity:0; } }
 }

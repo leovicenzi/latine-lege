@@ -3,7 +3,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
-const entries = require('./arvores-gn-1-3.json');
+const entries = require('./arvores-gn-1.json');
 const root = path.resolve(__dirname,'../..');
 const read = f=>JSON.parse(fs.readFileSync(path.join(root,'editorial/adendos',f+'.json'),'utf8')).verses;
 const verses = {...read('genesis-etimologias'),...read('genesis-1-3-etimologias')};
@@ -66,15 +66,18 @@ async function check(browser,width,reducedMotion) {
       const leaves = await page.locator('#word-tree .etym-canopy li').evaluateAll(xs=>xs.map(el=>({lang:el.querySelector('strong').lang,rect:el.getBoundingClientRect().toJSON()})));
       assert.ok(leaves.every(({rect})=>rect.bottom<=latinBounds.y));
       if(n===2 && sample.surface==='inánis') {
+        assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['inānīre','inānītiō']);
         const derivatives = await page.locator('#word-tree .etym-canopy strong').allTextContents();
         assert.ok(derivatives.includes('inanição'));
         assert.match(await page.textContent('#word-tree .etym-note'),/inanição.*inanitio/i);
       }
-      if(n===2 && sample.surface==='aquas.') {
-        const leaf = lang=>leaves.find(x=>x.lang===lang).rect;
-        assert.ok(leaf('pt').x<leaf('es').x && leaf('es').x<leaf('fr').x && leaf('fr').x<leaf('it').x);
-        assert.ok(leaf('fr').y<leaf('es').y);
+      if(sample.entry==='terra') {
+        assert.equal((await page.locator('.tree-intermediary').allTextContents()).filter(t=>t==='terra · galego-português').length,1);
+        const shared = await page.locator('#word-tree li[data-path="terra · galego-português"] strong').evaluateAll(terms=>terms.map(x=>x.lang));
+        assert.deepEqual(shared,['pt','gl']);
       }
+      assert.equal(await page.locator('#tree-paint .coast,#tree-paint .tree-hub').count(),0);
+      assert.ok(leaves.every(({rect})=>rect.width>0));
       assert.ok(await trigger.evaluate(el=>{
         const r=el.getBoundingClientRect();
         return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
@@ -96,6 +99,15 @@ async function check(browser,width,reducedMotion) {
   assert.equal(await page.locator('#tree-remissions a:visible[target=_blank][rel=noopener]').count(),1);
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.activeElement.textContent==='facta');
+  await page.goto(url+start+'31');
+  const last = page.locator('.passage:nth-child(31) .latin button');
+  await last.filter({hasText:/^dies$/}).click();
+  assert.equal(await page.textContent('#word-tree .etym-trunk p'),'diēs');
+  await page.keyboard.press('Escape');
+  await last.filter({hasText:/^valde$/}).click();
+  assert.equal(await page.isVisible('#tree-overlay'),false);
+  assert.match(await page.textContent('#gloss'),/ainda não preparada/);
+  await page.keyboard.press('Escape');
   assert.ok(requests.every(request=>request.startsWith('file:')));
   assert.deepEqual(errors,[]);
   await page.close();
@@ -106,8 +118,8 @@ async function check(browser,width,reducedMotion) {
     for (const width of [320,375,1280]) await check(browser,width,width===375?'reduce':'no-preference');
     const plain=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
-    const details=plain.locator('noscript details');
-    assert.equal(await details.count(),33);
+    const details=plain.locator('noscript section details');
+    assert.equal(await details.count(),183);
     for (const [i,sample] of samples.flat().entries()) {
       await details.nth(i).locator('summary').click();
       await figureMatches(details.nth(i).locator('figure'),sample);
@@ -115,5 +127,5 @@ async function check(browser,width,reducedMotion) {
     }
     await plain.close();
   } finally { await browser.close(); }
-  console.log('33 ocorrências: árvore ancorada, contexto, recolhimento, animação e movimento reduzido, mapa, 320–1280px e alternativa sem JS: OK.');
+  console.log('Árvore ancorada, nós intermediários compartilhados, ocorrência tardia, lacuna honesta, movimento reduzido e alternativa sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

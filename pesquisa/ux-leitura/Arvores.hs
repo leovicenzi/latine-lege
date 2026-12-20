@@ -2,7 +2,7 @@
 module Arvores (trees) where
 
 import Control.Monad (forM, unless)
-import Data.List (nub, sort)
+import Data.List (nub)
 import Data.Text (Text)
 import qualified Data.Text as T
 import LatineLege.Build.Corpus (Verse, tokenSurface, verseTokens, verseChapter, verseNumber)
@@ -10,31 +10,37 @@ import LatineLege.Build.Editorial (asArray, asText, intField, objectFields, requ
 import LatineLege.Build.JSON (Value(..))
 import LatineLege.Build.Render (escapeHTML)
 
-trees :: [Verse] -> Value -> Value -> Value -> Either String (Text,Text)
-trees selected base extension examples = do
-  unless (map verseNumber selected == [1,2,3] && all ((==1) . verseChapter) selected)
-    (Left "Árvores: esperado Gn 1,1–3 em ordem")
+trees :: [Verse] -> [[Maybe (Text,Text)]] -> Value -> Value -> Value -> Either String (Text,Text)
+trees selected identities base extension examples = do
+  unless (map verseNumber selected == [1..31] && length identities == 31 && all ((==1) . verseChapter) selected)
+    (Left "Árvores: esperado Gn 1,1–31 em ordem")
   cards <- fields examples
-  groups <- forM selected $ \verse -> do
+  groups <- forM (zip selected identities) $ \(verse,known) -> do
     let n = verseNumber verse
         source = if n == 3 then extension else base
         surfaces = map tokenSurface (verseTokens verse)
-    positions <- field "verses" source >>= field ("genesis-1-" <> tshow n) >>= field "words" >>= asArray
-    unless (length positions == length surfaces) (Left "Árvores: cobertura diferente do corpus")
-    rendered <- forM (zip3 [1..] surfaces positions) $ \(i,surface,position) -> do
-      ps <- fields position
-      unless (intField ps "word" == Right i && textField ps "surface" == Right surface)
-        (Left "Árvore diverge da posição editorial ou do corpus")
-      entry <- textField ps "entry"
-      contextual <- textField ps "return_to"
-      figure <- required cards entry >>= renderTree surface contextual
-      pure (entry,surface,figure)
+    positions <- if n > 3 then pure known else do
+      ps <- field "verses" source >>= field ("genesis-1-" <> tshow n) >>= field "words" >>= asArray
+      unless (length ps == length surfaces) (Left "Árvores: cobertura diferente do corpus")
+      forM (zip3 [1..] surfaces ps) $ \(i,surface,position) -> do
+        obj <- fields position
+        unless (intField obj "word" == Right i && textField obj "surface" == Right surface)
+          (Left "Árvore diverge da posição editorial ou do corpus")
+        entry <- textField obj "entry"
+        _ <- required cards entry
+        contextual <- textField obj "return_to"
+        pure (Just (entry,contextual))
+    unless (length positions == length surfaces) (Left "Árvores: posições ausentes")
+    rendered <- forM (zip surfaces positions) $ \(surface,position) ->
+      case position >>= \(e,c) -> (,,) e c <$> lookup e cards of
+        Just (entry,contextual,card) -> (,,) entry surface <$> renderTree surface contextual card
+        Nothing -> pure ("",surface,"<template></template>")
     pure (n,rendered)
-  let entries = [e | (_,xs) <- groups, (e,_,_) <- xs]
-  unless (sort (map fst cards) == sort (nub entries)) (Left "Árvores: entradas repetidas ou fora de Gn 1,1–3")
+  let used = nub [e | (_,xs) <- groups, (e,_,_) <- xs, not (T.null e)]
+  unless (length used == length cards && all ((`elem` used) . fst) cards) (Left "Árvores: entradas repetidas ou fora de Gn 1")
   let templates = ["<div data-verse=\"" <> tshow n <> "\">" <> T.concat [html | (_,_,html) <- xs] <> "</div>" | (n,xs) <- groups]
       static = ["<section><h3>Árvores · Gn 1," <> tshow n <> "</h3>" <> T.concat
-        ["<details><summary>Árvore de <i lang=\"la\">" <> escapeHTML s <> "</i></summary>" <> html <> "</details>" | (_,s,html) <- xs]
+        ["<details><summary>Árvore de <i lang=\"la\">" <> escapeHTML s <> "</i></summary>" <> html <> "</details>" | (entry,s,html) <- xs, not (T.null entry)]
         <> "</section>" | (n,xs) <- groups]
   pure (T.concat templates,T.concat static)
 
@@ -63,12 +69,20 @@ renderTree surface contextual card = do
     <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> links <> "</figure>"
   where
     branch value = do
-      parts <- asArray value >>= mapM asText
+      parts <- asArray value
       case parts of
-        [code,term,kind] -> do
-          name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("es","espanhol"),("fr","francês"),("it","italiano")]
-          pure $ "<li><strong lang=\"" <> code <> "\">" <> escapeHTML term <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span></li>"
+        [String code,String term,String kind] -> leaf code term kind []
+        [String code,String term,String kind,Array path] -> do
+          steps <- mapM asText path
+          unless (length steps <= 2 && all (\s -> not (T.null s) && not (T.isInfixOf "|" s)) steps)
+            (Left "Árvore: caminho intermediário inválido")
+          leaf code term kind steps
         _ -> Left "Galho inválido"
+    leaf code term kind steps = do
+      name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano")]
+      let relation = if null steps then "" else "<small class=\"etym-via\">via " <> escapeHTML (T.intercalate " → " steps) <> "</small>"
+      pure $ "<li data-path=\"" <> escapeHTML (T.intercalate "|" steps) <> "\"><strong lang=\"" <> code <> "\">" <> escapeHTML term
+        <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation <> "</li>"
     side value = do
       parts <- asArray value >>= mapM asText
       case parts of
