@@ -177,7 +177,14 @@ class ContentTests(unittest.TestCase):
 
     def test_skills(self):
         paths = list(ROOT.glob('.pi/skills/*/SKILL.md'))
-        self.assertEqual(len(paths), 3)
+        names = {path.parent.name for path in paths}
+        self.assertTrue({
+            'etimologia-latim-contextual', 'familias-etimologicas-versiculo',
+            'licao-contextual', 'traducao-isotopica',
+        }.issubset(names))
+        family = ROOT / '.pi/skills/familias-etimologicas-versiculo/references'
+        for reference in ('protocolo.md', 'inanis.md'):
+            self.assertTrue((family / reference).is_file())
         for path in paths:
             text = path.read_text()
             self.assertTrue(text.startswith('---\n'))
