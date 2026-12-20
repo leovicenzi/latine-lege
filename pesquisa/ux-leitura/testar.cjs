@@ -9,8 +9,8 @@ const source = fs.readFileSync(path.join(root,'corpus/vulgate/Genesis.txt'),'utf
 const lesson = n=>JSON.parse(fs.readFileSync(path.join(root,`editorial/licoes/Genesis-1-${n}.json`),'utf8'));
 const passage = n=>`.passage:nth-child(${n})`;
 const word = (n,i)=>`${passage(n)} .latin button:nth-child(${i})`;
-const examples = require('./construcoes-gn-1-7.json');
-const later = require('./capitulo-gn-1.json');
+const examples = require('../../editorial/apoio-gn-1/construcoes-gn-1-7.json');
+const later = require('../../editorial/apoio-gn-1/capitulo-gn-1.json');
 const noOverflow = async page=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
 async function follow(page,selector,hash) {

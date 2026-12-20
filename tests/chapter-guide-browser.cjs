@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+const root = path.resolve(__dirname,'..');
+const url = pathToFileURL(path.join(root,'index.html')).href;
+const corpus = fs.readFileSync(path.join(root,'corpus/vulgate/Genesis.txt'),'utf8')
+  .split('\n').slice(0,31).map(line=>line.split('\t')[2]);
+
+async function exercise(browser,width) {
+  const page = await browser.newPage({offline:true,viewport:{width,height:width<400?800:900},reducedMotion:'reduce'});
+  page.setDefaultTimeout(6000);
+  const errors=[],requests=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>requests.push(r.url()));
+  await page.goto(url);
+  await page.waitForSelector('#view-reader[data-guide]');
+  assert.equal(await page.locator('#book-select option').count(),73);
+  assert.deepEqual(await page.locator('.verse-words').allTextContents(),corpus);
+  assert.equal(await page.isVisible('#previous-verse'),false);
+  assert.equal(await page.isVisible('#next-verse'),false);
+  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),183);
+  for (const [v,explanation] of [[1,/acusativo singular/],[3,/perfeito passivo/],[8,/recebe o nome/],[31,/mais-que-perfeito/]]) {
+    const button = page.locator(`#verse-${v} .verse-number`);
+    assert.equal(await button.getAttribute('aria-expanded'),'false');
+    await button.scrollIntoViewIfNeeded();
+    await button.focus();
+    await page.keyboard.press('Enter');
+    const help = page.locator(`#verse-${v} #inline-guide`);
+    assert.match(await help.locator('.sentence-guide').innerText(),explanation);
+    assert.ok((await help.locator('.translation').textContent()).length>20);
+    assert.equal(await button.getAttribute('aria-expanded'),'true');
+    assert.equal(new URL(page.url()).hash,`#Genesis/1/${v}`);
+    assert.equal(await page.isVisible('#biblioteca-link'),v<=3);
+    await page.keyboard.press('Escape');
+    assert.equal(await help.count(),0);
+    assert.equal(await button.evaluate(el=>document.activeElement===el),true);
+  }
+  const inanis = page.locator('#verse-2 [data-token="3"]');
+  await inanis.scrollIntoViewIfNeeded();
+  const before = await inanis.boundingBox();
+  await inanis.click();
+  assert.equal(await page.isVisible('#tree-overlay'),true);
+  assert.deepEqual(await inanis.boundingBox(),before);
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/2/4');
+  assert.deepEqual(await page.locator('#tree-paint .tree-intermediary').allTextContents(),['inānīre','inānītiō']);
+  assert.ok(await inanis.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}));
+  assert.equal(requests.some(r=>r.includes('indices-data.js')),false);
+  await page.click('#tree-help');
+  assert.match(await page.locator('#word-content .word-gloss').textContent(),/forma/);
+  await page.click('[data-mark-word]');
+  await page.click('#tab-review');
+  assert.match(await page.locator('#review-card').textContent(),/inánis/);
+  await page.click('#tab-reader');
+  await page.selectOption('#chapter-select','2');
+  await page.waitForFunction(()=>document.querySelector('#chapter-title').textContent==='Gênesis · 2');
+  assert.equal(await page.isVisible('#tree-overlay'),false);
+  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),0);
+  assert.equal(await page.isVisible('#biblioteca-link'),false);
+  await page.selectOption('#book-select','Exodus');
+  await page.waitForFunction(()=>document.querySelector('#chapter-title').textContent==='Êxodo · 1');
+  assert.equal(await page.isVisible('#previous-verse'),true);
+  await page.goto(url+'#Genesis/1/31/16');
+  await page.waitForFunction(()=>document.activeElement?.dataset.token==='15');
+  assert.equal(await page.locator('#verse-31 .verse-words').textContent(),corpus[30]);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.deepEqual(errors,[]);
+  assert.ok(requests.every(r=>r.startsWith('file:')));
+  await page.close();
+}
+(async()=>{
+  const browser = await chromium.launch();
+  try {
+    for(const width of [1280,375,320]) await exercise(browser,width);
+    const plain = await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
+    await plain.goto(url);
+    assert.equal(await plain.locator('.chapter-guide-static details').count(),31);
+    await plain.locator('.chapter-guide-static details').last().locator('summary').click();
+    assert.match(await plain.locator('.chapter-guide-static details[open]').textContent(),/sexto dia/);
+  } finally { await browser.close(); }
+  console.log('Leitor integrado: 31 apoios, 183 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

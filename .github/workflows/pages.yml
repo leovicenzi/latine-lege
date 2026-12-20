@@ -109,7 +109,8 @@ jobs:
                      'data/repeticoes.json', 'docs/LOG-LEITURAS.md', 'assets/grammar.css', 'assets/grammar.js',
                      'data/adendos/genesis-1-1-flexoes-contagens.json', 'docs/FLEXOES-GN-1-1.md',
                      'data/gramatica-contagens.json', 'estatisticas/gramatica/index.html', 'index.html',
-                     'assets/app.js', 'assets/vocabulary.js', 'assets/indices.js', 'assets/ranking.js',
+                     'assets/app.js', 'assets/etym-tree.js', 'assets/etym-tree.css', 'assets/chapter-guide.css',
+                     'assets/vocabulary.js', 'assets/indices.js', 'assets/ranking.js',
                      'assets/distribution.js', 'assets/adendo.css', 'assets/adendo.js', 'assets/theme.js',
                      'adendos/genesis-1-1/index.html', 'adendos/genesis-1-2/index.html', 'adendos/genesis-1-3/index.html'}
           # data/ is assembled only from the Haskell plan: no broad source copy.

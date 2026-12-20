@@ -88,6 +88,7 @@ runResourceTests = do
   withFixture $ \root -> do
     forM_ ["corpus","editorial","documental","templates"] $ \directory -> copyTree directory (root </> directory)
     forM_ ["assets/style.css","assets/grammar.css","assets/grammar.js","assets/app.js","assets/vocabulary.js"
+          ,"assets/etym-tree.css","assets/etym-tree.js","assets/chapter-guide.css"
           ,"assets/indices.js","assets/ranking.js","assets/distribution.js","assets/adendo.css","assets/adendo.js"
           ,"arquivo/jornada/estudo-guiado.json","docs/FLEXOES-GN-1-1.md","docs/BIBLIOTECA-GN-1-2.md","docs/BIBLIOTECA-GN-1-3.md"] $ \path -> do
       createDirectoryIfMissing True (root </> takeDirectory path)

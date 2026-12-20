@@ -2,7 +2,7 @@
 
 Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 
-**Leitor dos 73 livros da Vulgata, com apoio contextual preparado para Gênesis 1,1–7.** Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
+**Leitor dos 73 livros da Vulgata.** Em Gênesis 1, os números abrem tradução própria e gramática dos 31 versículos; 183 das 538 ocorrências têm árvore etimológica. As sete lições completas, com glosas e revisão, continuam em Gn 1,1–7. Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
 ## Acessar pela internet
 
@@ -127,7 +127,7 @@ Edite `editorial/adendos/genesis-1-1-flexoes.json`. Os módulos Haskell `Flexion
 
 Gn 1,7 acrescenta a execução da ordem: `fecit`, `divisítque`, `quæ erant`, `sub firmaménto / super firmaméntum`, `ab his` e `Et factum est ita`. São quatro perguntas novas, preservando as 19 anteriores. As glosas e a leitura própria permanecem separadas da breve citação conferida de Matos Soares.
 
-**Sem JavaScript:** `index.html` mostra Gênesis 1; `licoes.html` oferece todas as sete lições, com aprofundamentos e respostas em controles nativos. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
+**Sem JavaScript:** `index.html` mostra Gênesis 1 e a tradução própria com construções comentadas; `licoes.html` oferece as sete lições completas, com aprofundamentos e respostas em controles nativos. As árvores ancoradas e os índices de palavra são interativos. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript. Não exigem servidor nem rede externa.
 
 ## Estrutura
 

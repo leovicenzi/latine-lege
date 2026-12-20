@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Typed editorial overlay. No lexical, grammatical or historical inference.
 module LatineLege.Build.Editorial
-  ( Project(..), AnalysesPaths(..), PublicationPaths(..), LibraryPaths(..), DocumentPaths(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
+  ( Project(..), AnalysesPaths(..), PublicationPaths(..), GuidePaths(..), LibraryPaths(..), DocumentPaths(..), Lesson(..), WordSupport(..), Review(..), Reading(..), Annotation(..)
   , parseProject, parseCatalog, parseReadings, parseLessons, validateLessons
   , objectFields, required, asText, asArray, asInteger, textField, intField, relativePath, analysisInputPath
   ) where
@@ -34,6 +34,10 @@ data LibraryPaths = LibraryPaths
   } deriving (Eq,Show)
 data PublicationPaths = PublicationPaths
   { publicationReaderTemplate :: FilePath, publicationEtymology :: DocumentPaths, publicationLibraries :: [LibraryPaths]
+  , publicationGuide :: Maybe GuidePaths
+  } deriving (Eq,Show)
+data GuidePaths = GuidePaths
+  { guideEarlyPath :: FilePath, guideLaterPath :: FilePath, guideTreesPath :: FilePath, guideGrammarPath :: FilePath
   } deriving (Eq,Show)
 data Annotation = Annotation { annotationSurface :: Text, annotationLemma :: Text, annotationBase :: Maybe Text } deriving (Eq,Show)
 data Reading = Reading { readingBook :: Text, readingChapter :: Int, readingVerse :: Int, readingReference :: Text, readingTokens :: [Annotation] } deriving (Eq,Show)
@@ -123,14 +127,18 @@ parseProject v = do
 
 parsePublication :: J.Value -> Either String PublicationPaths
 parsePublication value = do
-  fields <- objectFields ["reader_template","etymology","libraries"] [] value
+  fields <- objectFields ["reader_template","etymology","libraries"] ["genesis_guide"] value
   template <- textField fields "reader_template" >>= templatePath
   etymology <- required fields "etymology" >>= documents
   libraries <- required fields "libraries" >>= asArray >>= mapM library
   unless (map librarySlug libraries == ["genesis-1-1","genesis-1-2","genesis-1-3"])
     (Left "Publication must declare the three existing libraries in order; no atlas or new lessons")
-  pure (PublicationPaths template etymology libraries)
+  guide <- traverse guidePaths (lookup "genesis_guide" fields)
+  pure (PublicationPaths template etymology libraries guide)
   where
+    guidePaths v = do
+      fs <- objectFields ["early","later","trees","grammar"] [] v
+      GuidePaths <$> input fs "early" <*> input fs "later" <*> input fs "trees" <*> input fs "grammar"
     documents v = do
       fields <- objectFields ["data","sources","audit"] [] v
       DocumentPaths <$> input fields "data" <*> input fields "sources" <*> input fields "audit"

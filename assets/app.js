@@ -53,6 +53,15 @@
   let rankingPage = 0;
   let frequencyRequest = 0;
   let currentWord = null;
+  let activeTree = null, guideTrigger = null;
+  const guide = JSON.parse($('chapter-guide').textContent);
+  const guideTree = window.LatineLegeTrees.create($('tree-overlay'));
+  const guided = () => Array.isArray(guide) && current.book === 'Genesis' && current.chapter === 1 && $('reading-mode').value === 'latin';
+  const guideRow = () => Array.isArray(guide) && current.book === 'Genesis' && current.chapter === 1 ? guide[current.verse-1] : null;
+  const treeFor = (verse,index) => {
+    const candidate = $('word-trees').content.children[verse-1]?.children[index];
+    return candidate?.matches('figure') ? candidate : null;
+  };
   const currentKey = () => keyOf(current.book, current.chapter, current.verse);
   const currentLesson = () => boot.lessons[currentKey()];
   const currentVerse = () => verses.find(v => v.verse === current.verse);
@@ -69,6 +78,7 @@
   $('toggle-support').addEventListener('click', () => openSupport($('support-panel').dataset.open !== 'true'));
 
   function setView(name) {
+    if (name !== 'reader') closeTree(false);
     for (const tab of document.querySelectorAll('[data-view]')) {
       const selected = tab.dataset.view === name;
       tab.setAttribute('aria-selected', String(selected));
@@ -92,17 +102,24 @@
   });
 
   function renderReader() {
-    const mode = $('reading-mode').value;
+    closeTree(false);
+    closeGuide(false);
+    const mode = $('reading-mode').value, enhanced = guided();
+    $('view-reader').toggleAttribute('data-guide',enhanced);
+    $('guide-hint').hidden = !enhanced;
     $('reader-text').innerHTML = verses.map(v => {
       const key = keyOf(current.book, current.chapter, v.verse);
       const lesson = boot.lessons[key];
       const active = v.verse === current.verse;
       const tokens = v.text.split(/\s+/).map((token, index) => {
-        const word = `<button class="word" data-token="${index}" data-position="${v.word_start + index}" type="button">${esc(token)}</button>`;
+        const tree = enhanced && treeFor(v.verse,index) ? ' data-tree aria-expanded="false" aria-controls="tree-overlay" aria-keyshortcuts="F2"' : '';
+        const word = `<button class="word" data-token="${index}" data-position="${v.word_start + index}" type="button"${tree}>${esc(token)}</button>`;
         return active && mode === 'glosses' && lesson ? `<span class="interlinear">${word}<small lang="pt-BR">${esc(lesson.words[index].gloss)}</small></span>` : word;
       }).join(' ');
-      const translation = active && mode === 'translation' && lesson ? `<p class="translation" lang="pt-BR">${esc(lesson.reading)} <small>Leitura própria.</small></p>` : '';
-      return `<div class="verse-line" id="verse-${v.verse}" data-verse="${v.verse}" data-active="${active}" data-read="${Object.hasOwn(state.read, key)}"><button class="verse-number" data-select-verse="${v.verse}" aria-label="Selecionar versículo ${v.verse}" ${active ? 'aria-current="true"' : ''}>${v.verse}</button> <span class="verse-words">${tokens}</span>${translation}</div>`;
+      const reading = lesson?.reading || (active && guideRow()?.reading);
+      const translation = active && mode === 'translation' && reading ? `<p class="translation" lang="pt-BR">${esc(reading)} <small>Leitura própria.</small></p>` : '';
+      const number = enhanced ? `aria-expanded="false" aria-label="Versículo ${v.verse}: tradução e gramática"` : `aria-label="Selecionar versículo ${v.verse}"`;
+      return `<div class="verse-line" id="verse-${v.verse}" data-verse="${v.verse}" data-active="${active}" data-read="${Object.hasOwn(state.read, key)}"><button class="verse-number" data-select-verse="${v.verse}" ${number} ${active ? 'aria-current="true"' : ''}>${v.verse}${enhanced ? '<span aria-hidden="true">▾</span>' : ''}</button> <span class="verse-words">${tokens}</span>${translation}</div>`;
     }).join('');
     updateReadButton();
     document.dispatchEvent(new Event('latinelege:render'));
@@ -117,15 +134,25 @@
   function details(summary, body) { return `<details><summary>${summary}</summary>${body}</details>`; }
   function renderSupport() {
     currentWord = null;
+    for (const word of $('reader-text').querySelectorAll('[data-token][aria-pressed]')) word.removeAttribute('aria-pressed');
     $('panel-body').scrollTop = 0;
     $('word-panel').hidden = true;
     $('verse-support').hidden = false;
     $('support-reference').textContent = `Apoio · ${ref()}`;
-    const libraryVerse = current.book === 'Genesis' && current.chapter === 1 && [1, 2, 3].includes(current.verse) ? current.verse : 1;
-    $('biblioteca-link').href = `adendos/genesis-1-${libraryVerse}/index.html`;
-    $('biblioteca-link').textContent = `Biblioteca de Gn 1,${libraryVerse} · traduções e comentários dos santos (nova aba)`;
+    const libraryVerse = current.book === 'Genesis' && current.chapter === 1 && [1, 2, 3].includes(current.verse) ? current.verse : null;
+    $('biblioteca-link').hidden = libraryVerse === null;
+    if (libraryVerse !== null) {
+      $('biblioteca-link').href = `adendos/genesis-1-${libraryVerse}/index.html`;
+      $('biblioteca-link').textContent = `Biblioteca de Gn 1,${libraryVerse} · traduções e comentários dos santos (nova aba)`;
+    }
     const lesson = currentLesson();
     if (!lesson) {
+      const row = guideRow();
+      if (row) {
+        $('verse-support').innerHTML = `<p class="label">Leitura própria · ${esc(ref())}</p><p class="translation">${esc(row.reading)}</p>` +
+          details('Como o latim constrói o sentido',row.grammar) + '<p>As glosas por palavra e a pesquisa etimológica deste trecho ainda são parciais.</p>';
+        return;
+      }
       $('verse-support').innerHTML = '<p>Apoio contextual ainda não preparado para este versículo.</p><p>Você pode continuar lendo ou selecionar uma palavra para procurar encontros em outras passagens. Nenhuma glosa de outro contexto será aplicada automaticamente aqui.</p>';
       return;
     }
@@ -206,13 +233,94 @@
     renderReader();
     say(Object.hasOwn(state.read, currentKey()) ? `${ref()} marcado como lido. Isso não avalia seu domínio do vocabulário.` : `${ref()}: marcação de leitura removida.`);
   });
+  function closeTree(restoreFocus) {
+    if (!activeTree) return;
+    const {button} = activeTree;
+    activeTree = null;
+    guideTree.close();
+    button.closest('.verse-words')?.classList.remove('has-tree-anchor');
+    button.setAttribute('aria-expanded','false');
+    if (restoreFocus && button.isConnected) button.focus({preventScroll:true});
+  }
+  function closeGuide(restoreFocus) {
+    if (!guideTrigger) return;
+    const button = guideTrigger;
+    guideTrigger = null;
+    $('inline-guide')?.remove();
+    button.removeAttribute('aria-controls');
+    button.setAttribute('aria-expanded','false');
+    if (restoreFocus && button.isConnected) button.focus({preventScroll:true});
+  }
+  function focusVerseInPlace(verse,index) {
+    current = {...current,verse};
+    $('verse-select').value = String(verse);
+    $('focus-reference').textContent = ref();
+    document.title = `Latine Lege · ${ref()}`;
+    for(const row of $('reader-text').querySelectorAll('[data-verse]')) {
+      const selected = Number(row.dataset.verse) === verse;
+      row.dataset.active = String(selected);
+      const number = row.querySelector('[data-select-verse]');
+      if (selected) number.setAttribute('aria-current','true');
+      else number.removeAttribute('aria-current');
+    }
+    updateReadButton();
+    renderSupport();
+    try { history.replaceState(null,'',hashFor(current.book,current.chapter,verse) + (index === null ? '' : `/${index+1}`)); } catch (_) {}
+  }
+  function revealGuide(number,line,row) {
+    const box = document.createElement('section');
+    box.id = 'inline-guide'; box.lang = 'pt-BR'; box.setAttribute('aria-labelledby','inline-guide-title');
+    box.innerHTML = `<header><h2 id="inline-guide-title" tabindex="-1">Tradução e gramática · ${esc(ref())}</h2><button type="button" class="secondary" id="inline-guide-close">Recolher</button></header>` +
+      `<p class="label">Leitura própria</p><p class="translation">${esc(row.reading)}</p><h3>Como o latim constrói o sentido</h3>${row.grammar}`;
+    line.append(box);
+    guideTrigger = number;
+    number.setAttribute('aria-controls',box.id);
+    number.setAttribute('aria-expanded','true');
+    $('inline-guide-close').onclick = () => closeGuide(true);
+    $('inline-guide-title').focus({preventScroll:true});
+  }
+  $('tree-close').onclick = () => closeTree(true);
+  $('tree-help').onclick = () => {
+    if (!activeTree) return;
+    const {index} = activeTree;
+    closeTree(false);
+    showWord(index);
+  };
+  document.addEventListener('keydown',event=>{
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (activeTree) { event.preventDefault(); closeTree(true); }
+    else if (guideTrigger && $('inline-guide')?.contains(document.activeElement)) { event.preventDefault(); closeGuide(true); }
+  });
   $('reader-text').addEventListener('click', async event => {
     const line = event.target.closest('[data-verse]');
     if (!line) return;
     const word = event.target.closest('[data-token]');
-    if (!word && !event.target.closest('[data-select-verse]')) return;
+    const number = event.target.closest('[data-select-verse]');
+    if (!word && !number) return;
     const index = word ? Number(word.dataset.token) : null;
-    await navigate(current.book, current.chapter, Number(line.dataset.verse), { help: true });
+    const verse = Number(line.dataset.verse);
+    if (guided()) {
+      if (word && activeTree?.button === word) return closeTree(true);
+      if (number && guideTrigger === number) return closeGuide(true);
+      closeTree(false);
+      if (number) closeGuide(false);
+      focusVerseInPlace(verse,index);
+      if (number) {
+        openSupport(false);
+        revealGuide(number,line,guide[verse-1]);
+      } else {
+        const tree = treeFor(verse,index);
+        if (!tree) { showWord(index); return; }
+        openSupport(false);
+        activeTree = {button:word,index};
+        word.setAttribute('aria-expanded','true');
+        word.closest('.verse-words').classList.add('has-tree-anchor');
+        document.dispatchEvent(new Event('latinelege:render'));
+        guideTree.open(word,tree);
+      }
+      return;
+    }
+    await navigate(current.book, current.chapter, verse, { help: true });
     if (index !== null) showWord(index);
   });
 
@@ -242,6 +350,18 @@
       html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>' + (matches.length ? '<p>Explicações em outros contextos:</p><ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>' : '<p>Nenhum apoio para esta grafia foi preparado ainda.</p>');
     }
     $('word-content').innerHTML = html;
+    const tree = guideRow() && treeFor(current.verse,index);
+    if (tree) {
+      const genealogy = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Etimologia: caminhos e fontes';
+      genealogy.append(summary);
+      for (const selector of ['.etym-note','.etym-sources']) {
+        const note = tree.querySelector(selector);
+        if (note) genealogy.append(note.cloneNode(true));
+      }
+      $('word-content').append(genealogy);
+    }
     const indexPanel = document.createElement('section');
     indexPanel.id = 'word-index-info';
     indexPanel.setAttribute('aria-label', 'Índices na Bíblia');

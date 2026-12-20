@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-module Capitulo (chapter, chapterConstructions, verseAddresses) where
+module LatineLege.Build.ChapterGuide (chapter, chapterConstructions, constructionHTML, verseAddresses, assembleGuide) where
 
 import Control.Monad (forM, unless)
 import Data.List (find)
@@ -9,6 +9,9 @@ import qualified Data.Text as T
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.JSON (Value(..))
+import LatineLege.Build.Render (escapeHTML)
+import LatineLege.Build.Reader (Guide(..))
+import LatineLege.Build.WordTrees (trees)
 
 fields :: Value -> Either String [(Text,Value)]
 fields (Object fs) = Right fs
@@ -62,6 +65,21 @@ chapterConstructions source = do
   unless (length result == 24 && length rows == 24) (Left "Capítulo: requer Gn 1,8–31")
   pure (unzip result)
 
+constructionHTML :: [Text] -> Value -> Either String [Text]
+constructionHTML passages source = do
+  groups <- asArray source
+  unless (length groups == length passages) (Left "Construções: cobertura diferente da leitura")
+  forM (zip passages groups) $ \(passage,group) -> do
+    rows <- asArray group
+    unless (not (null rows)) (Left "Construções: versículo sem explicação")
+    items <- forM rows $ \row -> do
+      parts <- asArray row >>= mapM asText
+      case parts of
+        [quote,note] | not (T.null quote) && quote `T.isInfixOf` passage && not (T.null (T.strip note)) ->
+          Right ("<dt lang=\"la\">" <> escapeHTML quote <> "</dt><dd>" <> escapeHTML note <> "</dd>")
+        _ -> Left "Construção inválida ou não localizada na citação"
+    pure ("<dl class=\"sentence-guide\">" <> T.concat items <> "</dl>")
+
 chapter :: [Verse] -> [[Maybe (Text,Text)]] -> [Text] -> Value -> Either String Value
 chapter verses associations readings (Object prepared) = do
   unless (map verseNumber verses == [1..31] && length associations == 31 && length readings == 24)
@@ -76,6 +94,25 @@ chapter verses associations readings (Object prepared) = do
       ("words",Array (zipWith word (verseTokens verse) links)),("reviews",Array []),("notes_html",Array [])])
   pure (Object (prepared++rest))
 chapter _ _ _ _ = Left "Capítulo: lições não são objeto"
+
+assembleGuide :: Corpus -> [Reading] -> [(Lesson,Verse)] -> Value -> Value -> Value -> Value -> Value -> Value -> Either String Guide
+assembleGuide corpus readings prepared grammar base extension visual early later = do
+  earlyRows <- asArray early
+  (laterReadings,laterRows) <- chapterConstructions later
+  let verses = [v | b <- corpusBooks corpus, bookId b == "Genesis", v <- bookVerses b, verseChapter v == 1]
+      earlyLessons = [l | (l,v) <- prepared, lessonBook l == "Genesis", verseChapter v == 1, verseNumber v <= 7]
+      annotations = [r | r <- readings, readingBook r == "Genesis", readingChapter r == 1, readingVerse r <= 7]
+      allReadings = map lessonReading earlyLessons ++ laterReadings
+  unless (map lessonVerse earlyLessons == [1..7] && length earlyRows == 7)
+    (Left "Genesis guide requires seven initial lessons and construction inventories")
+  positions <- verseAddresses verses annotations grammar
+  (templates,_) <- trees verses positions base extension visual
+  constructions <- constructionHTML (map verseText verses) (Array (earlyRows++laterRows))
+  let rows = zip3 [1..31 :: Int] allReadings constructions
+      payload = Array [Object [("verse",Number (num n)),("reading",String reading),("grammar",String html)] | (n,reading,html) <- rows]
+      static = "<section class=\"chapter-guide-static\"><h2>Gênesis 1 · tradução e gramática</h2>" <> T.concat
+        ["<details><summary>Gn 1," <> num n <> "</summary><p>" <> escapeHTML reading <> "</p>" <> html <> "</details>" | (n,reading,html) <- rows] <> "</section>"
+  pure (Guide payload templates static)
 
 num :: Int -> Text
 num = T.pack . show

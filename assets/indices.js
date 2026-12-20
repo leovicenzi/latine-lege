@@ -73,7 +73,10 @@
   function closePopup() {
     popupTicket++;
     popup.hidden = true;
-    if (anchor) { anchor.removeAttribute('aria-describedby'); anchor.removeAttribute('aria-keyshortcuts'); }
+    if (anchor) {
+      anchor.removeAttribute('aria-describedby');
+      if (!anchor.hasAttribute('data-tree')) anchor.removeAttribute('aria-keyshortcuts');
+    }
     anchor = null;
   }
   function placePopup() {
@@ -87,8 +90,8 @@
     popup.style.top = `${top}px`;
     popup.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
   }
-  async function showPopup(button) {
-    if (button === suppressed) return;
+  async function showPopup(button,explicit = false) {
+    if (button === suppressed || (button.hasAttribute('data-tree') && !explicit)) return;
     clearTimeout(closeTimer);
     if (anchor === button && !popup.hidden) return;
     closePopup(); anchor = button;
@@ -120,6 +123,9 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !popup.hidden) { const previous = anchor; suppressed = previous; closePopup(); previous?.focus(); }
     if (event.key === 'F2' && !popup.hidden && anchor === document.activeElement) { event.preventDefault(); popup.focus(); }
+    else if (event.key === 'F2' && document.activeElement?.matches('.word[data-tree]')) {
+      event.preventDefault(); suppressed = null; showPopup(document.activeElement,true);
+    }
   });
   document.addEventListener('latinelege:render', closePopup);
   window.addEventListener('resize', closePopup);

@@ -9,7 +9,9 @@
     try { const t = localStorage.getItem('latine-lege-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
   </script>
   <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/grammar.css">
+  <link rel="stylesheet" href="assets/grammar.css">
+  <link rel="stylesheet" href="assets/etym-tree.css">
+  <link rel="stylesheet" href="assets/chapter-guide.css">
   <style>
     #view-statistics .index-table { width:max-content; min-width:100%; }
     #view-statistics .index-table td details { min-width:16rem; max-width:24rem; overflow-wrap:anywhere; }
@@ -35,7 +37,7 @@
   <p id="app-status" role="status" class="status"></p>
   <noscript><style>.support-panel { display:none; }</style><p>O texto de Gênesis 1 e o tema do sistema funcionam sem JavaScript. Para consultar as lições completas, traduções e perguntas, abra a <a href="licoes.html">versão estática das lições</a> ou o <a href="estatisticas/gramatica/index.html" target="_blank" rel="noopener">painel estático de padrões gramaticais</a>. A navegação pelos demais livros e as quatro áreas interativas usam JavaScript, sem servidor ou rede externa.</p></noscript>
   <section id="view-reader" role="tabpanel" aria-labelledby="tab-reader">
-    <p class="static-link"><a id="biblioteca-link" href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e comentários dos santos (nova aba)</a></p>
+    <p class="static-link library-slot"><a id="biblioteca-link" href="adendos/genesis-1-1/index.html" target="_blank" rel="noopener">Biblioteca de Gn 1,1 · traduções e comentários dos santos (nova aba)</a></p>
     <div class="reader-toolbar" id="reader-controls" hidden>
       <label>Livro <select id="book-select">{{BOOK_OPTIONS}}</select></label>
       <label>Capítulo <select id="chapter-select"><option value="1">1</option></select></label>
@@ -46,7 +48,9 @@
       <div class="chapter-column">
         <div class="chapter-heading"><h1 id="chapter-title">Gênesis · 1</h1><span id="read-count" class="muted">Sem marcação automática de leitura.</span></div>
         <div class="verse-navigation" id="verse-navigation" hidden><button id="previous-verse">‹ Anterior</button><span id="focus-reference">Gn 1,1</span><button id="next-verse">Próximo ›</button><button id="mark-read" aria-pressed="false">Marcar como lido</button></div>
+        <p id="guide-hint" class="guide-hint muted" hidden>Selecione um <strong>número</strong> para ver tradução e gramática, ou uma <strong>palavra</strong> para consultar a ajuda.</p>
         <div id="reader-text" class="chapter-text" lang="la" tabindex="-1">{{INITIAL_CHAPTER}}</div>
+        <noscript>{{STATIC_GUIDE}}</noscript>
       </div>
       <aside id="support-panel" class="support-panel" data-open="false" aria-label="Apoio à leitura">
         <div class="panel-heading"><h2 id="support-reference">Apoio · Gn 1,1</h2><button id="toggle-support" aria-controls="panel-body" aria-expanded="false">Abrir ajuda</button></div>
@@ -151,6 +155,14 @@
 <div id="word-index-popup" class="word-index-popup" role="dialog" aria-label="Índices desta palavra" tabindex="-1" hidden></div>
 <footer>Latine Lege · Leitura contextual, offline e sem rastreamento.</footer>
 <script id="bootstrap" type="application/json">{{BOOTSTRAP}}</script>
+<template id="word-trees">{{TREE_TEMPLATES}}</template>
+<script id="chapter-guide" type="application/json">{{GUIDE_DATA}}</script>
+<div id="tree-overlay" lang="pt-BR" hidden>
+  <svg id="tree-paint" aria-hidden="true" focusable="false"></svg>
+  <div id="word-tree"></div>
+  <div id="tree-actions"><button type="button" id="tree-close">⌃ Recolher árvore</button><button type="button" id="tree-help">Sentido e fontes</button></div>
+</div>
+<script src="assets/etym-tree.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/vocabulary.js" defer></script>
 <script src="assets/indices.js" defer></script>

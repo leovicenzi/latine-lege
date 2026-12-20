@@ -2,7 +2,7 @@
 -- | Final reader composition. All IO, input validation and asset planning belong
 -- to the caller; no persisted report or previously generated JS is read here.
 module LatineLege.Build.Reader
-  ( readerPage, preparedLessons, chapterHTML, supportHTML
+  ( readerPage, readerPageWithGuide, Guide(..), preparedLessons, chapterHTML, supportHTML
   , assetReferences, versionAssets
   ) where
 
@@ -106,9 +106,15 @@ supportHTML l interactive = T.intercalate "\n"
     word w = "<div class=\"token\"><b lang=\"la\">" <> esc (supportSurface w)
       <> "</b><span>" <> esc (supportGloss w) <> "</span><small>" <> esc (supportHint w) <> "</small></div>"
 
+data Guide = Guide J.Value Text Text
+
 readerPage :: Text -> Corpus -> [Reading] -> [(Lesson,Verse)]
            -> J.Value -> J.Value -> J.Value -> Text -> [(Text,Text)] -> Either String Text
-readerPage template corpus readings validated indexes frequency report grammar hashes = do
+readerPage = readerPageWithGuide Nothing
+
+readerPageWithGuide :: Maybe Guide -> Text -> Corpus -> [Reading] -> [(Lesson,Verse)]
+                    -> J.Value -> J.Value -> J.Value -> Text -> [(Text,Text)] -> Either String Text
+readerPageWithGuide guide template corpus readings validated indexes frequency report grammar hashes = do
   prepared <- preparedLessons readings (map fst validated)
   indexTokens <- field "summary" indexes >>= field "tokens"
   frequencyTokens <- field "tokens" frequency
@@ -129,12 +135,14 @@ readerPage template corpus readings validated indexes frequency report grammar h
         [("indexes",J.Object [("src",J.String indexURL),("schema_version",schema)])
         ,("version",num 1),("catalog",catalogue corpus),("lessons",prepared),("report",report)
         ,("initial",J.Object [("book",J.String "Genesis"),("chapter",num 1),("verse",num 1),("verses",initialVerses)])]
+      Guide guideData treeTemplates staticGuide = maybe (Guide J.Null "" "") id guide
       options = T.concat ["<option value=\"" <> escapeHTML (bookId b) <> "\">" <> escapeHTML (bookTitle b) <> "</option>" | b <- corpusBooks corpus]
   composed <- substitute
     [("GRAMMAR_DASHBOARD",grammar),("BOOK_OPTIONS",options)
     ,("INITIAL_CHAPTER",chapterHTML (filter ((==1) . verseChapter) (bookVerses genesis)))
     ,("INITIAL_SUPPORT",supportHTML initialLesson True)
-    ,("EDITORIAL_LOG","<ol>" <> T.concat logItems <> "</ol>"),("BOOTSTRAP",J.jsJSON boot)] template
+    ,("EDITORIAL_LOG","<ol>" <> T.concat logItems <> "</ol>"),("BOOTSTRAP",J.jsJSON boot)
+    ,("GUIDE_DATA",J.jsJSON guideData),("TREE_TEMPLATES",treeTemplates),("STATIC_GUIDE",staticGuide)] template
   versionAssets hashes composed
   where
     logItem item = do

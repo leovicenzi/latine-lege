@@ -3,7 +3,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
-const entries = require('./arvores-gn-1.json');
+const entries = require('../../editorial/apoio-gn-1/arvores-gn-1.json');
 const root = path.resolve(__dirname,'../..');
 const read = f=>JSON.parse(fs.readFileSync(path.join(root,'editorial/adendos',f+'.json'),'utf8')).verses;
 const verses = {...read('genesis-etimologias'),...read('genesis-1-3-etimologias')};

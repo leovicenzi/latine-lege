@@ -9,6 +9,7 @@ import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import qualified Data.Text.IO as TIO
 import System.Directory (listDirectory)
+import LatineLege.Build.ChapterGuide (assembleGuide)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.Frequency (buildReport)
@@ -77,13 +78,23 @@ runReaderTests = do
       then pure (sha256 (TE.encodeUtf8 freshFrequencyJS))
       else sha256 <$> BS.readFile (T.unpack path)
     pure (path,T.pack hash)
-  page <- expect (readerPage template corpus readings validated indexes frequency report grammar hashes)
+  guideInputs <- mapM jsonFile
+    ["editorial/gramatica-contextual.json","editorial/adendos/genesis-etimologias.json","editorial/adendos/genesis-1-3-etimologias.json"
+    ,"editorial/apoio-gn-1/arvores-gn-1.json","editorial/apoio-gn-1/construcoes-gn-1-7.json","editorial/apoio-gn-1/capitulo-gn-1.json"]
+  guide@(Guide rows trees _) <- case guideInputs of
+    [inventory,base,extension,treeData,early,later] -> do
+      assert "missing guide verse rejected" (isLeft (assembleGuide corpus readings validated inventory base extension treeData early (J.Array [])))
+      expect (assembleGuide corpus readings validated inventory base extension treeData early later)
+    _ -> ioError (userError "ReaderTest: guide fixtures missing")
+  assert "31 guide rows, 183 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 183)
+  let render = readerPageWithGuide (Just guide)
+  page <- expect (render template corpus readings validated indexes frequency report grammar hashes)
   (before,boot,after) <- expect (splitBootstrap page)
   assert "all HTML outside bootstrap identical in bytes" (before == goldBefore && after == goldAfter)
   assert "complete bootstrap semantic equality, arrays ordered" (J.renderJSON boot == J.renderJSON goldBoot)
   assert "complete report preserved" =<< (pure . (== J.renderJSON report) . J.renderJSON =<< expect (field "report" boot))
   mapM_ (\reorder -> do
-    reordered <- expect (readerPage template corpus readings validated (reorder indexes)
+    reordered <- expect (render template corpus readings validated (reorder indexes)
       (reorder frequency) (reorder report) grammar hashes)
     assert "object-key-order independent reader" (reordered == page))
     [reverseObjects, either error id . J.parseJSON . J.renderJSON]
@@ -95,15 +106,15 @@ runReaderTests = do
     _ -> ioError (userError "ReaderTest: missing initial lesson")
   let injected = first {lessonIntro = "{{BOOTSTRAP}} <&\"'\x2028\x2029", lessonScene = "<p>{{UNKNOWN}}</p>"}
       changed = (injected,firstVerse) : remainingValidated
-  injectedPage <- expect (readerPage template corpus readings changed indexes frequency report grammar hashes)
+  injectedPage <- expect (render template corpus readings changed indexes frequency report grammar hashes)
   assert "single-pass substitution never interprets inserted markers"
     ("<p>{{UNKNOWN}}</p>" `T.isInfixOf` injectedPage && "{{BOOTSTRAP}} &lt;&amp;&quot;&#x27;" `T.isInfixOf` injectedPage)
   assert "JS-safe bootstrap escapes" ("\\u003c" `T.isInfixOf` injectedPage && "\\u2028" `T.isInfixOf` injectedPage && "\\u2029" `T.isInfixOf` injectedPage)
-  assert "unknown marker rejected" (isLeft (readerPage (template <> "{{UNKNOWN}}") corpus readings validated indexes frequency report grammar hashes))
-  assert "unclosed marker rejected" (isLeft (readerPage (template <> "{{BOOTSTRAP") corpus readings validated indexes frequency report grammar hashes))
+  assert "unknown marker rejected" (isLeft (render (template <> "{{UNKNOWN}}") corpus readings validated indexes frequency report grammar hashes))
+  assert "unclosed marker rejected" (isLeft (render (template <> "{{BOOTSTRAP") corpus readings validated indexes frequency report grammar hashes))
   let newAsset = first {lessonScene = "<script src=\"assets/new.js\"></script>"}
   assert "new editorial asset must have fresh planned hash" (isLeft
-    (readerPage template corpus readings ((newAsset,firstVerse):remainingValidated) indexes frequency report grammar hashes))
+    (render template corpus readings ((newAsset,firstVerse):remainingValidated) indexes frequency report grammar hashes))
   assert "surface mismatch rejected" (isLeft (preparedLessons readings (first {lessonWords=[]}:remainingLessons)))
   assert "metadata mismatch rejected" (isLeft (preparedLessons readings (first {lessonReference="wrong"}:remainingLessons)))
   assert "missing annotation rejected" (isLeft (preparedLessons (drop 1 readings) lessons))
@@ -114,12 +125,12 @@ runReaderTests = do
   withPrimaryJSON <- expect (preparedLessons readings (withPrimary:remainingLessons))
   firstWithPrimary <- expect (field (lessonId first) withPrimaryJSON >>= field "primary_review" >>= asText)
   assert "explicit primary_review preserved" (Just firstWithPrimary == lessonPrimaryReview withPrimary)
-  assert "token disagreement rejected" (isLeft (readerPage template corpus readings validated indexes
+  assert "token disagreement rejected" (isLeft (render template corpus readings validated indexes
     (J.Object [("tokens",J.Number "0")]) report grammar hashes))
   let freshIndexes = case indexes of
         J.Object fs -> J.Object (("schema_version",J.Number "999") : filter ((/= "schema_version") . fst) fs)
         other -> other
-  freshPage <- expect (readerPage template corpus readings validated freshIndexes frequency report grammar hashes)
+  freshPage <- expect (render template corpus readings validated freshIndexes frequency report grammar hashes)
   (_,freshBoot,_) <- expect (splitBootstrap freshPage)
   freshURL <- expect (field "indexes" freshBoot >>= field "src" >>= asText)
   assert "index URL hash comes from freshly serialized planned JS"

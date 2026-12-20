@@ -14,6 +14,7 @@ import LatineLege.Build.Editorial
 import LatineLege.Build.Hash (sha256)
 import LatineLege.Build.Inputs
 import LatineLege.Build.Materials
+import LatineLege.Build.ChapterGuide (assembleGuide)
 import qualified LatineLege.Build.Etymology as Et
 import qualified LatineLege.Build.Library as Lib
 import qualified LatineLege.Build.Reader as Reader
@@ -40,7 +41,7 @@ readDocuments root paths = do
 runtimeAssets :: [Text]
 runtimeAssets = map ("assets/" <>)
   ["style.css","grammar.css","grammar.js","app.js","vocabulary.js","indices.js"
-  ,"ranking.js","distribution.js","adendo.css","adendo.js","theme.js"]
+  ,"ranking.js","distribution.js","adendo.css","adendo.js","theme.js","etym-tree.js","etym-tree.css","chapter-guide.css"]
 
 loadAsset :: FilePath -> Text -> IO Input
 loadAsset root path = do
@@ -90,15 +91,37 @@ preparePublication root paths corpus readings prepared indexes frequency report 
         value = J.Object [("data",Lib.libraryData library),("audit",Lib.libraryAudit library),("html",J.String html)
                          ,("etymology",etymologyBundle etymology etHTML)]
     pure ((route,E.encodeUtf8 html),inputs,(librarySlug lp,value))
-  page <- checked (Reader.readerPage template corpus readings prepared indexes frequency report
+  guide <- traverse (readGuide root paths corpus readings prepared materials base) (publicationGuide paths)
+  page <- checked (Reader.readerPageWithGuide (fmap fst guide) template corpus readings prepared indexes frequency report
                     (materialsGrammarHTML materials) (map hashInput readerAssets))
   lessons <- checked (Reader.preparedLessons readings (map fst prepared))
   let files = ("index.html",E.encodeUtf8 page) : [file | (file,_,_) <- libraries]
               ++ readerAssets ++ libraryAssets
       inputs = ("presentation",readerTemplate) : concat readerInputs ++ map ((,) "presentation") libraryAssets
-               ++ baseInputs ++ concat [ins | (_,ins,_) <- libraries]
+               ++ baseInputs ++ concat [ins | (_,ins,_) <- libraries] ++ maybe [] snd guide
       value = J.Object [("reader",J.String page),("lessons",lessons),("libraries",J.Object [entry | (_,_,entry) <- libraries])]
   pure (Publication files inputs value)
+
+readGuide :: FilePath -> PublicationPaths -> Corpus -> [Reading] -> [(Lesson,Verse)] -> Materials -> Documents
+          -> GuidePaths -> IO (Reader.Guide,[(Text,Input)])
+readGuide root paths corpus readings prepared materials (base,_,_) config = do
+  early <- loadAnalysis root (guideEarlyPath config)
+  later <- loadAnalysis root (guideLaterPath config)
+  visual <- loadAnalysis root (guideTreesPath config)
+  -- Use the same original bytes already validated for the grammar inventory.
+  grammar <- case [file | (_,file) <- materialsInputs materials, fst file == guideGrammarPath config] of
+    [file] -> json file
+    _ -> ioError (userError "Guide grammar must be an analytical input of this build")
+  extensionPath <- case [documentDataPath d | lib <- publicationLibraries paths, librarySlug lib == "genesis-1-3", Just d <- [libraryEtymologyExtension lib]] of
+    [p] -> pure p
+    _ -> ioError (userError "Genesis guide requires the approved third etymology dataset")
+  extension <- loadAnalysis root extensionPath
+  extensionJSON <- json extension
+  visualJSON <- json visual
+  earlyJSON <- json early
+  laterJSON <- json later
+  result <- checked (assembleGuide corpus readings prepared grammar base extensionJSON visualJSON earlyJSON laterJSON)
+  pure (result, map ((,) "editorial") [early,later,visual,extension])
 
 etymologyBundle :: Et.Etymology -> Text -> J.Value
 etymologyBundle et html = J.Object

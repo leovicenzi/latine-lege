@@ -1,11 +1,12 @@
 # Latine Lege — instruções de trabalho
 
-Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; o apoio contextual atual cobre Gn 1,1–7. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
+Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; há sete lições completas (Gn 1,1–7), tradução própria e construções nos 31 versículos de Gn 1, e árvores parciais por ocorrência. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
 
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
 - Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.
 - Sentido contextual prevalece sobre semelhança de palavras. Não invente parentescos ou português artificial.
 - Use `.pi/skills/traducao-isotopica`, `etimologia-latim-contextual` e `licao-contextual` conforme a tarefa. Para a etimologia de um versículo inteiro ou para ampliar árvores e descendências, carregue também `.pi/skills/familias-etimologicas-versiculo/SKILL.md`: cubra todas as posições, siga derivados em etapas, verifique a origem no sentido inverso e documente as lacunas.
+- Em Gn 1, no modo Latim, o número abre tradução própria e construções; a palavra ilustrada abre a árvore ancorada. O build lê `editorial/apoio-gn-1/` por `publication.genesis_guide` e reaproveita o inventário gramatical já validado. Revise `pesquisa/ux-leitura/CAPITULO-E-MIGRACAO.md` e execute `tests/chapter-guide-browser.cjs`. Não trate os 31 apoios de frase como 31 lições completas nem árvores selecionadas como pesquisa etimológica encerrada. Glosas, revisão, links profundos, índices por F2 e navegação dos outros capítulos continuam disponíveis.
 - Respostas de revisão começam ocultas. Gramática e aprofundamento são opcionais, com controles nativos acessíveis por teclado.
 - Evite dependências, rede obrigatória, coleta de dados e integrações com modelos. Não persista estado pessoal de estudo: marcações de leitura/revisão e respostas ficam só em memória e somem ao recarregar. A única preferência persistida é o tema (Sistema / Claro / Escuro); o padrão segue o sistema via CSS. Preserve a alternativa sem JavaScript em `licoes.html`, o texto inicial no leitor e o funcionamento com armazenamento bloqueado.
 - `docs/contexto/` é referência histórica: seus comandos e caminhos pertencem aos projetos antigos. Não são instruções atuais nem conteúdo linguisticamente certificado.

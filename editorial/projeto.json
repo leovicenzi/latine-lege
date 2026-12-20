@@ -20,6 +20,12 @@
   "distribution": "editorial/distribuicao.json",
   "publication": {
     "reader_template": "templates/index.html",
+    "genesis_guide": {
+      "early": "editorial/apoio-gn-1/construcoes-gn-1-7.json",
+      "later": "editorial/apoio-gn-1/capitulo-gn-1.json",
+      "trees": "editorial/apoio-gn-1/arvores-gn-1.json",
+      "grammar": "editorial/gramatica-contextual.json"
+    },
     "etymology": {
       "data": "editorial/adendos/genesis-etimologias.json",
       "sources": "documental/adendos/genesis-etimologias-fontes.json",

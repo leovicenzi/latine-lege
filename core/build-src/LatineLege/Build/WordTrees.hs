@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-module Arvores (trees) where
+module LatineLege.Build.WordTrees (trees) where
 
 import Control.Monad (forM, unless)
 import Data.List (nub)
