@@ -5,7 +5,7 @@ Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O le
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
 - Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.
 - Sentido contextual prevalece sobre semelhança de palavras. Não invente parentescos ou português artificial.
-- Use `.pi/skills/traducao-isotopica`, `etimologia-latim-contextual` e `licao-contextual` conforme a tarefa.
+- Use `.pi/skills/traducao-isotopica`, `etimologia-latim-contextual` e `licao-contextual` conforme a tarefa. Para a etimologia de um versículo inteiro ou para ampliar árvores e descendências, carregue também `.pi/skills/familias-etimologicas-versiculo/SKILL.md`: cubra todas as posições, siga derivados em etapas, verifique a origem no sentido inverso e documente as lacunas.
 - Respostas de revisão começam ocultas. Gramática e aprofundamento são opcionais, com controles nativos acessíveis por teclado.
 - Evite dependências, rede obrigatória, coleta de dados e integrações com modelos. Não persista estado pessoal de estudo: marcações de leitura/revisão e respostas ficam só em memória e somem ao recarregar. A única preferência persistida é o tema (Sistema / Claro / Escuro); o padrão segue o sistema via CSS. Preserve a alternativa sem JavaScript em `licoes.html`, o texto inicial no leitor e o funcionamento com armazenamento bloqueado.
 - `docs/contexto/` é referência histórica: seus comandos e caminhos pertencem aos projetos antigos. Não são instruções atuais nem conteúdo linguisticamente certificado.

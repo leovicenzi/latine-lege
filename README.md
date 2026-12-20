@@ -243,6 +243,7 @@ Inicie o Pi na raiz do repositório. As skills de projeto são:
 
 - `/skill:traducao-isotopica` — alinhamento e tradução contextual;
 - `/skill:etimologia-latim-contextual` — pesquisa histórica e evidências;
+- `/skill:familias-etimologicas-versiculo Gn 1,2` — pesquisa completa por posição, com busca em várias etapas, verificação inversa e lacunas justificadas. [Exemplo: a descoberta de inanição](.pi/skills/familias-etimologicas-versiculo/references/inanis.md);
 - `/skill:licao-contextual` — lições e recuperação ativa.
 
 Se houver uma skill global com o mesmo nome, confira qual foi carregada. Não há pipeline automático de tradução ou integração com modelos na aplicação.
