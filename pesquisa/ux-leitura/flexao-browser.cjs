@@ -61,7 +61,7 @@ async function check(browser,url,destination,isolated,{anchor,label,alternative,
         await check(browser,pathToFileURL(prototype).href+hash,pathToFileURL(path.join(root,library)).href,false,sample);
         await check(browser,preview+'/index.html'+hash,publicSite+library,true,sample);
       }
-      console.log('Flexões e etimologia: fichas abertas, nova aba e marca preservada em file:// e na prévia HTTP isolada, nos dois modos.');
+      console.log('Flexões e etimologia: fichas abertas, nova aba e marca preservada em file:// e na prévia HTTP isolada; endereços novos e legados.');
     } finally { await browser.close(); }
   } finally { server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

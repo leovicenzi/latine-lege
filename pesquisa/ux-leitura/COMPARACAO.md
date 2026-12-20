@@ -1,6 +1,6 @@
 # Uma passagem em foco ou três em sequência?
 
-A decisão ainda está aberta. As duas opções usam as mesmas 33 ocorrências de Gn 1,1–3 e a mesma ficha de consulta. Não foi acrescentada nenhuma lição. O piloto não representa o custo de navegar por um capítulo inteiro.
+**Registro histórico, anterior à UI atual.** Na época desta comparação, a decisão ainda estava aberta. As duas opções usavam as mesmas 33 ocorrências de Gn 1,1–3 e a mesma ficha de consulta. O piloto não representa o custo de navegar por um capítulo inteiro. O protótipo atual usa apenas leitura contínua; a escolha não é uma validação de aprendizagem ou uma migração do leitor publicado.
 
 ## O que muda para quem lê
 
@@ -18,7 +18,7 @@ O número dá acesso à frase, não a um teste. A marcação de uma ocorrência 
 
 ## Medidas no Chromium offline
 
-Gerar conforme o [roteiro](README.md) e executar `node pesquisa/ux-leitura/comparar.cjs`. A coordenada inicial é a borda superior do primeiro parágrafo latino no topo da página, em pixels CSS, arredondada. A última coluna é a posição vertical da página após focar `Dei` e pressionar Enter na sequência, a partir do topo; não é uma contagem de gestos manuais.
+Para reproduzir esta medição histórica, use o protótipo do commit `a3c5df1` e seu roteiro `pesquisa/ux-leitura/comparar.cjs` (o teste não acompanha a UI nova). A coordenada inicial é a borda superior do primeiro parágrafo latino no topo da página, em pixels CSS, arredondada. A última coluna é a posição vertical da página após focar `Dei` e pressionar Enter na sequência, a partir do topo; não é uma contagem de gestos manuais.
 
 | Janela | Focal, topo | Sequência, topo | Sequência, scrollY após a consulta |
 |---|---:|---:|---:|

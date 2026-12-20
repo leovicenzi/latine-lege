@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Protótipo local, independente do plano de publicação. Gerar a partir da raiz.
 import Arvores (trees)
-import Control.Monad (unless, when)
+import Control.Monad (forM, unless, when)
 import qualified Data.ByteString as B
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -38,6 +38,22 @@ compose fields template = case T.breakOn "{{" template of
     suffix <- compose (filter ((/=name) . fst) fields) (T.drop 2 end)
     pure (prefix <> content <> suffix)
 
+constructionHTML :: [Text] -> J.Value -> Either String Text
+constructionHTML passages source = do
+  groups <- asArray source
+  unless (length groups == length passages) (Left "Construções: cobertura diferente da leitura")
+  blocks <- forM (zip passages groups) $ \(passage,group) -> do
+    rows <- asArray group
+    unless (not (null rows)) (Left "Construções: versículo sem explicação")
+    items <- forM rows $ \row -> do
+      parts <- asArray row >>= mapM asText
+      case parts of
+        [quote,note] | not (T.null quote) && quote `T.isInfixOf` passage && not (T.null (T.strip note)) ->
+          Right ("<dt lang=\"la\">" <> escapeHTML quote <> "</dt><dd>" <> escapeHTML note <> "</dd>")
+        _ -> Left "Construção inválida ou não localizada na citação"
+    pure ("<dl class=\"sentence-guide\">" <> T.concat items <> "</dl>")
+  pure (T.concat blocks)
+
 main :: IO ()
 main = do
   let source = "pesquisa/ux-leitura"
@@ -64,8 +80,9 @@ main = do
   extension <- readJSON "editorial/adendos/genesis-1-3-etimologias.json"
   examples <- readJSON (source </> "arvores-gn-1-3.json")
   (wordTrees,staticTrees) <- checked (trees (map snd validated) etym extension examples)
+  constructions <- readJSON (source </> "construcoes-gn-1-3.json") >>= checked . constructionHTML (map (verseText . snd) validated)
   page <- checked (compose [("LATIM",static),("APOIOS",J.jsJSON payload),("CSS",css),("JS",js),
-    ("TRANSFERENCIA",transfer),("ARVORES",wordTrees),("ARVORES_ESTATICAS",staticTrees)] template)
+    ("TRANSFERENCIA",transfer),("ARVORES",wordTrees),("ARVORES_ESTATICAS",staticTrees),("CONSTRUCOES",constructions)] template)
   let target = output </> "index.html"
   mapM_ rejectAlias ["dist",output,target]
   createDirectoryIfMissing True output

@@ -49,7 +49,7 @@ renderTree surface contextual card = do
   lateral <- maybe (Right "") side (lookup "side" fs)
   refs <- maybe (Right []) (\v -> asArray v >>= mapM sourceLink) (lookup "sources" fs)
   let n = length branches
-  unless (n <= 4 && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo quatro galhos e ramo lateral com uma raiz explícita")
+  unless (n <= 5 && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo cinco galhos e ramo lateral com uma raiz explícita")
   let heading = "<figcaption>Árvore etimológica · <i lang=\"la\">" <> escapeHTML surface <> "</i></figcaption>"
       canopy = "<div class=\"etym-canopy\">" <> (if null branches
         then "<p class=\"etym-unknown\">Sem descendente românico selecionado</p>"

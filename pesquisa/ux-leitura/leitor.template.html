@@ -14,23 +14,20 @@
 <main>
   <noscript>{{LATIM}}<div aria-label="Árvores de Gn 1,1–3">{{ARVORES_ESTATICAS}}</div><p><a href="../../licoes.html#Genesis-1-1">Consultar as lições sem JavaScript na cópia local</a> · <a href="https://leovicenzi.github.io/latine-lege/licoes.html#Genesis-1-1" target="_blank" rel="noopener">Lições no site público (internet, nova aba)</a></p></noscript>
   <article id="reader" hidden>
-    <div class="locator"><h1 id="reference" tabindex="-1"></h1><button id="mode">Ler em sequência</button></div>
-    <p class="latin" id="latin" lang="la"></p>
-    <div id="sequence" hidden></div>
+    <h1 id="reference" tabindex="-1">Gênesis 1,1–3</h1>
+    <p class="muted" id="help">Toque no <strong>número</strong> para ver a tradução e a gramática. Toque numa <strong>palavra</strong> para abrir a árvore; toque de novo para recolher.</p>
+    <div id="sequence"></div>
     <aside id="inline" aria-labelledby="inline-title" hidden>
       <div class="bar"><h2 id="inline-title" tabindex="-1"></h2><button id="dismiss">Voltar ao texto</button></div>
     </aside>
-    <p class="muted" id="help">Selecione uma palavra para ver o sentido aqui.</p>
-    <div class="steps"><button id="previous">← Anterior</button><button class="primary" id="next">Próximo →</button>
-      <a class="primary" id="continue" href="../../index.html#Genesis/1/4" target="_blank" rel="noopener" hidden>Continuar em Gn 1,4 ↗ <small>leitor completo · nova aba</small></a></div>
-    <div id="support"><details id="translation"><summary>Conferir a tradução</summary>
-      <p class="label">Leitura própria</p><p id="reading"></p>
-      <details><summary>Ver a tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
-    </details>
-    <details id="construction"><summary>Entender a frase</summary>
-      <h2 id="title"></h2><p id="novelty"></p><p id="intro"></p><div id="scene"></div>
-      <div id="notes"></div><button id="mark-construction" aria-pressed="false">Marcar construção para rever</button>
-    </details></div>
+    <div class="steps"><a id="continue" href="../../index.html#Genesis/1/4" target="_blank" rel="noopener">Ler a partir de Gn 1,4 no leitor completo ↗</a></div>
+    <div id="support" hidden>
+      <div id="translation"><p class="label">Leitura própria</p><p id="reading"></p></div>
+      <div id="construction"><h3>Como o latim constrói o sentido</h3><div id="sentence-guide"></div></div>
+      <details><summary>Detalhes da lição</summary><p id="novelty"></p><p id="intro"></p><div id="scene"></div><div id="notes"></div></details>
+      <details><summary>Tradução de Matos Soares</summary><blockquote id="matos"></blockquote><small id="citation"></small></details>
+      <button id="mark-construction" aria-pressed="false">Marcar construção para rever</button>
+    </div>
   </article>
   <details id="transfer">
     <summary>Praticar: o que a terminação diz na frase?</summary>
@@ -80,8 +77,9 @@
 <div id="tree-overlay" hidden>
   <svg id="tree-paint" aria-hidden="true" focusable="false"></svg>
   <div id="word-tree"></div>
-  <button type="button" id="tree-help">Sentido e fontes</button>
+  <div id="tree-actions"><button type="button" id="tree-close">⌃ Recolher árvore</button><button type="button" id="tree-help">Sentido e fontes</button></div>
 </div>
+<template id="constructions">{{CONSTRUCOES}}</template>
 <template id="word-trees">{{ARVORES}}</template>
 <script type="application/json" id="lessons">{{APOIOS}}</script>
 <script>{{JS}}</script>
