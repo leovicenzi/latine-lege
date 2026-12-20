@@ -1,6 +1,6 @@
 'use strict';
 // The tree is anchored to an existing token. This module knows neither corpus nor study state.
-window.LatineLegeTrees = Object.freeze({create(overlay) {
+window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
   const $ = id => overlay.querySelector('#'+id);
   const treeOverlay = overlay;
   let treeOrigin, paintPending = false, growthTimer;
@@ -20,7 +20,9 @@ window.LatineLegeTrees = Object.freeze({create(overlay) {
     treeOverlay.style.setProperty('--tree-top',top+'px');
     treeOverlay.style.setProperty('--tree-roots',(yBase+23)+'px');
     treeOverlay.style.setProperty('--tree-height',(yBase+128)+'px');
-    const below = top+yBase+116 < innerHeight;
+    const fixedPanel = lowerPanel && getComputedStyle(lowerPanel).position === 'fixed' && lowerPanel.getClientRects().length;
+    const limit = fixedPanel ? Math.min(innerHeight,lowerPanel.getBoundingClientRect().top) : innerHeight;
+    const below = top+yBase+122 < limit;
     treeOverlay.style.setProperty('--tree-help-top',(below ? yBase+78 : Math.max(8-top,67))+'px');
     treeOverlay.classList.toggle('help-above',!below);
     treeOverlay.style.visibility = r.bottom < 0 || r.top >= innerHeight ? 'hidden' : 'visible';

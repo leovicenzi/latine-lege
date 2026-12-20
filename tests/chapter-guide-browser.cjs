@@ -9,7 +9,7 @@ const corpus = fs.readFileSync(path.join(root,'corpus/vulgate/Genesis.txt'),'utf
   .split('\n').slice(0,31).map(line=>line.split('\t')[2]);
 
 async function exercise(browser,width) {
-  const page = await browser.newPage({offline:true,viewport:{width,height:width<400?800:900},reducedMotion:'reduce'});
+  const page = await browser.newPage({offline:true,viewport:{width,height:width<400?812:900},hasTouch:width<400,reducedMotion:'reduce'});
   page.setDefaultTimeout(6000);
   const errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -37,16 +37,19 @@ async function exercise(browser,width) {
     assert.equal(await help.count(),0);
     assert.equal(await button.evaluate(el=>document.activeElement===el),true);
   }
+  await page.evaluate(()=>window.scrollTo(0,0));
   for (const [v,i,surface,via,term] of [[5,0,'Appellavítque','appellitāre|apelidar','apelido'],[6,6,'médio','mediānus','moyen']]) {
     const word = page.locator(`#verse-${v} [data-token="${i}"]`);
     assert.equal(await word.textContent(),surface);
-    await word.click();
+    if(width<400) await word.tap(); else await word.click();
     assert.equal(await page.locator(`#word-tree li[data-path="${via}"]`).filter({hasText:term}).count(),1);
     assert.equal(new URL(page.url()).hash,`#Genesis/1/${v}/${i+1}`);
-    await page.keyboard.press('Escape');
+    if(width<400) await page.locator('#tree-close').tap(); else await page.keyboard.press('Escape');
+    assert.equal(await page.isVisible('#tree-overlay'),false);
   }
   const inanis = page.locator('#verse-2 [data-token="3"]');
-  await inanis.scrollIntoViewIfNeeded();
+  // Avoid measuring the browser scroll needed to escape the sticky navigation bar.
+  await inanis.evaluate(el=>el.scrollIntoView({block:'center'}));
   const before = await inanis.boundingBox();
   await inanis.click();
   assert.equal(await page.isVisible('#tree-overlay'),true);

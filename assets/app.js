@@ -55,7 +55,7 @@
   let currentWord = null;
   let activeTree = null, guideTrigger = null;
   const guide = JSON.parse($('chapter-guide').textContent);
-  const guideTree = window.LatineLegeTrees.create($('tree-overlay'));
+  const guideTree = window.LatineLegeTrees.create($('tree-overlay'), $('support-panel'));
   const guided = () => Array.isArray(guide) && current.book === 'Genesis' && current.chapter === 1 && $('reading-mode').value === 'latin';
   const guideRow = () => Array.isArray(guide) && current.book === 'Genesis' && current.chapter === 1 ? guide[current.verse-1] : null;
   const treeFor = (verse,index) => {
