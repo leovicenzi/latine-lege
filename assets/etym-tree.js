@@ -69,11 +69,12 @@ window.LatineLegeTrees = Object.freeze({create(overlay) {
     }
     for (const {name,x:tx,y} of branches.values()) {
       const label = document.createElementNS('http://www.w3.org/2000/svg','text');
-      label.setAttribute('x',String(Math.max(39,Math.min(width-39,tx))));
       label.setAttribute('y',String(y));
       label.setAttribute('class','tree-intermediary');
       label.textContent = name;
       svg.append(label);
+      const margin = Math.min(width/2, label.getComputedTextLength()/2+6);
+      label.setAttribute('x',String(Math.max(margin,Math.min(width-margin,tx))));
     }
     const roots = $('word-tree').querySelectorAll('.etym-roots li');
     const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed,.root-hypothesis');

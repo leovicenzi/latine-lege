@@ -45,6 +45,31 @@ Horas de inspeção não registradas. Priberam *inanir* (200, lido; controle, n�
 
 Os verbetes usados acima responderam HTTP 200 e foram examinados nas seções pertinentes; a hora de leitura não foi registrada. Tentativas não aproveitadas: DLE *día* (403), Britannica sobre as línguas românicas (403), ILG/TMILG (404/403) e a rota geral da RAG `/real-academia-galega/a-lingua/o-idioma-galego` (404). Não são evidência negativa linguística. O verbete de *semente* do Priberam não ofereceu origem no conteúdo verificado e não foi usado para a seta.
 
+## Rodada focada em Appellavítque e médio (20 dez. 2026 UTC)
+
+`editorial/leituras.json` já identifica **Gn 1,5, posição 1** (*Appellavítque*, lema `appello`) e **Gn 1,6, posição 7** (*médio*, `medius`). A lacuna era da seleção etimológica. No inventário gramatical, *médio* aparece entre os usos de fronteira, fora do mapa de substantivos; isso não revoga a identificação na lição. O extenso inventário não é, por si, um catálogo de árvores.
+
+- **Appellō:** selecionar no verbete latino o verbo *appellāre*, ‘chamar, dirigir-se a’, não o homônimo de terceira conjugação. Seguir os derivados *appellātiō* e *appellitō*; voltar de *apelação/appellation* ao primeiro, e de *apelido* a *apelidar* e ao segundo. A grafia `apellito` vem da ficha do Priberam, preservada na nota; o latim do Wiktionary usa `appellitō`. O empréstimo francês *appeler* segue o TLFi, não uma dedução pela grafia. O francês *appel* foi verificado como derivado de *appeler*, mas não foi selecionado para a copa. O `-que` de *Appellavítque* é a conjunção, não uma etapa da genealogia.
+- **Medius:** a seção portuguesa de *meio* no site multilíngue indica *meo* galego-português e contrasta *médio* como forma culta. O Priberam confirma as origens latinas e remete *mediano* a *mediānus*; no TLFi, *moyen* passa explicitamente por *mediānus*, derivado de *medius*. Faz sentido unir esses dois galhos no intermediário, não deduzir o francês de *meio*. A reconstrução remota é atribuída ao verbete colaborativo.
+- **Dīvidō:** os dicionários de chegada remetem *dividir* e *divisão* a *dīvidere* e *dīvīsiō*, respectivamente. Para o francês, o TLFi explica *diviser* como remodelação de *deviser* segundo o latim; no verbete de *deviser*, `*divisare` é explicitamente reconstruído e ligado ao supino *divisum*. Asterisco e nota evitam apresentá-lo como grafia atestada.
+- **Vocō, bonus, ūnus:** as listas latinas orientaram a busca reversa de *vocação/vocation*, *vocábulo*, *bondade* e *unidade*, por *vocātiō*, *vocābulum*, *bonitās* e *ūnitās*, respectivamente. A interpretação local de *bona* em Gn 1,4 continua sendo uma qualificação da luz, não uma tradução por ‘bondade’.
+
+Os links de cada ficha em `editorial/apoio-gn-1/arvores-gn-1.json` identificam os verbetes lidos nas seções pertinentes; todos esses endpoints responderam 200. Horas de inspeção não registradas. Exemplos de verificação byte a byte (não validação filológica):
+
+| Consulta utilizada | SHA-256 |
+|---|---|
+| [Wiktionary · appellō](https://en.wiktionary.org/wiki/appello#Latin) | `dc78fc4ad9f486c9898ff9cb53c441e3b132cf5bf0ff46e54f7048255492fb62` |
+| [Priberam · apelido](https://dicionario.priberam.org/apelido) | `54276eae53877838fa7f38739737fdffdc0d48ce6b5fd78f88f6f5332be7e727` |
+| [Priberam · apelidar](https://dicionario.priberam.org/apelidar) | `fcbd483adf0dcc65e338dfb5c804682f826a5160c01654231a0b135ac30b5041` |
+| [TLFi · appeler](https://www.cnrtl.fr/etymologie/appeler) | `7c70279f7e1b20ea86acd7223411936fb7ef681dbe90472822691cd851c40e83` |
+| [Wiktionary · medius](https://en.wiktionary.org/wiki/medius#Latin) | `a2eb8904de0b6ad0095c8b2badd373adadca0c34c7f9a79753654ff67ce76d65` |
+| [Wiktionary · meio](https://en.wiktionary.org/wiki/meio#Portuguese) | `2a09e6bbde3d9c3a1d6b9a7c82ae2afbd16d6f3e953dfc64fa0133b3bbc700b7` |
+| [Priberam · médio](https://dicionario.priberam.org/m%C3%A9dio) | `b05c3666c22c661d35cd020103ef3246125e0ed2c8a5bca8a7567a417dc147ac` |
+| [TLFi · moyen](https://www.cnrtl.fr/etymologie/moyen) | `626bc78d758b49c09fe06c546b94349e4dc1fd5e75b769f60fa57369d23e17a6` |
+| [TLFi · deviser](https://www.cnrtl.fr/etymologie/deviser) | `42404723a4bed59d80f71d9d5b0bb46fdea2c3509c41a820220067c5a75374c4` |
+
+Não usados como evidência exibida: DLE *apellido* e *medio* (HTTP 403); Alatius *appello*, TLFi *mi-* e *milieu*, Priberam e Dicio *apelação* (sem origem aproveitada para a seta nesta rodada); TLFi *appel* (lido, ramo não selecionado). Consultar um dicionário não significa ter examinado os textos antigos a que ele remete. A ampliação entrega seis famílias e doze ocorrências, não encerra a matriz do capítulo.
+
 ## Consultas para a ampliação anterior
 
 Respostas obtidas e conferidas na sessão de **2026-12-19 UTC**. As horas de inspeção não foram registradas. SHA‑256 identifica o corpo recebido, não verifica a verdade de uma análise, data de testemunho ou acesso às obras citadas pelas páginas.

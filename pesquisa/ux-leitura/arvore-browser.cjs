@@ -119,7 +119,7 @@ async function check(browser,width,reducedMotion) {
     const plain=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
     const details=plain.locator('noscript section details');
-    assert.equal(await details.count(),183);
+    assert.equal(await details.count(),195);
     for (const [i,sample] of samples.flat().entries()) {
       await details.nth(i).locator('summary').click();
       await figureMatches(details.nth(i).locator('figure'),sample);

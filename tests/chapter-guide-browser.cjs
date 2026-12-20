@@ -20,7 +20,7 @@ async function exercise(browser,width) {
   assert.deepEqual(await page.locator('.verse-words').allTextContents(),corpus);
   assert.equal(await page.isVisible('#previous-verse'),false);
   assert.equal(await page.isVisible('#next-verse'),false);
-  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),183);
+  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),195);
   for (const [v,explanation] of [[1,/acusativo singular/],[3,/perfeito passivo/],[8,/recebe o nome/],[31,/mais-que-perfeito/]]) {
     const button = page.locator(`#verse-${v} .verse-number`);
     assert.equal(await button.getAttribute('aria-expanded'),'false');
@@ -36,6 +36,14 @@ async function exercise(browser,width) {
     await page.keyboard.press('Escape');
     assert.equal(await help.count(),0);
     assert.equal(await button.evaluate(el=>document.activeElement===el),true);
+  }
+  for (const [v,i,surface,via,term] of [[5,0,'Appellavítque','appellitāre|apelidar','apelido'],[6,6,'médio','mediānus','moyen']]) {
+    const word = page.locator(`#verse-${v} [data-token="${i}"]`);
+    assert.equal(await word.textContent(),surface);
+    await word.click();
+    assert.equal(await page.locator(`#word-tree li[data-path="${via}"]`).filter({hasText:term}).count(),1);
+    assert.equal(new URL(page.url()).hash,`#Genesis/1/${v}/${i+1}`);
+    await page.keyboard.press('Escape');
   }
   const inanis = page.locator('#verse-2 [data-token="3"]');
   await inanis.scrollIntoViewIfNeeded();
@@ -79,5 +87,5 @@ async function exercise(browser,width) {
     await plain.locator('.chapter-guide-static details').last().locator('summary').click();
     assert.match(await plain.locator('.chapter-guide-static details[open]').textContent(),/sexto dia/);
   } finally { await browser.close(); }
-  console.log('Leitor integrado: 31 apoios, 183 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
+  console.log('Leitor integrado: 31 apoios, 195 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

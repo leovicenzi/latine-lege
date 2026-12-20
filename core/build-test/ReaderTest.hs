@@ -86,7 +86,7 @@ runReaderTests = do
       assert "missing guide verse rejected" (isLeft (assembleGuide corpus readings validated inventory base extension treeData early (J.Array [])))
       expect (assembleGuide corpus readings validated inventory base extension treeData early later)
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
-  assert "31 guide rows, 183 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 183)
+  assert "31 guide rows, 195 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 195)
   let render = readerPageWithGuide (Just guide)
   page <- expect (render template corpus readings validated indexes frequency report grammar hashes)
   (before,boot,after) <- expect (splitBootstrap page)
