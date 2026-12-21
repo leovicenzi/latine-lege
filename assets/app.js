@@ -359,7 +359,10 @@
         details('Construções e aprofundamento desta passagem', lesson.notes_html.join(''));
     } else {
       const matches = Object.entries(boot.lessons).flatMap(([key, l]) => l.words.map((w, i) => ({...w, key, index: i, reference: l.reference}))).filter(w => form(w.surface) === form(surface));
-      html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>' + (matches.length ? '<p>Explicações em outros contextos:</p><ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>' : '');
+      // A local reading is useful even when this verse has no full lesson or review card.
+      if (!tree) html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>';
+      else if (!tree.querySelector('.etym-focus')) html = `<p class="word-reading">${esc(tree.querySelector('.etym-role').textContent)}</p>`;
+      if (matches.length) html += details('Explicações em outros contextos', '<ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>');
     }
     if (guided() && !tree) html += '<p>Esta ocorrência ainda não tem árvore etimológica. Para ver quais têm, ative «Sublinhar palavras com árvore» no início do capítulo.</p>';
     $('word-content').innerHTML = html;

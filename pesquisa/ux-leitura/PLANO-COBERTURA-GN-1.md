@@ -40,6 +40,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 ## Entregas 3–6 — um bloco por vez
 
+**Entrega 3:** [Gn 1,8–13 e repetições posteriores](GN-1-8-13.md). A matriz já é calculada; o primeiro bloco chegou a 109/109. Restam 28, 34 e 58 ocorrências sem ficha nos três blocos seguintes. Os números da tabela inicial continuam como linha de base.
+
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.
 
 Em cada bloco da tabela, começar pelas famílias que voltam em mais de um versículo. Verificar todas as ocorrências relacionadas já neste capítulo; descontar as posições resolvidas de lotes futuros. Manter uma lista distinta para novas famílias e para novas posições de uma família conhecida. Não deduzir lemas por desinência, nem separar automaticamente *-que*.
