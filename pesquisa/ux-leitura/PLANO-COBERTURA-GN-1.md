@@ -1,0 +1,49 @@
+# Gênesis 1: cobertura de cada palavra e revisão das famílias
+
+Plano editorial e de interface, não resultado de pesquisa concluída. Base reproduzível: `0c30135`. Meta: quem abre uma palavra consegue entender seu papel na frase, seguir os vínculos que têm evidência e voltar ao latim. Não é necessário conhecer a etimologia para continuar lendo.
+
+## Dois compromissos, duas medições
+
+1. **Ocorrências:** 538/538 posições com ficha individual revisada, contando repetições, flexões e partículas. Conferir superfície, endereço, sentido, construção e identificação no contexto. Uma dúvida real pode receber ficha com alternativas, mas não vira lema decidido. Medir separadamente fichas revisadas, identidades decididas, árvores disponíveis e árvores com pelo menos um ramo documentado. Uma mensagem genérica ou um link para o índice não conta como ficha.
+2. **Famílias:** rever as 39 existentes e aplicar o mesmo padrão às novas. Não congelar o denominador em 39: o número final depende das decisões lexicais. Separar família revisada de família rica em descendentes. Para cada elo exibido indicar fonte, tipo de relação e ressalva pertinente. Uma raiz remota pode ficar em aberto. Não exigir uma quota de folhas ou de idiomas.
+
+Gerar os indicadores a partir das entradas e do corpus, sem manter contagens paralelas no leitor. A tabela abaixo é uma fotografia da base, não um contador vivo. Foram contados `figure` e marcadores vazios de cada versículo do modelo `word-trees` no HTML gerado. O total não mede a qualidade das fichas.
+
+| Lote | Com árvore | Sem árvore | Pendências por versículo, em ordem | Foco |
+|---|---:|---:|---|---|
+| Gn 1,1–7 | 85/91 | 6 | 0, 0, 0, 1, 0, 1, 4 | Piloto de qualidade; funções de partículas e pronomes |
+| Gn 1,8–13 | 69/109 | 40 | 1, 7, 3, 14, 14, 1 | Terra, vegetação e produção; distinguir *sēmen* de *sēmentis* |
+| Gn 1,14–19 | 57/87 | 30 | 5, 4, 12, 4, 4, 1 | Luzeiros, finalidade, comparativos e tempo |
+| Gn 1,20–25 | 56/110 | 54 | 6, 17, 7, 1, 13, 10 | Seres vivos, espécies, ordens e bênção |
+| Gn 1,26–31 | 66/141 | 75 | 15, 10, 15, 16, 15, 4 | Imagem, domínio, alimento e avaliação final |
+| Total | 333/538 | 205 | 31 versículos | 205 posições não significam 205 lemas novos |
+
+## Entrega 1 — testar o padrão em Gn 1,3
+
+Começar sem aumentar a contagem. Confrontar as posições 3, 4, 6, 7 e 8 com [o dossiê](../../editorial/adendos/genesis-1-3-etimologias.json), [as fontes](../../documental/adendos/genesis-1-3-etimologias-fontes.json), [as consultas](../../documental/adendos/genesis-1-3-etimologias-consultas.json) e [as árvores](../../editorial/apoio-gn-1/arvores-gn-1.json). Reusar as evidências pertinentes por referência, não duplicar o dossiê nem projetar a nota de um versículo nos demais.
+
+- **Fiat lux**: «Faça-se a luz». *Fiat* é verbo, não substantivo: terceira pessoa singular do presente do subjuntivo de *fīō*, com valor de ordem. *Lux* é o sujeito. Mostrar o empréstimo da forma verbal em francês e recuperar o inglês *fiat* ‘decreto’ do dossiê, com a história da mudança de uso. Verificar eventuais usos portugueses antes de incluí-los. Não confundir a forma emprestada com uma evolução do infinitivo.
+- **Et facta est lux**: «E a luz foi feita». Mostrar *facta* junto de *est* ao selecionar qualquer dos dois. *Facta* concorda com *lux* no feminino singular; *est* é o auxiliar. A expressão narra a realização da ordem. Mostrar *faciō, facere, fēcī, factum* como formas do paradigma, não uma genealogia. Repor o estágio galego-português de *fazer* registrado na biblioteca. Verificar separadamente *feito/feita*, *feito* substantivo, *fato/facto*, *faire*, *hacer*, *fare* e *fact*; estes são alvos de investigação, não setas aprovadas.
+- **Relação entre as duas frases**: dar acesso recíproco a «ordem» e «realização». Explicar supleção em linguagem simples: formas de histórias diferentes cooperam no mesmo paradigma passivo. Não traçar uma seta *fiat → facta*. Destacar as duas ocorrências de *lux* na comparação, sem abrir duas árvores simultâneas.
+- **Interface:** exibir a frase curta e a explicação local junto da seleção; deixar a análise detalhada e a fonte a um toque. A folha mostra idioma por extenso, relação, etapas e sentido de chegada. Se a copa ficar cheia, usar «Outros ramos» na ficha, sem diminuir a letra. Adaptar o validador de idiomas e o título «formas românicas» antes de mostrar empréstimos ingleses; não reutilizar o tratamento de cognato lateral para um empréstimo.
+- **Teste de transferência:** após ler Gn 1,3, distinguir *Fiant luminária* (1,14) de *Fiat lux* e reconhecer o papel de *est* em *factum est ita* (1,7). Nem toda ocorrência de *est* é auxiliar: contrastar com 1,30, posição 17. Observar se o leitor consegue explicar a diferença sem a árvore; não bloquear a leitura nem guardar desempenho.
+
+## Entrega 2 — fechar as primeiras lições e auditar o acervo
+
+Os seis endereços em aberto são 4:5 `quod`, 6:2 `quoque`, 7:7 `quæ`, 7:12 `his,`, 7:13 `quæ` e 7:20 `ita.`. Não atribuir ao relativo de 26:23 a análise da conjunção de 4:5. Comparar o que cada `quæ` retoma no próprio período.
+
+Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, faciō, diēs, sēmentis*), 11 não trazem fontes diretamente no objeto de árvore e 14 não exibem raiz. Os conjuntos se sobrepõem. Localizar também fontes nos dossiês antes de declarar falta de evidência. Começar pelas sete fichas curtas, depois pelas de maior recorrência. Revisar inclusive as copas cheias: um ramo sem sustentação deve sair mesmo que isso reduza a contagem.
+
+## Entregas 3–6 — um bloco por vez
+
+Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.
+
+Em cada bloco da tabela, começar pelas famílias que voltam em mais de um versículo. Verificar todas as ocorrências relacionadas já neste capítulo; descontar as posições resolvidas de lotes futuros. Manter uma lista distinta para novas famílias e para novas posições de uma família conhecida. Não deduzir lemas por desinência, nem separar automaticamente *-que*.
+
+### Critérios de revisão em todos os lotes
+
+- **Aqui:** trecho curto, glosa própria, quem ou o que participa e como ler junto das palavras vizinhas. Incluir forma, flexão e contraste quando ajudam. Diferenciar sujeito e agente, acento e quantidade, tradução e etimologia.
+- **História:** ler do latim em direção aos derivados e voltar da palavra de chegada até a origem. Priorizar o português, depois comparar espanhol, francês, italiano e inglês conforme o valor para a leitura. Verificar intermediários, sentidos, homônimos e mudança semântica. Separar herança, empréstimo, derivação, cognato lateral, hipótese e contraste gramatical. Não transformar tradução ou «termo relacionado» em descendente.
+- **Evidência:** registrar por elo verbete, seção, língua, afirmação e grau de certeza. Distinguir consulta direta, notícia indireta, falha de acesso, busca sem confirmação e pesquisa pendente. Fazer segunda passagem nas copas vazias conforme [o protocolo](../../.pi/skills/familias-etimologicas-versiculo/references/protocolo.md). Se não houver descendente comprovado, explicar o que se sabe e mostrar o uso contextual, sem fabricar folhas.
+- **Verificação:** testes de endereços, duplicações, fontes e contagens; comparar com a biblioteca. No leitor, testar 320/375 px e desktop, toque, teclado, movimento reduzido, seleção de ramo, rolagem sem salto e retorno à palavra. Conferir a alternativa estática, operação offline e ausência de alterações no corpus. Distinguir build, publicação e inspeção da versão pública.
+- **Saída de cada lote:** informar quantas posições ganharam ficha, quantas ganharam árvore, quantas famílias foram criadas ou revistas, quais elos ainda aguardam fonte e quais casos permanecem ambíguos. Ao fechar o capítulo, auditar separadamente as 538 posições e todas as famílias. Ampliar a outros capítulos só depois de validar esse modelo.
