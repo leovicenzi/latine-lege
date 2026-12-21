@@ -1,121 +1,231 @@
 'use strict';
-// The tree is anchored to an existing token. This module knows neither corpus nor study state.
+// The SVG is decorative. Paths and qualifications are read from the editorial figure.
 window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
   const $ = id => overlay.querySelector('#'+id);
-  const treeOverlay = overlay;
-  let treeOrigin, paintPending = false, growthTimer;
-  function paintTree() {
-    if (!treeOrigin) return;
-    const r = treeOrigin.getBoundingClientRect();
-    const line = (treeOrigin.closest('.verse-words') || treeOrigin.parentElement).getBoundingClientRect();
-    const top = line.top-164;
-    const yAnchor = r.top+r.height/2-top;
-    const yBase = line.bottom-top+6;
-    const width = Math.min(385,document.documentElement.clientWidth-12);
-    const center = r.left+r.width/2;
-    const left = Math.max(6,Math.min(center-width/2,document.documentElement.clientWidth-width-6));
-    const x = center-left;
-    treeOverlay.style.setProperty('--tree-width',width+'px');
-    treeOverlay.style.setProperty('--tree-left',left+'px');
-    treeOverlay.style.setProperty('--tree-top',top+'px');
-    treeOverlay.style.setProperty('--tree-roots',(yBase+23)+'px');
-    treeOverlay.style.setProperty('--tree-height',(yBase+128)+'px');
-    const fixedPanel = lowerPanel && getComputedStyle(lowerPanel).position === 'fixed' && lowerPanel.getClientRects().length;
-    const limit = fixedPanel ? Math.min(innerHeight,lowerPanel.getBoundingClientRect().top) : innerHeight;
-    const below = top+yBase+122 < limit;
-    treeOverlay.style.setProperty('--tree-help-top',(below ? yBase+78 : Math.max(8-top,67))+'px');
-    treeOverlay.classList.toggle('help-above',!below);
-    treeOverlay.style.visibility = r.bottom < 0 || r.top >= innerHeight ? 'hidden' : 'visible';
-    const svg = $('tree-paint');
-    svg.replaceChildren();
-    svg.setAttribute('viewBox',`0 0 ${width} ${yBase+128}`);
-    function shape(kind,d,stroke) {
-      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-      path.setAttribute('class',kind);
-      path.setAttribute('d',d);
-      if (stroke) path.setAttribute('stroke-width',String(stroke));
-      if (kind === 'limb') path.setAttribute('pathLength','1');
-      svg.append(path);
+  const svg = $('tree-paint'), tree = $('word-tree'), actions = $('tree-actions');
+  const stage = document.createElement('div'), detail = document.createElement('div');
+  stage.className = 'tree-stage';
+  detail.className = 'tree-detail';
+  detail.setAttribute('role','status');
+  overlay.prepend(stage);
+  stage.append(svg,tree);
+  stage.after(detail);
+  let origin, leaves, lemma, selected, layout, frame, growthTimer;
+  const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
+  const px = (el,name,n) => el.style.setProperty('--'+name,n+'px');
+  function draw(tag,kind,attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    el.setAttribute('class',kind);
+    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    svg.append(el);
+    return el;
+  }
+  function path(kind,d,size,ids) {
+    const p = draw('path',kind,{d,'stroke-width':size});
+    if (ids) {
+      p.setAttribute('pathLength','1');
+      p.dataset.tips = ids.join(' ');
     }
-    const leaves = [...$('word-tree').querySelectorAll('.etym-canopy li')];
-    const crown = leaves.length ? (x+width*.5)/2 : x;
-    shape('bark',`M${x-16} ${yBase} Q${x-8} ${yAnchor+15} ${x-6} ${yAnchor-9} Q${x} 118 ${crown-3} 106 Q${x+8} 127 ${x+7} ${yAnchor-9} Q${x+8} ${yAnchor+16} ${x+19} ${yBase+2} Q${x} ${yBase-4} ${x-16} ${yBase}Z`);
+  }
+  function highlight() {
+    for (const el of svg.querySelectorAll('[data-tips]')) {
+      el.classList.toggle('traced',el.dataset.tips.split(' ').includes(String(selected)));
+    }
+  }
+  function choose(index) {
+    selected = index === selected ? -1 : index;
+    leaves.forEach(({button},i)=>button.setAttribute('aria-pressed',String(i===selected)));
+    const leaf = leaves[selected];
+    const title = document.createElement('strong'), line = document.createElement('span');
+    title.textContent = leaf ? leaf.route : lemma;
+    line.textContent = leaf ? leaf.relation : leaves.length ? 'Escolha uma folha para seguir o ramo.' : '';
+    detail.replaceChildren(title,line);
+    highlight();
+    place();
+  }
+  function prepare(li,i) {
+    const button = document.createElement('button'), term = li.querySelector('strong');
+    const relation = li.querySelector('span').textContent;
+    const steps = li.dataset.path ? li.dataset.path.split('|') : [];
+    button.type = 'button';
+    button.className = 'tree-leaf';
+    button.setAttribute('aria-label',[term.textContent,relation,...steps].join(' · '));
+    const language = document.createElement('span');
+    language.textContent = term.lang.toUpperCase();
+    button.append(term,language);
+    li.replaceChildren(button);
+    button.onclick = ()=>choose(i);
+    const headword = lemma.split(' · ')[0];
+    const route = steps.length ? [headword,...steps,term.textContent].join(' → ') : `${headword} · ${term.textContent}`;
+    return {li,button,route,relation,steps};
+  }
+  // Adjacent tips alternate heights on small screens. Only identical path prefixes fork together.
+  function canopy(width) {
+    const n = leaves.length;
+    const stagger = n>1 && width/n < 104;
+    const lane = width/Math.max(1,n);
+    const size = Math.min(154,stagger ? (width-8-4*Math.floor(n/2))*2/(n+1) : lane-8);
+    const edge = Math.max(lane/2,size/2+4);
     const branches = new Map();
-    const tips = leaves.map((leaf,i)=>{
-      const end = width*(i+.5)/leaves.length;
-      const y = 6+(i%2)*7;
-      const route = leaf.dataset.path ? leaf.dataset.path.split('|') : [];
-      let parent = '';
-      route.forEach((name,depth)=>{
-        const id = parent+'|'+name;
-        if (!branches.has(id)) branches.set(id,{name,parent,depth,ends:[]});
-        branches.get(id).ends.push(end);
-        parent = id;
+    let bottom = 0, depth = 0;
+    leaves.forEach((leaf,i)=>{
+      leaf.x = n===1 ? width/2 : edge+(width-2*edge)*i/(n-1);
+      leaf.y = 10+(i%2)*(stagger ? 56 : 9);
+      px(leaf.li,'leaf-x',leaf.x); px(leaf.li,'leaf-y',leaf.y); px(leaf.li,'leaf-width',size);
+      leaf.parent = '';
+      leaf.steps.forEach(name=>{
+        const id = leaf.parent+'|'+name;
+        if (!branches.has(id)) branches.set(id,{name,parent:leaf.parent,tips:[]});
+        branches.get(id).tips.push(i);
+        leaf.parent = id;
       });
-      leaf.style.setProperty('--leaf-width',`${Math.min(45,96/leaves.length)}%`);
-      leaf.style.setProperty('--leaf-x',`${end*100/width}%`);
-      leaf.style.setProperty('--leaf-y',`${y}px`);
-      return {end,y,parent};
     });
-    const junction = {x:crown,y:128};
-    const twig = (from,to,size) => shape('limb',`M${from.x} ${from.y} C${from.x} ${(from.y+to.y)/2} ${to.x} ${(from.y+to.y)/2} ${to.x} ${to.y}`,size);
-    if(leaves.length) twig({x,y:yAnchor-5},junction,4.8);
+    for (const leaf of leaves) {
+      leaf.end = leaf.y+leaf.li.offsetHeight-3;
+      bottom = Math.max(bottom,leaf.end);
+    }
+    // Long historical labels can occupy the same level (e.g. terra and terrestris).
+    const labels = new Map();
     for (const node of branches.values()) {
-      node.x = node.ends.reduce((a,b)=>a+b,0)/node.ends.length;
-      node.y = node.depth===0 ? 106 : 81;
-      twig(branches.get(node.parent) || junction,node,3.4);
+      node.x = node.tips.reduce((sum,i)=>sum+leaves[i].x,0)/node.tips.length;
+      const probe = draw('text','tree-intermediary',{});
+      probe.textContent = node.name;
+      const half = probe.getComputedTextLength()/2+5;
+      probe.remove();
+      node.labelX = clamp(node.x,half,width-half);
+      node.row = (branches.get(node.parent)?.row ?? -1)+1;
+      while ((labels.get(node.row) ?? 0) > node.labelX-half) node.row++;
+      labels.set(node.row,node.labelX+half);
+      depth = Math.max(depth,node.row+1);
     }
-    for (const {end,y,parent} of tips) {
-      twig(branches.get(parent) || junction,{x:end,y:y+41},2.6);
-      shape('foliage',`M${end-24} ${y+37} Q${end-40} ${y+17} ${end-16} ${y+13} Q${end-5} ${y+2} ${end+10} ${y+13} Q${end+38} ${y+13} ${end+32} ${y+35} Q${end+15} ${y+55} ${end-24} ${y+37}Z`);
-    }
-    for (const {name,x:tx,y} of branches.values()) {
-      const label = document.createElementNS('http://www.w3.org/2000/svg','text');
-      label.setAttribute('y',String(y));
-      label.setAttribute('class','tree-intermediary');
-      label.textContent = name;
-      svg.append(label);
-      const margin = Math.min(width/2, label.getComputedTextLength()/2+6);
-      label.setAttribute('x',String(Math.max(margin,Math.min(width-margin,tx))));
-    }
-    const roots = $('word-tree').querySelectorAll('.etym-roots li');
-    const conjecture = roots.length === 0 || $('word-tree').querySelector('.root-reconstructed,.root-hypothesis');
-    const kind = conjecture ? 'root conjecture' : 'root';
-    const lateral = $('word-tree').querySelector('.etym-side');
-    if (lateral) {
-      const fork = width*.40;
-      shape(kind,`M${x} ${yBase-3} Q${x} ${yBase+12} ${fork} ${yBase+17} L${width*.25} ${yBase+27}`,3.2);
-      shape('root conjecture',`M${fork} ${yBase+17} Q${width*.55} ${yBase+12} ${width*.75} ${yBase+27}`,2.5);
-    }
-    for (const side of lateral ? [] : [-1,1]) {
-      const end = Math.max(4,Math.min(width-4,x+side*76));
-      shape(kind,`M${x+5*side} ${yBase-4} Q${x+side*21} ${yBase+9} ${end-side*19} ${yBase+13} Q${end-side*9} ${yBase+12} ${end} ${yBase+24}`,3.2);
-      shape(kind,`M${x+12*side} ${yBase+2} Q${x+side*20} ${yBase+18} ${x+side*27} ${yBase+24}`,1.7);
-    }
+    const height = n ? bottom+66+depth*28 : 66;
+    px(tree,'crown-height',height);
+    return {height,branches};
   }
-  function queue() {
-    if (!treeOrigin || paintPending) return;
-    paintPending = true;
-    requestAnimationFrame(()=>{ paintPending = false; paintTree(); });
+  function paint(width,x,base,crown) {
+    svg.replaceChildren();
+    const joint = {x:(x+width/2)/2,y:crown.height-24};
+    const stem = crown.height+19;
+    path('bark',`M${x-22} ${base+3} Q${x-5} ${base-8} ${x-7} ${stem} Q${x-9} ${stem-24} ${joint.x-3} ${joint.y} Q${x+7} ${stem-18} ${x+7} ${stem} Q${x+6} ${base-7} ${x+24} ${base+4} Q${x} ${base-4} ${x-22} ${base+3}Z`,0);
+    function twig(a,b,size,tips) {
+      const mid = (a.y+b.y)/2;
+      path('limb',`M${a.x} ${a.y} C${a.x} ${mid-5} ${b.x} ${mid+6} ${b.x} ${b.y}`,size,tips);
+    }
+    const {branches} = crown;
+    if (leaves.length) twig({x,y:stem-12},joint,5,leaves.map((_,i)=>i));
+    for (const node of branches.values()) {
+      node.y = joint.y-32-node.row*28;
+      twig(branches.get(node.parent)||joint,node,3.4,node.tips);
+    }
+    leaves.forEach((leaf,i)=>{
+      const from = branches.get(leaf.parent)||joint;
+      // An upright tip keeps a tall branch between, rather than behind, the lower leaves.
+      const neck = Math.min(from.y-6,leaf.end+(from.y-leaf.end)*.58);
+      path('limb',`M${from.x} ${from.y} C${from.x} ${neck} ${leaf.x} ${neck+12} ${leaf.x} ${leaf.end+10} L${leaf.x} ${leaf.end}`,2.5,[i]);
+      const dir = leaf.x<width/2 ? -1 : 1;
+      path('foliage',`M${leaf.x} ${leaf.end+14} q${dir*3} -11 ${dir*16} -10 q${-dir*4} 11 ${-dir*16} 10`,0);
+    });
+    for (const node of branches.values()) {
+      const label = draw('text','tree-intermediary',{y:node.y+4});
+      label.textContent = node.name;
+      label.dataset.tips = node.tips.join(' ');
+      label.setAttribute('x',node.labelX);
+    }
+    const roots = [...tree.querySelectorAll('.etym-roots li,.etym-side')];
+    roots.forEach(el=>{
+      const end = el.getBoundingClientRect().left+el.offsetWidth/2-tree.getBoundingClientRect().left;
+      const uncertain = el.matches('.root-reconstructed,.root-hypothesis,.etym-side');
+      path(uncertain?'root conjecture':'root',`M${x} ${base-3} C${x} ${base+13} ${end} ${base+7} ${end} ${base+28}`,3);
+    });
+    if (roots.length) for (const side of [-1,1]) {
+      const end = clamp(x+side*65,6,width-6);
+      path('root hair',`M${x+side*6} ${base} Q${x+side*14} ${base+9} ${end} ${base+19} M${x+side*16} ${base+8} l${side*7} 10`,1.6);
+    }
+    highlight();
   }
+  function place() {
+    if (!origin) return;
+    const r = origin.getBoundingClientRect();
+    const viewport = document.documentElement.clientWidth;
+    const column = origin.closest('.chapter-column')?.getBoundingClientRect();
+    const width = Math.min(720,viewport-12,column ? column.width+20 : Infinity);
+    const center = r.left+r.width/2;
+    const left = clamp(center-width/2,Math.max(6,(column?.left||0)-10),Math.min(viewport-6,(column?.right||viewport)+10)-width);
+    const x = center-left;
+    const fixed = lowerPanel && getComputedStyle(lowerPanel).position==='fixed' && lowerPanel.getClientRects().length;
+    const limit = fixed ? Math.min(innerHeight,lowerPanel.getBoundingClientRect().top) : innerHeight;
+    const tabs = document.getElementById('main-tabs')?.getBoundingClientRect();
+    const start = tabs && tabs.top<=1 ? tabs.bottom : 0;
+    overlay.style.visibility = r.bottom<=start || r.top>=limit ? 'hidden' : 'visible';
+    px(overlay,'tree-width',width); px(overlay,'tree-left',left);
+    px(tree,'stem-x',clamp(x,Math.min(100,width/2),width-100));
+    const line = column ? r : origin.parentElement.getBoundingClientRect();
+    const key = [width,x,line.height].join(':');
+    if (layout?.key!==key) {
+      const crown = canopy(width);
+      const base = crown.height+line.height;
+      px(tree,'tree-roots',base+28);
+      px(tree,'tree-height',base+28+tree.querySelector('.etym-roots').offsetHeight);
+      paint(width,x,base,crown);
+      layout = {key,crown};
+    }
+    const top = line.top-layout.crown.height;
+    const above = r.top-start > limit-r.bottom;
+    const room = Math.max(0,above ? r.top-start : limit-r.bottom);
+    overlay.classList.toggle('short-tree',Boolean(column && room<250));
+    const total = tree.offsetHeight+detail.offsetHeight+actions.offsetHeight;
+    // At a viewport edge use the larger free side, never scroll the reader to fit the drawing.
+    const dock = column && (top<start || top+total>limit);
+    // In the research reader the entire verse stays exposed for comparison.
+    actions.classList.toggle('above-verse',!column && top+total>limit);
+    px(actions,'action-top',Math.max(0,start-top,layout.crown.height-actions.offsetHeight));
+    overlay.classList.toggle('docked',Boolean(dock));
+    if (!dock) stage.scrollTop = 0;
+    const available = dock ? room : total;
+    const height = Math.min(total,available);
+    px(overlay,'tree-top',dock ? (above ? r.top-height : r.bottom) : top);
+    px(overlay,'tree-room',available);
+  }
+  function queue(event) {
+    if (!origin || frame || event.target===stage) return;
+    frame = requestAnimationFrame(()=>{frame=0;place();});
+  }
+  // The reader's overlay lives after the entire chapter, not next to the trigger in tab order.
+  document.addEventListener('keydown',event=>{
+    if (!origin || event.key!=='Tab' || event.defaultPrevented || !lowerPanel) return;
+    const first = leaves[0]?.button || $('tree-close');
+    if (event.target===origin && !event.shiftKey) {
+      event.preventDefault(); first.focus();
+    } else if (event.target===first && event.shiftKey) {
+      event.preventDefault(); origin.focus({preventScroll:true});
+    } else if (event.target===$('tree-help') && !event.shiftKey) {
+      origin.focus({preventScroll:true});
+    }
+  });
   window.addEventListener('scroll',queue,{passive:true,capture:true});
   window.addEventListener('resize',queue);
   window.visualViewport?.addEventListener('resize',queue);
   return Object.freeze({
     open(trigger,figure) {
-      treeOrigin = trigger;
-      $('word-tree').replaceChildren(figure.cloneNode(true));
-      treeOverlay.hidden = false;
-      paintTree();
+      origin = trigger;
+      layout = null;
+      tree.replaceChildren(figure.cloneNode(true));
+      lemma = tree.querySelector('.etym-trunk p').textContent;
+      leaves = [...tree.querySelectorAll('.etym-canopy li')].map(prepare);
+      detail.classList.toggle('long-route',leaves.some(leaf=>leaf.route.length>30));
+      tree.querySelector('.etym-trunk').dataset.surface = origin.textContent;
+      overlay.hidden = false;
+      stage.scrollTop = 0;
+      choose(-1);
       clearTimeout(growthTimer);
-      treeOverlay.classList.remove('growing');
-      void treeOverlay.offsetWidth;
-      treeOverlay.classList.add('growing');
-      growthTimer = setTimeout(()=>treeOverlay.classList.remove('growing'),550);
+      overlay.classList.remove('growing');
+      void overlay.offsetWidth;
+      overlay.classList.add('growing');
+      growthTimer = setTimeout(()=>overlay.classList.remove('growing'),550);
     },
     close() {
-      treeOrigin = undefined;
-      treeOverlay.hidden = true;
+      origin = undefined;
+      overlay.hidden = true;
     }
   });
 }});

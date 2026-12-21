@@ -1,50 +1,75 @@
-/* A camada desenha ao redor da ocorrência sem ocupar espaço na linha. */
-.has-tree-anchor { position:relative; z-index:3; }
-.has-tree-anchor button[aria-expanded=true] { background:none; text-decoration-color:var(--accent); }
-#tree-overlay { position:fixed; z-index:2; width:var(--tree-width); left:var(--tree-left); top:var(--tree-top); height:var(--tree-height); pointer-events:none; }
-#tree-paint { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-#tree-paint .bark { fill:var(--accent); opacity:.22; }
-#tree-paint :is(.limb,.twig) { fill:none; stroke:var(--accent); stroke-linecap:round; opacity:.64; }
-#tree-paint .tree-intermediary { fill:var(--ink); font:650 10px system-ui,sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round; }
-#tree-overlay .etym-via { display:none; }
-#tree-paint .root { fill:none; stroke:var(--muted); stroke-linecap:round; opacity:.62; }
-#tree-paint .conjecture { stroke-dasharray:3 4; }
-#tree-paint .foliage { fill:var(--accent); opacity:.19; }
-#word-tree,#tree-overlay figure { height:100%; }
-#tree-overlay figure { margin:0; padding:0; }
+/* The open tree reserves no space in the Latin. Only the selected line shows through. */
+.has-tree-anchor button[aria-expanded=true] { position:relative; z-index:8; background:none; text-decoration-color:var(--accent); }
+#tree-overlay { position:fixed; z-index:2; width:var(--tree-width); left:var(--tree-left); top:var(--tree-top); pointer-events:none; font:1rem/1.35 system-ui,sans-serif; color:var(--ink); }
+.tree-stage { position:relative; }
+#tree-paint { position:absolute; inset:0 0 auto; width:100%; height:100%; overflow:visible; pointer-events:none; }
+#tree-paint .bark { fill:var(--accent); opacity:.23; }
+#tree-paint .limb,#tree-paint .root { fill:none; stroke:var(--accent); stroke-linecap:round; opacity:.78; }
+#tree-paint .root { stroke:var(--muted); }
+#tree-paint .hair { opacity:.45; }
+#tree-paint .conjecture { stroke-dasharray:4 5; }
+#tree-paint .foliage { fill:var(--accent); opacity:.65; }
+#tree-paint .tree-intermediary { fill:var(--ink); font:600 .78rem system-ui,sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--paper); stroke-width:6px; stroke-linejoin:round; }
+#tree-paint .limb.traced { stroke:var(--focus); stroke-width:4.6; opacity:1; }
+#tree-paint .tree-intermediary.traced { font-weight:800; text-decoration:underline; }
+#word-tree { height:var(--tree-height); background:linear-gradient(var(--paper) 0 var(--crown-height),transparent var(--crown-height) calc(var(--tree-roots) - 28px),var(--paper) calc(var(--tree-roots) - 28px)); border-radius:20px 20px 0 0; }
+#tree-overlay figure { height:100%; margin:0; padding:0; }
+#tree-overlay::before,#tree-overlay::after { content:''; position:absolute; inset:auto 0 100%; height:26px; background:linear-gradient(transparent,var(--paper)); }
+#tree-overlay::after { inset:100% 0 auto; transform:rotate(180deg); }
+#tree-overlay.docked::before,#tree-overlay.docked::after { display:none; }
 #reader:has(.has-tree-anchor) :is(#help,#tree-coverage) { visibility:hidden; }
-#tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note,#tree-overlay .etym-sources { display:none; }
-#tree-overlay figcaption,#tree-overlay .etym-trunk { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-#tree-overlay .etym-canopy { position:absolute; inset:0 0 auto; }
-#tree-overlay .etym-canopy ul { margin:0; display:block; position:relative; height:123px; }
-#tree-overlay .etym-canopy li { position:absolute; top:var(--leaf-y); left:var(--leaf-x); transform:translateX(-50%); width:var(--leaf-width); max-width:none; border:1px solid var(--line); border-radius:65% 30% 60% 35% / 48% 60% 45% 58%; background:var(--tint); background:color-mix(in srgb,var(--tint) 94%, transparent); padding:.3rem .14rem; }
-#tree-overlay .etym-canopy li span { font-size:.68rem; line-height:1.12; }
-#tree-overlay .etym-canopy li strong { font-size:clamp(.86rem,3.8vw,1.14rem); }
-#tree-overlay .etym-canopy .branches-1 li { width:29%; }
+#tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note,#tree-overlay .etym-sources,#tree-overlay .etym-trunk p { display:none; }
+#tree-overlay figcaption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#tree-overlay .etym-canopy { position:absolute; inset:0 0 auto; height:var(--crown-height); pointer-events:auto; }
+#tree-overlay .etym-canopy ul { margin:0; display:block; position:relative; }
+#tree-overlay .etym-canopy li { position:absolute; top:var(--leaf-y); left:var(--leaf-x); transform:translateX(-50%); width:var(--leaf-width); max-width:none; padding:0; border:0; background:none; }
+#tree-overlay .tree-leaf { width:100%; min-height:48px; padding:5px 3px; color:var(--accent); background:var(--tint); background:color-mix(in srgb,var(--accent) 10%,var(--paper)); border:1px solid var(--accent); border-radius:26px 6px 26px 6px; overflow-wrap:anywhere; }
+#tree-overlay li:nth-child(even) .tree-leaf { border-radius:6px 26px 6px 26px; }
+#tree-overlay .tree-leaf strong { font:700 clamp(.95rem,3.7vw,1.1rem)/1.2 Georgia,serif; color:inherit; }
+#tree-overlay .branches-5 strong { font-size:.95rem; }
+@media (max-width:360px) { #tree-overlay .branches-5 strong { font-size:.9rem; } }
+#tree-overlay .tree-leaf span { display:block; font:650 .7rem/1.3 system-ui,sans-serif; color:inherit; letter-spacing:.08em; }
+#tree-overlay .tree-leaf:hover strong { text-decoration:underline; }
+#tree-overlay .tree-leaf[aria-pressed=true] { background:var(--accent); color:var(--paper); box-shadow:inset 0 0 0 2px var(--paper); }
+#tree-overlay button:focus-visible { outline:3px solid var(--focus); outline-offset:1px; }
+#tree-overlay .etym-trunk { border:0; padding:0; max-width:none; }
+#tree-overlay.docked .tree-stage { background:var(--paper); overflow:auto; pointer-events:auto; border-radius:18px 18px 0 0; overscroll-behavior:contain; }
+#tree-overlay.docked { display:flex; flex-direction:column; max-height:var(--tree-room); box-shadow:0 4px 20px #0002; border-radius:18px; }
+#tree-overlay[hidden] { display:none; }
+#tree-overlay.docked .etym-trunk::after { content:attr(data-surface); position:absolute; left:var(--stem-x); top:calc(var(--crown-height) + 4px); transform:translateX(-50%); padding:.15rem .8rem; background:var(--tint); color:var(--accent); border-radius:12px; font:700 1.25rem/1.25 Georgia,serif; }
 @media (prefers-reduced-motion:no-preference) {
-  #tree-overlay.growing .bark { animation:etym-in .20s ease-out both; }
+  #tree-overlay.growing .bark { animation:etym-in .2s ease-out both; }
   #tree-overlay.growing .limb { stroke-dasharray:1; animation:etym-grow .4s ease-out both; }
-  #tree-overlay.growing :is(.etym-canopy,.foliage,.twig,.tree-intermediary,.etym-roots) { animation:etym-in .23s .17s ease-out backwards; }
+  #tree-overlay.growing :is(.etym-canopy,.foliage,.tree-intermediary,.etym-roots) { animation:etym-in .23s .14s ease-out backwards; }
   @keyframes etym-grow { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
   @keyframes etym-in { from { opacity:0; } }
 }
-#tree-overlay .etym-canopy li:nth-child(even) { border-radius:35% 65% 30% 65% / 58% 48% 58% 45%; }
-#tree-overlay .etym-roots { position:absolute; inset:var(--tree-roots) 0 auto; }
+#tree-overlay .etym-roots { position:absolute; inset:var(--tree-roots) 0 auto; max-width:none; padding:0 7px; pointer-events:auto; }
 #tree-overlay .etym-roots::before { content:none; }
-#tree-overlay .etym-roots ol { display:flex; justify-content:center; gap:.3rem; }
-#tree-overlay .etym-roots li { flex:1; margin:0; max-width:11rem; background:var(--surface); background:color-mix(in srgb,var(--surface) 85%,transparent); padding:.18rem .2rem; }
-#tree-overlay .etym-roots li strong { font-size:.96rem; }
-#tree-overlay .etym-roots li span { font-size:.69rem; line-height:1.12; }
+#tree-overlay .etym-roots ol { display:flex; justify-content:center; gap:.45rem; }
+#tree-overlay .etym-roots li { flex:1; margin:0; max-width:15rem; background:var(--surface); padding:.25rem .35rem; }
+#tree-overlay .etym-roots li strong { font-size:1rem; color:var(--ink); }
+#tree-overlay .etym-roots li span,#tree-overlay .etym-side span { font-size:.78rem; line-height:1.25; }
 #tree-overlay .etym-roots.lateral { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:.4rem; }
-#tree-overlay .etym-roots.lateral :is(li,.etym-side) { max-width:none; }
+#tree-overlay .etym-roots.lateral :is(li,.etym-side) { max-width:none; margin:0; }
 .etym-side { margin:.35rem 0 0; padding:.23rem .3rem; border:1px dotted var(--accent); border-radius:.55rem; background:var(--surface); }
 .etym-side strong { display:block; color:var(--accent); line-height:1.15; }
 .etym-side span { display:block; font-size:.72rem; line-height:1.14; }
-#tree-overlay .etym-side { margin:0; background:color-mix(in srgb,var(--surface) 87%,transparent); }
-#tree-overlay .etym-unknown { display:inline-block; padding:.15rem .5rem; background:var(--surface); border-radius:.5rem; color:var(--muted); font-size:.78rem; }
-#tree-actions { position:absolute; top:var(--tree-help-top); left:6px; right:6px; display:flex; justify-content:space-between; gap:.3rem; }
-#tree-actions button { min-height:40px; font-size:.8rem; padding:.3rem .58rem; pointer-events:auto; }
-#tree-close { font-weight:650; border-color:var(--accent); }
+#tree-overlay .etym-unknown { display:inline-block; margin:0; padding:.4rem .5rem; background:var(--surface); border-radius:.5rem; color:var(--muted); font-size:.85rem; }
+.tree-detail { position:relative; flex:none; padding:.45rem .65rem; text-align:center; background:var(--paper); color:var(--muted); font-size:.83rem; pointer-events:auto; }
+#tree-overlay.short-tree .tree-detail { padding:.12rem .4rem; font-size:.77rem; }
+#tree-overlay.short-tree .tree-detail strong { font-size:.9rem; }
+#tree-overlay.docked .tree-detail { border-top:1px solid var(--line); }
+.tree-detail strong { display:block; font:700 1.08rem/1.3 Georgia,serif; color:var(--accent); }
+@media (max-width:520px) {
+  /* Keep a long path from moving the controls or changing sides on selection. */
+  #tree-overlay:not(.short-tree) .long-route { display:grid; align-content:center; min-height:5rem; }
+}
+#tree-actions { display:flex; flex:none; justify-content:center; gap:.55rem; padding:0 .3rem .55rem; background:var(--paper); border-radius:0 0 18px 18px; pointer-events:auto; }
+#tree-actions.above-verse { position:absolute; top:var(--action-top); inset-inline:0; }
+#tree-actions button { min-height:44px; font-size:.83rem; padding:.3rem .55rem; pointer-events:auto; }
+#tree-actions #tree-close { background:var(--surface); color:var(--accent); font-weight:650; border-color:var(--accent); }
+/* The static figures keep complete, unabridged labels, without interactive leaves. */
 .etym-figure { margin:1rem 0; padding:.6rem 0; text-align:center; }
 .etym-figure figcaption { margin-bottom:1.2rem; color:var(--muted); }
 .etym-figure figcaption strong { color:var(--ink); }
@@ -52,7 +77,6 @@
 .etym-figure li span { color:var(--muted); }
 .etym-canopy ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:.55rem 0 0; }
 .etym-canopy .branches-1 { grid-template-columns:1fr; }
-#tree-overlay .branches-1 li { max-width:10rem; }
 .etym-canopy .branches-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .etym-canopy .branches-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .etym-canopy .branches-5 { grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr)); }

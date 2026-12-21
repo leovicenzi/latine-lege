@@ -58,6 +58,17 @@ async function exercise(browser,width) {
   assert.deepEqual(await page.locator('#tree-paint .tree-intermediary').allTextContents(),['inānīre','inānītiō']);
   assert.ok(await inanis.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}));
   assert.equal(requests.some(r=>r.includes('indices-data.js')),false);
+  await inanis.focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.querySelector('strong')?.textContent),'inane');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.tree-intermediary.traced').count(),0);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'inānis → inānīre → inānītiō → inanição');
+  assert.equal(await page.locator('.tree-intermediary.traced').count(),2);
+  assert.equal(await page.locator('.tree-leaf[aria-pressed=true]').count(),1);
+  assert.deepEqual(await inanis.boundingBox(),before);
   await page.click('#tree-help');
   assert.match(await page.locator('#word-content .word-gloss').textContent(),/forma/);
   await page.click('[data-mark-word]');
@@ -80,10 +91,58 @@ async function exercise(browser,width) {
   assert.ok(requests.every(r=>r.startsWith('file:')));
   await page.close();
 }
+async function treeLayout(browser) {
+  const page = await browser.newPage({offline:true,hasTouch:true,reducedMotion:'reduce',colorScheme:'dark'});
+  page.setDefaultTimeout(6000);
+  await page.goto(url);
+  await page.waitForSelector('[data-tree]');
+  for (const width of [320,375,420,520,1280]) {
+    await page.setViewportSize({width,height:740});
+    const issues = await page.evaluate(()=>{
+      const seen = new Set(), problems = [];
+      const overlay = document.querySelector('#tree-overlay');
+      const close = overlay.querySelector('#tree-close');
+      for (const word of document.querySelectorAll('.word[data-tree]')) {
+        word.scrollIntoView({block:'center'});
+        word.click();
+        const box = close.getBoundingClientRect();
+        if (!close.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))) problems.push('controle: '+word.textContent);
+        const key = overlay.querySelector('.etym-trunk p').textContent;
+        if (!seen.has(key)) {
+          seen.add(key);
+          const rects = [];
+          for (const el of overlay.querySelectorAll('.tree-leaf,.tree-intermediary')) {
+            const r = el.getBoundingClientRect();
+            if (r.left<0 || r.right>innerWidth || el.scrollWidth>el.clientWidth+1) problems.push('largura: '+key);
+            if (rects.some(s=>r.right>s.left && r.left<s.right && r.bottom>s.top && r.top<s.bottom)) problems.push('colisão: '+key);
+            rects.push(r);
+          }
+        }
+        close.click();
+      }
+      return problems;
+    });
+    assert.deepEqual(issues,[],`árvores em ${width}px: ${issues.join(', ')}`);
+  }
+  await page.setViewportSize({width:375,height:550});
+  const word = page.locator('#verse-5 [data-token="0"]');
+  await word.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-242));
+  const before = await word.boundingBox();
+  await word.tap();
+  await page.locator('.tree-leaf').filter({hasText:'apelido'}).tap();
+  assert.match(await page.locator('.tree-detail').textContent(),/appellitāre → apelidar → apelido/);
+  const detail = await page.locator('.tree-detail').boundingBox();
+  assert.ok(detail.y+detail.height<=(await page.locator('#tree-close').boundingBox()).y+1);
+  assert.deepEqual(await word.boundingBox(),before);
+  await page.locator('#tree-close').tap();
+  assert.equal(await page.isVisible('#tree-overlay'),false);
+  await page.close();
+}
 (async()=>{
   const browser = await chromium.launch();
   try {
     for(const width of [1280,375,320]) await exercise(browser,width);
+    await treeLayout(browser);
     const plain = await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
     assert.equal(await plain.locator('.chapter-guide-static details').count(),31);

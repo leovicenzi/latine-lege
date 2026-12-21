@@ -279,6 +279,9 @@
     $('inline-guide-close').onclick = () => closeGuide(true);
     $('inline-guide-title').focus({preventScroll:true});
   }
+  document.addEventListener('focusin',event=>{
+    if (activeTree && event.target!==activeTree.button && !$('tree-overlay').contains(event.target)) closeTree(false);
+  });
   $('tree-close').onclick = () => closeTree(true);
   $('tree-help').onclick = () => {
     if (!activeTree) return;

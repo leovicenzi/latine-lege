@@ -19,8 +19,6 @@
 .sentence-guide dt { color:var(--green); font-weight:650; }
 .sentence-guide dd { margin:.1rem 0 .8rem; }
 #tree-overlay { --tint:var(--verse); --accent:var(--green); z-index:7; }
-#view-reader .has-tree-anchor { z-index:8; }
-#view-reader .verse-line:has(.has-tree-anchor) { position:relative; z-index:8; }
 #view-reader .has-tree-anchor .word[aria-expanded=true] { background:transparent; }
 /* Keep the text above the translucent trunk without painting opaque verse backgrounds. */
 #view-reader .verse-line:has(.has-tree-anchor)[data-active=true] { background:transparent; }

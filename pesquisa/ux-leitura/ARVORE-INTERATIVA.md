@@ -1,0 +1,27 @@
+# Seguir um ramo sem perder o versículo
+
+Revisão de interface, 21 dez. 2026. Base para comparação: `7b48c05`. O objetivo é explorar uma ligação lexical e voltar ao mesmo ponto da leitura, não maximizar o número de folhas ou de toques. As fichas e suas qualificações continuam em `editorial/apoio-gn-1/arvores-gn-1.json`; aqui não se decidiu nenhuma etimologia.
+
+## O que mudou e por quê
+
+| Caso observado no leitor anterior | Resposta da interface |
+|---|---|
+| Em Gn 1,5, cinco folhas de *Appellavítque* em uma fileira comprimiam os nomes, idiomas e descrições; *appellation* ultrapassava a folha. | Distribuir as pontas em duas alturas quando a largura por folha é pequena. Mostrar termo e código do idioma; ao escolher, expandir o nome da língua e a relação, sem depender de passar o mouse. |
+| Em Gn 1,6, *meo · galego-português* e os ramos de *médio* competiam com o texto do versículo anterior. | Reservar fundo de papel para copa e raízes, manter a linha latina entre elas e o tronco translúcido. Medir as etiquetas SVG antes de distribuir níveis; em *terra*, separar o intermediário compartilhado de *terrestris* quando colidiriam. |
+| Em Gn 1,2, havia um percurso comum de *inanição* e *inanition*, mas era difícil distingui-lo do de *inane*. | Uma folha pressionada marca o traço por espessura e cor, sublinha os intermediários e dá o percurso em texto. Só prefixos de percurso editorial idênticos dão nós compartilhados. Quando a ficha não lista etapas, a interface não acrescenta uma seta de filiação direta. |
+| A altura do versículo inteiro e o painel móvel podiam afastar a copa ou os controles para fora da tela. | Medir a linha da ocorrência no leitor. Se faltar espaço, encaixar o desenho acima ou abaixo dela, repetindo a forma no tronco; permitir rolar a figura sem rolar a explicação e os controles. A palavra original permanece no lugar. |
+
+**Interação:** toque ou Enter na palavra; Tab alcança a primeira folha. Enter ou Espaço marca uma folha; repetir o comando desfaz a seleção. Esc ou **Recolher árvore** devolve o foco à palavra. **Sentido e fontes** abre a ficha existente; F2 continua reservado aos índices. A seleção é descartada ao fechar. A versão de pesquisa mantém a exposição do versículo inteiro, e suas figuras sem JS não são convertidas em botões.
+
+## Leituras que orientaram a decisão
+
+- [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.
+- [*Enhancing Digital Learning Through Spatial Contiguity*](https://doi.org/10.9743/jeo.2026.23.3.1): consultado o [resumo indexado](https://api.crossref.org/works/10.9743/jeo.2026.23.3.1), não o artigo integral. A aproximação de texto e ilustração é uma hipótese de projeto; esse trabalho não avaliou este leitor nem estas árvores.
+- W3C, WCAG 2.2: [refluxo a 320 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [alvo mínimo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [foco não oculto](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) e [contraste não textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Meta local de 48 px de altura nas folhas e 44 px nos controles; não confundir com o mínimo de 24 × 24 e as exceções do critério 2.5.8. Manter informação textual além do desenho e não usar cor como única pista.
+- [WAI-ARIA APG, Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/): a palavra indica se a árvore está aberta com `aria-expanded`; botões de folha usam `aria-pressed`, não um segundo nível de expansão. O diagrama não é um menu hierárquico `tree`.
+
+## Verificação e limites
+
+`node tests/chapter-guide-browser.cjs` usa Chromium offline. Confere a ação de recolher nas 195 posições a 320, 375, 420, 520 e 1280 px; na primeira ocorrência de cada tronco verifica retângulos de folhas e intermediários. Exercita a distinção *inane/inanição* por teclado e *apelido* por toque em 375 × 550. Isso não mede toda interseção entre curvas e texto, nem cobre todas as preferências de fonte, zoom, navegação por leitor de tela ou navegadores. O teste de pesquisa `pesquisa/ux-leitura/arvore-browser.cjs` também cobre animação reduzida e figuras estáticas após reconstruir o protótipo.
+
+Próximo teste humano: abrir *inánis* sem instrução sobre as folhas, explicar qual forma passa por *inānītiō*, distinguir relação lexical de tradução, fechar e continuar a frase. Repetir com *médio* e comparar *meio* com *mediano*. Registrar se a pessoa localiza a palavra, descobre o gesto, lê a ressalva e volta à linha certa; não interpretar um toque como prova de aprendizagem.
