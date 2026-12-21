@@ -18,8 +18,9 @@
 .sentence-guide { margin:.55rem 0 1rem; }
 .sentence-guide dt { color:var(--green); font-weight:650; }
 .sentence-guide dd { margin:.1rem 0 .8rem; }
-#tree-overlay { --tint:var(--verse); --accent:var(--green); z-index:7; }
-#view-reader .has-tree-anchor .word[aria-expanded=true] { background:transparent; }
+/* Keep the scrolling diagram and its word below the sticky navigation. */
+#tree-overlay { --tint:var(--verse); --accent:var(--green); z-index:3; }
+#view-reader .has-tree-anchor .word[aria-expanded=true] { z-index:4; background:transparent; }
 /* Keep the text above the translucent trunk without painting opaque verse backgrounds. */
 #view-reader .verse-line:has(.has-tree-anchor)[data-active=true] { background:transparent; }
 @media print { #inline-guide, #guide-hint { display:none!important; } }

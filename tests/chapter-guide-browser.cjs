@@ -124,8 +124,30 @@ async function treeLayout(browser) {
     });
     assert.deepEqual(issues,[],`árvores em ${width}px: ${issues.join(', ')}`);
   }
-  await page.setViewportSize({width:375,height:550});
+  // Cross the old docking thresholds in both directions, including the short-screen case.
   const word = page.locator('#verse-5 [data-token="0"]');
+  for (const [width,height] of [[375,812],[320,550],[1280,900]]) {
+    await page.setViewportSize({width,height});
+    await word.evaluate(el=>el.scrollIntoView({block:'center'}));
+    await word.tap();
+    const offsets = await word.evaluate(async el=>{
+      const tree = document.getElementById('tree-overlay'), start = scrollY;
+      const samples = [];
+      for (const dy of [0,90,185,225,100,0,-95,-180,-225,0]) {
+        window.scrollTo(0,start+dy);
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        samples.push(tree.getBoundingClientRect().top-el.getBoundingClientRect().top);
+      }
+      return samples;
+    });
+    assert.ok(Math.max(...offsets)-Math.min(...offsets)<1,`árvore saltou em ${width}px: ${offsets}`);
+    await page.setViewportSize({width,height:height-75});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const distance = (await page.locator('#tree-overlay').boundingBox()).y-(await word.boundingBox()).y;
+    assert.ok(Math.abs(distance-offsets[0])<1,`mudança só de altura deslocou a árvore em ${width}px`);
+    await page.keyboard.press('Escape');
+  }
+  await page.setViewportSize({width:375,height:550});
   await word.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-242));
   const before = await word.boundingBox();
   await word.tap();

@@ -10,7 +10,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
   overlay.prepend(stage);
   stage.append(svg,tree);
   stage.after(detail);
-  let origin, leaves, lemma, selected, layout, frame, growthTimer;
+  let origin, leaves, lemma, selected, layoutWidth, growthTimer;
   const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
   const px = (el,name,n) => el.style.setProperty('--'+name,n+'px');
   function draw(tag,kind,attrs) {
@@ -41,7 +41,6 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     line.textContent = leaf ? leaf.relation : leaves.length ? 'Escolha uma folha para seguir o ramo.' : '';
     detail.replaceChildren(title,line);
     highlight();
-    place();
   }
   function prepare(li,i) {
     const button = document.createElement('button'), term = li.querySelector('strong');
@@ -156,20 +155,16 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     const limit = fixed ? Math.min(innerHeight,lowerPanel.getBoundingClientRect().top) : innerHeight;
     const tabs = document.getElementById('main-tabs')?.getBoundingClientRect();
     const start = tabs && tabs.top<=1 ? tabs.bottom : 0;
-    overlay.style.visibility = r.bottom<=start || r.top>=limit ? 'hidden' : 'visible';
-    px(overlay,'tree-width',width); px(overlay,'tree-left',left);
+    layoutWidth = viewport;
+    px(overlay,'tree-width',width); px(overlay,'tree-left',left+window.scrollX);
     px(tree,'stem-x',clamp(x,Math.min(100,width/2),width-100));
     const line = column ? r : origin.parentElement.getBoundingClientRect();
-    const key = [width,x,line.height].join(':');
-    if (layout?.key!==key) {
-      const crown = canopy(width);
-      const base = crown.height+line.height;
-      px(tree,'tree-roots',base+28);
-      px(tree,'tree-height',base+28+tree.querySelector('.etym-roots').offsetHeight);
-      paint(width,x,base,crown);
-      layout = {key,crown};
-    }
-    const top = line.top-layout.crown.height;
+    const crown = canopy(width);
+    const base = crown.height+line.height;
+    px(tree,'tree-roots',base+28);
+    px(tree,'tree-height',base+28+tree.querySelector('.etym-roots').offsetHeight);
+    paint(width,x,base,crown);
+    const top = line.top-crown.height;
     const above = r.top-start > limit-r.bottom;
     const room = Math.max(0,above ? r.top-start : limit-r.bottom);
     overlay.classList.toggle('short-tree',Boolean(column && room<250));
@@ -178,17 +173,14 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     const dock = column && (top<start || top+total>limit);
     // In the research reader the entire verse stays exposed for comparison.
     actions.classList.toggle('above-verse',!column && top+total>limit);
-    px(actions,'action-top',Math.max(0,start-top,layout.crown.height-actions.offsetHeight));
+    px(actions,'action-top',Math.max(0,start-top,crown.height-actions.offsetHeight));
     overlay.classList.toggle('docked',Boolean(dock));
     if (!dock) stage.scrollTop = 0;
-    const available = dock ? room : total;
-    const height = Math.min(total,available);
-    px(overlay,'tree-top',dock ? (above ? r.top-height : r.bottom) : top);
-    px(overlay,'tree-room',available);
-  }
-  function queue(event) {
-    if (!origin || frame || event.target===stage) return;
-    frame = requestAnimationFrame(()=>{frame=0;place();});
+    // Use document coordinates once. The browser scrolls the word and tree together.
+    // Translate by the actual height so a longer selected route still ends above the word.
+    overlay.classList.toggle('dock-above',Boolean(dock && above));
+    px(overlay,'tree-top',window.scrollY+(dock ? (above ? r.top : r.bottom) : top));
+    px(overlay,'tree-room',room);
   }
   // The reader's overlay lives after the entire chapter, not next to the trigger in tab order.
   document.addEventListener('keydown',event=>{
@@ -202,13 +194,13 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       origin.focus({preventScroll:true});
     }
   });
-  window.addEventListener('scroll',queue,{passive:true,capture:true});
-  window.addEventListener('resize',queue);
-  window.visualViewport?.addEventListener('resize',queue);
+  // Mobile browser bars resize the viewport vertically during a swipe, without reflowing Latin.
+  window.addEventListener('resize',()=>{
+    if (origin && document.documentElement.clientWidth!==layoutWidth) place();
+  });
   return Object.freeze({
     open(trigger,figure) {
       origin = trigger;
-      layout = null;
       tree.replaceChildren(figure.cloneNode(true));
       lemma = tree.querySelector('.etym-trunk p').textContent;
       leaves = [...tree.querySelectorAll('.etym-canopy li')].map(prepare);
@@ -217,6 +209,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       overlay.hidden = false;
       stage.scrollTop = 0;
       choose(-1);
+      place();
       clearTimeout(growthTimer);
       overlay.classList.remove('growing');
       void overlay.offsetWidth;
