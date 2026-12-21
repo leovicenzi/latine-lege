@@ -46,7 +46,7 @@ trees selected identities base extension examples = do
 
 renderTree :: Text -> Text -> Value -> Either String Text
 renderTree surface contextual card = do
-  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources"] card
+  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences"] card
   trunk <- textField fs "trunk"
   note <- textField fs "note"
   branches <- required fs "branches" >>= asArray >>= mapM branch

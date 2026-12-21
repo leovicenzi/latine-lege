@@ -9,6 +9,8 @@
 #view-reader[data-guide] .word[aria-expanded=true] { text-decoration:underline var(--green); text-underline-offset:.2em; }
 #view-reader[data-guide] :is(#previous-verse,#next-verse) { display:none; }
 .guide-hint { font-size:.88rem; }
+.guide-hint label { display:inline-flex; align-items:center; gap:.25rem; min-height:32px; cursor:pointer; color:var(--green); }
+#view-reader:has(#show-trees:checked) .word[data-tree][aria-expanded=false]:not(:hover) { text-decoration:underline dotted var(--green); text-underline-offset:.22em; }
 #view-reader:has(.has-tree-anchor) #guide-hint { visibility:hidden; }
 #inline-guide { margin:.65rem 0 1rem; padding:.9rem; border-inline-start:3px solid var(--green); border-radius:.35rem; background:var(--surface); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; }
 #inline-guide header { display:flex; justify-content:space-between; align-items:start; gap:.45rem; flex-wrap:wrap; }

@@ -9,7 +9,7 @@ import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import qualified Data.Text.IO as TIO
 import System.Directory (listDirectory)
-import LatineLege.Build.ChapterGuide (assembleGuide)
+import LatineLege.Build.ChapterGuide (assembleGuide, verseAddresses)
 import LatineLege.Build.Corpus
 import LatineLege.Build.Editorial
 import LatineLege.Build.Frequency (buildReport)
@@ -84,9 +84,18 @@ runReaderTests = do
   guide@(Guide rows trees _) <- case guideInputs of
     [inventory,base,extension,treeData,early,later] -> do
       assert "missing guide verse rejected" (isLeft (assembleGuide corpus readings validated inventory base extension treeData early (J.Array [])))
+      let verses = [v | b <- corpusBooks corpus, bookId b == "Genesis", v <- bookVerses b, verseChapter v == 1]
+          checkExtra surface addresses = verseAddresses verses readings inventory (J.Object [("et",J.Object
+            [("occurrences",J.Array [J.Array [J.String surface,J.String "Conjunção",J.Array addresses]])])])
+          address i = J.Array [J.Number "8",J.Number i]
+      assert "extra address matches a reviewed surface" (not (isLeft (checkExtra "et" [address "5"])))
+      assert "extra address preserves case" (isLeft (checkExtra "Et" [address "5"]))
+      assert "extra address cannot overwrite grammar" (isLeft (checkExtra "Deus" [address "2"]))
+      assert "extra address cannot repeat" (isLeft (checkExtra "et" [address "5",address "5"]))
+      assert "extra address cannot be zero" (isLeft (checkExtra "et" [address "0"]))
       expect (assembleGuide corpus readings validated inventory base extension treeData early later)
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
-  assert "31 guide rows, 195 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 195)
+  assert "31 guide rows, 333 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 333)
   let render = readerPageWithGuide (Just guide)
   page <- expect (render template corpus readings validated indexes frequency report grammar hashes)
   (before,boot,after) <- expect (splitBootstrap page)

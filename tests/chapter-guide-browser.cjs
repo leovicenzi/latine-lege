@@ -20,7 +20,19 @@ async function exercise(browser,width) {
   assert.deepEqual(await page.locator('.verse-words').allTextContents(),corpus);
   assert.equal(await page.isVisible('#previous-verse'),false);
   assert.equal(await page.isVisible('#next-verse'),false);
-  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),195);
+  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),333);
+  assert.equal(await page.locator('#verse-5 .word:not([data-tree])').count(),0);
+  assert.equal(await page.locator('#show-trees').isChecked(),false);
+  await page.check('#show-trees');
+  const marked = page.locator('#verse-8 .word[data-token="4"]');
+  assert.equal(await marked.evaluate(el=>getComputedStyle(el).textDecorationStyle),'dotted');
+  assert.equal(await page.locator('#verse-8 .word[data-token="11"]').evaluate(el=>el.hasAttribute('data-tree')),false);
+  await page.uncheck('#show-trees');
+  for (const [i,trunk] of [[5,'faciō · facere'],[6,'sum · esse'],[7,'vesper'],[9,'māne']]) {
+    await page.locator(`#verse-8 [data-token="${i}"]`).evaluate(el=>{ el.scrollIntoView({block:'center'}); el.click(); });
+    assert.equal(await page.locator('#word-tree .etym-trunk p').textContent(),trunk);
+    await page.keyboard.press('Escape');
+  }
   for (const [v,explanation] of [[1,/acusativo singular/],[3,/perfeito passivo/],[8,/recebe o nome/],[31,/mais-que-perfeito/]]) {
     const button = page.locator(`#verse-${v} .verse-number`);
     assert.equal(await button.getAttribute('aria-expanded'),'false');
@@ -171,5 +183,5 @@ async function treeLayout(browser) {
     await plain.locator('.chapter-guide-static details').last().locator('summary').click();
     assert.match(await plain.locator('.chapter-guide-static details[open]').textContent(),/sexto dia/);
   } finally { await browser.close(); }
-  console.log('Leitor integrado: 31 apoios, 195 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
+  console.log('Leitor integrado: 31 apoios, 333 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

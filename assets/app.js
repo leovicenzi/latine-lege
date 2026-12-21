@@ -339,6 +339,7 @@
     $('verse-support').hidden = true; $('word-panel').hidden = false;
     $('word-heading').textContent = surface;
     const lesson = currentLesson(), word = lesson?.words[index];
+    const tree = guideRow() && treeFor(current.verse,index);
     let html = '';
     if (word) {
       const id = wordCardId(currentKey(), index);
@@ -350,10 +351,10 @@
         details('Construções e aprofundamento desta passagem', lesson.notes_html.join(''));
     } else {
       const matches = Object.entries(boot.lessons).flatMap(([key, l]) => l.words.map((w, i) => ({...w, key, index: i, reference: l.reference}))).filter(w => form(w.surface) === form(surface));
-      html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>' + (matches.length ? '<p>Explicações em outros contextos:</p><ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>' : '<p>Nenhum apoio para esta grafia foi preparado ainda.</p>');
+      html = '<p>Não há glosa revisada para esta ocorrência. Uma grafia igual em outra passagem pode ter função ou sentido diferente.</p>' + (matches.length ? '<p>Explicações em outros contextos:</p><ul>' + matches.map(w => `<li><button class="secondary" data-go-word="${esc(w.key)}" data-word-index="${w.index}">${esc(w.reference)} · ${esc(w.surface)}</button></li>`).join('') + '</ul>' : '');
     }
+    if (guided() && !tree) html += '<p>Esta ocorrência ainda não tem árvore etimológica. Para ver quais têm, ative «Sublinhar palavras com árvore» no início do capítulo.</p>';
     $('word-content').innerHTML = html;
-    const tree = guideRow() && treeFor(current.verse,index);
     if (tree) {
       const genealogy = document.createElement('details');
       const summary = document.createElement('summary');

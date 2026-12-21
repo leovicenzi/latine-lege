@@ -18,8 +18,8 @@ fields (Object fs) = Right fs
 fields _ = Left "Capítulo: objeto esperado"
 
 -- Só ocorrências decididas e conferidas, nunca uma consulta por sufixo/grafia.
-verseAddresses :: [Verse] -> [Reading] -> Value -> Either String [[Maybe (Text,Text)]]
-verseAddresses selected annotations inventory = do
+verseAddresses :: [Verse] -> [Reading] -> Value -> Value -> Either String [[Maybe (Text,Text)]]
+verseAddresses selected annotations inventory visual = do
   fs <- fields inventory
   ns <- required fs "nouns" >>= asArray >>= mapM fields
   vs <- required fs "units" >>= asArray >>= mapM fields
@@ -31,7 +31,25 @@ verseAddresses selected annotations inventory = do
     case spanValue of
       [a,b] | b >= a -> located v a (b-a+1)
       _ -> Left "Capítulo: intervalo inválido"
-  let evidence = [e | Just e <- ns'++vs']
+  cards <- fields visual
+  additions <- forM cards $ \(lemma,card) -> do
+    props <- fields card
+    groups <- maybe (Right []) asArray (lookup "occurrences" props)
+    fmap concat $ forM groups $ \group -> do
+      parts <- asArray group
+      case parts of
+        [String surface,String hint,Array addresses] | not (T.null (T.strip hint) || null addresses) ->
+          forM addresses $ \address -> do
+            pair <- asArray address >>= mapM asInteger
+            case pair of
+              [n,i] | n >= 8 && n <= 31 && i > 0 -> do
+                v <- maybe (Left "Versículo ausente") Right (find ((==n) . verseNumber) selected)
+                unless (map tokenSurface (take 1 (drop (i-1) (verseTokens v))) == [surface])
+                  (Left "Árvore: ocorrência adicional diverge do corpus")
+                pure ((n,i),(lemma,hint))
+              _ -> Left "Árvore: endereço adicional inválido"
+        _ -> Left "Árvore: grupo de ocorrências inválido"
+  let evidence = [e | Just e <- ns'++vs'] ++ concat additions
       evidenceMap = M.fromList evidence
   unless (length evidence == M.size evidenceMap) (Left "Capítulo: duas análises por posição")
   forM selected $ \verse -> do
@@ -105,7 +123,7 @@ assembleGuide corpus readings prepared grammar base extension visual early later
       allReadings = map lessonReading earlyLessons ++ laterReadings
   unless (map lessonVerse earlyLessons == [1..7] && length earlyRows == 7)
     (Left "Genesis guide requires seven initial lessons and construction inventories")
-  positions <- verseAddresses verses annotations grammar
+  positions <- verseAddresses verses annotations grammar visual
   (templates,_) <- trees verses positions base extension visual
   constructions <- constructionHTML (map verseText verses) (Array (earlyRows++laterRows))
   let rows = zip3 [1..31 :: Int] allReadings constructions

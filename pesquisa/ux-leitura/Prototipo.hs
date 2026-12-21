@@ -56,7 +56,8 @@ main = do
   _ <- checked (validateLessons corpus selected lessons)
   prepared <- checked (preparedLessons selected lessons)
   inventory <- readJSON "editorial/gramatica-contextual.json"
-  associations <- checked (verseAddresses verses selected inventory)
+  examples <- readJSON (support </> "arvores-gn-1.json")
+  associations <- checked (verseAddresses verses selected inventory examples)
   (chapterReadings,chapterNotes) <- readJSON (support </> "capitulo-gn-1.json") >>= checked . chapterConstructions
   payload <- checked (chapter verses associations chapterReadings prepared)
   template <- readText (source </> "leitor.template.html")
@@ -66,7 +67,6 @@ main = do
   transfer <- checked (exerciseHTML corpus inventory exercises)
   etym <- readJSON "editorial/adendos/genesis-etimologias.json"
   extension <- readJSON "editorial/adendos/genesis-1-3-etimologias.json"
-  examples <- readJSON (support </> "arvores-gn-1.json")
   (wordTrees,staticTrees) <- checked (trees verses associations etym extension examples)
   early <- readJSON (support </> "construcoes-gn-1-7.json") >>= checked . asArray
   constructions <- checked (constructionHTML (map verseText verses) (J.Array (early++chapterNotes)))
