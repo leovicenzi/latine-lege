@@ -32,6 +32,8 @@ Começar sem aumentar a contagem. Confrontar as posições 3, 4, 6, 7 e 8 com [o
 
 ## Entrega 2 — fechar as primeiras lições e auditar o acervo
 
+**Progresso:** [contrastes e matriz de 538 posições](CONTRASTES-GN-1.md). As seis lacunas abaixo receberam fichas; 91/91 nas lições e 363/538 no capítulo. Cinco fichas antigas revistas nesta etapa. A auditoria das demais famílias continua em aberto. Os números de partida abaixo são históricos.
+
 Os seis endereços em aberto são 4:5 `quod`, 6:2 `quoque`, 7:7 `quæ`, 7:12 `his,`, 7:13 `quæ` e 7:20 `ita.`. Não atribuir ao relativo de 26:23 a análise da conjunção de 4:5. Comparar o que cada `quæ` retoma no próprio período.
 
 Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, faciō, diēs, sēmentis*), 11 não trazem fontes diretamente no objeto de árvore e 14 não exibem raiz. Os conjuntos se sobrepõem. Localizar também fontes nos dossiês antes de declarar falta de evidência. Começar pelas sete fichas curtas, depois pelas de maior recorrência. Revisar inclusive as copas cheias: um ramo sem sustentação deve sair mesmo que isso reduza a contagem.

@@ -16,7 +16,9 @@ import System.Directory (createDirectoryIfMissing, pathIsSymbolicLink, renameFil
 import System.IO (hClose, openBinaryTempFile)
 import System.IO.Error (catchIOError, isDoesNotExistError)
 import Terminacoes (exerciseHTML)
-import System.Exit (die)
+import Matriz (matriz)
+import System.Environment (getArgs)
+import System.Exit (die, exitSuccess)
 import System.FilePath ((</>))
 
 readText :: FilePath -> IO Text
@@ -70,6 +72,14 @@ main = do
   (wordTrees,staticTrees) <- checked (trees verses associations etym extension examples)
   early <- readJSON (support </> "construcoes-gn-1-7.json") >>= checked . asArray
   constructions <- checked (constructionHTML (map verseText verses) (J.Array (early++chapterNotes)))
+  args <- getArgs
+  case args of
+    ["--matriz"] -> do
+      report <- checked (matriz verses payload inventory examples wordTrees)
+      B.putStr (TE.encodeUtf8 report)
+      exitSuccess
+    [] -> pure ()
+    _ -> die "Uso: Prototipo.hs [--matriz]"
   let static = T.concat ["<h2>Gn 1," <> T.pack (show (verseNumber v)) <> "</h2><p class=\"latin\" lang=\"la\">"
                  <> escapeHTML (verseText v) <> "</p><details class=\"static-construction\"><summary>Tradução e gramática</summary><p class=\"label\">Leitura própria</p><p>"
                  <> escapeHTML reading <> "</p>" <> construction <> "</details>"

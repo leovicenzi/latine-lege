@@ -20,8 +20,9 @@ async function exercise(browser,width) {
   assert.deepEqual(await page.locator('.verse-words').allTextContents(),corpus);
   assert.equal(await page.isVisible('#previous-verse'),false);
   assert.equal(await page.isVisible('#next-verse'),false);
-  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),333);
-  assert.equal(await page.locator('#verse-5 .word:not([data-tree])').count(),0);
+  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),363);
+  const firstSeven = Array.from({length:7},(_,i)=>`#verse-${i+1} .word[data-tree]`).join(',');
+  assert.equal(await page.locator(firstSeven).count(),91);
   assert.equal(await page.locator('#show-trees').isChecked(),false);
   await page.check('#show-trees');
   const marked = page.locator('#verse-8 .word[data-token="4"]');
@@ -136,7 +137,8 @@ async function compareReadings(browser,width) {
   await italian.locator('summary').tap();
   assert.match(await italian.innerText(),/in un fiat/);
   assert.equal(await italian.locator('a[target=_blank][rel=noopener]').count(),1);
-  await panel.locator('[data-compare-word]').tap();
+  assert.equal(await panel.locator('[data-compare-word]').count(),1,'Dixítque is not the comparison for Fiat');
+  await panel.locator('[data-compare-word]').filter({hasText:'Realização'}).tap();
   assert.equal(new URL(page.url()).hash,'#Genesis/1/3/6');
   assert.equal(await page.locator('#word-heading').textContent(),'facta');
   assert.match(await panel.locator('.etym-focus').innerText(),/Realização/);
@@ -144,7 +146,7 @@ async function compareReadings(browser,width) {
   const doublets = panel.locator('.etym-topic').filter({hasText:'Feita, um feito'});
   await doublets.locator('summary').tap();
   assert.match(await doublets.innerText(),/via culta/);
-  await panel.locator('[data-compare-word]').tap();
+  await panel.locator('[data-compare-word]').filter({hasText:'Ordem'}).tap();
   assert.equal(new URL(page.url()).hash,'#Genesis/1/3/3');
   if (width<400) await page.tap('#toggle-support');
   assert.match(await open(3,6),/facta est lux/);
@@ -158,6 +160,23 @@ async function compareReadings(browser,width) {
   assert.match(await open(14,4),/plural luminária/);
   await page.keyboard.press('Escape');
   assert.match(await open(30,17),/não o auxiliar/);
+  await page.keyboard.press('Escape');
+  for (const [v,i,reading] of [[4,5,/que era boa/],[26,23,/que se move/],
+      [7,7,/debaixo/],[7,13,/acima/],[7,12,/ab his/],
+      [11,9,/acusativo/],[11,19,/nominativo/],[12,18,/outro nome/],
+      [14,11,/singular/],[14,21,/plural/]]) {
+    assert.match(await open(v,i),reading);
+    await page.keyboard.press('Escape');
+  }
+  await open(12,8);
+  await page.tap('#tree-help');
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/12/18');
+  assert.match(await panel.locator('.etym-focus').innerText(),/outro nome/);
+  if (width<400) await page.tap('#toggle-support');
+  await open(7,20);
+  assert.deepEqual(await page.locator('.read-together').allTextContents(),['factum','est']);
+  assert.equal(await page.locator('#word-tree .tree-leaf [lang=la]').textContent(),'itaque');
   await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
   await page.close();
@@ -243,5 +262,5 @@ async function treeLayout(browser) {
     await plain.locator('.chapter-guide-static details').last().locator('summary').click();
     assert.match(await plain.locator('.chapter-guide-static details[open]').textContent(),/sexto dia/);
   } finally { await browser.close(); }
-  console.log('Leitor integrado: 31 apoios, 333 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
+  console.log('Leitor integrado: 31 apoios, 363 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -375,7 +375,7 @@
         const seen = new Set([focusCaption(tree)]);
         [...tree.parentElement.children].forEach((other,i)=>{
           const caption = focusCaption(other);
-          if (!caption || seen.has(caption)) return;
+          if (!caption || seen.has(caption) || other.querySelector('.etym-focus')?.dataset.contrast !== focus.dataset.contrast) return;
           seen.add(caption);
           const button = document.createElement('button');
           button.type = 'button'; button.className = 'secondary';

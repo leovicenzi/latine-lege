@@ -18,6 +18,8 @@ trees selected identities base extension examples = do
   -- Keep contrasts tied to one reading, even when two tokens have identical spelling.
   focuses <- fmap concat $ forM cards $ \(entry,card) -> do
     props <- fields card
+    contrast <- maybe (Right entry) asText (lookup "contrast" props)
+    unless (not (T.null (T.strip contrast))) (Left "Árvore: grupo de comparação vazio")
     rows <- maybe (Right []) asArray (lookup "focus" props)
     forM rows $ \row -> do
       parts <- asArray row
@@ -26,7 +28,7 @@ trees selected identities base extension examples = do
           | all (not . T.null . T.strip) [surface,caption,explanation] -> do
             n <- asInteger v
             i <- asInteger w
-            pure ((n,i,entry,surface),(caption,explanation))
+            pure ((n,i,entry,surface),(caption,explanation,contrast))
         _ -> Left "Árvore: destaque contextual inválido"
   groups <- forM (zip selected identities) $ \(verse,known) -> do
     let n = verseNumber verse
@@ -60,9 +62,9 @@ trees selected identities base extension examples = do
         <> "</section>" | (n,xs) <- groups]
   pure (T.concat templates,T.concat static)
 
-renderTree :: Text -> Text -> Maybe (Text,Text) -> Value -> Either String Text
+renderTree :: Text -> Text -> Maybe (Text,Text,Text) -> Value -> Either String Text
 renderTree surface contextual focus card = do
-  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences","focus","explore"] card
+  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences","focus","explore","contrast"] card
   trunk <- textField fs "trunk"
   note <- textField fs "note"
   branches <- required fs "branches" >>= asArray >>= mapM branch
@@ -93,7 +95,7 @@ renderTree surface contextual focus card = do
           <> T.concat roots <> "</ol>" <> lateral <> "</div>"
       reading = case focus of
         Nothing -> ""
-        Just (caption,explanation) -> "<p class=\"etym-focus\"><strong>" <> escapeHTML caption <> "</strong> <span>" <> escapeHTML explanation <> "</span></p>"
+        Just (caption,explanation,contrast) -> "<p class=\"etym-focus\" data-contrast=\"" <> escapeHTML contrast <> "\"><strong>" <> escapeHTML caption <> "</strong> <span>" <> escapeHTML explanation <> "</span></p>"
       links = if null refs then "" else "<ul class=\"etym-sources\">" <> T.concat refs <> "</ul>"
   pure $ "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
     <> reading <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> T.concat topics <> links <> "</figure>"
@@ -109,7 +111,7 @@ renderTree surface contextual focus card = do
           leaf code term kind steps
         _ -> Left "Galho inválido"
     leaf code term kind steps = do
-      name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano"),("en","inglês"),("ro","romeno")]
+      name <- maybe (Left "Língua não prevista") Right $ lookup code [("la","latim"),("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano"),("en","inglês"),("ro","romeno")]
       let relation = if null steps then "" else "<small class=\"etym-via\">via " <> escapeHTML (T.intercalate " → " steps) <> "</small>"
       pure $ "<li data-path=\"" <> escapeHTML (T.intercalate "|" steps) <> "\"><strong lang=\"" <> code <> "\">" <> escapeHTML term
         <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation <> "</li>"

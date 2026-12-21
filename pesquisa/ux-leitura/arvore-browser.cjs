@@ -122,7 +122,7 @@ async function check(browser,width,reducedMotion) {
     const plain=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
     const details=plain.locator('noscript section > details:has(> figure.etym-figure)');
-    assert.equal(await details.count(),333);
+    assert.equal(await details.count(),363);
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');
       await summary.click();
