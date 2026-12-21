@@ -1,0 +1,82 @@
+consulta	http	url	uso_na_rodada	sha256
+ah-artifice	200	https://www.ahdictionary.com/word/search.html?q=artifice	facio:26	91332014e138ad9c0557c7a887e1d6ff3b3c18cf1455548bd3c44dc5e2554244
+ah-be	200	https://www.ahdictionary.com/word/search.html?q=be	triagem sem uso na árvore	da23a475c288e089a8ada6cb33f570136e2c8e13a3c101d861c062d550eb530a
+ah-benefit	200	https://www.ahdictionary.com/word/search.html?q=benefit	facio:28	99f524a6910e6d60356ac17ee836947739c10c993e728496481605ec4b29a516
+ah-defect	200	https://www.ahdictionary.com/word/search.html?q=defect	facio:17	1103007aef3f1bf1e21bdc55c0a66f630079748c422ed95c136decd3c973e28b
+ah-effect	200	https://www.ahdictionary.com/word/search.html?q=effect	facio:24	0f2f910182ccf64d152f5e99cb55cdb0549cad81f9954ea8ee5cd99b6feb070d
+ah-fact	200	https://www.ahdictionary.com/word/search.html?q=fact	facio:14	ec36bc1ffd4b1d068588735427023ec45e7cceb0c5b286f326560978cf6a0c15
+ah-factor	200	https://www.ahdictionary.com/word/search.html?q=factor	facio:20	192303564a74ce7c02a83ec5521ada83961a58556ead7992c04efd6df7929807
+ah-factory	200	https://www.ahdictionary.com/word/search.html?q=factory	facio:19	03e0b9282e9eb51fd8218cd626df7d6613dbd10a28bcf78148ca521fe483d044
+ah-perfect	200	https://www.ahdictionary.com/word/search.html?q=perfect	facio:15	5f1ff4762d1f6aaa9fb4181ea107f917165f2c36da4a917591ea8ac4f46f8450
+ah-roots	200	https://www.ahdictionary.com/word/indoeurop.html	fio:8,facio:1	585cf6a3c6c452afc52b5e8539a7eef88cdcb8be0b95d07492af24bdaac0221a
+en-be	403	https://www.etymonline.com/word/be	falha	ca4aa396aebefecb4c121abecd8b60a1cbc82c84134755a0d713405457a1950b
+en-fact	403	https://www.etymonline.com/word/fact	falha	7c8fc44e4542a24267fcb79bf27b9dafd8b80b3d9041c2466171121f34290807
+en-factory	403	https://www.etymonline.com/word/factory	falha	aaf78988520440eab2c7004d590dc622900650688d9de08942c53fc5cace4d61
+en-fiat	403	https://www.etymonline.com/word/fiat	falha	bb8834cc00de291cb6a189cb9767ae956b8d1a7f1fe1f26ee5dbc22ba3d6a3a2
+es-fiat	403	https://dle.rae.es/fiat	falha	cf2ec1defcdf00f2021578828ee9123e047a044783d20fcb05d51501321aa4b2
+es-hacer	403	https://dle.rae.es/hacer	falha	35465f558bbaf2fe59d0a66a39ef44238a95b586487e8328516bcf71cfb55775
+es-hecho	403	https://dle.rae.es/hecho	falha	e48d1df8230adbb765681608a7e9b9dd8f1c043019b0170ceca9e225a6b7ba08
+es-hecho2	200	https://es.wiktionary.org/wiki/hecho	triagem sem uso na árvore	424b23bbf1d80398189724453770cf0ab90b472f04f5314f5b159156cacfb315
+fr-artifice	200	https://www.cnrtl.fr/etymologie/artifice	triagem sem uso na árvore	e4ec3b985ff7707431327698c9f7f800ee9f9f71c496eb3915fe9cbf12e35579
+fr-bénéfice	200	https://www.cnrtl.fr/etymologie/b%C3%A9n%C3%A9fice	triagem sem uso na árvore	3db7bd3acabb6c006bc357a7450dc64827c7cf71e07482a0567ff2cc007fbce4
+fr-défaut	200	https://www.cnrtl.fr/etymologie/d%C3%A9faut	obtida sem uso	03e3af1e0762824a05f0de34e29dd5db6860998dd9252a9dd0f8215fb77a3b13
+fr-effet	200	https://www.cnrtl.fr/etymologie/effet	triagem sem uso na árvore	e50b2d4a6e792eb6e5466cc2699c638303f7979ad8f1cf33c5cb2f5fe70f7453
+fr-fabrique	200	https://www.cnrtl.fr/etymologie/fabrique	triagem sem uso na árvore	6019f506d4f7ed22e34338db0140769ad08a01aafbb0727fcf0838e1d5c177ca
+fr-faire	200	https://www.cnrtl.fr/etymologie/faire	facio:11	edbb8739ae65068eb1b5207a989dc67de02b9ad20ccd588e91087971c9917182
+fr-fait	200	https://www.cnrtl.fr/etymologie/fait	facio:13	c40984c70f5380228abc8e0a7ba76efb541547111d7518e52892afc0ff203cc4
+fr-fiat	200	https://www.cnrtl.fr/etymologie/fiat	fio:1	f753193d8bbc332bba140eb10e633a53bfaa3d5b9d5e0df0388c3a05cd2de04b
+fr-fiatdef	200	https://www.cnrtl.fr/definition/fiat	fio:5	69e99b70cf4b55311dacf26b5cad6f926fa57dc3f113573dc837f7e8bc366655
+fr-parfait	200	https://www.cnrtl.fr/etymologie/parfait	triagem sem uso na árvore	b5b6253ce5183a223215630974ae12bc847dd197ad2f26423983bd3321b07a34
+it-fare	200	https://www.treccani.it/vocabolario/fare/	obtida sem uso	0193943e24ca549691ded16c764d381bc91f13002c0c809b86f0c1e28188fe6a
+it-fare1	200	https://www.treccani.it/vocabolario/fare1/	obtida sem uso	c34368fd3c049608db4d2e23838e7c6835f16186666ca7a9dd91cabde3cd512a
+it-fare2	200	https://www.treccani.it/vocabolario/fare_1/	obtida sem uso	54474f9ada86feec57313dccf9dafe76d283202743f8c2894fba689a7742ef50
+it-fatto	200	https://www.treccani.it/vocabolario/fatto/	obtida sem uso	3bd9f685e71905e330c024ebac39df752442b777b7c928775066f77217ae754e
+it-fatto1	200	https://www.treccani.it/vocabolario/fatto1/	obtida sem uso	94c042f0b0b5566e88e91284e0affc291240fa6cf1a05a6171665a00460357bf
+it-fiat	200	https://www.treccani.it/vocabolario/fiat/	fio:6	1a74a27451914ac184c61a26636f6235d7c5bee29b2a281b2af84bae5691f120
+la-facio	200	https://en.wiktionary.org/wiki/facio	facio:2	23b3cfcd3a1409cd087a85ec540f678be2c155a01d649131ba0e555a7529f54e
+la-factum	200	https://en.wiktionary.org/wiki/factum	facio:5	c786319835015ab74ea30492de2dae8bc853929ebca3db791aa5e544b3105100
+la-factus	200	https://en.wiktionary.org/wiki/factus	facio:4	dd58edb05227e27044e32932451a1bc536cba4850aacfe403f473f0d709b2444
+la-fio	200	https://en.wiktionary.org/wiki/fio	fio:2,facio:3	ee614535cb70e5e09846bc0c1dee9519a1f7d546620b2e1dca134f3bae9be217
+la-ls-facio	200	https://alatius.com/ls/index.php?met=up&ord=facio	obtida sem uso	40ad9bafb4c9883576b4a7b17860f6e1298f5d167d1b1dec928dd0f1c741ffa6
+la-ls	200	https://alatius.com/ls/index.php?met=up&ord=fullo	alvo incorreto	baf5ffb98f3a044d116614db41040030f9f3b1866d36d7f0aefe8923752c8c1a
+la-lsfio	200	https://alatius.com/ls/index.php?met=up&ord=fio	obtida sem uso	51214a43ca7f8136058821f5fc57c0e52d4510dcd9e0ecba710c06955e64080a
+pt-artifício	200	https://dicionario.priberam.org/artif%C3%ADcio	facio:25	7127ffa1e937dd9a94b2fade44d32de7c0f40ea6030313029481dacc8c0a41e6
+pt-benefício	200	https://dicionario.priberam.org/benef%C3%ADcio	facio:27	b37215cd5a3d696f23f9abe4343137649affd06b6cb58d9f851533092d7d3566
+pt-defeito	200	https://dicionario.priberam.org/defeito	facio:18	e0c25e0b30cb65db242b37fad5899e7439ea43fd5451222f4ad81a5f34c79ba8
+pt-efeito	200	https://dicionario.priberam.org/efeito	facio:23	2fdaa698204b064247e9662e84e39c8327b9e40d4b5c69534a15a0b3c2a10e50
+pt-efeito2	200	https://www.dicio.com.br/efeito/	obtida sem uso	e7d398654e52abd188b3d300f694fb7e7beecbb928f07d4c37ce91037387541a
+pt-facto	200	https://dicionario.priberam.org/facto	triagem sem uso na árvore	efe35a886242cbdd7cb1f918911ff01532f45327ba9b2f0ebcffcd4a6444c839
+pt-fato	200	https://dicionario.priberam.org/fato	facio:8	4baaa557bca7ccce590d6a6400679ee48ce73c9324087dbc0e0060fe02e74a07
+pt-fazer	200	https://dicionario.priberam.org/fazer	triagem sem uso na árvore	d48d576f5c293efac4ef336fede5d6ac37057098fb0b0dafe271c628205ffab2
+pt-feito	200	https://dicionario.priberam.org/feito	triagem sem uso na árvore	987129617553f268708a244da1fe9dc22dc8593bf5c2d05567c9e9951e4c707a
+pt-feito2	200	https://www.dicio.com.br/feito/	obtida sem uso	0ce5764f927cca19ac4feff52de3b7cb32d924b95e250d0390e237bf29013ba8
+pt-fiat	404	https://dicionario.priberam.org/fiat	falha	1030c9827a2eadda170fb119d94ea6ccc3c3ba1e007a5bd6c4ef3618417bb64e
+pt-fiat2	403	https://www.infopedia.pt/dicionarios/lingua-portuguesa/fiat	falha	0dc0d400f13041599b42bd6913c8360dae64961e1ccb852075a49595168a21ad
+pt-fiat3	200	https://www.dicio.com.br/fiat/	fio:4	c6259bf23140d546d23ac9180d0a89dd39d2f248f00e2694c1c918600b87cb15
+pt-fiat4	404	https://pt.wiktionary.org/wiki/fiat	falha	208a789f2252651fdf6761b6894add2e46bc27ff2ff418f4f2075f39e2a9cab4
+pt-fábrica	200	https://dicionario.priberam.org/f%C3%A1brica	facio:21	02475a7e3d66b4100382f751bf82031c33bc874e553e49b1b4cd33e9c76a71df
+pt-perfeito	200	https://dicionario.priberam.org/perfeito	triagem sem uso na árvore	0be258cd6322c35af6c659eb4c59be08a2ac13f85cca76aca61dd7652fecc9c3
+pt-perfeito2	200	https://www.dicio.com.br/perfeito/	facio:16	a5e9b430eb0544cdd7ccd4a75b3ad41194c8f096f259a6fea6c2420f0f0d5580
+ro-fi	200	https://dexonline.ro/definitie/fi	fio:7	a7337a626cc3e6d7c6c76f72238b618d73adec61b1759d57b7c6af39a2561955
+w-artificium	429	https://en.wiktionary.org/wiki/artificium	falha	f09e587ee3af6396ad6aa0866359771a9d836554d54dd61f88e41798c809a78a
+w-be	200	https://en.wiktionary.org/wiki/be	fio:9	03d853cf8bcdca9e0411231a163ee9132e8eab3c2d3b7911e121f6f8aa27ebb6
+w-beneficium	429	https://en.wiktionary.org/wiki/beneficium	falha	50d968b614469c8d3b8f94da42fe5371be4da5f75d111a9f2c0e4efa42597c98
+w-defectus	429	https://en.wiktionary.org/wiki/defectus	falha	e9d2411740bf42cb36db68d7ddb016747896a1ca936a0ccd73e049f39099768b
+w-deficio	429	https://en.wiktionary.org/wiki/deficio	falha	58f30bce65697c7061cadc875262e2fba4f75141637827a775904571348db10a
+w-effectus	429	https://en.wiktionary.org/wiki/effectus	falha	c10d4d1134693235414ede56c694cb8de74a443dc1432b8035dcef2ce621140c
+w-efficio	429	https://en.wiktionary.org/wiki/efficio	falha	b02d611f1213e14760ffce8694cefd5039b838efb08480f53834a1a4757c2308
+w-fabrica	200	https://en.wiktionary.org/wiki/fabrica	facio:22	5173f63f11500978c7f57785e545ba2a8c3ee41a6fd6422242f823314eae9b40
+w-fact	429	https://en.wiktionary.org/wiki/fact	falha	f664f8d4b0fba11f6221b46d07c4742df412a2a556fdcbb346072a61d267fe22
+w-facto	200	https://en.wiktionary.org/wiki/facto	facio:7	c13dfbb50de6c27d625ec7c5d90eab0debf97d50f182695c1a1b7e87a9cb5bff
+w-factory	429	https://en.wiktionary.org/wiki/factory	falha	db85c8f5fcd51c80cff739a317a6a4a57715f52ed7cc4e10ffe8268526816761
+w-fare	200	https://en.wiktionary.org/wiki/fare	facio:12	3d34c61d650d52487f861c3429e595d0e8a5154d1d43568a748e363e81060406
+w-fazer	200	https://en.wiktionary.org/wiki/fazer	facio:9	5b5730f2044f25e125fa1839510f3528f40b784c469b702ae1473cf53bf1a9f7
+w-feito	200	https://en.wiktionary.org/wiki/feito	facio:6	ae33a76b8a07dd1d3a105fd8659930b07af4089c5dccc7cf7a96b03fae7d032c
+w-fiat	200	https://en.wiktionary.org/wiki/fiat	fio:3	be5b30ebdefd4b6dae58566cb134993acd2ad1a361c6a3206e6a81c8d4153bef
+w-fiatlux	404	https://en.wiktionary.org/wiki/fiatlux	falha	7bf483dee6c04ba62d19a9f6dabfdceb5c9d641035d9363662ca5fe21a78c9cb
+w-fio	200	https://en.wiktionary.org/wiki/fio	consulta repetida	ee614535cb70e5e09846bc0c1dee9519a1f7d546620b2e1dca134f3bae9be217
+w-fīō	429	https://en.wiktionary.org/wiki/f%C4%AB%C5%8D	falha	ffeb61ff48042f1c0bd82198bf3757e78acd982cd730490d0cc556c58e48e2d6
+w-hacer	200	https://en.wiktionary.org/wiki/hacer	facio:10	72a8b6df761a15b76313cd9f761a11dd568bf9f9827d149ed2b790d23a714501
+w-hecho	429	https://en.wiktionary.org/wiki/hecho	falha	4936b916eb6fd2f4bd952effdc1d1836564226066c3cca9731cd746a3753a235
+w-perfectus	429	https://en.wiktionary.org/wiki/perfectus	falha	46c39d0f46ad9eb38e8e18a93b8b262c996bd1a11208696fa949d3b8edfac2ff
+w-perficio	429	https://en.wiktionary.org/wiki/perficio	falha	6a121e13344e49b4ea58849ec6e43ec060a5590bdfe78b118548291a71adb79c

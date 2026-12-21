@@ -23,7 +23,9 @@ async function figureMatches(figure,position) {
   if(sample.side) {
     assert.equal(await figure.locator('.etym-side strong').textContent(),sample.side[1]);
     assert.match(await figure.locator('.etym-side').textContent(),/cognato/);
-    assert.equal(await figure.locator('.etym-canopy [lang=en]').count(),0);
+    const english = await figure.locator('.etym-canopy strong[lang=en]').allTextContents();
+    assert.deepEqual(english,sample.branches.filter(([lang])=>lang==='en').map(([,word])=>word));
+    assert.ok(!english.includes(sample.side[1]),'O cognato lateral não descende da palavra latina.');
   }
   assert.deepEqual(await figure.locator('.etym-sources a').evaluateAll(xs=>xs.map(x=>x.getAttribute('href'))),(sample.sources || []).map(x=>x[1]));
   if(!sample.branches.length) assert.match(await figure.locator('.etym-canopy').textContent(),/Sem descendente/);
@@ -96,7 +98,8 @@ async function check(browser,width,reducedMotion) {
   await page.click('#tree-help');
   assert.equal(await page.isVisible('#tree-overlay'),false);
   assert.match(await page.textContent('#tree-context'),/perfeito passivo/);
-  assert.equal(await page.locator('#tree-remissions a:visible[target=_blank][rel=noopener]').count(),1);
+  assert.equal(await page.locator('#tree-remissions .etym-sources a:visible[target=_blank][rel=noopener]').count(),entries.facio.sources.length);
+  assert.equal(await page.locator('#tree-remissions .etym-topic').count(),entries.facio.explore.length);
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.activeElement.textContent==='facta');
   await page.goto(url+start+'31');
@@ -118,12 +121,18 @@ async function check(browser,width,reducedMotion) {
     for (const width of [320,375,1280]) await check(browser,width,width===375?'reduce':'no-preference');
     const plain=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
-    const details=plain.locator('noscript section details');
+    const details=plain.locator('noscript section > details:has(> figure.etym-figure)');
     assert.equal(await details.count(),333);
     for (const [i,sample] of samples.flat().entries()) {
-      await details.nth(i).locator('summary').click();
+      const summary = details.nth(i).locator(':scope > summary');
+      await summary.click();
       await figureMatches(details.nth(i).locator('figure'),sample);
-      await details.nth(i).locator('summary').click();
+      if (sample.surface==='facta') {
+        const topic = details.nth(i).locator('.etym-topic').first();
+        await topic.locator('summary').click();
+        assert.match(await topic.innerText(),/supleção/);
+      }
+      await summary.click();
     }
     await plain.close();
   } finally { await browser.close(); }

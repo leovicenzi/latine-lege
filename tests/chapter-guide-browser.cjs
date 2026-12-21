@@ -56,7 +56,12 @@ async function exercise(browser,width) {
     if(width<400) await word.tap(); else await word.click();
     assert.equal(await page.locator(`#word-tree li[data-path="${via}"]`).filter({hasText:term}).count(),1);
     assert.equal(new URL(page.url()).hash,`#Genesis/1/${v}/${i+1}`);
-    if(width<400) await page.locator('#tree-close').tap(); else await page.keyboard.press('Escape');
+    if(width<400) await page.locator('#tree-close').tap();
+    else {
+      // Keep the pointer off unrelated words as the next scroll moves them past it.
+      await page.mouse.move(1,1);
+      await page.keyboard.press('Escape');
+    }
     assert.equal(await page.isVisible('#tree-overlay'),false);
   }
   const inanis = page.locator('#verse-2 [data-token="3"]');
@@ -101,6 +106,60 @@ async function exercise(browser,width) {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   assert.ok(requests.every(r=>r.startsWith('file:')));
+  await page.close();
+}
+async function compareReadings(browser,width) {
+  const page = await browser.newPage({offline:true,viewport:{width,height:width===320?680:812},reducedMotion:'reduce',hasTouch:true});
+  page.setDefaultTimeout(6000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url);
+  async function open(verse,word) {
+    const trigger = page.locator(`#verse-${verse} [data-token="${word-1}"]`);
+    await trigger.evaluate(el=>el.scrollIntoView({block:'center'}));
+    const before = await trigger.boundingBox();
+    await trigger.tap();
+    assert.deepEqual(await trigger.boundingBox(),before);
+    return page.locator('.tree-detail').innerText();
+  }
+  assert.match(await open(3,3),/Ordem · Fiat lux/);
+  assert.deepEqual(await page.locator('.read-together').allTextContents(),['lux.']);
+  assert.deepEqual(await page.locator('#word-tree .etym-canopy strong').allTextContents(),['fiat','fiat','fiat','fiat','fi']);
+  assert.equal(await page.locator('#word-tree .etym-side strong').textContent(),'be');
+  assert.equal(await page.locator('#tree-paint .cognate').count(),1);
+  await page.locator('.tree-leaf:has([lang=en])').tap();
+  assert.match(await page.locator('.tree-detail').innerText(),/inglês · empréstimo · ordem ou decreto/);
+  await page.tap('#tree-help');
+  assert.equal(await page.locator('.read-together').count(),0);
+  const panel = page.locator('#word-content');
+  const italian = panel.locator('.etym-topic').filter({hasText:'Italiano:'});
+  await italian.locator('summary').tap();
+  assert.match(await italian.innerText(),/in un fiat/);
+  assert.equal(await italian.locator('a[target=_blank][rel=noopener]').count(),1);
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/3/6');
+  assert.equal(await page.locator('#word-heading').textContent(),'facta');
+  assert.match(await panel.locator('.etym-focus').innerText(),/Realização/);
+  assert.equal(await panel.locator('.etym-topic[open]').count(),0);
+  const doublets = panel.locator('.etym-topic').filter({hasText:'Feita, um feito'});
+  await doublets.locator('summary').tap();
+  assert.match(await doublets.innerText(),/via culta/);
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/3/3');
+  if (width<400) await page.tap('#toggle-support');
+  assert.match(await open(3,6),/facta est lux/);
+  assert.equal(await page.locator('#tree-overlay.docked').count(),0,'the centered facta tree fits above the support panel');
+  assert.deepEqual(await page.locator('.read-together').allTextContents(),['est','lux.']);
+  await page.locator('.tree-leaf').filter({hasText:'feito'}).tap();
+  assert.match(await page.locator('.tree-detail').innerText(),/factum → feito · galego-português → feito/);
+  await page.keyboard.press('Escape');
+  assert.match(await open(3,7),/auxiliar/);
+  await page.keyboard.press('Escape');
+  assert.match(await open(14,4),/plural luminária/);
+  await page.keyboard.press('Escape');
+  assert.match(await open(30,17),/não o auxiliar/);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(errors,[]);
   await page.close();
 }
 async function treeLayout(browser) {
@@ -177,6 +236,7 @@ async function treeLayout(browser) {
   try {
     for(const width of [1280,375,320]) await exercise(browser,width);
     await treeLayout(browser);
+    for (const width of [320,375,1280]) await compareReadings(browser,width);
     const plain = await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
     assert.equal(await plain.locator('.chapter-guide-static details').count(),31);

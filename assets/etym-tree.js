@@ -37,8 +37,9 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     leaves.forEach(({button},i)=>button.setAttribute('aria-pressed',String(i===selected)));
     const leaf = leaves[selected];
     const title = document.createElement('strong'), line = document.createElement('span');
-    title.textContent = leaf ? leaf.route : lemma;
-    line.textContent = leaf ? leaf.relation : leaves.length ? 'Escolha uma folha para seguir o ramo.' : '';
+    const focus = tree.querySelector('.etym-focus');
+    title.textContent = leaf ? leaf.route : focus ? focus.querySelector('strong').textContent : lemma;
+    line.textContent = leaf ? leaf.relation : focus ? focus.querySelector('span').textContent : leaves.length ? 'Escolha uma folha para seguir o ramo.' : '';
     detail.replaceChildren(title,line);
     highlight();
   }
@@ -97,9 +98,10 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       labels.set(node.row,node.labelX+half);
       depth = Math.max(depth,node.row+1);
     }
-    const height = n ? bottom+66+depth*28 : 66;
+    const rowHeight = width<360 ? 25 : 28;
+    const height = n ? bottom+66+depth*rowHeight : 66;
     px(tree,'crown-height',height);
-    return {height,branches};
+    return {height,branches,rowHeight};
   }
   function paint(width,x,base,crown) {
     svg.replaceChildren();
@@ -113,7 +115,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     const {branches} = crown;
     if (leaves.length) twig({x,y:stem-12},joint,5,leaves.map((_,i)=>i));
     for (const node of branches.values()) {
-      node.y = joint.y-32-node.row*28;
+      node.y = joint.y-32-node.row*crown.rowHeight;
       twig(branches.get(node.parent)||joint,node,3.4,node.tips);
     }
     leaves.forEach((leaf,i)=>{
@@ -130,10 +132,17 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       label.dataset.tips = node.tips.join(' ');
       label.setAttribute('x',node.labelX);
     }
-    const roots = [...tree.querySelectorAll('.etym-roots li,.etym-side')];
+    const roots = [...tree.querySelectorAll('.etym-roots li')];
+    const sideBranch = tree.querySelector('.etym-side');
+    const midpoint = el=>el.getBoundingClientRect().left+el.offsetWidth/2-tree.getBoundingClientRect().left;
+    if (sideBranch) {
+      // The parallel form joins the reconstructed root, not the Latin trunk.
+      const root = midpoint(roots[0]), side = midpoint(sideBranch);
+      path('root conjecture cognate',`M${root} ${base+28} Q${(root+side)/2} ${base-2} ${side} ${base+28}`,2.4);
+    }
     roots.forEach(el=>{
-      const end = el.getBoundingClientRect().left+el.offsetWidth/2-tree.getBoundingClientRect().left;
-      const uncertain = el.matches('.root-reconstructed,.root-hypothesis,.etym-side');
+      const end = midpoint(el);
+      const uncertain = el.matches('.root-reconstructed,.root-hypothesis');
       path(uncertain?'root conjecture':'root',`M${x} ${base-3} C${x} ${base+13} ${end} ${base+7} ${end} ${base+28}`,3);
     });
     if (roots.length) for (const side of [-1,1]) {

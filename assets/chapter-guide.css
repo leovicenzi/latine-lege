@@ -23,6 +23,7 @@
 /* Keep the scrolling diagram and its word below the sticky navigation. */
 #tree-overlay { --tint:var(--verse); --accent:var(--green); z-index:3; }
 #view-reader .has-tree-anchor .word[aria-expanded=true] { z-index:4; background:transparent; }
+#view-reader[data-guide] .has-tree-anchor .word.read-together { text-decoration:underline var(--green); text-underline-offset:.2em; background:var(--verse); color:var(--ink); }
 /* Keep the text above the translucent trunk without painting opaque verse backgrounds. */
 #view-reader .verse-line:has(.has-tree-anchor)[data-active=true] { background:transparent; }
 @media print { #inline-guide, #guide-hint { display:none!important; } }

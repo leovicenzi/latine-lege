@@ -62,6 +62,8 @@
     const candidate = $('word-trees').content.children[verse-1]?.children[index];
     return candidate?.matches('figure') ? candidate : null;
   };
+  // A repeated caption in one verse identifies the words to read together (e.g. facta est lux).
+  const focusCaption = figure => figure?.querySelector('.etym-focus strong')?.textContent;
   const currentKey = () => keyOf(current.book, current.chapter, current.verse);
   const currentLesson = () => boot.lessons[currentKey()];
   const currentVerse = () => verses.find(v => v.verse === current.verse);
@@ -238,6 +240,7 @@
     const {button} = activeTree;
     activeTree = null;
     guideTree.close();
+    button.closest('.verse-words')?.querySelectorAll('.read-together').forEach(el=>el.classList.remove('read-together'));
     button.closest('.verse-words')?.classList.remove('has-tree-anchor');
     button.setAttribute('aria-expanded','false');
     if (restoreFocus && button.isConnected) button.focus({preventScroll:true});
@@ -317,7 +320,12 @@
         openSupport(false);
         activeTree = {button:word,index};
         word.setAttribute('aria-expanded','true');
-        word.closest('.verse-words').classList.add('has-tree-anchor');
+        const words = word.closest('.verse-words');
+        words.classList.add('has-tree-anchor');
+        const caption = focusCaption(tree);
+        if (caption) for (const peer of words.querySelectorAll('[data-token]')) {
+          if (peer!==word && focusCaption(treeFor(verse,Number(peer.dataset.token)))===caption) peer.classList.add('read-together');
+        }
         document.dispatchEvent(new Event('latinelege:render'));
         guideTree.open(word,tree);
       }
@@ -356,6 +364,36 @@
     if (guided() && !tree) html += '<p>Esta ocorrência ainda não tem árvore etimológica. Para ver quais têm, ative «Sublinhar palavras com árvore» no início do capítulo.</p>';
     $('word-content').innerHTML = html;
     if (tree) {
+      const focus = tree.querySelector('.etym-focus');
+      const topics = tree.querySelectorAll('.etym-topic');
+      if (focus) {
+        const comparison = document.createElement('section');
+        comparison.className = 'word-reading';
+        comparison.append(focus.cloneNode(true));
+        const links = document.createElement('div');
+        links.className = 'etym-compare';
+        const seen = new Set([focusCaption(tree)]);
+        [...tree.parentElement.children].forEach((other,i)=>{
+          const caption = focusCaption(other);
+          if (!caption || seen.has(caption)) return;
+          seen.add(caption);
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'secondary';
+          button.dataset.compareWord = String(i);
+          button.textContent = `Comparar: ${caption}`;
+          links.append(button);
+        });
+        if (links.childElementCount) comparison.append(links);
+        $('word-content').prepend(comparison);
+      }
+      if (topics.length) {
+        const more = document.createElement('section');
+        const heading = document.createElement('h4');
+        heading.textContent = 'Explore a família';
+        more.append(heading,...[...topics].map(topic=>topic.cloneNode(true)));
+        const review = $('word-content').querySelector('[data-mark-word]');
+        if (review) review.after(more); else $('word-content').append(more);
+      }
       const genealogy = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = 'Etimologia: caminhos e fontes';
@@ -373,7 +411,8 @@
     indexPanel.textContent = 'Carregando índices…';
     const gloss = $('word-content').querySelector('.word-gloss');
     const introduction = gloss ? gloss.nextElementSibling : $('word-content').querySelector('p');
-    if (introduction) introduction.after(indexPanel);
+    if (tree?.querySelector('.etym-topic,.etym-focus')) $('word-content').append(indexPanel);
+    else if (introduction) introduction.after(indexPanel);
     else $('word-content').append(indexPanel);
     document.dispatchEvent(new CustomEvent('latinelege:word', {detail: currentVerse().word_start + index}));
     $('panel-body').scrollTop = 0;
@@ -389,6 +428,11 @@
     }
     if (button.dataset.markWord !== undefined) { const i = Number(button.dataset.markWord); toggleMark(wordCardId(currentKey(), i)); showWord(i); }
     if (button.dataset.supportWord !== undefined) showWord(Number(button.dataset.supportWord));
+    if (button.dataset.compareWord !== undefined) {
+      const index = Number(button.dataset.compareWord);
+      focusVerseInPlace(current.verse,index);
+      showWord(index);
+    }
     if (button.dataset.goWord) {
       const [book, chapter, verse] = button.dataset.goWord.split(':');
       await navigate(book, Number(chapter), Number(verse), { help: true, scroll: true });

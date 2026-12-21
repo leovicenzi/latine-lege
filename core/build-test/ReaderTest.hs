@@ -93,6 +93,15 @@ runReaderTests = do
       assert "extra address cannot overwrite grammar" (isLeft (checkExtra "Deus" [address "2"]))
       assert "extra address cannot repeat" (isLeft (checkExtra "et" [address "5",address "5"]))
       assert "extra address cannot be zero" (isLeft (checkExtra "et" [address "0"]))
+      let mutateTree old new = do
+            let original = J.renderJSON treeData
+                changed = T.replace old new original
+            assert "tree mutation changed fixture" (original /= changed)
+            altered <- expect (J.parseJSON changed)
+            assert "invalid tree focus or topic rejected" (isLeft (assembleGuide corpus readings validated inventory base extension altered early later))
+      mutateTree "[3,6,\"facta\"" "[3,7,\"facta\""
+      mutateTree "[3,4,\"lux.\"" "[3,8,\"lux.\""
+      mutateTree "[19,20,21,22]" "[0,20,21,22]"
       expect (assembleGuide corpus readings validated inventory base extension treeData early later)
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
   assert "31 guide rows, 333 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 333)

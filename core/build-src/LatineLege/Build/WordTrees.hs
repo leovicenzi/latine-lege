@@ -6,7 +6,7 @@ import Data.List (nub)
 import Data.Text (Text)
 import qualified Data.Text as T
 import LatineLege.Build.Corpus (Verse, tokenSurface, verseTokens, verseChapter, verseNumber)
-import LatineLege.Build.Editorial (asArray, asText, intField, objectFields, required, textField)
+import LatineLege.Build.Editorial (asArray, asInteger, asText, intField, objectFields, required, textField)
 import LatineLege.Build.JSON (Value(..))
 import LatineLege.Build.Render (escapeHTML)
 
@@ -15,6 +15,19 @@ trees selected identities base extension examples = do
   unless (map verseNumber selected == [1..31] && length identities == 31 && all ((==1) . verseChapter) selected)
     (Left "Árvores: esperado Gn 1,1–31 em ordem")
   cards <- fields examples
+  -- Keep contrasts tied to one reading, even when two tokens have identical spelling.
+  focuses <- fmap concat $ forM cards $ \(entry,card) -> do
+    props <- fields card
+    rows <- maybe (Right []) asArray (lookup "focus" props)
+    forM rows $ \row -> do
+      parts <- asArray row
+      case parts of
+        [v,w,String surface,String caption,String explanation]
+          | all (not . T.null . T.strip) [surface,caption,explanation] -> do
+            n <- asInteger v
+            i <- asInteger w
+            pure ((n,i,entry,surface),(caption,explanation))
+        _ -> Left "Árvore: destaque contextual inválido"
   groups <- forM (zip selected identities) $ \(verse,known) -> do
     let n = verseNumber verse
         source = if n == 3 then extension else base
@@ -31,11 +44,14 @@ trees selected identities base extension examples = do
         contextual <- textField obj "return_to"
         pure (Just (entry,contextual))
     unless (length positions == length surfaces) (Left "Árvores: posições ausentes")
-    rendered <- forM (zip surfaces positions) $ \(surface,position) ->
+    rendered <- forM (zip3 [1..] surfaces positions) $ \(i,surface,position) ->
       case position >>= \(e,c) -> (,,) e c <$> lookup e cards of
-        Just (entry,contextual,card) -> (,,) entry surface <$> renderTree surface contextual card
+        Just (entry,contextual,card) -> (,,) entry surface <$> renderTree surface contextual (lookup (n,i,entry,surface) focuses) card
         Nothing -> pure ("",surface,"<template></template>")
     pure (n,rendered)
+  let matched = [(n,i,e,s) | (n,xs) <- groups, (i,(e,s,_)) <- zip [1..] xs, not (T.null e)]
+  unless (length (filter (`elem` map fst focuses) matched) == length focuses)
+    (Left "Árvore: destaque repetido ou divergente da ocorrência")
   let used = nub [e | (_,xs) <- groups, (e,_,_) <- xs, not (T.null e)]
   unless (length used == length cards && all ((`elem` used) . fst) cards) (Left "Árvores: entradas repetidas ou fora de Gn 1")
   let templates = ["<div data-verse=\"" <> tshow n <> "\">" <> T.concat [html | (_,_,html) <- xs] <> "</div>" | (n,xs) <- groups]
@@ -44,9 +60,9 @@ trees selected identities base extension examples = do
         <> "</section>" | (n,xs) <- groups]
   pure (T.concat templates,T.concat static)
 
-renderTree :: Text -> Text -> Value -> Either String Text
-renderTree surface contextual card = do
-  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences"] card
+renderTree :: Text -> Text -> Maybe (Text,Text) -> Value -> Either String Text
+renderTree surface contextual focus card = do
+  fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences","focus","explore"] card
   trunk <- textField fs "trunk"
   note <- textField fs "note"
   branches <- required fs "branches" >>= asArray >>= mapM branch
@@ -54,19 +70,33 @@ renderTree surface contextual card = do
   gap <- maybe (Right "Origem remota em aberto nesta árvore") asText (lookup "gap" fs)
   lateral <- maybe (Right "") side (lookup "side" fs)
   refs <- maybe (Right []) (\v -> asArray v >>= mapM sourceLink) (lookup "sources" fs)
+  extras <- maybe (Right []) asArray (lookup "explore" fs)
+  topics <- forM extras $ \topic -> do
+    parts <- asArray topic
+    case parts of
+      [String title,String text,Array indices] | all (not . T.null . T.strip) [title,text] && not (null indices) -> do
+        ids <- mapM asInteger indices
+        unless (all (\i -> i > 0 && i <= length refs) ids && nub ids == ids)
+          (Left "Árvore: referência inválida no aprofundamento")
+        pure ("<details class=\"etym-topic\"><summary>" <> escapeHTML title <> "</summary><p>" <> escapeHTML text
+          <> "</p><ul>" <> T.concat [refs !! (i-1) | i <- ids] <> "</ul></details>")
+      _ -> Left "Árvore: aprofundamento sem título, texto ou referências"
   let n = length branches
   unless (n <= 5 && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo cinco galhos e ramo lateral com uma raiz explícita")
   let heading = "<figcaption>Árvore etimológica · <i lang=\"la\">" <> escapeHTML surface <> "</i></figcaption>"
       canopy = "<div class=\"etym-canopy\">" <> (if null branches
         then "<p class=\"etym-unknown\">Sem descendente românico selecionado</p>"
-        else "<h4>Galhos · formas românicas</h4><ul class=\"branches-" <> tshow n <> "\">" <> T.concat branches <> "</ul>") <> "</div>"
+        else "<h4>Galhos · formas e empréstimos</h4><ul class=\"branches-" <> tshow n <> "\">" <> T.concat branches <> "</ul>") <> "</div>"
       stem = "<div class=\"etym-trunk\"><h4>Tronco · latim</h4><p lang=\"la\">" <> escapeHTML trunk <> "</p></div>"
       below = if null roots then "<div class=\"etym-roots\"><p class=\"etym-unknown\">" <> escapeHTML gap <> "</p></div>"
         else "<div class=\"etym-roots" <> (if T.null lateral then "" else " lateral") <> "\"><h4>Raízes · origem e formação</h4><ol>"
           <> T.concat roots <> "</ol>" <> lateral <> "</div>"
+      reading = case focus of
+        Nothing -> ""
+        Just (caption,explanation) -> "<p class=\"etym-focus\"><strong>" <> escapeHTML caption <> "</strong> <span>" <> escapeHTML explanation <> "</span></p>"
       links = if null refs then "" else "<ul class=\"etym-sources\">" <> T.concat refs <> "</ul>"
   pure $ "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
-    <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> links <> "</figure>"
+    <> reading <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> T.concat topics <> links <> "</figure>"
   where
     branch value = do
       parts <- asArray value
@@ -79,7 +109,7 @@ renderTree surface contextual card = do
           leaf code term kind steps
         _ -> Left "Galho inválido"
     leaf code term kind steps = do
-      name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano")]
+      name <- maybe (Left "Língua não prevista") Right $ lookup code [("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano"),("en","inglês"),("ro","romeno")]
       let relation = if null steps then "" else "<small class=\"etym-via\">via " <> escapeHTML (T.intercalate " → " steps) <> "</small>"
       pure $ "<li data-path=\"" <> escapeHTML (T.intercalate "|" steps) <> "\"><strong lang=\"" <> code <> "\">" <> escapeHTML term
         <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation <> "</li>"

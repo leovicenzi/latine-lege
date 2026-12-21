@@ -18,7 +18,14 @@
 #tree-overlay::after { inset:100% 0 auto; transform:rotate(180deg); }
 #tree-overlay.docked::before,#tree-overlay.docked::after { display:none; }
 #reader:has(.has-tree-anchor) :is(#help,#tree-coverage) { visibility:hidden; }
-#tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note,#tree-overlay .etym-sources,#tree-overlay .etym-trunk p { display:none; }
+#tree-overlay .etym-branches,#tree-overlay h4,#tree-overlay .etym-note,#tree-overlay .etym-sources,#tree-overlay .etym-trunk p,#tree-overlay .etym-focus,#tree-overlay .etym-topic { display:none; }
+.etym-focus { border-inline-start:3px solid var(--green,var(--accent)); padding:.5rem .75rem; background:var(--verse,var(--tint)); text-align:left; }
+.etym-focus strong { display:block; color:var(--green,var(--accent)); }
+.etym-topic { text-align:left; margin:.4rem 0; }
+.etym-topic summary { cursor:pointer; padding:.45rem 0; color:var(--green,var(--accent)); font-weight:600; }
+.etym-topic a { overflow-wrap:anywhere; }
+.etym-compare { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.6rem; }
+.etym-compare button { min-height:44px; font-size:.87rem; }
 #tree-overlay figcaption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 #tree-overlay .etym-canopy { position:absolute; inset:0 0 auto; height:var(--crown-height); pointer-events:auto; }
 #tree-overlay .etym-canopy ul { margin:0; display:block; position:relative; }

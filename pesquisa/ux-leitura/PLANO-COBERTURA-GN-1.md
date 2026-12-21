@@ -20,6 +20,8 @@ Gerar os indicadores a partir das entradas e do corpus, sem manter contagens par
 
 ## Entrega 1 — testar o padrão em Gn 1,3
 
+**Implementação e evidências:** [Fiat, facta est e os caminhos das duas famílias](FIAT-FACTA.md). As duas fichas abaixo passaram pela primeira revisão; a contagem de 333 ocorrências não mudou. O teste com leitores e as pistas sem confirmação continuam abertos.
+
 Começar sem aumentar a contagem. Confrontar as posições 3, 4, 6, 7 e 8 com [o dossiê](../../editorial/adendos/genesis-1-3-etimologias.json), [as fontes](../../documental/adendos/genesis-1-3-etimologias-fontes.json), [as consultas](../../documental/adendos/genesis-1-3-etimologias-consultas.json) e [as árvores](../../editorial/apoio-gn-1/arvores-gn-1.json). Reusar as evidências pertinentes por referência, não duplicar o dossiê nem projetar a nota de um versículo nos demais.
 
 - **Fiat lux**: «Faça-se a luz». *Fiat* é verbo, não substantivo: terceira pessoa singular do presente do subjuntivo de *fīō*, com valor de ordem. *Lux* é o sujeito. Mostrar o empréstimo da forma verbal em francês e recuperar o inglês *fiat* ‘decreto’ do dossiê, com a história da mudança de uso. Verificar eventuais usos portugueses antes de incluí-los. Não confundir a forma emprestada com uma evolução do infinitivo.

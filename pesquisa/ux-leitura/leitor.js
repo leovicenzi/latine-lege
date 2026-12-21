@@ -225,7 +225,8 @@
     $('tree-context').textContent = tree ? tree.querySelector('.etym-note').textContent : '';
     const refs = tree && tree.querySelector('.etym-sources');
     $('tree-remissions').hidden = !refs;
-    $('tree-remissions').replaceChildren(...(refs ? [refs.cloneNode(true)] : []));
+    const topics = tree ? [...tree.querySelectorAll('.etym-topic')].map(topic=>topic.cloneNode(true)) : [];
+    $('tree-remissions').replaceChildren(...topics,...(refs ? [refs.cloneNode(true)] : []));
     const word = current.words[index];
     activeWord = index;
     saveLocation(index);
