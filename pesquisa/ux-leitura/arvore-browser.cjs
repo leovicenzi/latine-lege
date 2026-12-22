@@ -69,7 +69,7 @@ async function check(browser,width,reducedMotion) {
       const leaves = await page.locator('#word-tree .etym-canopy li').evaluateAll(xs=>xs.map(el=>({lang:el.querySelector('strong').lang,rect:el.getBoundingClientRect().toJSON()})));
       assert.ok(leaves.every(({rect})=>rect.bottom<=latinBounds.y));
       if(n===2 && sample.surface==='inánis') {
-        assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['inānīre','inānītiō']);
+        assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['inānīre','inānītiō','exinānīre','inānitās']);
         const derivatives = await page.locator('#word-tree .etym-canopy strong').allTextContents();
         assert.ok(derivatives.includes('inanição'));
         assert.match(await page.textContent('#word-tree .etym-note'),/inanição.*inanitio/i);
@@ -125,6 +125,8 @@ async function check(browser,width,reducedMotion) {
     await plain.goto(url);
     const details=plain.locator('noscript section > details:has(> figure.etym-figure)');
     assert.equal(await details.count(),538);
+    assert.equal(await details.filter({has:plain.locator('.etym-topic a')}).count(),538);
+    assert.equal(await details.locator('.etym-topic[open]').count(),0);
     assert.match(await details.last().locator(':scope > summary').textContent(),/sextus\./);
     const linked = await details.locator('.etym-canopy li:has(.etym-next)').evaluateAll(items=>items.map(li=>[
       li.querySelector('strong').textContent,li.querySelector('.etym-link').textContent,li.querySelector('.etym-next strong').textContent
@@ -132,7 +134,8 @@ async function check(browser,width,reducedMotion) {
     assert.deepEqual([...new Set(linked.map(row=>row.join(' ')))].sort(),[
       'lenho -oso lenhoso','gênero -ico genérico','maior -ia maioria','semente -eiro sementeiro',
       'sino -eta sineta','verde -ura verdura','genre empréstimo genre','juxtaposer empréstimo juxtapose',
-      'video empréstimo vídeo','bonus empréstimo bônus','pipistrello empréstimo pipistrelle'
+      'video empréstimo vídeo','bonus empréstimo bônus','pipistrello empréstimo pipistrelle',
+      'mar -isco marisco','erva -açal ervaçal'
     ].sort());
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');

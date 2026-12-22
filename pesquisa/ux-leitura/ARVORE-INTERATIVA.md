@@ -31,6 +31,10 @@ O [aprofundamento de sete famílias](APROFUNDAMENTO-GN-1-A.md) acrescentou três
 
 Com painel fixo e espaço acima da linha para a copa, `tallestDetail()` mede a leitura local e os percursos possíveis em elementos temporários invisíveis, fora de `role=status`. A decisão de encaixar ou não a árvore já considera o maior deles. No mesmo teste, o botão termina em 323,7 px antes e depois. Essa medição ocorre na abertura e na mudança de largura, não ao escolher a folha, rolar ou mudar apenas a altura do navegador. O teste verifica a área clicável dos dois botões junto à borda inferior e a estabilidade do modo de exibição.
 
+### Mar e erva
+
+A [segunda rodada](APROFUNDAMENTO-GN-1-B.md) acrescentou os pares *mar + -isco → marisco* e *erva + -açal → ervaçal*, segundo o Priberam. A forma galego-portuguesa de *mar* é uma etapa anterior, identificada por `g.-pt.` para não se confundir com a base portuguesa selecionável. *Marinho* não sobe de *mar*: passa por *marīnus*. *Herbário* segue por *herbārius* e *herbārium*, não pelo português *erva*. Agora são 13 vínculos em 12 fichas e 45 posições; *genus* tem dois vínculos.
+
 ## Leituras que orientaram a decisão
 
 - [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.

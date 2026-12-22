@@ -48,7 +48,9 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **Entrega 6:** [Gn 1,26–31 e auditoria do capítulo](GN-1-26-31.md). 538/538 com ficha, pista local e fontes; 531 com galho selecionado. As 23 novas famílias e oito anteriores com referências recuperadas trazem 67 tópicos novos. A cobertura por posição foi atingida. Naquele fechamento, 19 famílias ainda não tinham tópicos em **Explore a família**.
 
-**[Aprofundamento A](APROFUNDAMENTO-GN-1-A.md):** sete dessas famílias, 45 posições. Mais 27 tópicos, totalizando 254 em 115 fichas (508 posições). Restam 12 famílias sem tópicos, em 30 posições. A revisão das ligações e os testes com leitores continuam mesmo onde já há aprofundamento.
+**[Aprofundamento A](APROFUNDAMENTO-GN-1-A.md):** sete dessas famílias, 45 posições. Mais 27 tópicos, totalizando 254 em 115 fichas (508 posições). Restavam 12 famílias sem tópicos, em 30 posições.
+
+**[Aprofundamento B](APROFUNDAMENTO-GN-1-B.md):** essas 12 famílias receberam 38 tópicos. As 538 posições dão acesso a **Explore a família** (292 tópicos nas 127 fichas). Continuam sete posições sem ramo selecionado, em cinco famílias. O próximo recorte é rever essas cinco e as nove de um só termo, incluindo pistas rejeitadas ou ainda indiretas. A presença de tópicos não encerra a revisão das relações nem os testes com leitores.
 
 ### Procedimento dos blocos
 

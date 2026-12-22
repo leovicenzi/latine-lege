@@ -25,6 +25,8 @@ async function exercise(browser,width) {
     Array.from(verse.querySelectorAll('.word[data-tree]'),word=>word.textContent))),surfaces);
   assert.deepEqual(await page.locator('#word-trees').evaluate(template=>Array.from(template.content.children,verse=>
     Array.from(verse.children,card=>card.querySelector('figcaption i')?.textContent))),surfaces);
+  assert.ok(await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')].every(card=>
+    card.querySelector('.etym-topic a') && !card.querySelector('.etym-topic[open]'))),'cada ocorrência oferece aprofundamento opcional');
   assert.equal(await page.locator('#show-trees').isChecked(),false);
   await page.check('#show-trees');
   const marked = page.locator('#verse-8 .word[data-token="4"]');
@@ -75,7 +77,7 @@ async function exercise(browser,width) {
   assert.equal(await page.isVisible('#tree-overlay'),true);
   assert.deepEqual(await inanis.boundingBox(),before);
   assert.equal(new URL(page.url()).hash,'#Genesis/1/2/4');
-  assert.deepEqual(await page.locator('#tree-paint .tree-intermediary').allTextContents(),['inānīre','inānītiō']);
+  assert.deepEqual(await page.locator('#tree-paint .tree-intermediary').allTextContents(),['inānīre','inānītiō','exinānīre','inānitās']);
   assert.ok(await inanis.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}));
   assert.equal(requests.some(r=>r.includes('indices-data.js')),false);
   await inanis.focus();
@@ -195,6 +197,32 @@ async function compareReadings(browser,width) {
     assert.match(await panel.locator('.etym-focus').innerText(),reading);
     if (width<400) await page.tap('#toggle-support');
   }
+  for (const [verse,word,term,route] of [
+    [2,16,'traslado','ferō → trānsferre → trānslātus → traslado'],
+    [8,1,'advogado','vocō → advocāre → advocātus → advogado'],
+    [10,9,'marisco','mare → mar (g.-pt.) → mar → marisco'],
+    [11,5,'ervaçal','herba → erva → ervaçal'],
+    [11,5,'herbário','herba → herbārius → herbārium → herbário']
+  ]) {
+    await open(verse,word);
+    await page.locator('.tree-leaf').filter({hasText:term}).tap();
+    assert.equal(await page.locator('.tree-detail strong').textContent(),route);
+    await page.keyboard.press('Escape');
+  }
+  assert.match(await open(5,5),/acusativo plural/);
+  await page.locator('.tree-leaf').filter({hasText:'trevas'}).tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'tenebrae → tenebrās → tẽevras → trevas');
+  await page.tap('#tree-help');
+  const trevas = panel.locator('.etym-topic').filter({hasText:'De tenebrās a trevas'});
+  await trevas.locator('summary').tap();
+  assert.match(await trevas.innerText(),/galego-português tẽevras/);
+  assert.equal(await trevas.locator('a').filter({hasText:'Wiktionary · tẽevras'}).getAttribute('href'),
+    'https://en.wiktionary.org/wiki/t%E1%BA%BDevras#Old_Galician-Portuguese');
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/5/6');
+  assert.match(await panel.locator('.etym-focus').innerText(),/acusativo singular/);
+  assert.equal(await panel.locator('.etym-topic[open]').count(),0);
+  if (width<400) await page.tap('#toggle-support');
   await open(4,2);
   assert.equal(await page.locator('#word-tree .etym-side strong').textContent(),'wise');
   await page.locator('.tree-leaf').filter({hasText:'vídeo'}).tap();

@@ -4,7 +4,7 @@ Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavr
 
 **Leitor dos 73 livros da Vulgata.** Em Gênesis 1, os números abrem tradução própria e gramática dos 31 versículos; [todas as 538 ocorrências](pesquisa/ux-leitura/GN-1-26-31.md) abrem uma ficha com leitura contextual e fontes. Em 531 há pelo menos um ramo selecionado; nas outras sete a ficha explica a formação ou a dúvida sem inventar descendentes. Em Gn 1,27, abra a primeira ocorrência de *imáginem* e use **Sentido e fontes** para compará-la à segunda. As sete lições completas, com glosas e revisão, continuam em Gn 1,1–7. Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
-**Para seguir um ramo:** em Gn 1,5, toque em *véspere* e escolha *pipistrelle* para descobrir o que a tarde tem a ver com o nome de um morcego. Em **Sentido e fontes**, compare *véspere* com *mane*. [A primeira rodada de aprofundamento](pesquisa/ux-leitura/APROFUNDAMENTO-GN-1-A.md) reviu sete famílias em 45 posições, sem mudar o texto latino.
+**Para seguir um ramo:** em Gn 1,5, toque em *ténebras* e escolha *trevas* para ver a forma galego-portuguesa *tẽevras*. Em **Sentido e fontes**, compare *ténebras* com *Noctem*: o que recebe o nome está no plural, o nome dado no singular. **Explore a família** oferece [292 tópicos nas 127 famílias](pesquisa/ux-leitura/APROFUNDAMENTO-GN-1-B.md), sem interromper a leitura. No mesmo versículo, descubra [o que a tarde tem a ver com o nome de um morcego](pesquisa/ux-leitura/APROFUNDAMENTO-GN-1-A.md) em *véspere* → *pipistrelle*.
 
 ## Acessar pela internet
 
