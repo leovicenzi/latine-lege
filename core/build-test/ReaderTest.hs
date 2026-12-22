@@ -105,7 +105,8 @@ runReaderTests = do
       mutateTree "\"contrast\":\"semen\"" "\"contrast\":\" \""
       expect (assembleGuide corpus readings validated inventory base extension treeData early later)
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
-  assert "31 guide rows, 501 addressed trees" (either (const False) ((==31) . length) (asArray rows) && T.count "<figure" trees == 501)
+  assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
+    && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
   assert "itaque is a Latin compound, not a translation" (T.count "<strong lang=\"la\">itaque</strong>" trees == 6)
   let render = readerPageWithGuide (Just guide)
   page <- expect (render template corpus readings validated indexes frequency report grammar hashes)

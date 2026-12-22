@@ -46,6 +46,10 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **Entrega 5:** [Gn 1,20–25, viventes e bênção](GN-1-20-25.md). As 397 posições até Gn 1,25 têm ficha; no capítulo, 501/538, 495 com galho. Restam 37 em Gn 1,26–31.
 
+**Entrega 6:** [Gn 1,26–31 e auditoria do capítulo](GN-1-26-31.md). 538/538 com ficha, pista local e fontes; 531 com galho selecionado. As 23 novas famílias e oito anteriores com referências recuperadas trazem 67 tópicos novos. A cobertura por posição foi atingida. Continuam a revisão de cada ligação e os testes com leitores; 19 famílias ainda não têm tópicos em **Explore a família**.
+
+### Procedimento dos blocos
+
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.
 
 Em cada bloco da tabela, começar pelas famílias que voltam em mais de um versículo. Verificar todas as ocorrências relacionadas já neste capítulo; descontar as posições resolvidas de lotes futuros. Manter uma lista distinta para novas famílias e para novas posições de uma família conhecida. Não deduzir lemas por desinência, nem separar automaticamente *-que*.

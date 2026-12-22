@@ -108,8 +108,9 @@ async function check(browser,width,reducedMotion) {
   assert.equal(await page.textContent('#word-tree .etym-trunk p'),'diēs');
   await page.keyboard.press('Escape');
   await last.filter({hasText:/^valde$/}).click();
-  assert.equal(await page.isVisible('#tree-overlay'),false);
-  assert.match(await page.textContent('#gloss'),/ainda não preparada/);
+  assert.equal(await page.textContent('#word-tree .etym-trunk p'),'valdē');
+  assert.match(await page.textContent('#word-tree .etym-canopy'),/Sem descendente/);
+  assert.match(await page.textContent('#word-tree .etym-focus'),/modifica bona/);
   await page.keyboard.press('Escape');
   assert.ok(requests.every(request=>request.startsWith('file:')));
   assert.deepEqual(errors,[]);
@@ -122,7 +123,8 @@ async function check(browser,width,reducedMotion) {
     const plain=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width:320,height:740}});
     await plain.goto(url);
     const details=plain.locator('noscript section > details:has(> figure.etym-figure)');
-    assert.equal(await details.count(),501);
+    assert.equal(await details.count(),538);
+    assert.match(await details.last().locator(':scope > summary').textContent(),/sextus\./);
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');
       await summary.click();
@@ -136,5 +138,5 @@ async function check(browser,width,reducedMotion) {
     }
     await plain.close();
   } finally { await browser.close(); }
-  console.log('Árvore ancorada, nós intermediários compartilhados, ocorrência tardia, lacuna honesta, movimento reduzido e alternativa sem JS: OK.');
+  console.log('Árvore ancorada, nós intermediários compartilhados, fim do capítulo, ficha sem galho, movimento reduzido e alternativa sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

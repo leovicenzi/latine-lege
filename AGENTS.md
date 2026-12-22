@@ -1,6 +1,6 @@
 # Latine Lege — instruções de trabalho
 
-Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; há sete lições completas (Gn 1,1–7), tradução própria e construções nos 31 versículos de Gn 1, e árvores parciais por ocorrência. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
+Objetivo: ajudar falantes de português a aprender a ler latim em contexto. O leitor navega pelos 73 livros; há sete lições completas (Gn 1,1–7), tradução própria e construções nos 31 versículos de Gn 1, e fichas etimológicas nas 538 ocorrências. Nem toda ficha tem ramo selecionado; cobertura de posições não encerra a revisão das famílias. Leia README.md, docs/METODO.md e docs/PROVENIENCIA.md antes de ampliar o projeto.
 
 - Preserve as citações dos corpora, inclusive acentos e ligaturas. Registre correções em camada separada.
 - Separe Matos Soares, tradução/alinhamento próprios e interpretação. Nunca atribua glosas ao tradutor.

@@ -20,14 +20,16 @@ async function exercise(browser,width) {
   assert.deepEqual(await page.locator('.verse-words').allTextContents(),corpus);
   assert.equal(await page.isVisible('#previous-verse'),false);
   assert.equal(await page.isVisible('#next-verse'),false);
-  assert.equal(await page.locator('#reader-text .word[data-tree]').count(),501);
-  const firstTwentyFive = Array.from({length:25},(_,i)=>`#verse-${i+1} .word[data-tree]`).join(',');
-  assert.equal(await page.locator(firstTwentyFive).count(),397);
+  const surfaces = corpus.map(verse=>verse.split(/\s+/));
+  assert.deepEqual(await page.locator('#reader-text .verse-words').evaluateAll(verses=>verses.map(verse=>
+    Array.from(verse.querySelectorAll('.word[data-tree]'),word=>word.textContent))),surfaces);
+  assert.deepEqual(await page.locator('#word-trees').evaluate(template=>Array.from(template.content.children,verse=>
+    Array.from(verse.children,card=>card.querySelector('figcaption i')?.textContent))),surfaces);
   assert.equal(await page.locator('#show-trees').isChecked(),false);
   await page.check('#show-trees');
   const marked = page.locator('#verse-8 .word[data-token="4"]');
   assert.equal(await marked.evaluate(el=>getComputedStyle(el).textDecorationStyle),'dotted');
-  assert.equal(await page.locator('#verse-26 .word[data-token="3"]').evaluate(el=>el.hasAttribute('data-tree')),false);
+  assert.equal(await page.locator('#verse-31 .word').last().evaluate(el=>getComputedStyle(el).textDecorationStyle),'dotted');
   await page.uncheck('#show-trees');
   for (const [i,trunk] of [[5,'faciō · facere'],[6,'sum · esse'],[7,'vesper'],[9,'māne']]) {
     await page.locator(`#verse-8 [data-token="${i}"]`).evaluate(el=>{ el.scrollIntoView({block:'center'}); el.click(); });
@@ -171,9 +173,24 @@ async function compareReadings(browser,width) {
       [28,20,/ainda não decidiu/],[30,18,/sujeito de est/],[26,24,/move-se/],
       [8,12,/segundo dia/],[12,19,/preposição/],[9,15,/parte seca/],[10,4,/acusativo/],
       [11,2,/tempo de ait/],[11,11,/árvore viva/],[12,2,/produziu/],[12,17,/neutro/],
-      [26,20,/dativo/],[27,10,/de quem/],[29,18,/plural|várias árvores/]]) {
+      [26,20,/dativo/],[27,10,/de quem/],[29,18,/plural|várias árvores/],
+      [26,12,/dativo plural/],[28,17,/dativo ou ablativo/],[28,24,/Dativo ou ablativo/],
+      [30,3,/dativo plural/],[30,23,/Gerúndio/],[31,8,/modifica bona/],[31,17,/Ordinal/]]) {
     assert.match(await open(v,i),reading);
     await page.keyboard.press('Escape');
+  }
+  for (const [verse,start,end,companions,reading] of [
+    [27,6,9,['ad','suam:'],/Dei esclarece/],
+    [28,13,16,['eam,'],/deponente/],
+    [29,5,24,['dedi','herbam'],/Dativo de interesse/]
+  ]) {
+    await open(verse,start);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),companions);
+    await page.tap('#tree-help');
+    await panel.locator('[data-compare-word]').tap();
+    assert.equal(new URL(page.url()).hash,`#Genesis/1/${verse}/${end}`);
+    assert.match(await panel.locator('.etym-focus').innerText(),reading);
+    if (width<400) await page.tap('#toggle-support');
   }
   await open(22,6);
   await page.tap('#tree-help');
@@ -294,5 +311,5 @@ async function treeLayout(browser) {
     await plain.locator('.chapter-guide-static details').last().locator('summary').click();
     assert.match(await plain.locator('.chapter-guide-static details[open]').textContent(),/sexto dia/);
   } finally { await browser.close(); }
-  console.log('Leitor integrado: 31 apoios, 501 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
+  console.log('Leitor integrado: 31 apoios, 538 árvores, posição, consulta sem hover, capítulos posteriores e versão sem JS: OK.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -2,7 +2,7 @@
 
 Aprender a ler latim em contexto, combinando leitura contínua, apoio por palavra e recuperação ativa.
 
-**Leitor dos 73 livros da Vulgata.** Em Gênesis 1, os números abrem tradução própria e gramática dos 31 versículos; 501 das 538 ocorrências abrem uma ficha etimológica, incluindo [as 397 de Gn 1,1–25](pesquisa/ux-leitura/GN-1-20-25.md). Em seis delas, a ficha explica a formação ou a lacuna sem desenhar descendentes. Use «Sublinhar palavras com árvore» para identificá-las sem abrir cada palavra. As sete lições completas, com glosas e revisão, continuam em Gn 1,1–7. Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
+**Leitor dos 73 livros da Vulgata.** Em Gênesis 1, os números abrem tradução própria e gramática dos 31 versículos; [todas as 538 ocorrências](pesquisa/ux-leitura/GN-1-26-31.md) abrem uma ficha com leitura contextual e fontes. Em 531 há pelo menos um ramo selecionado; nas outras sete a ficha explica a formação ou a dúvida sem inventar descendentes. Em Gn 1,27, abra a primeira ocorrência de *imáginem* e use **Sentido e fontes** para compará-la à segunda. As sete lições completas, com glosas e revisão, continuam em Gn 1,1–7. Sem instalação, backend, fontes remotas, dependências de execução ou chamadas a modelos.
 
 ## Acessar pela internet
 
