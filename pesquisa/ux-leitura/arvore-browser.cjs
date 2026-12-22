@@ -131,7 +131,8 @@ async function check(browser,width,reducedMotion) {
     ]));
     assert.deepEqual([...new Set(linked.map(row=>row.join(' ')))].sort(),[
       'lenho -oso lenhoso','gênero -ico genérico','maior -ia maioria','semente -eiro sementeiro',
-      'sino -eta sineta','verde -ura verdura','genre empréstimo genre','juxtaposer empréstimo juxtapose'
+      'sino -eta sineta','verde -ura verdura','genre empréstimo genre','juxtaposer empréstimo juxtapose',
+      'video empréstimo vídeo','bonus empréstimo bônus','pipistrello empréstimo pipistrelle'
     ].sort());
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');

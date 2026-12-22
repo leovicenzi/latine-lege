@@ -40,12 +40,30 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       button.classList.toggle('through',button===leaf?.base);
       link?.classList.toggle('traced',i===selected);
     });
+    describe(detail,leaf);
+    highlight();
+  }
+  function describe(container,leaf) {
     const title = document.createElement('strong'), line = document.createElement('span');
     const focus = tree.querySelector('.etym-focus');
     title.textContent = leaf ? leaf.route : focus ? focus.querySelector('strong').textContent : lemma;
     line.textContent = leaf ? leaf.relation : focus ? focus.querySelector('span').textContent : leaves.length ? 'Escolha uma folha para seguir o ramo.' : '';
-    detail.replaceChildren(title,line);
-    highlight();
+    container.replaceChildren(title,line);
+  }
+  // A selected route can wrap more than the initial reading. Measure once at placement,
+  // without changing the live status or moving the tree when a leaf is selected.
+  function tallestDetail() {
+    const probes = [null,...leaves].map(leaf=>{
+      const probe = document.createElement('div');
+      probe.className = detail.className;
+      probe.style.cssText = 'position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none';
+      describe(probe,leaf);
+      return probe;
+    });
+    overlay.append(...probes);
+    const height = Math.max(...probes.map(el=>el.offsetHeight));
+    probes.forEach(el=>el.remove());
+    return height;
   }
   function prepare(li) {
     const steps = li.dataset.path ? li.dataset.path.split('|') : [];
@@ -218,7 +236,8 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     const above = r.top-start > limit-r.bottom;
     const room = Math.max(0,above ? r.top-start : limit-r.bottom);
     overlay.classList.toggle('short-tree',Boolean(column && room<250));
-    const total = tree.offsetHeight+detail.offsetHeight+actions.offsetHeight;
+    const description = column && fixed && top>=start ? tallestDetail() : detail.offsetHeight;
+    const total = tree.offsetHeight+description+actions.offsetHeight;
     // At a viewport edge use the larger free side, never scroll the reader to fit the drawing.
     const dock = column && (top<start || top+total>limit);
     // In the research reader the entire verse stays exposed for comparison.

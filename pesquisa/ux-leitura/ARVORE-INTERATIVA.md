@@ -25,6 +25,12 @@ Oito vínculos em sete fichas (18 posições). Reutilização das consultas regi
 - [Gn 1,14–19](GN-1-14-19-CONSULTAS.tsv): Priberam, *sineta* (o pequeno sino) e *maioria*. [Contrastes](CONTRASTES-GN-1-CONSULTAS.tsv): Priberam, *sementeiro*.
 - [Gn 1,20–25](GN-1-20-25-CONSULTAS.tsv): `omnis:1–5`, com o dativo latino, o francês e a abreviação inglesa separados.
 
+### Rotas longas e painel móvel
+
+O [aprofundamento de sete famílias](APROFUNDAMENTO-GN-1-A.md) acrescentou três pares por empréstimo: EN *video* → PT *vídeo*, EN *bonus* → PT *bônus* e IT *pipistrello* → FR *pipistrelle*. No último, com a nova ficha e o JS de `0ff5b85`, em Chromium a 320 × 680, *véspere* 12 px abaixo do centro, o botão terminava em 594,6 px antes da escolha e em 621,6 px depois, sob o painel que começa em 611 px.
+
+Com painel fixo e espaço acima da linha para a copa, `tallestDetail()` mede a leitura local e os percursos possíveis em elementos temporários invisíveis, fora de `role=status`. A decisão de encaixar ou não a árvore já considera o maior deles. No mesmo teste, o botão termina em 323,7 px antes e depois. Essa medição ocorre na abertura e na mudança de largura, não ao escolher a folha, rolar ou mudar apenas a altura do navegador. O teste verifica a área clicável dos dois botões junto à borda inferior e a estabilidade do modo de exibição.
+
 ## Leituras que orientaram a decisão
 
 - [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.

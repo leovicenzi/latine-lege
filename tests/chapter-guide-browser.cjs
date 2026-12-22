@@ -117,9 +117,12 @@ async function compareReadings(browser,width) {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
-  async function open(verse,word) {
+  async function open(verse,word,offset=0) {
     const trigger = page.locator(`#verse-${verse} [data-token="${word-1}"]`);
-    await trigger.evaluate(el=>el.scrollIntoView({block:'center'}));
+    await trigger.evaluate((el,dy)=>{
+      el.scrollIntoView({block:'center'});
+      if (dy) window.scrollBy(0,-dy);
+    },offset);
     const before = await trigger.boundingBox();
     await trigger.tap();
     assert.deepEqual(await trigger.boundingBox(),before);
@@ -192,6 +195,50 @@ async function compareReadings(browser,width) {
     assert.match(await panel.locator('.etym-focus').innerText(),reading);
     if (width<400) await page.tap('#toggle-support');
   }
+  await open(4,2);
+  assert.equal(await page.locator('#word-tree .etym-side strong').textContent(),'wise');
+  await page.locator('.tree-leaf').filter({hasText:'vídeo'}).tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'videō → video (EN) → vídeo (PT)');
+  await page.tap('#tree-help');
+  const video = panel.locator('.etym-topic').filter({hasText:'Um vídeo é'});
+  assert.equal(await panel.locator('.etym-topic[open]').count(),0);
+  await video.locator('summary').tap();
+  assert.match(await video.innerText(),/audio como modelo/);
+  assert.deepEqual(await video.locator('a[target=_blank][rel=noopener]').allTextContents(),[
+    'Wiktionary · videō e perfeito','American Heritage · video','Priberam · vídeo'
+  ]);
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/4/9');
+  assert.match(await panel.locator('.etym-focus').innerText(),/separou a luz/);
+  assert.equal(await panel.locator('.etym-topic[open]').count(),0);
+  if (width<400) await page.tap('#toggle-support');
+  await open(7,10);
+  await page.tap('#tree-help');
+  await panel.locator('[data-compare-word]').filter({hasText:'Acima'}).tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/7/16');
+  assert.match(await panel.locator('.etym-focus').innerText(),/Super com acusativo/);
+  if (width<400) await page.tap('#toggle-support');
+  await open(5,9,12);
+  const docked = await page.locator('#tree-overlay.docked').count();
+  await page.locator('.tree-leaf').filter({hasText:'pipistrelle'}).tap();
+  assert.equal(await page.locator('#tree-overlay.docked').count(),docked);
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'vesper → vespertīliō → vipistrello → pipistrello (IT) → pipistrelle (FR)');
+  assert.equal(await page.locator('.tree-intermediary.traced').count(),2);
+  // A long selected path must not push even the bottom of either action under the fixed panel.
+  assert.ok(await page.locator('#tree-actions button').evaluateAll(buttons=>buttons.every(button=>{
+    const r = button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(r.left+r.width/2,r.bottom-3));
+  })),`controles após selecionar pipistrelle em ${width}px`);
+  await page.tap('#tree-help');
+  await panel.locator('[data-compare-word]').tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/5/11');
+  assert.match(await panel.locator('.etym-focus').innerText(),/dies unus/);
+  if (width<400) await page.tap('#toggle-support');
+  assert.match(await open(4,7),/feminino singular/);
+  await page.keyboard.press('Escape');
+  assert.match(await open(31,9),/neutro plural/);
+  assert.deepEqual(await page.locator('.read-together').allTextContents(),['erant','valde']);
+  await page.keyboard.press('Escape');
   await open(11,11);
   const pair = page.locator('#word-tree .tree-pair');
   const base = pair.locator('button').first(), child = pair.locator('button').last();
