@@ -209,6 +209,31 @@ async function compareReadings(browser,width) {
     assert.equal(await page.locator('.tree-detail strong').textContent(),route);
     await page.keyboard.press('Escape');
   }
+  await open(2,2);
+  assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['Tu autem… (lat.)']);
+  for (const [lang,term,description] of [['ca','tuàutem',/catalão · dialetal/],['fr','tu autem',/francês · expressão antiga/]]) {
+    await page.locator(`.tree-leaf:has([lang=${lang}])`).tap();
+    assert.equal(await page.locator('.tree-detail strong').textContent(),`autem → Tu autem… (lat.) → ${term}`);
+    assert.match(await page.locator('.tree-detail').innerText(),description);
+    assert.equal(await page.locator('.tree-intermediary.traced').count(),1);
+  }
+  await page.keyboard.press('Escape');
+  assert.match(await open(12,17),/lignum, neutro/);
+  assert.deepEqual(await page.locator('.tree-leaf strong[lang=sc]').allTextContents(),['uniskis','unukis']);
+  assert.equal(await page.locator('.tree-intermediary').count(),0);
+  await page.locator('.tree-leaf').filter({hasText:'unukis'}).tap();
+  assert.match(await page.locator('.tree-detail').innerText(),/sardo · logudorês antigo/);
+  await page.tap('#tree-help');
+  const logudorese = panel.locator('.etym-topic').filter({hasText:'Onde reaparece o composto?'});
+  await logudorese.locator('summary').tap();
+  assert.equal(await logudorese.locator('a').filter({hasText:'6968'}).getAttribute('href'),
+    'https://archive.org/download/romanischesetymo00meyeuoft/page/522.jpg');
+  if (width<400) await page.tap('#toggle-support');
+  for (const [verse,word] of [[11,21],[29,18],[21,10],[31,8]]) {
+    await open(verse,word);
+    assert.equal(await page.locator('.tree-leaf').count(),0,'um parente da base não é descendente da forma inteira');
+    await page.keyboard.press('Escape');
+  }
   assert.match(await open(5,5),/acusativo plural/);
   await page.locator('.tree-leaf').filter({hasText:'trevas'}).tap();
   assert.equal(await page.locator('.tree-detail strong').textContent(),'tenebrae → tenebrās → tẽevras → trevas');

@@ -115,6 +115,12 @@ runReaderTests = do
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
     && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
   assert "itaque is a Latin compound, not a translation" (T.count "<strong lang=\"la\">itaque</strong>" trees == 6)
+  assert "both autem occurrences lead through a Latin phrase to Catalan and French"
+    (T.count "<strong lang=\"ca\">tuàutem</strong>" trees == 2
+      && T.count "<strong lang=\"fr\">tu autem</strong>" trees == 2
+      && T.count "data-path=\"Tu autem… (lat.)\"" trees == 4)
+  assert "Sardinian forms of the distributive remain parallel"
+    (all (\word -> T.count ("<strong lang=\"sc\">" <> word <> "</strong>") trees == 1) ["uniskis","unukis"])
   let render = readerPageWithGuide (Just guide)
   page <- expect (render template corpus readings validated indexes frequency report grammar hashes)
   (before,boot,after) <- expect (splitBootstrap page)

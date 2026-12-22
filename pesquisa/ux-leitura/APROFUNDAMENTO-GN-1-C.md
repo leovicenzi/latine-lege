@@ -1,0 +1,51 @@
+# Gn 1 · o que fazer com uma árvore sem galhos?
+
+Revisão sobre `9f41147` das cinco fichas então sem ramo selecionado. Em **três das sete posições** foi possível acrescentar ramos: uma expressão latina retomada em duas línguas e duas formas históricas de um distributivo. Nas outras quatro, a melhor pista continua sendo ler a construção e reconhecer os parentes dos componentes. **Seis novos tópicos** ao todo. Não houve nova atribuição de lema ou nova decisão gramatical.
+
+## *Autem*: duas palavras passam juntas
+
+Abra *autem* em Gn 1,2 (2:2) e depois em 1,14 (14:2). *Terra autem* retoma a terra; *Dixit autem* introduz uma fala. Confira a posição de *autem* depois de *Tu* em Mt 6,6. Essa frase do Evangelho não é a fonte da oração do breviário. É a fórmula litúrgica, e não uma suposta descendência de ‘porém’, que explica a bifurcação **Tu autem… (lat.)** na copa.
+
+- **Francês histórico**: o [Dictionnaire du Moyen Français](https://www.cnrtl.fr/definition/dmf/tu%20autem) registra o substantivo masculino *tu autem*, ponto essencial de uma questão. Remete a *Tu autem, Domine, miserere nobis* e cita exemplos em francês médio. A [Académie, 4ª edição](https://www.cnrtl.fr/definition/academie4/tu%20autem), descreve o uso familiar e o empréstimo latino. Não inferimos uso corrente. O [Littré](https://www.littre.org/definition/tu%20autem) dá o mesmo início mas termina a fórmula em *mei*, não *nobis*; não uniformizamos os testemunhos. A exibição de Littré pelo CNRTL não é outra obra. A rota específica de etimologia do CNRTL retornou uma página sem conteúdo; a tentativa anterior com `%2520` tampouco testava o espaço de `tu%20autem` corretamente.
+- **Catalão**: o [Gran diccionari de la llengua catalana](https://www.diccionari.cat/GDLC/tuautem) relaciona *tuàutem* à fórmula e registra o sentido dialetal de conjunto de coisas. O [Diccionari català-valencià-balear](https://dcvb.iec.cat/results.asp?word=tuautem) também registra o sentido de pessoa ou coisa principal num assunto, usos regionais e a variante *tuàltem*. A forma aglutinada catalã não é intermediária do francês. As páginas com e sem acento que devolvem a mesma entrada não são confirmações independentes.
+- **Limites**: os relatos de fontes litúrgicas são indiretos. A URL tentada em Divinum Officium não foi usada. O DCVB dá como equivalente castelhano *tuáutem*, mas isso não demonstra, por si, a via espanhola. O acesso ao DLE foi bloqueado. A semelhança com o inglês de gíria *autem* ‘igreja’ também não basta; o próprio Wiktionary aventa outra origem. Permanecem separados o parentesco proposto com *aut* e os caminhos portugueses de *porém* e *ora*.
+
+## *Unumquódque*: ler de uma coluna à outra
+
+Em Gn 1,12 (12:17), *lignúmque* e *unumquódque* parecem acabar da mesma forma. Só no primeiro caso se acrescenta ‘e’. O segundo distribui a afirmação por cada árvore. Em Gn 11,7, *unusquísque* é sujeito de *áudiat*. A comparação distingue a mudança dos dois elementos de um simples acréscimo de *-que*.
+
+1. A [pista no Wiktionary](https://en.wiktionary.org/wiki/unusquisque#Latin) dá *uniskis* e *unukis* como continuadores e remete a Bonfante, p. 100, obra não examinada diretamente. O alvo de *uniskis* não tinha seção sarda: só o plural inglês de *uniski*, que nada demonstra aqui. *Unukis* era um link sem verbete. A volta pelos dois links, sozinha, não confirma nem refuta a pista.
+2. No [exemplar digital de W. Meyer-Lübke](https://archive.org/details/romanischesetymo00meyeuoft), *Romanisches etymologisches Wörterbuch*, o OCR localizou a passagem, mas errou o cabeçalho de *quisque*. Conferência **visual**: [p. 522](https://archive.org/download/romanischesetymo00meyeuoft/page/522.jpg), nº 6968, último verbete na coluna esquerda. A abreviação *Zssg.* introduz a continuação no alto da direita, onde se leem *alog. uniskis, unukis*. Conferidas também [p. XX](https://archive.org/download/romanischesetymo00meyeuoft/page/n23.jpg), *log.* = *logudoresisch*, e [p. XXII](https://archive.org/download/romanischesetymo00meyeuoft/page/n25.jpg), *a.* = *alt*, *Zssg.* = *Zusammensetzung*. O ano de catálogo do volume não data os vocábulos.
+3. O dicionário registra as formas entre os compostos de *quisque*; a associação específica com *ūnusquisque* é explícita na primeira fonte. Não se afirma que as duas fontes sejam independentes, que as formas ocorram hoje ou que uma derive da outra. A remissão **SBPhHKlAWWien CXLV, 5, 41** do dicionário continua indireta. Falta conferir as grafias nos documentos sardos e a análise nessa publicação. A copa identifica as duas como formas de logudorês antigo, sem atribuí-las ao neutro bíblico em particular.
+
+## Quatro posições em que mantivemos a copa vazia
+
+| Posições | Nova releitura | O que não vira ramo |
+|---|---|---|
+| 11:21, 29:18 · *semetípso*, *semetípsis* | Compare *in* + ablativo com o objeto em *semetípsum exinanívit* (Fl 2,7). Retome *inánis* em Gn 1,2. | O português *se* e as propostas para *mesmo* iluminam partes diferentes da expressão. O acusativo também não é um descendente. |
+| 21:10 · *motábilem,* | O que *vivéntem atque motábilem* exprime por adjetivos, *quod movétur* e *quæ movéntur* retomam quanto ao movimento por verbos (26,28). | PT *móvel* remonta a *mōbilis*, ligado a *moveō*, e *imóvel* a *immōbilis*. *Mōtābilis* passa por *mōtō*. O neutro *mōtābile* é flexão. As buscas latinas por *motabilitas* e *motabiliter* devolveram em Lewis & Short apenas vizinhos. |
+| 31:8 · *valde* | Compare *valde bona* com *dives valde* (Gn 13,2) e o verbo intensificado em *timuerúntque omnes viri valde* (20,8). | Os graus *valdius* e *valdissimē* listados no Wiktionary não demonstram novas linhas de transmissão. As tentativas com *pervalde* e *praevalde* não forneceram o verbete exato em Lewis & Short. |
+
+As passagens bíblicas foram conferidas na transcrição do projeto. O [arquivo editorial](../../editorial/apoio-gn-1/arvores-gn-1.json) associa as referências lexicais a cada tópico. Uma consulta infrutífera não demonstra inexistência.
+
+## Registro e resultado
+
+[Consultas e releituras](APROFUNDAMENTO-GN-1-C-CONSULTAS.tsv), 22 de dezembro de 2026 UTC, sem horários individuais de exame. As linhas de apoio mapeiam os **25 índices locais** dos tópicos novos ou revistos; o registro não duplica todas as fontes antigas das cinco fichas. A ordem não é uma cronologia. As chaves de pesquisa podem incluir grafias de teste ou erros de codificação, como o espaço duplamente codificado; a URL solicitada permanece no registro.
+
+- 131 requisições: 62 HTTP 200, 16 HTTP 403, 45 HTTP 404, uma HTTP 429 e sete sem resposta HTTP registrada (`000`, sem corpo). Interrompida a consulta à API de livros após 429. Du Cange não foi examinado.
+- Entre as respostas 200: 15 apoios, 16 sem entrada exata, 26 examinadas sem uso na ficha, duas apenas obtidas, um catálogo, um OCR de descoberta e um XML parcial. O XML de 11.876.382 bytes ficou incompleto em relação ao tamanho informado nos metadados e não sustenta nenhuma leitura. A imagem de cada página examinada tem hash próprio.
+- Dez apoios em cache das rodadas anteriores. SHA-256 verifica os corpos locais, não a interpretação, a proveniência histórica ou a idade de uma palavra. A URL de rede é a solicitada, não garantia da última após redirecionamento. Não se redistribuíram as páginas externas.
+
+A [matriz](CONTRASTES-GN-1.md#matriz-calculada-sem-segunda-transcrição) preservou integralmente 531 linhas fora do lote e, nas outras sete, todas as colunas exceto seleção de ramo ou fontes. **534/538 com ramo**, 538 com apoio, fontes e aprofundamento opcional. **298 tópicos, 496 termos selecionáveis, 1.201 remissões a 1.138 URLs sem fragmento** nas 127 fichas. O total de tópicos não conta repetições por versículo.
+
+O renderizador Haskell aceita também `ca` e `sc`. Testes conferem a bifurcação francesa e catalã, as duas formas sardas paralelas, o vínculo com a p. 522, as quatro posições sem galhos e a leitura das 538 figuras. Verificação em Chromium local e por Wi-Fi com as quatro novas folhas em 320 × 550, 320 × 680, 375 × 812 e 1280 × 900: sem deslocamento relativo ao rolar nem mudança de encaixe. Isso não certifica o comportamento em todos os aparelhos.
+
+## Triagem para a próxima rodada · fora das contagens acima
+
+As nove famílias de um termo cobrem 24 posições. O primeiro passo é conferir *ac/atque* (14:12, 18:4, 18:9, 21:9), *étiam* (20:2) e *ita* (7:20, 9:19, 11:28, 15:12, 24:22, 30:27). O OCR já consultado levou a mais três verbetes. [Registro separado de triagem](TRIAGEM-AC-ETIAM-ITA-CONSULTAS.tsv): 18 requisições em 22 de dezembro de 2026 UTC, 17 HTTP 200 e uma 404. Sem horários individuais de exame. As notas seguintes ainda não são ramos publicados.
+
+- **Ac dentro de um número**. Meyer-Lübke, [p. 5, nº 57](https://archive.org/download/romanischesetymo00meyeuoft/page/5.jpg), cita *diciassette*. A Treccani remete [diciassette](https://www.treccani.it/vocabolario/diciassette/) a *decem ac septem*, [diciannove](https://www.treccani.it/vocabolario/diciannove/) a *decem ac novem*, mas [diciotto](https://www.treccani.it/vocabolario/diciotto/) a *decem octo*. Comparar o Priberam: *dez + e + sete* e *dez + e + nove*, mesmo nas grafias com **a**. Não deduzir uma passagem de *ac* ao português. Em Gn 47,28, a própria transcrição usa *decem et septem annis*. Em 11,25, *centum decem et novem annis* inclui uma centena. O ponto de partida da releitura continua sendo *diem ac noctem*.
+- **Etiam**. [P. 223, nº 2921](https://archive.org/download/romanischesetymo00meyeuoft/page/223.jpg). A [Treccani](https://www.treccani.it/vocabolario/eziandio/) corrobora *etiam* + *diu* no italiano antigo *eziandio*. Reforço para o ramo existente, não outra folha.
+- **Ita**. [P. 328, nº 4554](https://archive.org/download/romanischesetymo00meyeuoft/page/328.jpg): conferir a forma dialetal impressa *kosita*, as convenções do autor e a remissão a *AGlItal.* XV, 283 antes de propor qualquer ligação. O espanhol *cosita* não confirma nada sobre esse percurso.
+
+Depois: *quod* (seis posições com função de conector, em contraste com o relativo de 26), *quoque* (duas), *animans* (duas), *pomifer*, *volucris* e *vescor* (uma cada). A prioridade é ajudar a reconhecer usos no texto, sem exigir quantidade mínima de ramos.

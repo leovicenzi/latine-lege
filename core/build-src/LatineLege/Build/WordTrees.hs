@@ -133,7 +133,9 @@ renderTree surface contextual focus card = do
           pure (c,t,k,steps)
         _ -> Left "Galho inválido"
       unless (all (not . T.null . T.strip) [term,kind]) (Left "Árvore: termo ou descrição vazios")
-      name <- maybe (Left "Língua não prevista") Right $ lookup code [("la","latim"),("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano"),("en","inglês"),("ro","romeno")]
+      name <- maybe (Left "Língua não prevista") Right $ lookup code [("la","latim"),("pt","português"),("gl","galego"),
+        ("es","espanhol"),("ca","catalão"),("fr","francês"),("it","italiano"),("sc","sardo"),
+        ("en","inglês"),("ro","romeno")]
       let relation = if null steps then "" else "<small class=\"etym-via\">via " <> escapeHTML (T.intercalate " → " steps) <> "</small>"
           html = "<strong lang=\"" <> code <> "\">" <> escapeHTML term <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation
       pure (code,term,steps,html)

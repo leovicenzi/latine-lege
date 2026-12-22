@@ -50,7 +50,9 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento A](APROFUNDAMENTO-GN-1-A.md):** sete dessas famílias, 45 posições. Mais 27 tópicos, totalizando 254 em 115 fichas (508 posições). Restavam 12 famílias sem tópicos, em 30 posições.
 
-**[Aprofundamento B](APROFUNDAMENTO-GN-1-B.md):** essas 12 famílias receberam 38 tópicos. As 538 posições dão acesso a **Explore a família** (292 tópicos nas 127 fichas). Continuam sete posições sem ramo selecionado, em cinco famílias. O próximo recorte é rever essas cinco e as nove de um só termo, incluindo pistas rejeitadas ou ainda indiretas. A presença de tópicos não encerra a revisão das relações nem os testes com leitores.
+**[Aprofundamento B](APROFUNDAMENTO-GN-1-B.md):** essas 12 famílias receberam 38 tópicos. As 538 posições dão acesso a **Explore a família** (292 tópicos nas 127 fichas). Restavam sete posições sem ramo selecionado em cinco famílias.
+
+**[Aprofundamento C](APROFUNDAMENTO-GN-1-C.md):** reexame das cinco famílias. *Autem* e *ūnusquisque* ganharam ramos em três posições. São 534 posições com ramo selecionado e quatro com explicação sem ramo. Mais seis tópicos, total de 298. Próximo recorte: as nove famílias com um único termo, em 24 posições. A presença de tópicos não encerra a revisão das relações nem os testes com leitores.
 
 ### Procedimento dos blocos
 
