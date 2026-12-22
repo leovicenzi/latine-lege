@@ -13,6 +13,18 @@ Revisão de interface, 21 dez. 2026. Base para comparação: `7b48c05`. O objeti
 
 **Interação:** toque ou Enter na palavra; Tab alcança a primeira folha. Enter ou Espaço marca uma folha; repetir o comando desfaz a seleção. Esc ou **Recolher árvore** devolve o foco à palavra. **Sentido e fontes** abre a ficha existente; F2 continua reservado aos índices. A seleção é descartada ao fechar. A versão de pesquisa mantém a exposição do versículo inteiro, e suas figuras sem JS não são convertidas em botões.
 
+## Uma base, duas etapas selecionáveis
+
+Revisão sobre `3316c8d`. Em Gn 1,11.11, *lignum* é a árvore viva. No ramo português, *lenho* é a madeira. Em vez de imprimir *lenho* como folha e repeti-lo como intermediário, uma única base sustenta *lenhoso*. A seta sobe da base para o resultado e indica **-oso**. Selecionar o resultado destaca também a base, sem pressionar dois botões. O texto explicita *lenho + -oso*; *lenha* e *lignina* continuam em outro caminho, por *ligna*. O mesmo desenho vale para *lignúmque* e *ligna*. No protótipo sem JS lê-se de cima para baixo, na ordem base, vínculo, resultado.
+
+Em `branches`, uma lista continua sendo uma folha independente. Um objeto reúne dois termos: `{base, suffix, derived}` para sufixação na mesma língua ou `{base, loan}` para empréstimo entre línguas. Só a base recebe etapas anteriores. Ambos contam no limite de cinco termos. Não se infere o vínculo pelo nome: *genre* francês e inglês são duas etapas, e *animal* latino e português também precisam de distinção. O francês *omnibus* fica uma vez na bifurcação dos percursos de *ônibus* e *bus*, não como terceira ponta. A ficha discrimina o que cada fonte diz sobre a via francesa.
+
+Oito vínculos em sete fichas (18 posições). Reutilização das consultas registradas, sem novas datas de exame:
+
+- [Gn 1,8–13](GN-1-8-13-CONSULTAS.tsv): Priberam, *lenhoso*, *verdura*, *genérico*; TLFi e American Heritage, *genre* e *juxtaposer → juxtapose*.
+- [Gn 1,14–19](GN-1-14-19-CONSULTAS.tsv): Priberam, *sineta* (o pequeno sino) e *maioria*. [Contrastes](CONTRASTES-GN-1-CONSULTAS.tsv): Priberam, *sementeiro*.
+- [Gn 1,20–25](GN-1-20-25-CONSULTAS.tsv): `omnis:1–5`, com o dativo latino, o francês e a abreviação inglesa separados.
+
 ## Leituras que orientaram a decisão
 
 - [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.
@@ -22,6 +34,6 @@ Revisão de interface, 21 dez. 2026. Base para comparação: `7b48c05`. O objeti
 
 ## Verificação e limites
 
-`node tests/chapter-guide-browser.cjs` usa Chromium offline. Confere a ação de recolher nas 333 posições a 320, 375, 420, 520 e 1280 px; na primeira ocorrência de cada tronco verifica retângulos de folhas e intermediários. Exercita a distinção *inane/inanição* por teclado e *apelido* por toque em 375 × 550. Isso não mede toda interseção entre curvas e texto, nem cobre todas as preferências de fonte, zoom, navegação por leitor de tela ou navegadores. O teste de pesquisa `pesquisa/ux-leitura/arvore-browser.cjs` também cobre animação reduzida e figuras estáticas após reconstruir o protótipo.
+`node tests/chapter-guide-browser.cjs` usa Chromium offline. Confere a ação de recolher nas 538 posições a 320, 375, 420, 520 e 1280 px; na primeira ocorrência de cada tronco verifica retângulos de folhas, vínculos e intermediários. Verifica *lenho → lenhoso* por toque e teclado, a diferença entre sufixo e empréstimo e a ausência de rótulos intermediários idênticos às folhas. Exercita a distinção *inane/inanição* por teclado e *apelido* por toque em 375 × 550. Isso não mede toda interseção entre curvas e texto, nem cobre todas as preferências de fonte, zoom, navegação por leitor de tela ou navegadores. O teste de pesquisa `pesquisa/ux-leitura/arvore-browser.cjs` também cobre animação reduzida e figuras estáticas após reconstruir o protótipo.
 
 Próximo teste humano: abrir *inánis* sem instrução sobre as folhas, explicar qual forma passa por *inānītiō*, distinguir relação lexical de tradução, fechar e continuar a frase. Repetir com *médio* e comparar *meio* com *mediano*. Registrar se a pessoa localiza a palavra, descobre o gesto, lê a ressalva e volta à linha certa; não interpretar um toque como prova de aprendizagem.

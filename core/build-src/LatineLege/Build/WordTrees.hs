@@ -67,7 +67,8 @@ renderTree surface contextual focus card = do
   fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences","focus","explore","contrast"] card
   trunk <- textField fs "trunk"
   note <- textField fs "note"
-  branches <- required fs "branches" >>= asArray >>= mapM branch
+  groups <- required fs "branches" >>= asArray >>= mapM branch
+  let branches = map snd groups
   roots <- required fs "roots" >>= asArray >>= mapM root
   gap <- maybe (Right "Origem remota em aberto nesta árvore") asText (lookup "gap" fs)
   lateral <- maybe (Right "") side (lookup "side" fs)
@@ -84,7 +85,7 @@ renderTree surface contextual focus card = do
           <> "</p><ul>" <> T.concat [refs !! (i-1) | i <- ids] <> "</ul></details>")
       _ -> Left "Árvore: aprofundamento sem título, texto ou referências"
   let n = length branches
-  unless (n <= 5 && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo cinco galhos e ramo lateral com uma raiz explícita")
+  unless (sum (map fst groups) <= (5 :: Int) && (T.null lateral || length roots == 1)) (Left "Árvore: no máximo cinco galhos e ramo lateral com uma raiz explícita")
   let heading = "<figcaption>Árvore etimológica · <i lang=\"la\">" <> escapeHTML surface <> "</i></figcaption>"
       canopy = "<div class=\"etym-canopy\">" <> (if null branches
         then "<p class=\"etym-unknown\">Sem descendente românico selecionado</p>"
@@ -100,21 +101,42 @@ renderTree surface contextual focus card = do
   pure $ "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
     <> reading <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> T.concat topics <> links <> "</figure>"
   where
+    -- A named base can itself be selected. Never infer an edge from identical spellings.
+    branch value@(Object _) = do
+      obj <- objectFields ["base"] ["derived","suffix","loan"] value
+      (code,term,steps,baseHTML) <- required obj "base" >>= leaf
+      (label,childHTML) <- case (lookup "derived" obj,lookup "suffix" obj,lookup "loan" obj) of
+        (Just result,Just (String suffix),Nothing)
+          | Just ending <- T.stripPrefix "-" suffix, not (T.null (T.strip ending)) -> do
+              (target,word,via,html) <- leaf result
+              unless (null via && target == code && word /= term) (Left "Árvore: derivação por sufixo inválida")
+              pure (suffix,html)
+        (Nothing,Nothing,Just result) -> do
+          (target,_,via,html) <- leaf result
+          unless (null via && target /= code) (Left "Árvore: empréstimo entre línguas inválido")
+          pure ("empréstimo",html)
+        _ -> Left "Árvore: ligação lexical inválida"
+      let link = "<div class=\"etym-next\"><b class=\"etym-link\">" <> escapeHTML label <> "</b>" <> childHTML <> "</div>"
+      pure (2,group steps (baseHTML <> link))
     branch value = do
+      (_,_,steps,html) <- leaf value
+      pure (1,group steps html)
+    group steps html = "<li data-path=\"" <> escapeHTML (T.intercalate "|" steps) <> "\">" <> html <> "</li>"
+    leaf value = do
       parts <- asArray value
-      case parts of
-        [String code,String term,String kind] -> leaf code term kind []
-        [String code,String term,String kind,Array path] -> do
+      (code,term,kind,steps) <- case parts of
+        [String c,String t,String k] -> pure (c,t,k,[])
+        [String c,String t,String k,Array path] -> do
           steps <- mapM asText path
           unless (length steps <= 2 && all (\s -> not (T.null s) && not (T.isInfixOf "|" s)) steps)
             (Left "Árvore: caminho intermediário inválido")
-          leaf code term kind steps
+          pure (c,t,k,steps)
         _ -> Left "Galho inválido"
-    leaf code term kind steps = do
+      unless (all (not . T.null . T.strip) [term,kind]) (Left "Árvore: termo ou descrição vazios")
       name <- maybe (Left "Língua não prevista") Right $ lookup code [("la","latim"),("pt","português"),("gl","galego"),("es","espanhol"),("fr","francês"),("it","italiano"),("en","inglês"),("ro","romeno")]
       let relation = if null steps then "" else "<small class=\"etym-via\">via " <> escapeHTML (T.intercalate " → " steps) <> "</small>"
-      pure $ "<li data-path=\"" <> escapeHTML (T.intercalate "|" steps) <> "\"><strong lang=\"" <> code <> "\">" <> escapeHTML term
-        <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation <> "</li>"
+          html = "<strong lang=\"" <> code <> "\">" <> escapeHTML term <> "</strong><span>" <> name <> " · " <> escapeHTML kind <> "</span>" <> relation
+      pure (code,term,steps,html)
     side value = do
       parts <- asArray value >>= mapM asText
       case parts of

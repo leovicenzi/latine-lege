@@ -192,6 +192,36 @@ async function compareReadings(browser,width) {
     assert.match(await panel.locator('.etym-focus').innerText(),reading);
     if (width<400) await page.tap('#toggle-support');
   }
+  await open(11,11);
+  const pair = page.locator('#word-tree .tree-pair');
+  const base = pair.locator('button').first(), child = pair.locator('button').last();
+  assert.deepEqual(await pair.locator('strong').allTextContents(),['lenho','lenhoso']);
+  assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['ligna']);
+  assert.equal(await pair.locator('.etym-link').textContent(),'-oso');
+  assert.ok((await child.boundingBox()).y < (await base.boundingBox()).y);
+  await base.tap();
+  assert.match(await page.locator('.tree-detail').innerText(),/Com -oso, forma lenhoso/);
+  if (width===1280) {
+    await base.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await child.evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Enter');
+  } else await child.tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'lignum → lenho → lenhoso');
+  assert.match(await page.locator('.tree-detail span').textContent(),/lenho \+ -oso/);
+  assert.equal(await pair.locator('.through,.etym-link.traced').count(),2);
+  assert.equal(await page.locator('.tree-intermediary.traced').count(),0);
+  assert.equal(await base.getAttribute('aria-pressed'),'false');
+  assert.equal(await child.getAttribute('aria-pressed'),'true');
+  await child.tap();
+  assert.equal(await pair.locator('.through,.traced,[aria-pressed=true]').count(),0);
+  assert.match(await page.locator('.tree-detail').innerText(),/árvore viva/);
+  await page.keyboard.press('Escape');
+  await open(11,16);
+  await pair.locator('button:has([lang=en])').tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'genus → genre (FR) → genre (EN)');
+  assert.equal(await pair.locator('.etym-link.traced').textContent(),'empréstimo');
+  await page.keyboard.press('Escape');
   await open(22,6);
   await page.tap('#tree-help');
   await panel.locator('[data-compare-word]').filter({hasText:'avésque'}).tap();
@@ -250,7 +280,11 @@ async function treeLayout(browser) {
         if (!seen.has(key)) {
           seen.add(key);
           const rects = [];
-          for (const el of overlay.querySelectorAll('.tree-leaf,.tree-intermediary')) {
+          const names = [...overlay.querySelectorAll('.tree-leaf strong')].map(el=>el.textContent);
+          for (const label of overlay.querySelectorAll('.tree-intermediary')) {
+            if (names.includes(label.textContent)) problems.push('intermediário sem distinção da folha: '+key);
+          }
+          for (const el of overlay.querySelectorAll('.tree-leaf,.tree-intermediary,.etym-link')) {
             const r = el.getBoundingClientRect();
             if (r.left<0 || r.right>innerWidth || el.scrollWidth>el.clientWidth+1) problems.push('largura: '+key);
             if (rects.some(s=>r.right>s.left && r.left<s.right && r.bottom>s.top && r.top<s.bottom)) problems.push('colisão: '+key);

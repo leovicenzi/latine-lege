@@ -36,7 +36,18 @@
 #tree-overlay .branches-5 strong { font-size:.95rem; }
 @media (max-width:360px) { #tree-overlay .branches-5 strong { font-size:.9rem; } }
 #tree-overlay .tree-leaf span { display:block; font:650 .7rem/1.3 system-ui,sans-serif; color:inherit; letter-spacing:.08em; }
-#tree-overlay .tree-leaf:hover strong { text-decoration:underline; }
+/* One shoot, two selectable stages. DOM and keyboard order: base, then result. */
+#tree-overlay .etym-canopy .tree-pair { display:flex; flex-direction:column-reverse; align-items:center; }
+#tree-overlay .tree-pair .tree-leaf:first-child { border-radius:8px 22px; }
+#tree-overlay .tree-pair .tree-leaf:last-child { border-radius:22px 8px; }
+.etym-link { display:block; color:var(--accent); font:650 .76rem/1.25 system-ui,sans-serif; }
+.etym-next .etym-link { margin:.4rem 0 .15rem; }
+.etym-next .etym-link::before { content:'↓ '; }
+#tree-overlay .etym-link { position:relative; display:flex; align-items:center; justify-content:center; gap:.32rem; min-height:32px; max-width:100%; font-size:.74rem; }
+#tree-overlay .etym-link::before { content:'↑'; font:700 1.35rem/1 system-ui,sans-serif; }
+#tree-overlay .etym-link.traced { color:var(--focus); text-decoration:underline; }
+#tree-overlay .tree-leaf.through { box-shadow:inset 0 0 0 2px var(--focus); }
+#tree-overlay .tree-leaf:hover strong,#tree-overlay .tree-leaf.through strong { text-decoration:underline; }
 #tree-overlay .tree-leaf[aria-pressed=true] { background:var(--accent); color:var(--paper); box-shadow:inset 0 0 0 2px var(--paper); }
 #tree-overlay button:focus-visible { outline:3px solid var(--focus); outline-offset:1px; }
 #tree-overlay .etym-trunk { border:0; padding:0; max-width:none; }

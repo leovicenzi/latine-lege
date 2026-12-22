@@ -15,7 +15,8 @@ async function figureMatches(figure,position) {
   assert.equal(await figure.locator('figcaption i').textContent(),position.surface);
   assert.equal(await figure.locator('.etym-trunk [lang=la]').textContent(),sample.trunk);
   assert.equal(await figure.locator('.etym-role').textContent(),position.return_to);
-  assert.deepEqual(await figure.locator('.etym-canopy strong').allTextContents(),sample.branches.map(x=>x[1]));
+  const terms = sample.branches.flatMap(b=>Array.isArray(b) ? [b] : [b.base,b.derived || b.loan]);
+  assert.deepEqual(await figure.locator('.etym-canopy strong').allTextContents(),terms.map(x=>x[1]));
   assert.deepEqual(await figure.locator('.etym-roots li strong').allTextContents(),sample.roots.map(x=>x[0]));
   assert.equal(await figure.locator('.root-reconstructed').count(),sample.roots.filter(x=>x[2]==='reconstructed').length);
   assert.equal(await figure.locator('.root-hypothesis').count(),sample.roots.filter(x=>x[2]==='hypothesis').length);
@@ -24,7 +25,7 @@ async function figureMatches(figure,position) {
     assert.equal(await figure.locator('.etym-side strong').textContent(),sample.side[1]);
     assert.match(await figure.locator('.etym-side').textContent(),/cognato/);
     const english = await figure.locator('.etym-canopy strong[lang=en]').allTextContents();
-    assert.deepEqual(english,sample.branches.filter(([lang])=>lang==='en').map(([,word])=>word));
+    assert.deepEqual(english,terms.filter(([lang])=>lang==='en').map(([,word])=>word));
     assert.ok(!english.includes(sample.side[1]),'O cognato lateral não descende da palavra latina.');
   }
   assert.deepEqual(await figure.locator('.etym-sources a').evaluateAll(xs=>xs.map(x=>x.getAttribute('href'))),(sample.sources || []).map(x=>x[1]));
@@ -125,6 +126,13 @@ async function check(browser,width,reducedMotion) {
     const details=plain.locator('noscript section > details:has(> figure.etym-figure)');
     assert.equal(await details.count(),538);
     assert.match(await details.last().locator(':scope > summary').textContent(),/sextus\./);
+    const linked = await details.locator('.etym-canopy li:has(.etym-next)').evaluateAll(items=>items.map(li=>[
+      li.querySelector('strong').textContent,li.querySelector('.etym-link').textContent,li.querySelector('.etym-next strong').textContent
+    ]));
+    assert.deepEqual([...new Set(linked.map(row=>row.join(' ')))].sort(),[
+      'lenho -oso lenhoso','gênero -ico genérico','maior -ia maioria','semente -eiro sementeiro',
+      'sino -eta sineta','verde -ura verdura','genre empréstimo genre','juxtaposer empréstimo juxtapose'
+    ].sort());
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');
       await summary.click();

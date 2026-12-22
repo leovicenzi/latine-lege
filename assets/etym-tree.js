@@ -10,7 +10,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
   overlay.prepend(stage);
   stage.append(svg,tree);
   stage.after(detail);
-  let origin, leaves, lemma, selected, layoutWidth, growthTimer;
+  let origin, leaves, stems, lemma, selected, layoutWidth, growthTimer;
   const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
   const px = (el,name,n) => el.style.setProperty('--'+name,n+'px');
   function draw(tag,kind,attrs) {
@@ -34,8 +34,12 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
   }
   function choose(index) {
     selected = index === selected ? -1 : index;
-    leaves.forEach(({button},i)=>button.setAttribute('aria-pressed',String(i===selected)));
     const leaf = leaves[selected];
+    leaves.forEach(({button,link},i)=>{
+      button.setAttribute('aria-pressed',String(i===selected));
+      button.classList.toggle('through',button===leaf?.base);
+      link?.classList.toggle('traced',i===selected);
+    });
     const title = document.createElement('strong'), line = document.createElement('span');
     const focus = tree.querySelector('.etym-focus');
     title.textContent = leaf ? leaf.route : focus ? focus.querySelector('strong').textContent : lemma;
@@ -43,47 +47,78 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     detail.replaceChildren(title,line);
     highlight();
   }
-  function prepare(li,i) {
-    const button = document.createElement('button'), term = li.querySelector('strong');
-    const relation = li.querySelector('span').textContent;
+  function prepare(li) {
     const steps = li.dataset.path ? li.dataset.path.split('|') : [];
-    button.type = 'button';
-    button.className = 'tree-leaf';
-    button.setAttribute('aria-label',[term.textContent,relation,...steps].join(' · '));
-    const language = document.createElement('span');
-    language.textContent = term.lang.toUpperCase();
-    button.append(term,language);
-    li.replaceChildren(button);
-    button.onclick = ()=>choose(i);
-    const headword = lemma.split(' · ')[0];
-    const route = steps.length ? [headword,...steps,term.textContent].join(' → ') : `${headword} · ${term.textContent}`;
-    return {li,button,route,relation,steps};
+    const next = li.querySelector('.etym-next'), link = next?.querySelector('.etym-link');
+    const result = next?.querySelector('strong');
+    const tips = [], headword = lemma.split(' · ')[0];
+    function tip(node,base) {
+      const button = document.createElement('button'), term = node.querySelector('strong');
+      const name = term.textContent, code = term.lang.toUpperCase();
+      let relation = node.querySelector('span').textContent;
+      let route = steps.length ? [headword,...steps,name].join(' → ') : `${headword} · ${name}`;
+      if (base) {
+        const suffix = code===base.code;
+        const from = suffix ? base.name : `${base.name} (${base.code})`;
+        route = [headword,...steps,from,suffix ? name : `${name} (${code})`].join(' → ');
+        relation = (suffix ? `${from} + ${link.textContent}` : `Empréstimo de ${from}`)+' · '+relation;
+      } else if (result?.lang===term.lang) {
+        relation += `. Com ${link.textContent}, forma ${result.textContent}.`;
+      }
+      const i = leaves.length;
+      button.type = 'button';
+      button.className = 'tree-leaf';
+      button.setAttribute('aria-label',[name,relation,...steps].join(' · '));
+      const badge = document.createElement('span');
+      badge.textContent = code;
+      button.append(term,badge);
+      button.onclick = ()=>choose(i);
+      tips.push(i);
+      leaves.push({button,route,relation,base:base?.button,link:base && link});
+      return {button,name,code};
+    }
+    const base = tip(li);
+    if (next) {
+      const child = tip(next,base);
+      li.classList.add('tree-pair');
+      li.replaceChildren(base.button,link,child.button);
+    } else li.replaceChildren(base.button);
+    return {li,steps,tips,paired:!!next};
   }
   // Adjacent tips alternate heights on small screens. Only identical path prefixes fork together.
   function canopy(width) {
-    const n = leaves.length;
+    const n = stems.length;
     const stagger = n>1 && width/n < 104;
-    const lane = width/Math.max(1,n);
-    const size = Math.min(154,stagger ? (width-8-4*Math.floor(n/2))*2/(n+1) : lane-8);
-    const edge = Math.max(lane/2,size/2+4);
+    // A pair occupies both rows. Only adjacent single leaves may overlap horizontally.
+    let slots = 0;
+    stems.forEach((leaf,i)=>{
+      const overlap = stagger && i>0 && !leaf.paired && !stems[i-1].paired;
+      leaf.low = overlap && !stems[i-1].low;
+      slots += overlap ? 1 : 2;
+      leaf.slot = slots-1;
+    });
+    const half = width/Math.max(1,slots);
+    const size = Math.min(154,half*2-8);
     const branches = new Map();
     let bottom = 0, depth = 0;
-    leaves.forEach((leaf,i)=>{
-      leaf.x = n===1 ? width/2 : edge+(width-2*edge)*i/(n-1);
+    stems.forEach(leaf=>{
+      leaf.x = half*leaf.slot;
       px(leaf.li,'leaf-x',leaf.x); px(leaf.li,'leaf-width',size);
       leaf.parent = '';
       leaf.steps.forEach(name=>{
         const id = leaf.parent+'|'+name;
-        if (!branches.has(id)) branches.set(id,{name,parent:leaf.parent,tips:[]});
-        branches.get(id).tips.push(i);
+        if (!branches.has(id)) branches.set(id,{name,parent:leaf.parent,tips:[],stems:[]});
+        const node = branches.get(id);
+        node.tips.push(...leaf.tips);
+        node.stems.push(leaf);
         leaf.parent = id;
       });
     });
     // A long term can wrap on narrow screens. Measure after setting all widths.
-    const heights = leaves.map(leaf=>leaf.li.offsetHeight);
-    const offset = stagger ? Math.max(...heights.filter((_,i)=>i%2===0))+8 : 9;
-    leaves.forEach((leaf,i)=>{
-      leaf.y = 10+(i%2)*offset;
+    const heights = stems.map(leaf=>leaf.li.offsetHeight);
+    const offset = Math.max(0,...heights.filter((_,i)=>!stems[i].low && !stems[i].paired))+8;
+    stems.forEach((leaf,i)=>{
+      leaf.y = 10+(stagger ? (leaf.low ? offset : 0) : (i%2)*9);
       px(leaf.li,'leaf-y',leaf.y);
       leaf.end = leaf.y+heights[i]-3;
       bottom = Math.max(bottom,leaf.end);
@@ -91,7 +126,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     // Long historical labels can occupy the same level (e.g. terra and terrestris).
     const labels = new Map();
     for (const node of branches.values()) {
-      node.x = node.tips.reduce((sum,i)=>sum+leaves[i].x,0)/node.tips.length;
+      node.x = node.stems.reduce((sum,leaf)=>sum+leaf.x,0)/node.stems.length;
       const probe = draw('text','tree-intermediary',{});
       probe.textContent = node.name;
       const half = probe.getComputedTextLength()/2+5;
@@ -122,11 +157,13 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       node.y = joint.y-32-node.row*crown.rowHeight;
       twig(branches.get(node.parent)||joint,node,3.4,node.tips);
     }
-    leaves.forEach((leaf,i)=>{
+    stems.forEach(leaf=>{
       const from = branches.get(leaf.parent)||joint;
       // An upright tip keeps a tall branch between, rather than behind, the lower leaves.
-      const neck = Math.min(from.y-6,leaf.end+(from.y-leaf.end)*.58);
-      path('limb',`M${from.x} ${from.y} C${from.x} ${neck} ${leaf.x} ${neck+12} ${leaf.x} ${leaf.end+10} L${leaf.x} ${leaf.end}`,2.5,[i]);
+      // Turn a direct branch out below the first fork, not through its label.
+      const bend = from===joint && branches.size ? Math.max(leaf.end+10,joint.y-36) : leaf.end+10;
+      const neck = Math.min(from.y-6,bend+(from.y-bend)*.56);
+      path('limb',`M${from.x} ${from.y} C${from.x} ${neck} ${leaf.x} ${neck+10} ${leaf.x} ${bend} L${leaf.x} ${leaf.end}`,2.5,leaf.tips);
       const dir = leaf.x<width/2 ? -1 : 1;
       path('foliage',`M${leaf.x} ${leaf.end+14} q${dir*3} -11 ${dir*16} -10 q${-dir*4} 11 ${-dir*16} 10`,0);
     });
@@ -216,7 +253,8 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       origin = trigger;
       tree.replaceChildren(figure.cloneNode(true));
       lemma = tree.querySelector('.etym-trunk p').textContent;
-      leaves = [...tree.querySelectorAll('.etym-canopy li')].map(prepare);
+      leaves = [];
+      stems = [...tree.querySelectorAll('.etym-canopy li')].map(prepare);
       detail.classList.toggle('long-route',leaves.some(leaf=>leaf.route.length>30));
       tree.querySelector('.etym-trunk').dataset.surface = origin.textContent;
       overlay.hidden = false;

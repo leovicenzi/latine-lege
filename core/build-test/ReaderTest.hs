@@ -98,11 +98,18 @@ runReaderTests = do
                 changed = T.replace old new original
             assert "tree mutation changed fixture" (original /= changed)
             altered <- expect (J.parseJSON changed)
-            assert "invalid tree focus or topic rejected" (isLeft (assembleGuide corpus readings validated inventory base extension altered early later))
+            assert ("invalid tree mutation rejected: " ++ T.unpack old) (isLeft (assembleGuide corpus readings validated inventory base extension altered early later))
       mutateTree "[3,6,\"facta\"" "[3,7,\"facta\""
       mutateTree "[3,4,\"lux.\"" "[3,8,\"lux.\""
       mutateTree "[19,20,21,22]" "[0,20,21,22]"
       mutateTree "\"contrast\":\"semen\"" "\"contrast\":\" \""
+      mutateTree "\"suffix\":\"-oso\"" "\"suffix\":\"-\""
+      mutateTree "\"derived\":[\"pt\",\"lenhoso\"" "\"derived\":[\"fr\",\"lenhoso\""
+      mutateTree "\"derived\":[\"pt\",\"lenhoso\"" "\"derived\":[\"pt\",\"lenho\""
+      mutateTree "\"loan\":[\"en\",\"genre\"" "\"loan\":[\"fr\",\"genre\""
+      mutateTree "\"pequeno sino\"]" "\"pequeno sino\",[\"sino\"]]"
+      -- Count both selectable terms of a pair, not just its stem.
+      mutateTree "[\"it\",\"legno\",\"madeira\"]" "[\"it\",\"legno\",\"madeira\"],[\"pt\",\"x\",\"extra\"]"
       expect (assembleGuide corpus readings validated inventory base extension treeData early later)
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
