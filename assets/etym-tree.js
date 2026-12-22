@@ -70,8 +70,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     let bottom = 0, depth = 0;
     leaves.forEach((leaf,i)=>{
       leaf.x = n===1 ? width/2 : edge+(width-2*edge)*i/(n-1);
-      leaf.y = 10+(i%2)*(stagger ? 56 : 9);
-      px(leaf.li,'leaf-x',leaf.x); px(leaf.li,'leaf-y',leaf.y); px(leaf.li,'leaf-width',size);
+      px(leaf.li,'leaf-x',leaf.x); px(leaf.li,'leaf-width',size);
       leaf.parent = '';
       leaf.steps.forEach(name=>{
         const id = leaf.parent+'|'+name;
@@ -80,10 +79,15 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
         leaf.parent = id;
       });
     });
-    for (const leaf of leaves) {
-      leaf.end = leaf.y+leaf.li.offsetHeight-3;
+    // A long term can wrap on narrow screens. Measure after setting all widths.
+    const heights = leaves.map(leaf=>leaf.li.offsetHeight);
+    const offset = stagger ? Math.max(...heights.filter((_,i)=>i%2===0))+8 : 9;
+    leaves.forEach((leaf,i)=>{
+      leaf.y = 10+(i%2)*offset;
+      px(leaf.li,'leaf-y',leaf.y);
+      leaf.end = leaf.y+heights[i]-3;
       bottom = Math.max(bottom,leaf.end);
-    }
+    });
     // Long historical labels can occupy the same level (e.g. terra and terrestris).
     const labels = new Map();
     for (const node of branches.values()) {
