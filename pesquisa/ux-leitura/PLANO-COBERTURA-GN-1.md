@@ -58,6 +58,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento E](APROFUNDAMENTO-GN-1-E.md):** 79 ocorrências de *et* e 16 de *in* com explicações próprias e realces por posição. 469 das 538 posições têm `focus`; as outras 69 já têm pistas de leitura, mas ainda não esse destaque. 513 termos, 324 tópicos. Próximo recorte proposto: os usos restantes de *sum* e *faciō*, depois possessivos e relativos. Manter separadas a investigação da origem, a validação de gramática e a avaliação com leitores.
 
+**[Aprofundamento F](APROFUNDAMENTO-GN-1-F.md):** mais 19 destaques completam *sum* (29) e *faciō* (22), inclusive os seis fechos *factum est véspere et mane* com sua variante em *-que*. 488/538 com `focus`, 516 termos e 331 tópicos. Restam 50 posições com pistas mas sem destaque, entre elas oito de *suus* e sete de *quī*.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

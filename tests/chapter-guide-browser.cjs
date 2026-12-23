@@ -41,6 +41,14 @@ async function exercise(browser,width) {
       assert.equal(captions.length,new Set(captions).size,'comparações distintas dentro de cada versículo');
     }
   }
+  const verbs = await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')]
+    .map(card=>[card.querySelector('.etym-trunk p').textContent,card.querySelector('.etym-focus span')?.textContent]));
+  for (const [trunk,count] of [['sum · esse',29],['faciō · facere',22]]) {
+    const readings = verbs.filter(([name])=>name===trunk).map(([,text])=>text);
+    assert.equal(readings.length,count);
+    assert.ok(readings.every(Boolean));
+    assert.equal(new Set(readings).size,count);
+  }
   assert.equal(await page.locator('#show-trees').isChecked(),false);
   await page.check('#show-trees');
   const marked = page.locator('#verse-8 .word[data-token="4"]');
@@ -199,6 +207,7 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [2,3,9,['Terra','inánis','vácua,'],/plural erant acompanha/],
     [14,6,16,['firmaménto','cæli,'],/série no acusativo/],
     [29,17,25,['ligna','semetípsis','seméntem'],/indica sua função/],
     [30,12,15,['movéntur','terra,'],/Quibus retoma/],
@@ -223,6 +232,42 @@ async function compareReadings(browser,width) {
     assert.deepEqual(await page.locator('.read-together').allTextContents(),peers);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.read-together').count(),0);
+  }
+  for (const [v,start,end,peers,text] of [
+    [7,8,14,['aquas,','quæ','sub','firmaménto,'],/acima do firmamento/],
+    [11,8,13,['herbam','semen,'],/acusativo singular neutro/],
+    [12,13,7,['lignúmque','fructum,','habens','seméntem'],/prótulit/],
+    [31,12,7,['factum'],/todas as coisas/]
+  ]) {
+    await open(v,start);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),peers);
+    await page.tap('#tree-help');
+    const more = panel.locator('.word-reading details > summary');
+    if (await more.count()) await more.tap();
+    await panel.locator(`[data-compare-word="${end-1}"]`).tap();
+    assert.equal(new URL(page.url()).hash,`#Genesis/1/${v}/${end}`);
+    assert.match(await panel.locator('.etym-focus').innerText(),text);
+    if (width<400) await page.tap('#toggle-support');
+  }
+  for (const [v,n] of [[5,7],[8,6],[13,2],[19,2],[23,2],[31,11]]) {
+    for (const i of [n,n+1]) {
+      assert.match(await open(v,i),/Passagem do dia/);
+      assert.deepEqual(await page.locator('.read-together').allTextContents(),[i===n?'est':v===5?'factúmque':'factum']);
+      await page.keyboard.press('Escape');
+    }
+  }
+  for (const [v,n,question,answer,source] of [
+    [2,9,'Eram em latim também é plural?',/hospes eram/,'https://en.wiktionary.org/wiki/eram#Latin'],
+    [7,8,'Da essência de uma coisa à gasolina',/essence de pétrole/,'https://www.cnrtl.fr/etymologie/essence'],
+    [11,13,'De ‘coisas a fazer’ a fazenda',/\*facenda/,'https://dicionario.priberam.org/fazenda']
+  ]) {
+    await open(v,n);
+    await page.tap('#tree-help');
+    const topic = panel.locator('.etym-topic').filter({hasText:question});
+    await topic.locator('summary').tap();
+    assert.match(await topic.innerText(),answer);
+    assert.equal(await topic.locator(`a[href="${source}"][target=_blank][rel=noopener]`).count(),1);
+    if (width<400) await page.tap('#toggle-support');
   }
   await open(1,1);
   await page.tap('#tree-help');
@@ -249,6 +294,9 @@ async function compareReadings(browser,width) {
     'https://en.wiktionary.org/wiki/%26#Glyph_origin');
   if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [2,3,'essência','sum → essentia → essência'],
+    [2,9,'essence','sum → essentia → essence'],
+    [5,8,'futuro','sum → futūrus → futuro'],
     [2,7,'etcétera','et → et cētera → etcétera'],
     [14,18,'eccetera','et → et cētera → eccetera'],
     [6,6,'imposto','in → impōnere → impositus → imposto'],
@@ -480,8 +528,8 @@ async function treeLayout(browser) {
         const box = close.getBoundingClientRect();
         if (!close.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))) problems.push('controle: '+word.textContent);
         const key = overlay.querySelector('.etym-trunk p').textContent;
-        if (key==='et' || key==='in') {
-          const expected = overlay.querySelector('.etym-focus').dataset.readWith;
+        const expected = overlay.querySelector('.etym-focus')?.dataset.readWith;
+        if (expected) {
           const marked = [...word.closest('.verse-words').querySelectorAll('.read-together')];
           if (marked.map(el=>Number(el.dataset.token)+1).join(' ')!==expected) problems.push('leitura: '+location.hash);
         }

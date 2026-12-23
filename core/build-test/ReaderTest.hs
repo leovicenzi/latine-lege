@@ -122,8 +122,12 @@ runReaderTests = do
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
     && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
   assert "directed readings for the 79 et and 16 in positions"
-    (T.count "data-read-with=\"" trees == 95 && T.count "data-contrast=\"et\" data-read-with=" trees == 79
+    (T.count "data-contrast=\"et\" data-read-with=" trees == 79
       && T.count "data-contrast=\"in\" data-read-with=" trees == 16)
+  assert "sum and facio: 29 and 22 local readings, eight directed groups, six day-ending pairs"
+    (T.count "Eram em latim também é plural?" trees == 29 && T.count "Por que faciéntem e depois fáciens?" trees == 22
+      && T.count "data-contrast=\"ordem-realizacao\" data-read-with=" trees == 8
+      && T.count "<strong>Passagem do dia · " trees == 12)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"
