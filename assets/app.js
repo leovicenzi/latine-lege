@@ -323,8 +323,13 @@
         const words = word.closest('.verse-words');
         words.classList.add('has-tree-anchor');
         const caption = focusCaption(tree);
+        const reading = tree.querySelector('.etym-focus')?.dataset.readWith;
+        // A conjunction can link words with their own, different reading groups.
+        const positions = reading ? new Set(reading.split(' ').map(Number)) : null;
         if (caption) for (const peer of words.querySelectorAll('[data-token]')) {
-          if (peer!==word && focusCaption(treeFor(verse,Number(peer.dataset.token)))===caption) peer.classList.add('read-together');
+          const token = Number(peer.dataset.token);
+          if (peer===word) continue;
+          if (positions ? positions.has(token+1) : focusCaption(treeFor(verse,token))===caption) peer.classList.add('read-together');
         }
         document.dispatchEvent(new Event('latinelege:render'));
         guideTree.open(word,tree);
@@ -386,7 +391,13 @@
           button.textContent = `Comparar: ${caption}`;
           links.append(button);
         });
-        if (links.childElementCount) comparison.append(links);
+        if (links.childElementCount > 2) {
+          const more = document.createElement('details');
+          const label = document.createElement('summary');
+          label.textContent = `Comparar com outras ocorrências neste versículo (${links.childElementCount})`;
+          more.append(label,links);
+          comparison.append(more);
+        } else if (links.childElementCount) comparison.append(links);
         $('word-content').prepend(comparison);
       }
       if (topics.length) {

@@ -58,7 +58,7 @@ matriz verses chapter inventory examples templates = do
       focus <- entries "focus" >>= mapM asArray
       refs <- entries "sources" >>= mapM asArray
       leaves <- entries "branches"
-      let local = [caption <> ": " <> note | [a,b,_,String caption,String note] <- focus,
+      let local = [caption <> ": " <> note | (a:b:_:String caption:String note:_) <- focus,
                       asInteger a == Right n, asInteger b == Right i]
           gloss = [g | Just (String g) <- [lookup "gloss" w]]
           addresses = [u | [_,String u] <- refs]

@@ -27,6 +27,20 @@ async function exercise(browser,width) {
     Array.from(verse.children,card=>card.querySelector('figcaption i')?.textContent))),surfaces);
   assert.ok(await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')].every(card=>
     card.querySelector('.etym-topic a') && !card.querySelector('.etym-topic[open]'))),'cada ocorrência oferece aprofundamento opcional');
+  const particles = await page.locator('#word-trees').evaluate(template=>Array.from(template.content.children,verse=>
+    Array.from(verse.children,card=>{
+      const local = card.querySelector('.etym-focus[data-read-with]');
+      return local && [local.dataset.contrast,local.querySelector('strong').textContent,local.querySelector('span').textContent];
+    })));
+  for (const [key,count] of [['et',79],['in',16]]) {
+    const local = particles.flat().filter(row=>row?.[0]===key);
+    assert.equal(local.length,count);
+    assert.equal(new Set(local.map(row=>row[2])).size,count,'cada ocorrência recebe sua própria leitura');
+    for (const [v,verse] of surfaces.entries()) {
+      const captions = verse.flatMap((surface,i)=>surface.toLowerCase()===key ? [particles[v][i][1]] : []);
+      assert.equal(captions.length,new Set(captions).size,'comparações distintas dentro de cada versículo');
+    }
+  }
   assert.equal(await page.locator('#show-trees').isChecked(),false);
   await page.check('#show-trees');
   const marked = page.locator('#verse-8 .word[data-token="4"]');
@@ -185,6 +199,9 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [14,6,16,['firmaménto','cæli,'],/série no acusativo/],
+    [29,17,25,['ligna','semetípsis','seméntem'],/indica sua função/],
+    [30,12,15,['movéntur','terra,'],/Quibus retoma/],
     [18,4,9,['diéi','nocti,'],/objetos no acusativo/],
     [27,6,9,['ad','suam:'],/Dei esclarece/],
     [28,13,16,['eam,'],/deponente/],
@@ -199,7 +216,43 @@ async function compareReadings(browser,width) {
     assert.match(await panel.locator('.etym-focus').innerText(),reading);
     if (width<400) await page.tap('#toggle-support');
   }
+  for (const [v,n,peers] of [[1,6,['cælum,','terram.']],[2,5,['inánis','vácua,']],
+    [3,5,['Fiat','lux.','facta','est','lux.']],[14,9,['Fiant','luminária','dívidant']],
+    [20,9,['Prodúcant','réptile','volátile']],[28,19,['píscibus','maris,','volatílibus','cæli,']]]) {
+    await open(v,n);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),peers);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.read-together').count(),0);
+  }
+  await open(1,1);
+  await page.tap('#tree-help');
+  const tax = panel.locator('.etym-topic').filter({hasText:'Como o que foi posto virou imposto?'});
+  await tax.locator('summary').tap();
+  assert.match(await tax.innerText(),/galego-português/);
+  assert.equal(await tax.locator('a').filter({hasText:'Wiktionary · imposto'}).getAttribute('href'),
+    'https://en.wiktionary.org/wiki/imposto#Portuguese');
+  if (width<400) await page.tap('#toggle-support');
+  assert.match(await open(28,7),/dois imperativos/);
+  await page.tap('#tree-help');
+  const comparisons = panel.locator('.word-reading details:has(.etym-compare)');
+  assert.equal(await comparisons.locator('button').count(),6);
+  assert.equal(await comparisons.locator('button').first().isVisible(),false);
+  await comparisons.locator('summary').tap();
+  await comparisons.locator('button').filter({hasText:'et univérsis animántibus'}).tap();
+  assert.equal(new URL(page.url()).hash,'#Genesis/1/28/22');
+  assert.match(await panel.locator('.etym-focus').innerText(),/não resolve o caso/);
+  assert.equal(await comparisons.getAttribute('open'),null);
+  const glyph = panel.locator('.etym-topic').filter({hasText:'Dá para enxergar et no sinal &?'});
+  await glyph.locator('summary').tap();
+  assert.match(await glyph.innerText(),/and per se and/);
+  assert.equal(await glyph.locator('a').filter({hasText:'origem gráfica'}).getAttribute('href'),
+    'https://en.wiktionary.org/wiki/%26#Glyph_origin');
+  if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [2,7,'etcétera','et → et cētera → etcétera'],
+    [14,18,'eccetera','et → et cētera → eccetera'],
+    [6,6,'imposto','in → impōnere → impositus → imposto'],
+    [29,25,'impôt','in → impōnere → impositum → impôt'],
     [2,16,'traslado','ferō → trānsferre → trānslātus → traslado'],
     [8,1,'advogado','vocō → advocāre → advocātus → advogado'],
     [10,9,'marisco','mare → mar (g.-pt.) → mar → marisco'],
@@ -427,6 +480,11 @@ async function treeLayout(browser) {
         const box = close.getBoundingClientRect();
         if (!close.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))) problems.push('controle: '+word.textContent);
         const key = overlay.querySelector('.etym-trunk p').textContent;
+        if (key==='et' || key==='in') {
+          const expected = overlay.querySelector('.etym-focus').dataset.readWith;
+          const marked = [...word.closest('.verse-words').querySelectorAll('.read-together')];
+          if (marked.map(el=>Number(el.dataset.token)+1).join(' ')!==expected) problems.push('leitura: '+location.hash);
+        }
         if (!seen.has(key)) {
           seen.add(key);
           const rects = [];

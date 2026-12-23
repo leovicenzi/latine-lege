@@ -11,6 +11,10 @@ import LatineLege.Build.Editorial (asArray, asInteger, asText, intField, objectF
 import LatineLege.Build.JSON (Value(..))
 import LatineLege.Build.Render (escapeHTML)
 
+-- An explicit, directed reading can overlap another (e.g. adjacent conjunctions).
+-- Positions are local to the verse and one-based, just like focus addresses.
+data Focus = Focus Text Text Text [Int]
+
 trees :: [Verse] -> [[Maybe (Text,Text)]] -> Value -> Value -> Value -> Either String (Text,Text)
 trees selected identities base extension examples = do
   unless (map verseNumber selected == [1..31] && length identities == 31 && all ((==1) . verseChapter) selected)
@@ -25,11 +29,20 @@ trees selected identities base extension examples = do
     forM rows $ \row -> do
       parts <- asArray row
       case parts of
-        [v,w,String surface,String caption,String explanation]
+        v:w:String surface:String caption:String explanation:rest
           | all (not . T.null . T.strip) [surface,caption,explanation] -> do
             n <- asInteger v
             i <- asInteger w
-            pure ((n,i,entry,surface),(caption,explanation,contrast))
+            peers <- case rest of
+              [] -> pure []
+              [Array positions] | not (null positions) -> do
+                ids <- mapM asInteger positions
+                let valid verse = verseNumber verse == n && all (\p -> p > 0 && p <= length (verseTokens verse)) ids
+                unless (any valid selected && i `notElem` ids && nub ids == ids)
+                  (Left "Árvore: posição inválida na leitura conjunta")
+                pure ids
+              _ -> Left "Árvore: leitura conjunta inválida"
+            pure ((n,i,entry,surface),Focus caption explanation contrast peers)
         _ -> Left "Árvore: destaque contextual inválido"
   groups <- forM (zip selected identities) $ \(verse,known) -> do
     let n = verseNumber verse
@@ -63,7 +76,7 @@ trees selected identities base extension examples = do
         <> "</section>" | (n,xs) <- groups]
   pure (T.concat templates,T.concat static)
 
-renderTree :: Text -> Text -> Maybe (Text,Text,Text) -> Value -> Either String Text
+renderTree :: Text -> Text -> Maybe Focus -> Value -> Either String Text
 renderTree surface contextual focus card = do
   fs <- objectFields ["trunk","branches","roots","note"] ["gap","side","sources","occurrences","focus","explore","contrast"] card
   trunk <- textField fs "trunk"
@@ -97,7 +110,9 @@ renderTree surface contextual focus card = do
           <> T.concat roots <> "</ol>" <> lateral <> "</div>"
       reading = case focus of
         Nothing -> ""
-        Just (caption,explanation,contrast) -> "<p class=\"etym-focus\" data-contrast=\"" <> escapeHTML contrast <> "\"><strong>" <> escapeHTML caption <> "</strong> <span>" <> escapeHTML explanation <> "</span></p>"
+        Just (Focus caption explanation contrast peers) ->
+          let together = if null peers then "" else " data-read-with=\"" <> T.unwords (map tshow peers) <> "\""
+          in "<p class=\"etym-focus\" data-contrast=\"" <> escapeHTML contrast <> "\"" <> together <> "><strong>" <> escapeHTML caption <> "</strong> <span>" <> escapeHTML explanation <> "</span></p>"
       links = if null refs then "" else "<ul class=\"etym-sources\">" <> T.concat refs <> "</ul>"
   pure $ "<figure class=\"etym-figure\">" <> heading <> canopy <> linesFor n <> stem <> below
     <> reading <> "<p class=\"etym-note\"><span class=\"etym-role\">" <> escapeHTML contextual <> "</span> " <> escapeHTML note <> "</p>" <> T.concat topics <> links <> "</figure>"

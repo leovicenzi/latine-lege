@@ -101,6 +101,8 @@ runReaderTests = do
             assert ("invalid tree mutation rejected: " ++ T.unpack old) (isLeft (assembleGuide corpus readings validated inventory base extension altered early later))
       mutateTree "[3,6,\"facta\"" "[3,7,\"facta\""
       mutateTree "[3,4,\"lux.\"" "[3,8,\"lux.\""
+      let changePeers ids = mutateTree "para o céu e para a terra.\",[5,7]" ("para o céu e para a terra.\"," <> ids)
+      mapM_ changePeers ["[]","[0]","[8]","[6]","[5,5]","[\"5\"]","[5],[7]"]
       mutateTree "[19,20,21,22]" "[0,20,21,22]"
       mutateTree "\"contrast\":\"semen\"" "\"contrast\":\" \""
       mutateTree "\"suffix\":\"-oso\"" "\"suffix\":\"-\""
@@ -119,6 +121,9 @@ runReaderTests = do
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
     && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
+  assert "directed readings for the 79 et and 16 in positions"
+    (T.count "data-read-with=\"" trees == 95 && T.count "data-contrast=\"et\" data-read-with=" trees == 79
+      && T.count "data-contrast=\"in\" data-read-with=" trees == 16)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"

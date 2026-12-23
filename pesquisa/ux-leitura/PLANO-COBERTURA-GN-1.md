@@ -56,6 +56,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento D](APROFUNDAMENTO-GN-1-D.md):** revistas as nove famílias de um termo (24 posições) e 14 posições que se leem com elas. Seis famílias ganharam termos; *quoque*, *volucris* e *vēscor* mantêm um termo cada, com novos contrastes. 507 termos, 314 tópicos, 534 posições com ramo. Próximo recorte: distinguir o papel de *et* e *in* em cada construção e rever as lacunas de origem separadamente, sem exigir uma raiz ou um número mínimo de galhos.
 
+**[Aprofundamento E](APROFUNDAMENTO-GN-1-E.md):** 79 ocorrências de *et* e 16 de *in* com explicações próprias e realces por posição. 469 das 538 posições têm `focus`; as outras 69 já têm pistas de leitura, mas ainda não esse destaque. 513 termos, 324 tópicos. Próximo recorte proposto: os usos restantes de *sum* e *faciō*, depois possessivos e relativos. Manter separadas a investigação da origem, a validação de gramática e a avaliação com leitores.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

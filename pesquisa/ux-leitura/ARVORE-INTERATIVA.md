@@ -37,6 +37,14 @@ A [segunda rodada](APROFUNDAMENTO-GN-1-B.md) acrescentou os pares *mar + -isco �
 
 Na [quarta rodada](APROFUNDAMENTO-GN-1-D.md), o DEX dá *că + ce* para o romeno *căci*. `component: "ce"` identifica a segunda palavra, sem hífen; a seta mostra **+ ce**. Não é o sufixo *-ce* nem um empréstimo. A seleção da base anuncia «Com ce, forma căci»; a do resultado mostra `quod → că → căci` e `că + ce`. A mesma ligação aparece na ordem de leitura sem JavaScript. Vale para as seis conjunções, não para o relativo em Gn 1,26. São 14 vínculos em 13 fichas e 51 posições.
 
+### Quando a mesma palavra participa de duas ligações
+
+A [revisão de *et* e *in*](APROFUNDAMENTO-GN-1-E.md) preserva o agrupamento por legenda e permite escolher as posições a realçar ao tocar numa palavra. Uma linha de `focus` pode ter um sexto item: `[versículo, posição, superfície, legenda, explicação, [posições a ler junto]]`. Os números começam em 1 e pertencem ao mesmo versículo. Ausência mantém o comportamento anterior; lista vazia, repetição, a própria posição, índice fora do texto ou não inteiro são inválidos. A matriz continua a registrar a leitura a partir da mesma fonte validada.
+
+Exemplo: em Gn 1,11, o *et* 7 realça `[5,6,8,9]` (*herbam viréntem* e *faciéntem semen*); o *et* 10 realça `[5,11,12]` (*herbam* e *lignum pomíferum*). Não se pode dar a *herbam* duas legendas simultâneas. `data-read-with` indica uma seleção dirigida, que não exige reciprocidade, não encadeia outros realces e não declara uma árvore sintática. A legenda e a explicação conservam o sentido sem o destaque visual. Não há ligações etimológicas inferidas desses vizinhos.
+
+Em **Sentido e fontes**, até duas comparações ficam à vista. Listas maiores usam `details` inicialmente fechado, com a contagem no `summary`. Em Gn 1,28, escolher um *et* deixa seis outros disponíveis sem empurrar o restante da ficha para baixo. Selecionar uma comparação abre a posição exata, não a primeira grafia igual.
+
 ## Leituras que orientaram a decisão
 
 - [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.
