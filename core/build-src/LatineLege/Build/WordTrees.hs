@@ -2,6 +2,7 @@
 module LatineLege.Build.WordTrees (trees) where
 
 import Control.Monad (forM, unless)
+import Data.Char (isAlpha)
 import Data.List (nub)
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -103,15 +104,20 @@ renderTree surface contextual focus card = do
   where
     -- A named base can itself be selected. Never infer an edge from identical spellings.
     branch value@(Object _) = do
-      obj <- objectFields ["base"] ["derived","suffix","loan"] value
+      obj <- objectFields ["base"] ["derived","suffix","component","loan"] value
       (code,term,steps,baseHTML) <- required obj "base" >>= leaf
-      (label,childHTML) <- case (lookup "derived" obj,lookup "suffix" obj,lookup "loan" obj) of
-        (Just result,Just (String suffix),Nothing)
-          | Just ending <- T.stripPrefix "-" suffix, not (T.null (T.strip ending)) -> do
-              (target,word,via,html) <- leaf result
-              unless (null via && target == code && word /= term) (Left "Árvore: derivação por sufixo inválida")
-              pure (suffix,html)
-        (Nothing,Nothing,Just result) -> do
+      (label,childHTML) <- case (lookup "derived" obj,lookup "loan" obj) of
+        (Just result,Nothing) -> do
+          formation <- case (lookup "suffix" obj,lookup "component" obj) of
+            (Just (String suffix),Nothing)
+              | Just ending <- T.stripPrefix "-" suffix, not (T.null (T.strip ending)) -> Right suffix
+            (Nothing,Just (String word))
+              | not (T.null word), T.all isAlpha word -> Right ("+ " <> word)
+            _ -> Left "Árvore: sufixo ou componente inválido"
+          (target,word,via,html) <- leaf result
+          unless (null via && target == code && word /= term) (Left "Árvore: formação na mesma língua inválida")
+          pure (formation,html)
+        (Nothing,Just result) | length obj == 2 -> do
           (target,_,via,html) <- leaf result
           unless (null via && target /= code) (Left "Árvore: empréstimo entre línguas inválido")
           pure ("empréstimo",html)

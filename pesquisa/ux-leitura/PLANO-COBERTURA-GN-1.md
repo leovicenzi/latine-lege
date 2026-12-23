@@ -54,6 +54,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento C](APROFUNDAMENTO-GN-1-C.md):** reexame das cinco famílias. *Autem* e *ūnusquisque* ganharam ramos em três posições. São 534 posições com ramo selecionado e quatro com explicação sem ramo. Mais seis tópicos, total de 298. Próximo recorte: as nove famílias com um único termo, em 24 posições. A presença de tópicos não encerra a revisão das relações nem os testes com leitores.
 
+**[Aprofundamento D](APROFUNDAMENTO-GN-1-D.md):** revistas as nove famílias de um termo (24 posições) e 14 posições que se leem com elas. Seis famílias ganharam termos; *quoque*, *volucris* e *vēscor* mantêm um termo cada, com novos contrastes. 507 termos, 314 tópicos, 534 posições com ramo. Próximo recorte: distinguir o papel de *et* e *in* em cada construção e rever as lacunas de origem separadamente, sem exigir uma raiz ou um número mínimo de galhos.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

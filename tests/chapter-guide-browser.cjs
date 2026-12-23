@@ -185,9 +185,11 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [18,4,9,['diéi','nocti,'],/objetos no acusativo/],
     [27,6,9,['ad','suam:'],/Dei esclarece/],
     [28,13,16,['eam,'],/deponente/],
-    [29,5,24,['dedi','herbam'],/Dativo de interesse/]
+    [29,5,24,['dedi','herbam'],/Dativo de interesse/],
+    [30,26,17,['factum','ita.'],/Há vida/]
   ]) {
     await open(verse,start);
     assert.deepEqual(await page.locator('.read-together').allTextContents(),companions);
@@ -202,13 +204,59 @@ async function compareReadings(browser,width) {
     [8,1,'advogado','vocō → advocāre → advocātus → advogado'],
     [10,9,'marisco','mare → mar (g.-pt.) → mar → marisco'],
     [11,5,'ervaçal','herba → erva → ervaçal'],
-    [11,5,'herbário','herba → herbārius → herbārium → herbário']
+    [11,5,'herbário','herba → herbārius → herbārium → herbário'],
+    [14,12,'diciassette','atque → decem ac septem → diciassette'],
+    [18,4,'diciannove','atque → decem ac novem → diciannove'],
+    [20,2,'etiamsī','etiam → etiam + sī → etiamsī'],
+    [24,2,'tu quoque','quoque → tū quoque (lat.) → tu quoque'],
+    [30,3,'inanimāns','animāns → in- + animāns → inanimāns'],
+    [30,27,'itidem','ita → ita + -dem → itidem']
   ]) {
     await open(verse,word);
     await page.locator('.tree-leaf').filter({hasText:term}).tap();
     assert.equal(await page.locator('.tree-detail strong').textContent(),route);
     await page.keyboard.press('Escape');
   }
+  await open(11,12);
+  assert.deepEqual(await page.locator('.tree-leaf strong').evaluateAll(terms=>terms.map(t=>[t.lang,t.textContent])),[
+    ['pt','pomífero'],['es','pomífero'],['fr','pomifère'],['it','pomifero'],['en','pomiferous']
+  ]);
+  for (const [lang,description] of [['pt',/português · que produz frutos/],['es',/espanhol · literário/]]) {
+    await page.locator(`.tree-leaf:has([lang=${lang}])`).tap();
+    assert.match(await page.locator('.tree-detail span').innerText(),description);
+    assert.equal(await page.locator('.tree-leaf[aria-pressed=true] strong').getAttribute('lang'),lang);
+  }
+  await page.keyboard.press('Escape');
+  await open(21,9);
+  await page.tap('#tree-help');
+  const numerals = panel.locator('.etym-topic').filter({hasText:'Onde se esconde'});
+  await numerals.locator('summary').tap();
+  assert.match(await numerals.innerText(),/decem octo, sem ac/);
+  assert.equal(await numerals.locator('a').filter({hasText:'Treccani · diciassette'}).getAttribute('href'),
+    'https://www.treccani.it/vocabolario/diciassette/');
+  if (width<400) await page.tap('#toggle-support');
+  for (const verse of [6,20,24]) {
+    await open(verse,2);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),['Dixit','Deus:']);
+    await page.keyboard.press('Escape');
+  }
+  for (const [v,n] of [[4,5],[10,13],[12,25],[18,14],[21,26],[25,21]]) {
+    await open(v,n);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),['esset',v===4?'bona:':v===25?'bonum,':'bonum.']);
+    const ro = page.locator('#word-tree .tree-pair');
+    assert.deepEqual(await ro.locator('strong').allTextContents(),['că','căci']);
+    await ro.locator('.tree-leaf').first().tap();
+    assert.match(await page.locator('.tree-detail span').textContent(),/Com ce, forma căci/);
+    await ro.locator('.tree-leaf').last().tap();
+    assert.equal(await ro.locator('.etym-link.traced').textContent(),'+ ce');
+    assert.equal(await ro.locator('[aria-pressed=true]').count(),1);
+    assert.equal(await page.locator('.tree-detail strong').textContent(),'quod → că → căci');
+    assert.match(await page.locator('.tree-detail span').textContent(),/^că \+ ce · romeno/);
+    await page.keyboard.press('Escape');
+  }
+  await open(26,23);
+  assert.equal(await page.locator('.tree-leaf [lang=ro]').count(),0);
+  await page.keyboard.press('Escape');
   await open(2,2);
   assert.deepEqual(await page.locator('.tree-intermediary').allTextContents(),['Tu autem… (lat.)']);
   for (const [lang,term,description] of [['ca','tuàutem',/catalão · dialetal/],['fr','tu autem',/francês · expressão antiga/]]) {
@@ -353,10 +401,12 @@ async function compareReadings(browser,width) {
   assert.equal(new URL(page.url()).hash,'#Genesis/1/12/18');
   assert.match(await panel.locator('.etym-focus').innerText(),/outro nome/);
   if (width<400) await page.tap('#toggle-support');
-  await open(7,20);
-  assert.deepEqual(await page.locator('.read-together').allTextContents(),['factum','est']);
-  assert.equal(await page.locator('#word-tree .tree-leaf [lang=la]').textContent(),'itaque');
-  await page.keyboard.press('Escape');
+  for (const [v,n] of [[7,20],[9,19],[11,28],[15,12],[24,22],[30,27]]) {
+    await open(v,n);
+    assert.deepEqual(await page.locator('.read-together').allTextContents(),[v===24?'Factúmque':'factum','est']);
+    assert.deepEqual(await page.locator('#word-tree .tree-leaf [lang=la]').allTextContents(),['itaque','itidem']);
+    await page.keyboard.press('Escape');
+  }
   assert.deepEqual(errors,[]);
   await page.close();
 }

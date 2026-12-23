@@ -104,6 +104,11 @@ runReaderTests = do
       mutateTree "[19,20,21,22]" "[0,20,21,22]"
       mutateTree "\"contrast\":\"semen\"" "\"contrast\":\" \""
       mutateTree "\"suffix\":\"-oso\"" "\"suffix\":\"-\""
+      mutateTree "\"component\":\"ce\"" "\"component\":\" \""
+      mutateTree "\"component\":\"ce\"" "\"component\":\"-ce\""
+      mutateTree "\"component\":\"ce\"" "\"component\":\"ce\",\"suffix\":\"-ce\""
+      mutateTree "\"derived\":[\"ro\",\"căci\"" "\"derived\":[\"it\",\"căci\""
+      mutateTree "\"loan\":[\"en\",\"genre\"" "\"component\":\"ce\",\"loan\":[\"en\",\"genre\""
       mutateTree "\"derived\":[\"pt\",\"lenhoso\"" "\"derived\":[\"fr\",\"lenhoso\""
       mutateTree "\"derived\":[\"pt\",\"lenhoso\"" "\"derived\":[\"pt\",\"lenho\""
       mutateTree "\"loan\":[\"en\",\"genre\"" "\"loan\":[\"fr\",\"genre\""
@@ -114,7 +119,12 @@ runReaderTests = do
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
     && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
-  assert "itaque is a Latin compound, not a translation" (T.count "<strong lang=\"la\">itaque</strong>" trees == 6)
+  assert "itaque and itidem are Latin formations, not translations"
+    (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
+  assert "only the six conjunctions lead to the Romanian compound"
+    (T.count "<b class=\"etym-link\">+ ce</b><strong lang=\"ro\">căci</strong>" trees == 6)
+  assert "Italian numerals go through two distinct expressions with ac"
+    (all (\word -> T.count ("data-path=\"decem ac " <> word <> "\"") trees == 4) ["septem","novem"])
   assert "both autem occurrences lead through a Latin phrase to Catalan and French"
     (T.count "<strong lang=\"ca\">tuàutem</strong>" trees == 2
       && T.count "<strong lang=\"fr\">tu autem</strong>" trees == 2

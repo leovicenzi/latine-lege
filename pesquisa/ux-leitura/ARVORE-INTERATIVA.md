@@ -17,7 +17,7 @@ Revisão de interface, 21 dez. 2026. Base para comparação: `7b48c05`. O objeti
 
 Revisão sobre `3316c8d`. Em Gn 1,11.11, *lignum* é a árvore viva. No ramo português, *lenho* é a madeira. Em vez de imprimir *lenho* como folha e repeti-lo como intermediário, uma única base sustenta *lenhoso*. A seta sobe da base para o resultado e indica **-oso**. Selecionar o resultado destaca também a base, sem pressionar dois botões. O texto explicita *lenho + -oso*; *lenha* e *lignina* continuam em outro caminho, por *ligna*. O mesmo desenho vale para *lignúmque* e *ligna*. No protótipo sem JS lê-se de cima para baixo, na ordem base, vínculo, resultado.
 
-Em `branches`, uma lista continua sendo uma folha independente. Um objeto reúne dois termos: `{base, suffix, derived}` para sufixação na mesma língua ou `{base, loan}` para empréstimo entre línguas. Só a base recebe etapas anteriores. Ambos contam no limite de cinco termos. Não se infere o vínculo pelo nome: *genre* francês e inglês são duas etapas, e *animal* latino e português também precisam de distinção. O francês *omnibus* fica uma vez na bifurcação dos percursos de *ônibus* e *bus*, não como terceira ponta. A ficha discrimina o que cada fonte diz sobre a via francesa.
+Em `branches`, uma lista continua sendo uma folha independente. Um objeto reúne dois termos: `{base, suffix, derived}` para sufixação, `{base, component, derived}` para composição com outra palavra da mesma língua ou `{base, loan}` para empréstimo entre línguas. Só a base recebe etapas anteriores. Ambos contam no limite de cinco termos. Não se infere o vínculo pelo nome: *genre* francês e inglês são duas etapas, e *animal* latino e português também precisam de distinção. O francês *omnibus* fica uma vez na bifurcação dos percursos de *ônibus* e *bus*, não como terceira ponta. A ficha discrimina o que cada fonte diz sobre a via francesa.
 
 Oito vínculos em sete fichas (18 posições). Reutilização das consultas registradas, sem novas datas de exame:
 
@@ -33,7 +33,9 @@ Com painel fixo e espaço acima da linha para a copa, `tallestDetail()` mede a l
 
 ### Mar e erva
 
-A [segunda rodada](APROFUNDAMENTO-GN-1-B.md) acrescentou os pares *mar + -isco → marisco* e *erva + -açal → ervaçal*, segundo o Priberam. A forma galego-portuguesa de *mar* é uma etapa anterior, identificada por `g.-pt.` para não se confundir com a base portuguesa selecionável. *Marinho* não sobe de *mar*: passa por *marīnus*. *Herbário* segue por *herbārius* e *herbārium*, não pelo português *erva*. Agora são 13 vínculos em 12 fichas e 45 posições; *genus* tem dois vínculos.
+A [segunda rodada](APROFUNDAMENTO-GN-1-B.md) acrescentou os pares *mar + -isco → marisco* e *erva + -açal → ervaçal*, segundo o Priberam. A forma galego-portuguesa de *mar* é uma etapa anterior, identificada por `g.-pt.` para não se confundir com a base portuguesa selecionável. *Marinho* não sobe de *mar*: passa por *marīnus*. *Herbário* segue por *herbārius* e *herbārium*, não pelo português *erva*. Naquela rodada eram 13 vínculos em 12 fichas e 45 posições; *genus* tem dois vínculos.
+
+Na [quarta rodada](APROFUNDAMENTO-GN-1-D.md), o DEX dá *că + ce* para o romeno *căci*. `component: "ce"` identifica a segunda palavra, sem hífen; a seta mostra **+ ce**. Não é o sufixo *-ce* nem um empréstimo. A seleção da base anuncia «Com ce, forma căci»; a do resultado mostra `quod → că → căci` e `că + ce`. A mesma ligação aparece na ordem de leitura sem JavaScript. Vale para as seis conjunções, não para o relativo em Gn 1,26. São 14 vínculos em 13 fichas e 51 posições.
 
 ## Leituras que orientaram a decisão
 

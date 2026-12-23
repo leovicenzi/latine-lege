@@ -75,13 +75,15 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       const name = term.textContent, code = term.lang.toUpperCase();
       let relation = node.querySelector('span').textContent;
       let route = steps.length ? [headword,...steps,name].join(' → ') : `${headword} · ${name}`;
+      // The arrow labels a suffix (-oso), a second word (+ ce) or a loan.
+      const addition = link?.textContent.replace(/^\+ /,'');
       if (base) {
-        const suffix = code===base.code;
-        const from = suffix ? base.name : `${base.name} (${base.code})`;
-        route = [headword,...steps,from,suffix ? name : `${name} (${code})`].join(' → ');
-        relation = (suffix ? `${from} + ${link.textContent}` : `Empréstimo de ${from}`)+' · '+relation;
+        const loan = code!==base.code;
+        const from = loan ? `${base.name} (${base.code})` : base.name;
+        route = [headword,...steps,from,loan ? `${name} (${code})` : name].join(' → ');
+        relation = (loan ? `Empréstimo de ${from}` : `${from} + ${addition}`)+' · '+relation;
       } else if (result?.lang===term.lang) {
-        relation += `. Com ${link.textContent}, forma ${result.textContent}.`;
+        relation += `. Com ${addition}, forma ${result.textContent}.`;
       }
       const i = leaves.length;
       button.type = 'button';
