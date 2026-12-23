@@ -128,6 +128,11 @@ runReaderTests = do
     (T.count "Eram em latim também é plural?" trees == 29 && T.count "Por que faciéntem e depois fáciens?" trees == 22
       && T.count "data-contrast=\"ordem-realizacao\" data-read-with=" trees == 8
       && T.count "<strong>Passagem do dia · " trees == 12)
+  assert "eleven relatives and eleven possessives; four juxta/secundum readings plus the prior pair"
+    (T.count "data-contrast=\"qui\" data-read-with=" trees == 10
+      && T.count "data-contrast=\"suus\"" trees == 11 && T.count "data-contrast=\"conforme\"" trees == 6
+      && T.count "<strong lang=\"fr\">quibus</strong>" trees == 11
+      && T.count "<strong lang=\"pt\">sui generis</strong>" trees == 11)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"

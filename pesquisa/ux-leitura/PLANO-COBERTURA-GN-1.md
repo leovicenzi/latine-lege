@@ -60,6 +60,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento F](APROFUNDAMENTO-GN-1-F.md):** mais 19 destaques completam *sum* (29) e *faciō* (22), inclusive os seis fechos *factum est véspere et mane* com sua variante em *-que*. 488/538 com `focus`, 516 termos e 331 tópicos. Restam 50 posições com pistas mas sem destaque, entre elas oito de *suus* e sete de *quī*.
 
+**[Aprofundamento G](APROFUNDAMENTO-GN-1-G.md):** 19 novos destaques completam *quī*, *suus*, *juxta* e a preposição *secundum*. 507/538 com `focus`, 520 termos e 339 tópicos. Entre as 31 posições ainda sem esse destaque, dez estão depois das lições iniciais: seis *super*, dois *ait* e dois *ut*. Distinguir o papel de introduzir uma fala da decisão, ainda pendente, sobre o tempo de *ait*.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

@@ -45,6 +45,12 @@ Exemplo: em Gn 1,11, o *et* 7 realça `[5,6,8,9]` (*herbam viréntem* e *facién
 
 Em **Sentido e fontes**, até duas comparações ficam à vista. Listas maiores usam `details` inicialmente fechado, com a contagem no `summary`. Em Gn 1,28, escolher um *et* deixa seis outros disponíveis sem empurrar o restante da ficha para baixo. Selecionar uma comparação abre a posição exata, não a primeira grafia igual.
 
+### Uma fileira visível mesmo em tela baixa
+
+Na [revisão dos relativos](APROFUNDAMENTO-GN-1-G.md), a explicação de *quam* em 21:11 deixava 15 px para a árvore em uma janela de 320 × 550 com a palavra centralizada. Restavam menos de 5 px visíveis do botão *quórum*. Ao pedir um toque nele, o Playwright rolava o documento 205 px para tentar expor o alvo. Não era uma mudança de ancoragem em resposta à rolagem. Em 28 das 538 aberturas nessa dimensão, o quadro da árvore tinha menos de 48 px.
+
+No modo encaixado, a grade reserva pelo menos `4rem` para os ramos. Os comandos continuam fora das áreas roláveis. A explicação tem rolagem própria e recebe foco de teclado quando não cabe; o texto volta ao início quando se escolhe ou desmarca uma folha. A leitura completa também está em **Sentido e fontes**. Não se encurtam as explicações nem se criam ouvintes de rolagem. O teste verifica a parte visível dos botões nas 538 posições, além da rolagem por teclado e da seleção de *quórum* sem deslocar *quam*.
+
 ## Leituras que orientaram a decisão
 
 - [Nielsen Norman Group, *Proximity Principle in Visual Design*](https://www.nngroup.com/articles/gestalt-proximity/) e [*Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/): agrupar o que deve ser lido junto e retirar informação concorrente. Nesta proposta as explicações longas deixam de disputar espaço dentro de cinco folhas. Custo: comparar duas relações completas exige alternar a seleção; testar se isso atrapalha leitores avançados.

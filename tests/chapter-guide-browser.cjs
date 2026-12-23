@@ -41,10 +41,11 @@ async function exercise(browser,width) {
       assert.equal(captions.length,new Set(captions).size,'comparações distintas dentro de cada versículo');
     }
   }
-  const verbs = await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')]
+  const focused = await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')]
     .map(card=>[card.querySelector('.etym-trunk p').textContent,card.querySelector('.etym-focus span')?.textContent]));
-  for (const [trunk,count] of [['sum · esse',29],['faciō · facere',22]]) {
-    const readings = verbs.filter(([name])=>name===trunk).map(([,text])=>text);
+  for (const [trunk,count] of [['sum · esse',29],['faciō · facere',22],['quī · quae · quod',11],
+    ['suus · sua · suum',11],['iūxtā · juxta',3],['secundum · preposição',3]]) {
+    const readings = focused.filter(([name])=>name===trunk).map(([,text])=>text);
     assert.equal(readings.length,count);
     assert.ok(readings.every(Boolean));
     assert.equal(new Set(readings).size,count);
@@ -207,6 +208,11 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [30,10,16,['univérsis','movéntur'],/ablativo plural/],
+    [30,16,10,['univérsis','in','est','ánima','vivens,'],/nominativo plural/],
+    [21,16,22,['in','spécies'],/não significa que haja uma só ave/i],
+    [24,10,19,['in','génere'],/acusativo feminino plural/],
+    [25,8,17,['juxta','spécies'],/ablativo depois de in/],
     [2,3,9,['Terra','inánis','vácua,'],/plural erant acompanha/],
     [14,6,16,['firmaménto','cæli,'],/série no acusativo/],
     [29,17,25,['ligna','semetípsis','seméntem'],/indica sua função/],
@@ -225,7 +231,16 @@ async function compareReadings(browser,width) {
     assert.match(await panel.locator('.etym-focus').innerText(),reading);
     if (width<400) await page.tap('#toggle-support');
   }
-  for (const [v,n,peers] of [[1,6,['cælum,','terram.']],[2,5,['inánis','vácua,']],
+  for (const [v,n,peers] of [
+    [7,7,['aquas,','erant','sub','firmaménto,']],[7,13,['his,','erant','super','firmaméntum.']],
+    [9,6,['aquæ,','sub','cælo','sunt,']],[11,18,['lignum','semen','sit']],
+    [21,11,['ánimam','prodúxerant','aquæ']],[21,13,['quam','prodúxerant']],
+    [26,23,['réptili,','movétur']],[28,25,['animántibus,','movéntur','super','terram.']],
+    [29,15,['ligna','habent','seméntem']],[31,4,['Deus','cuncta','fécerat:']],
+    [11,15,['genus','suum,']],[11,17,['juxta','genus']],[12,9,['genus','suum,']],
+    [12,19,['spéciem','suam.']],[21,20,['genus','suum.']],[24,17,['spécies','suas.']],
+    [25,6,['spécies','suas,']],[29,21,['seméntem','géneris']],
+    [1,6,['cælum,','terram.']],[2,5,['inánis','vácua,']],
     [3,5,['Fiat','lux.','facta','est','lux.']],[14,9,['Fiant','luminária','dívidant']],
     [20,9,['Prodúcant','réptile','volátile']],[28,19,['píscibus','maris,','volatílibus','cæli,']]]) {
     await open(v,n);
@@ -257,6 +272,9 @@ async function compareReadings(browser,width) {
     }
   }
   for (const [v,n,question,answer,source] of [
+    [30,16,'O que quibus tem a ver com dinheiro?',/Thénardier/,'https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/02#147'],
+    [11,18,'E o italiano conquibus?',/nummis/,'https://www.treccani.it/vocabolario/conquibus/'],
+    [29,21,'Géneris sui já quer dizer',/não diz que as sementes são raras/,'https://dicionario.priberam.org/sui%20generis'],
     [2,9,'Eram em latim também é plural?',/hospes eram/,'https://en.wiktionary.org/wiki/eram#Latin'],
     [7,8,'Da essência de uma coisa à gasolina',/essence de pétrole/,'https://www.cnrtl.fr/etymologie/essence'],
     [11,13,'De ‘coisas a fazer’ a fazenda',/\*facenda/,'https://dicionario.priberam.org/fazenda']
@@ -294,6 +312,10 @@ async function compareReadings(browser,width) {
     'https://en.wiktionary.org/wiki/%26#Glyph_origin');
   if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [30,16,'quibus','quī → quibus (lat.) → quibus'],
+    [29,21,'sui generis','suus → suī generis (lat.) → sui generis'],
+    [25,8,'son','suus → son (fr. ant.) → son (fr. médio) → son'],
+    [11,17,'seu','suus → seu (g.-pt.) → seu'],
     [2,3,'essência','sum → essentia → essência'],
     [2,9,'essence','sum → essentia → essence'],
     [5,8,'futuro','sum → futūrus → futuro'],
@@ -487,7 +509,12 @@ async function compareReadings(browser,width) {
   if (width<400) await page.tap('#toggle-support');
   await open(11,15);
   await page.tap('#tree-help');
-  assert.match(await panel.locator('.word-reading').innerText(),/gênero da árvore/);
+  assert.match(await panel.locator('.word-reading .etym-focus').innerText(),/Que fruto a árvore produz\?.*Juxta rege o acusativo genus suum/);
+  if (width<400) await page.tap('#toggle-support');
+  await open(11,23);
+  await page.tap('#tree-help');
+  assert.equal(await panel.locator('.word-reading .etym-focus').count(),0);
+  assert.match(await panel.locator('.word-reading').innerText(),/onde deve brotar a vegetação/);
   assert.doesNotMatch(await panel.innerText(),/Não há glosa revisada/);
   if (width<400) await page.tap('#toggle-support');
   await open(12,9);
@@ -516,8 +543,8 @@ async function treeLayout(browser) {
   page.setDefaultTimeout(6000);
   await page.goto(url);
   await page.waitForSelector('[data-tree]');
-  for (const width of [320,375,420,520,1280]) {
-    await page.setViewportSize({width,height:740});
+  for (const [width,height] of [[320,550],[320,740],[375,740],[420,740],[520,740],[1280,740]]) {
+    await page.setViewportSize({width,height});
     const issues = await page.evaluate(()=>{
       const seen = new Set(), problems = [];
       const overlay = document.querySelector('#tree-overlay');
@@ -528,6 +555,16 @@ async function treeLayout(browser) {
         const box = close.getBoundingClientRect();
         if (!close.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))) problems.push('controle: '+word.textContent);
         const key = overlay.querySelector('.etym-trunk p').textContent;
+        if (overlay.matches('.docked')) {
+          const stage = overlay.querySelector('.tree-stage').getBoundingClientRect();
+          const leaves = [...overlay.querySelectorAll('.tree-leaf')];
+          if (leaves.length && !leaves.some(button=>{
+            const r = button.getBoundingClientRect();
+            return Math.min(stage.bottom,r.bottom)-Math.max(stage.top,r.top)>=44;
+          })) problems.push('nenhuma folha alcançável: '+location.hash);
+          const detail = overlay.querySelector('.tree-detail');
+          if (detail.scrollHeight>detail.clientHeight && detail.tabIndex!==0) problems.push('texto sem foco: '+location.hash);
+        }
         const expected = overlay.querySelector('.etym-focus')?.dataset.readWith;
         if (expected) {
           const marked = [...word.closest('.verse-words').querySelectorAll('.read-together')];
@@ -551,8 +588,30 @@ async function treeLayout(browser) {
       }
       return problems;
     });
-    assert.deepEqual(issues,[],`árvores em ${width}px: ${issues.join(', ')}`);
+    assert.deepEqual(issues,[],`árvores em ${width}×${height}: ${issues.join(', ')}`);
   }
+  // A long local reading used to leave only 15px of canopy above quam.
+  await page.setViewportSize({width:320,height:550});
+  const quam = page.locator('#verse-21 [data-token="10"]');
+  await quam.evaluate(el=>el.scrollIntoView({block:'center'}));
+  const initial = await quam.boundingBox();
+  await quam.tap();
+  const reading = page.locator('#tree-overlay .tree-detail');
+  const quorum = page.locator('.tree-leaf').filter({hasText:'quórum'});
+  const position = await quorum.boundingBox();
+  await reading.focus();
+  await page.keyboard.press('End');
+  await page.waitForFunction(()=>document.querySelector('.tree-detail').scrollTop>0);
+  await quorum.tap();
+  assert.match(await reading.innerText(),/quōrum → quórum/);
+  assert.equal(await reading.evaluate(el=>el.scrollTop),0);
+  assert.deepEqual(await quam.boundingBox(),initial);
+  assert.deepEqual(await quorum.boundingBox(),position);
+  await quorum.tap();
+  assert.match(await reading.innerText(),/O que as águas tinham produzido/);
+  assert.equal(await reading.evaluate(el=>el.scrollTop),0);
+  assert.deepEqual(await quam.boundingBox(),initial);
+  await page.tap('#tree-close');
   // Cross the old docking thresholds in both directions, including the short-screen case.
   const word = page.locator('#verse-5 [data-token="0"]');
   for (const [width,height] of [[375,812],[320,550],[1280,900]]) {

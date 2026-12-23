@@ -32,6 +32,10 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       el.classList.toggle('traced',el.dataset.tips.split(' ').includes(String(selected)));
     }
   }
+  function detailFocus() {
+    if (detail.scrollHeight>detail.clientHeight) detail.tabIndex = 0;
+    else detail.removeAttribute('tabindex');
+  }
   function choose(index) {
     selected = index === selected ? -1 : index;
     const leaf = leaves[selected];
@@ -41,6 +45,8 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
       link?.classList.toggle('traced',i===selected);
     });
     describe(detail,leaf);
+    detail.scrollTop = 0;
+    if (index>=0) detailFocus();
     highlight();
   }
   function describe(container,leaf) {
@@ -252,6 +258,7 @@ window.LatineLegeTrees = Object.freeze({create(overlay, lowerPanel) {
     overlay.classList.toggle('dock-above',Boolean(dock && above));
     px(overlay,'tree-top',window.scrollY+(dock ? (above ? r.top : r.bottom) : top));
     px(overlay,'tree-room',room);
+    detailFocus();
   }
   // The reader's overlay lives after the entire chapter, not next to the trigger in tab order.
   document.addEventListener('keydown',event=>{

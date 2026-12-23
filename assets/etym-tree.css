@@ -52,7 +52,8 @@
 #tree-overlay button:focus-visible { outline:3px solid var(--focus); outline-offset:1px; }
 #tree-overlay .etym-trunk { border:0; padding:0; max-width:none; }
 #tree-overlay.docked .tree-stage { background:var(--paper); overflow:auto; pointer-events:auto; border-radius:18px 18px 0 0; }
-#tree-overlay.docked { display:flex; flex-direction:column; max-height:var(--tree-room); box-shadow:0 4px 20px #0002; border-radius:18px; }
+/* Keep a row of leaves reachable even when the local reading wraps on short screens. */
+#tree-overlay.docked { display:grid; grid-template-rows:minmax(4rem,1fr) minmax(0,auto) auto; max-height:var(--tree-room); box-shadow:0 4px 20px #0002; border-radius:18px; }
 #tree-overlay.dock-above { transform:translateY(-100%); }
 #tree-overlay[hidden] { display:none; }
 #tree-overlay.docked .etym-trunk::after { content:attr(data-surface); position:absolute; left:var(--stem-x); top:calc(var(--crown-height) + 4px); transform:translateX(-50%); padding:.15rem .8rem; background:var(--tint); color:var(--accent); border-radius:12px; font:700 1.25rem/1.25 Georgia,serif; }
@@ -75,16 +76,17 @@
 .etym-side strong { display:block; color:var(--accent); line-height:1.15; }
 .etym-side span { display:block; font-size:.72rem; line-height:1.14; }
 #tree-overlay .etym-unknown { display:inline-block; margin:0; padding:.4rem .5rem; background:var(--surface); border-radius:.5rem; color:var(--muted); font-size:.85rem; }
-.tree-detail { position:relative; flex:none; padding:.45rem .65rem; text-align:center; background:var(--paper); color:var(--muted); font-size:.83rem; pointer-events:auto; }
+.tree-detail { position:relative; padding:.45rem .65rem; text-align:center; background:var(--paper); color:var(--muted); font-size:.83rem; pointer-events:auto; }
 #tree-overlay.short-tree .tree-detail { padding:.12rem .4rem; font-size:.77rem; }
 #tree-overlay.short-tree .tree-detail strong { font-size:.9rem; }
-#tree-overlay.docked .tree-detail { border-top:1px solid var(--line); }
+#tree-overlay.docked .tree-detail { border-top:1px solid var(--line); min-height:0; overflow-y:auto; align-content:safe center; }
+#tree-overlay .tree-detail:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
 .tree-detail strong { display:block; font:700 1.08rem/1.3 Georgia,serif; color:var(--accent); }
 @media (max-width:520px) {
   /* Keep a long path from moving the controls or changing sides on selection. */
   #tree-overlay:not(.short-tree) .long-route { display:grid; align-content:center; min-height:5rem; }
 }
-#tree-actions { display:flex; flex:none; justify-content:center; gap:.55rem; padding:0 .3rem .55rem; background:var(--paper); border-radius:0 0 18px 18px; pointer-events:auto; }
+#tree-actions { display:flex; justify-content:center; gap:.55rem; padding:0 .3rem .55rem; background:var(--paper); border-radius:0 0 18px 18px; pointer-events:auto; }
 #tree-actions.above-verse { position:absolute; top:var(--action-top); inset-inline:0; }
 #tree-actions button { min-height:44px; font-size:.83rem; padding:.3rem .55rem; pointer-events:auto; }
 #tree-actions #tree-close { background:var(--surface); color:var(--accent); font-weight:650; border-color:var(--accent); }
