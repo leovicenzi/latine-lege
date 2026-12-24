@@ -310,6 +310,11 @@ async function compareReadings(browser,width) {
     if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,question,answer,source] of [
+    [2,6,'Lugar vago e resposta vaga',/vagus et prófugus eris/,'https://dicionario.priberam.org/vago'],
+    [2,6,'Uma terra ou vários recipientes?',/vasa sua vácua/,'https://alatius.com/ls/index.php?met=up&ord=vacuus'],
+    [2,11,'A frente de uma casa',/facciata/,'https://www.treccani.it/vocabolario/facciata/'],
+    [2,12,'Por que o m não aparece',/\*abysmus/,'https://www.cnrtl.fr/etymologie/ab%C3%AEme'],
+    [2,12,'Por que abissal',/abisso com -al/,'https://dicionario.priberam.org/abissal'],
     [28,5,'Um adágio é algo que se diz?',/De Vaan rejeita/,'https://en.wiktionary.org/wiki/adagium#Latin'],
     [26,2,'Por que não decidir pelo final -it?',/presente usado no lugar do perfeito/,'https://en.wiktionary.org/wiki/ait#Latin'],
     [29,22,'Do ut des: quem dá a quem?',/facio ut des/,'https://droitromain.univ-grenoble-alpes.fr/Corpus/d-19.htm#19.5.5'],
@@ -356,6 +361,12 @@ async function compareReadings(browser,width) {
     'https://en.wiktionary.org/wiki/%26#Glyph_origin');
   if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [2,6,'vacúolo','vacuus → vácuo → vacúolo'],
+    [2,6,'evacuar','vacuus → vacuāre → ēvacuāre → evacuar'],
+    [2,11,'fachada','faciēs → faccia → facciata (IT) → fachada (PT)'],
+    [2,12,'abismar','abyssus → *abysmus → abismo → abismar'],
+    [2,12,'abissal','abyssus → abisso → abissal'],
+    [2,12,'abîme','abyssus → *abismus → abisme (fr. ant.) → abîme'],
     [26,2,'adagiário','aiō → ? adagium → adágio → adagiário'],
     [29,22,'do ut des','ut → dō ut dēs (lat.) → do ut des'],
     [30,20,'utique','ut → uti + -que → utique'],
@@ -534,6 +545,13 @@ async function compareReadings(browser,width) {
   await child.tap();
   assert.equal(await pair.locator('.through,.traced,[aria-pressed=true]').count(),0);
   assert.match(await page.locator('.tree-detail').innerText(),/árvore viva/);
+  await page.keyboard.press('Escape');
+  await open(2,11);
+  const faces = pair.filter({has:page.locator('strong[lang=fr]')});
+  await faces.locator('button:has([lang=pt])').tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),'faciēs → facia → face (FR) → face (PT)');
+  assert.equal(await faces.locator('.through strong').getAttribute('lang'),'fr');
+  assert.equal(await page.locator('.tree-pair .etym-link.traced').count(),1);
   await page.keyboard.press('Escape');
   await open(11,16);
   await pair.locator('button:has([lang=en])').tap();

@@ -66,6 +66,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento I](APROFUNDAMENTO-GN-1-I.md):** 21 leituras nas sete lições completam 538/538 com `focus`. Em 449 posições a seleção ilumina acompanhantes; em 246 oferece uma ou mais comparações. A meta de explicação individual foi atingida, não a de esgotar as famílias. Próximo recorte de profundidade: comparar as vias propostas para *vácua*, *fáciem* e *abýssi*, em que a explicação de uma etapa incerta pode ser mais útil que uma folha nova.
 
+**[Aprofundamento J](APROFUNDAMENTO-GN-1-J.md):** *vácua*, *fáciem* e *abýssi* passaram de três para 19 tópicos ao todo. O capítulo reúne 533 termos e 369 tópicos. Em vez de multiplicar traduções na copa, *vazio* e *vide* ficam na exploração, com as respectivas bases latinas. Próximo recorte: comparar *Congregéntur* e *congregationésque* em Gn 1,9–10, junto de *appáreat* e *árida*. Verificar as etapas entre reunir as águas, o nome dado aos conjuntos e os usos posteriores dessas famílias.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

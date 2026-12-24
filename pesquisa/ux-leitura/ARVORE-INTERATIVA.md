@@ -39,6 +39,8 @@ Na [quarta rodada](APROFUNDAMENTO-GN-1-D.md), o DEX dá *că + ce* para o romeno
 
 Na [rodada H](APROFUNDAMENTO-GN-1-H.md), *adágio + -ário → adagiário* mostra por que a incerteza precisa ficar no elo certo. A aproximação de *adagium* a *aiō* é discutida: o intermediário comum leva `?`. Já o nome português da coleção de provérbios tem formação explícita no Priberam. A seta entre os dois botões mostra `-ário`, sem interrogação.
 
+Na [rodada J](APROFUNDAMENTO-GN-1-J.md), em Gn 1,2, *fáciem* reúne dois empréstimos: FR *face* → PT *face* e IT *facciata* → PT *fachada*. Escolher o termo português destaca só a sua base. Em *abýssi*, dois pares de sufixação mantêm separados *abismo → abismar* e *abisso → abissal*. O asterisco de *\*abysmus* pertence ao caminho de *abismo*, não ao de *abisso*. Em *vácua*, a análise *vácuo + -olo → vacúolo* é do Priberam.
+
 ### Quando a mesma palavra participa de duas ligações
 
 A [revisão de *et* e *in*](APROFUNDAMENTO-GN-1-E.md) preserva o agrupamento por legenda e permite escolher as posições a realçar ao tocar numa palavra. Uma linha de `focus` pode ter um sexto item: `[versículo, posição, superfície, legenda, explicação, [posições a ler junto]]`. Os números começam em 1 e pertencem ao mesmo versículo. Ausência mantém o comportamento anterior; lista vazia, repetição, a própria posição, índice fora do texto ou não inteiro são inválidos. A matriz continua a registrar a leitura a partir da mesma fonte validada.

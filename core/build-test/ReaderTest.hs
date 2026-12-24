@@ -142,6 +142,10 @@ runReaderTests = do
       && T.count "data-contrast=\"aio\" data-read-with=" trees == 3
       && T.count "data-path=\"dō ut dēs (lat.)\"" trees == 6
       && T.count "<b class=\"etym-link\">-ário</b><strong lang=\"pt\">adagiário</strong>" trees == 3)
+  assert "Genesis 1:2 distinguishes the two void verbs, the two face loans and conjectural abyss intermediaries"
+    (all (\route -> T.count ("data-path=\"" <> route <> "\"") trees == 1)
+      ["vacuāre|ēvacuāre","facia","faccia","*abysmus","*abismus|abisme (fr. ant.)"]
+      && T.count "<b class=\"etym-link\">-al</b><strong lang=\"pt\">abissal</strong>" trees == 1)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"
