@@ -133,6 +133,12 @@ runReaderTests = do
       && T.count "data-contrast=\"suus\"" trees == 11 && T.count "data-contrast=\"conforme\"" trees == 6
       && T.count "<strong lang=\"fr\">quibus</strong>" trees == 11
       && T.count "<strong lang=\"pt\">sui generis</strong>" trees == 11)
+  assert "nine super readings, six purposes and three speech openings"
+    (T.count "data-contrast=\"sub\" data-read-with=" trees == 9
+      && T.count "data-contrast=\"ut\" data-read-with=" trees == 6
+      && T.count "data-contrast=\"aio\" data-read-with=" trees == 3
+      && T.count "data-path=\"dō ut dēs (lat.)\"" trees == 6
+      && T.count "<b class=\"etym-link\">-ário</b><strong lang=\"pt\">adagiário</strong>" trees == 3)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"

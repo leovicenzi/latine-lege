@@ -43,8 +43,11 @@ async function exercise(browser,width) {
   }
   const focused = await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')]
     .map(card=>[card.querySelector('.etym-trunk p').textContent,card.querySelector('.etym-focus span')?.textContent]));
+  assert.ok(focused.slice(surfaces.slice(0,7).flat().length).every(([,text])=>text?.trim()),
+    'cada posição de Gn 1,8–31 tem leitura local mesmo sem uma lição completa');
   for (const [trunk,count] of [['sum · esse',29],['faciō · facere',22],['quī · quae · quod',11],
-    ['suus · sua · suum',11],['iūxtā · juxta',3],['secundum · preposição',3]]) {
+    ['suus · sua · suum',11],['iūxtā · juxta',3],['secundum · preposição',3],
+    ['super',9],['ut',6],['aiō',3]]) {
     const readings = focused.filter(([name])=>name===trunk).map(([,text])=>text);
     assert.equal(readings.length,count);
     assert.ok(readings.every(Boolean));
@@ -208,6 +211,12 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [2,10,17,['ténebræ','erant','fáciem','abýssi:'],/Espírito de Deus/],
+    [7,15,9,['his,','quæ','erant','firmaméntum.'],/debaixo do firmamento/],
+    [20,11,13,['volátile','terram','sub','firmaménto','cæli.'],/duas referências/],
+    [20,13,11,['firmaménto'],/no acusativo/],
+    [16,8,14,['lumináre','majus,','præésset','diéi:'],/luzeiro menor/],
+    [16,14,8,['lumináre','minus,','præésset','nocti:'],/luzeiro maior/],
     [30,10,16,['univérsis','movéntur'],/ablativo plural/],
     [30,16,10,['univérsis','in','est','ánima','vivens,'],/nominativo plural/],
     [21,16,22,['in','spécies'],/não significa que haja uma só ave/i],
@@ -232,6 +241,13 @@ async function compareReadings(browser,width) {
     if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,peers] of [
+    [2,17,['Spíritus','Dei','ferebátur','aquas.']],[11,23,['Gérminet','terra','terram.']],
+    [17,9,['in','firmaménto','cæli,','lucérent','terram,']],[22,13,['avésque','multiplicéntur','terram.']],
+    [28,27,['repléte','terram,','quæ','movéntur','terram.']],[29,10,['herbam','afferéntem','semen','terram,']],
+    [11,2,['Gérminet','terra']],[26,2,['Faciámus','Hóminem']],[28,5,['Benedixítque','illis','Deus,','Créscite']],
+    [15,1,['lúceant','et','illúminent','terram.']],[17,7,['pósuit','eas','lucérent','super','terram,']],
+    [29,22,['dedi','herbam','ligna','sint','vobis','in','escam:']],
+    [30,20,['animántibus','vólucri','univérsis','hábeant','ad','vescéndum.']],
     [7,7,['aquas,','erant','sub','firmaménto,']],[7,13,['his,','erant','super','firmaméntum.']],
     [9,6,['aquæ,','sub','cælo','sunt,']],[11,18,['lignum','semen','sit']],
     [21,11,['ánimam','prodúxerant','aquæ']],[21,13,['quam','prodúxerant']],
@@ -272,6 +288,12 @@ async function compareReadings(browser,width) {
     }
   }
   for (const [v,n,question,answer,source] of [
+    [28,5,'Um adágio é algo que se diz?',/De Vaan rejeita/,'https://en.wiktionary.org/wiki/adagium#Latin'],
+    [26,2,'Por que não decidir pelo final -it?',/presente usado no lugar do perfeito/,'https://en.wiktionary.org/wiki/ait#Latin'],
+    [29,22,'Do ut des: quem dá a quem?',/facio ut des/,'https://droitromain.univ-grenoble-alpes.fr/Corpus/d-19.htm#19.5.5'],
+    [30,20,'Ut responde a',/Marta, assim que ouviu/,'https://dcc.dickinson.edu/grammar/latin/temporal-clauses'],
+    [20,11,'Que verbo se esconde em superávit?',/‘sobrou’/,'https://dicionario.priberam.org/super%C3%A1vite'],
+    [22,13,'O que sobra quando',/superáverat de fragméntis/,'https://alatius.com/ls/index.php?met=up&ord=supero'],
     [30,16,'O que quibus tem a ver com dinheiro?',/Thénardier/,'https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/02#147'],
     [11,18,'E o italiano conquibus?',/nummis/,'https://www.treccani.it/vocabolario/conquibus/'],
     [29,21,'Géneris sui já quer dizer',/não diz que as sementes são raras/,'https://dicionario.priberam.org/sui%20generis'],
@@ -281,7 +303,7 @@ async function compareReadings(browser,width) {
   ]) {
     await open(v,n);
     await page.tap('#tree-help');
-    const topic = panel.locator('.etym-topic').filter({hasText:question});
+    const topic = panel.locator('.etym-topic').filter({has:page.locator('summary').filter({hasText:question})});
     await topic.locator('summary').tap();
     assert.match(await topic.innerText(),answer);
     assert.equal(await topic.locator(`a[href="${source}"][target=_blank][rel=noopener]`).count(),1);
@@ -312,6 +334,9 @@ async function compareReadings(browser,width) {
     'https://en.wiktionary.org/wiki/%26#Glyph_origin');
   if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [26,2,'adagiário','aiō → ? adagium → adágio → adagiário'],
+    [29,22,'do ut des','ut → dō ut dēs (lat.) → do ut des'],
+    [30,20,'utique','ut → uti + -que → utique'],
     [30,16,'quibus','quī → quibus (lat.) → quibus'],
     [29,21,'sui generis','suus → suī generis (lat.) → sui generis'],
     [25,8,'son','suus → son (fr. ant.) → son (fr. médio) → son'],
@@ -513,6 +538,21 @@ async function compareReadings(browser,width) {
   if (width<400) await page.tap('#toggle-support');
   await open(11,23);
   await page.tap('#tree-help');
+  assert.match(await panel.locator('.word-reading .etym-focus').innerText(),/não é o objeto de Gérminet/);
+  if (width<400) await page.tap('#toggle-support');
+  // All positions outside the seven lessons now have focus. Exercise the local hint
+  // with a temporary focus-free copy, without weakening any editorial reading.
+  const original = await page.evaluateHandle(()=>{
+    const card = document.getElementById('word-trees').content.children[10].children[22];
+    const copy = card.cloneNode(true);
+    copy.querySelector('.etym-focus').remove();
+    card.replaceWith(copy);
+    return card;
+  });
+  await open(11,23);
+  await page.tap('#tree-help');
+  await original.evaluate(card=>document.getElementById('word-trees').content.children[10].children[22].replaceWith(card));
+  await original.dispose();
   assert.equal(await panel.locator('.word-reading .etym-focus').count(),0);
   assert.match(await panel.locator('.word-reading').innerText(),/onde deve brotar a vegetação/);
   assert.doesNotMatch(await panel.innerText(),/Não há glosa revisada/);

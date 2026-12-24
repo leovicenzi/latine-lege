@@ -62,6 +62,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento G](APROFUNDAMENTO-GN-1-G.md):** 19 novos destaques completam *quī*, *suus*, *juxta* e a preposição *secundum*. 507/538 com `focus`, 520 termos e 339 tópicos. Entre as 31 posições ainda sem esse destaque, dez estão depois das lições iniciais: seis *super*, dois *ait* e dois *ut*. Distinguir o papel de introduzir uma fala da decisão, ainda pendente, sobre o tempo de *ait*.
 
+**[Aprofundamento H](APROFUNDAMENTO-GN-1-H.md):** dez realces novos completam as 447 posições de Gn 1,8–31 e as três famílias *super*, *ut* e *aiō*. São 517/538 destaques, 525 termos e 353 tópicos. As 21 posições restantes estão nas sete lições: confrontar o realce com a glosa e a construção já existentes, sem substituir o apoio da lição.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

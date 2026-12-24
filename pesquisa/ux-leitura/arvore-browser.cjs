@@ -135,7 +135,7 @@ async function check(browser,width,reducedMotion) {
       'lenho -oso lenhoso','gênero -ico genérico','maior -ia maioria','semente -eiro sementeiro',
       'sino -eta sineta','verde -ura verdura','genre empréstimo genre','juxtaposer empréstimo juxtapose',
       'video empréstimo vídeo','bonus empréstimo bônus','pipistrello empréstimo pipistrelle',
-      'mar -isco marisco','erva -açal ervaçal','că + ce căci'
+      'mar -isco marisco','erva -açal ervaçal','că + ce căci','adágio -ário adagiário'
     ].sort());
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');

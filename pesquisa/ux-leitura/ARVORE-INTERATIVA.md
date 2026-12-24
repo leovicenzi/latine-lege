@@ -37,6 +37,8 @@ A [segunda rodada](APROFUNDAMENTO-GN-1-B.md) acrescentou os pares *mar + -isco �
 
 Na [quarta rodada](APROFUNDAMENTO-GN-1-D.md), o DEX dá *că + ce* para o romeno *căci*. `component: "ce"` identifica a segunda palavra, sem hífen; a seta mostra **+ ce**. Não é o sufixo *-ce* nem um empréstimo. A seleção da base anuncia «Com ce, forma căci»; a do resultado mostra `quod → că → căci` e `că + ce`. A mesma ligação aparece na ordem de leitura sem JavaScript. Vale para as seis conjunções, não para o relativo em Gn 1,26. São 14 vínculos em 13 fichas e 51 posições.
 
+Na [rodada H](APROFUNDAMENTO-GN-1-H.md), *adágio + -ário → adagiário* mostra por que a incerteza precisa ficar no elo certo. A aproximação de *adagium* a *aiō* é discutida: o intermediário comum leva `?`. Já o nome português da coleção de provérbios tem formação explícita no Priberam. A seta entre os dois botões mostra `-ário`, sem interrogação.
+
 ### Quando a mesma palavra participa de duas ligações
 
 A [revisão de *et* e *in*](APROFUNDAMENTO-GN-1-E.md) preserva o agrupamento por legenda e permite escolher as posições a realçar ao tocar numa palavra. Uma linha de `focus` pode ter um sexto item: `[versículo, posição, superfície, legenda, explicação, [posições a ler junto]]`. Os números começam em 1 e pertencem ao mesmo versículo. Ausência mantém o comportamento anterior; lista vazia, repetição, a própria posição, índice fora do texto ou não inteiro são inválidos. A matriz continua a registrar a leitura a partir da mesma fonte validada.
