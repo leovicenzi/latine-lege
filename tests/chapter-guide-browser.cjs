@@ -43,8 +43,7 @@ async function exercise(browser,width) {
   }
   const focused = await page.locator('#word-trees').evaluate(template=>[...template.content.querySelectorAll('figure')]
     .map(card=>[card.querySelector('.etym-trunk p').textContent,card.querySelector('.etym-focus span')?.textContent]));
-  assert.ok(focused.slice(surfaces.slice(0,7).flat().length).every(([,text])=>text?.trim()),
-    'cada posição de Gn 1,8–31 tem leitura local mesmo sem uma lição completa');
+  assert.ok(focused.every(([,text])=>text?.trim()),'cada posição de Gn 1 tem leitura local');
   for (const [trunk,count] of [['sum · esse',29],['faciō · facere',22],['quī · quae · quod',11],
     ['suus · sua · suum',11],['iūxtā · juxta',3],['secundum · preposição',3],
     ['super',9],['ut',6],['aiō',3]]) {
@@ -211,6 +210,10 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [3,4,8,['Fiat'],/continua como sujeito/],
+    [3,8,4,['facta','est'],/sujeito de Fiat/],
+    [4,4,10,['vidit','Deus','bona:'],/separa a luz/],
+    [4,10,4,['divísit','a','ténebris.'],/objeto de vidit/],
     [2,10,17,['ténebræ','erant','fáciem','abýssi:'],/Espírito de Deus/],
     [7,15,9,['his,','quæ','erant','firmaméntum.'],/debaixo do firmamento/],
     [20,11,13,['volátile','terram','sub','firmaménto','cæli.'],/duas referências/],
@@ -241,6 +244,13 @@ async function compareReadings(browser,width) {
     if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,peers] of [
+    [1,2,['In']],[1,4,['creávit','cælum,','terram.']],[1,5,['creávit','et','terram.']],[1,7,['creávit','cælum,','et']],
+    [2,1,['autem','erat','inánis','vácua,']],[2,6,['Terra','erat','inánis','et']],
+    [2,11,['super','abýssi:']],[2,12,['super','fáciem']],[2,14,['Dei','ferebátur']],
+    [2,15,['Spíritus','ferebátur']],[2,18,['ferebátur','super']],[3,2,['Dixítque','Fiat','lux.']],
+    [4,3,['vidit','lucem','et','divísit','lucem']],[5,2,['Appellavítque','Diem,']],
+    [6,8,['in','médio']],[6,11,['dívidat','ab','aquis.']],[6,13,['dívidat','aquas','ab']],
+    [7,3,['fecit','firmaméntum,','divisítque','aquas,']],[7,6,['divisítque','quæ','erant','sub','firmaménto,']],
     [2,17,['Spíritus','Dei','ferebátur','aquas.']],[11,23,['Gérminet','terra','terram.']],
     [17,9,['in','firmaménto','cæli,','lucérent','terram,']],[22,13,['avésque','multiplicéntur','terram.']],
     [28,27,['repléte','terram,','quæ','movéntur','terram.']],[29,10,['herbam','afferéntem','semen','terram,']],
@@ -286,6 +296,18 @@ async function compareReadings(browser,width) {
       assert.deepEqual(await page.locator('.read-together').allTextContents(),[i===n?'est':v===5?'factúmque':'factum']);
       await page.keyboard.press('Escape');
     }
+  }
+  // The three readings share a lemma, but not a case or a review card.
+  for (const [start,end,role,gloss] of [[8,11,/acusativo plural/,'águas'],[11,13,/ablativo plural/,'águas.'],[13,8,/genitivo plural/,'(das) águas:']]) {
+    await open(6,start);
+    await page.tap('#tree-help');
+    assert.equal(await panel.locator('[data-compare-word]').count(),2);
+    await panel.locator(`[data-compare-word="${end-1}"]`).tap();
+    assert.equal(new URL(page.url()).hash,`#Genesis/1/6/${end}`);
+    assert.match(await panel.locator('.word-reading .etym-focus').innerText(),role);
+    assert.equal(await panel.locator('.word-gloss').textContent(),gloss);
+    assert.equal(await panel.locator('[data-mark-word]').getAttribute('data-mark-word'),String(end-1));
+    if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,question,answer,source] of [
     [28,5,'Um adágio é algo que se diz?',/De Vaan rejeita/,'https://en.wiktionary.org/wiki/adagium#Latin'],

@@ -121,6 +121,9 @@ runReaderTests = do
     _ -> ioError (userError "ReaderTest: guide fixtures missing")
   assert "31 guide rows, all 538 positions addressed" (either (const False) ((==31) . length) (asArray rows)
     && T.count "<figure" trees == 538 && not ("<template></template>" `T.isInfixOf` trees))
+  assert "every occurrence has a local focus, with distinct water and light comparisons"
+    (T.count "<p class=\"etym-focus\"" trees == 538
+      && T.count "data-contrast=\"aqua\"" trees == 10 && T.count "data-contrast=\"lux\"" trees == 6)
   assert "directed readings for the 79 et and 16 in positions"
     (T.count "data-contrast=\"et\" data-read-with=" trees == 79
       && T.count "data-contrast=\"in\" data-read-with=" trees == 16)

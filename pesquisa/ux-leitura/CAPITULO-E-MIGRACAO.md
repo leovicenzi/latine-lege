@@ -8,6 +8,7 @@
 | Tradução própria e explicação da construção ao tocar no número | 31/31 | Gn 1,1–7: traduções das lições existentes e seleção nova das construções. Gn 1,8–31: leituras próprias e explicações curtas, **não** 24 lições completas. As citações de Matos Soares ficam nas sete lições que já as traziam. |
 | Lições com glosa por posição e revisão | Gn 1,1–7 | Reutilizadas; não preenchidas automaticamente nos versículos novos. |
 | Árvores | 538/538, 127 famílias | [Cada posição](GN-1-26-31.md) tem leitura local e referências. [534 têm galho selecionado](APROFUNDAMENTO-GN-1-C.md). As identidades vêm das anotações por posição, das decisões simples do inventário contextual ou de endereços revistos em `occurrences` (veja [a rodada de repetições](REPETICOES-GN-1.md)). |
+| Explicação por posição | [538/538](APROFUNDAMENTO-GN-1-I.md) | A árvore dá a leitura antes da escolha do ramo. 449 posições realçam também palavras acompanhantes; 246 oferecem comparações no versículo. |
 | Explore a família | 353 tópicos nas 127 fichas | [538 posições](APROFUNDAMENTO-GN-1-H.md); os mesmos tópicos podem ser retomados em diferentes ocorrências. |
 | Bibliotecas históricas | Gn 1,1–3 | Nenhuma biblioteca é oferecida como se fosse do versículo seguinte. |
 

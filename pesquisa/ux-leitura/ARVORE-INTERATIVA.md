@@ -47,6 +47,8 @@ Exemplo: em Gn 1,11, o *et* 7 realça `[5,6,8,9]` (*herbam viréntem* e *facién
 
 Em **Sentido e fontes**, até duas comparações ficam à vista. Listas maiores usam `details` inicialmente fechado, com a contagem no `summary`. Em Gn 1,28, escolher um *et* deixa seis outros disponíveis sem empurrar o restante da ficha para baixo. Selecionar uma comparação abre a posição exata, não a primeira grafia igual.
 
+Em [Gn 1,3–4](APROFUNDAMENTO-GN-1-I.md), escolher *lux* ou *lucem* compara as duas ocorrências do nome no respectivo versículo. Escolher *Fiat* ou *vidit* leva a *facta* ou *divísit*. A legenda compartilhada mantém nome e verbo realçados juntos no texto, mas cada um oferece sua própria comparação.
+
 ### Uma fileira visível mesmo em tela baixa
 
 Na [revisão dos relativos](APROFUNDAMENTO-GN-1-G.md), a explicação de *quam* em 21:11 deixava 15 px para a árvore em uma janela de 320 × 550 com a palavra centralizada. Restavam menos de 5 px visíveis do botão *quórum*. Ao pedir um toque nele, o Playwright rolava o documento 205 px para tentar expor o alvo. Não era uma mudança de ancoragem em resposta à rolagem. Em 28 das 538 aberturas nessa dimensão, o quadro da árvore tinha menos de 48 px.
