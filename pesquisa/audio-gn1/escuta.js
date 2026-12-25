@@ -1,67 +1,59 @@
-// Private Gn 1,1–3 listening experiment. No synthesis or credentials in the reader.
+// Private Gn 1 listening experiment. No synthesis or credentials in the reader.
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
   const reader = $('view-reader'), text = $('reader-text');
   const guide = JSON.parse($('chapter-guide').textContent);
-  // Verse, Latin anchors in spoken order (ms, end exclusive), Portuguese groups
-  // in reading order. Their numbers refer to the Latin position in THIS clause.
-  const clauses = [
-    [1, [['In',0,200],['princípio',200,930],['creávit',930,1590],['Deus',1590,2110],
-      ['cælum,',2110,2660],['et',2730,2950],['terram.',2950,3560]],
-      [[1,'No'],[2,'princípio'],[3,'criou'],[4,'Deus'],[5,'o céu'],[6,'e'],[7,'a terra.']]],
-    [2, [['Terra',4090,4630],['autem',4630,5230],['erat',5230,5700],['inánis',5700,6350],
-      ['et',6350,6540],['vácua,',6540,7070]],
-      [[1,'A terra,'],[2,'porém,'],[3,'estava'],[4,'sem forma'],[5,'e'],[6,'vazia,']]],
-    [2, [['et',7380,7770],['ténebræ',7770,8400],['erant',8400,8740],
-      ['super',8740,9140],['fáciem',9140,9580],['abýssi:',9580,10140]],
-      [[1,'e'],[2,'as trevas'],[3,'estavam'],[4,'sobre'],[5,'a face'],[6,'do abismo;']]],
-    [2, [['et',10530,10800],['Spíritus',10800,11510],['Dei',11510,11870],
-      ['ferebátur',11870,12440],['super',12440,12770],['aquas.',12770,13360]],
-      [[1,'e'],[2,'o Espírito'],[3,'de Deus'],[4,'movia-se'],[5,'sobre'],[6,'as águas.']]],
-    [3, [['Dixítque',13810,14680],['Deus:',14680,15250],['Fiat',15600,16120],['lux.',16120,16740],
-      ['Et',17220,17390],['facta',17390,17970],['est',17970,18330],['lux.',18330,18830]],
-      [[1,'E disse'],[2,'Deus:'],[3,'Seja feita'],[4,'a luz.'],[5,'E'],[8,'a luz'],[7,'foi'],[6,'feita.']]]
-  ];
+  // Alignment injected by Montar.hs: times are [start, end) in ms on one track.
+  // pt groups follow the Portuguese reading order and point to Latin positions
+  // inside the same clause; one Latin word may light several groups and vice versa.
+  const data = JSON.parse($('escuta-dados').textContent);
+  const clauses = data.oracoes, total = data.audio.duracao_ms;
+  const verses = [...new Set(clauses.map(c=>c.v))];
+  const last = verses.at(-1);
+  const seconds = ms => `${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;
   const panel = document.createElement('section');
   panel.id = 'escuta'; panel.hidden = true;
-  panel.setAttribute('aria-label','Escuta em latim · Gênesis 1,1–3');
+  panel.setAttribute('aria-label',`Escuta em latim · Gênesis 1,${verses[0]}–${last}`);
   panel.innerHTML = `
     <div class="escuta-controls">
       <button type="button" id="escuta-play">Ouvir</button>
-      <input id="escuta-progress" type="range" min="0" max="19069" step="1" value="0" aria-label="Posição do áudio em Gênesis 1,1–3">
+      <input id="escuta-progress" type="range" min="0" max="${total}" step="1" value="0" aria-label="Posição do áudio em Gênesis 1,${verses[0]}–${last}">
       <span id="escuta-time" aria-hidden="true">0:00</span>
       <select id="escuta-rate" aria-label="Velocidade de leitura">
         <option value="0.65">0,65×</option><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option>
       </select>
     </div>
-    <div class="escuta-jumps"><span>Gn 1</span>
-      ${[1,2,3].map(v=>`<button type="button" class="secondary" data-start="${v}" aria-label="Ouvir a partir do versículo ${v}">${v}</button>`).join('')}
+    <div class="escuta-jumps">
+      <button type="button" class="secondary" id="escuta-prev" aria-label="Ouvir o versículo anterior">‹</button>
+      <button type="button" class="secondary" id="escuta-again">Gn 1,<span id="escuta-verse">1</span> ↺</button>
+      <button type="button" class="secondary" id="escuta-next" aria-label="Ouvir o próximo versículo">›</button>
       <button type="button" id="escuta-h" class="secondary" aria-haspopup="dialog">Testar o h</button>
     </div>
     <span role="status" id="escuta-error"></span>`;
   text.before(panel);
   const caption = document.createElement('p'); caption.id = 'escuta-caption';
-  caption.textContent = 'Tradução própria · Toque no português para ouvir a partir do trecho. No latim, consulte a palavra.';
+  caption.textContent = `Gn 1,${verses[0]}–${last} · Tradução própria · Toque no português para ouvir a partir do trecho. No latim, consulte a palavra.`;
   panel.after(caption); caption.hidden = true;
+  const again = $('escuta-again');
+  again.setAttribute('aria-label','Ouvir de novo Gênesis 1,1');
   const dialog = document.createElement('dialog');
   dialog.id = 'escuta-test'; dialog.setAttribute('aria-labelledby','escuta-title');
   dialog.innerHTML = `<form method="dialog"><button class="secondary">Fechar</button></form>
     <h2 id="escuta-title">O h de <i lang="la">nihil mihi</i></h2>
     <p>Salmo 22,1 · trecho</p><blockquote lang="la">Dóminus regit me, et <strong>nihil mihi</strong> déerit:</blockquote>
-    <p>Em qual leitura você ouve dois sons de <b>k</b>? A mesma voz lê a frase inteira. Toque de novo para parar.</p>
-    <div class="escuta-options">${['A','B','C'].map(letter=>`<button type="button" aria-pressed="false">Ouvir ${letter}</button>`).join('')}</div>
+    <p>Compare a grafia original com a leitura adotada, com som de <b>k</b>. A mesma voz lê a frase inteira. Toque de novo para parar.</p>
+    <div class="escuta-options">${['A · original','B · adotada'].map(label=>`<button type="button" aria-pressed="false">Ouvir ${label}</button>`).join('')}</div>
     <span role="status" id="escuta-warning"></span>
     <details><summary>Ver grafias enviadas à voz</summary>
-      <p>A · <b>nihil mihi</b> (original)<br>B · <b>nikil miki</b><br>C · <b>nichil michi</b> (ch italiano)</p>
-      <p>Somente a entrada da síntese muda. Não é uma regra para todo h. Uma tomada por grafia, sem validação fonética.</p></details>
+      <p>A · <b>nihil mihi</b><br>B · <b>nikil miki</b></p>
+      <p>Só <i lang="la">mihi</i>, <i lang="la">nihil</i> e formas derivadas recebem <b>k</b>. O <b>h</b> inicial, como em <i lang="la">his</i> (Gn 1,7), continua mudo. A grafia italiana <b>nichil michi</b> soou igual a B e não foi mantida.</p></details>
     <small>Fish S3 Pro · Italian Audio · uso experimental local</small>`;
   document.body.append(dialog);
-  const audio = new Audio('escuta/genesis.wav');
-  const jumps = [...panel.querySelectorAll('[data-start]')];
+  const audio = new Audio(`escuta/${data.audio.arquivo}`);
   const play = $('escuta-play'), slider = $('escuta-progress'), speed = $('escuta-rate');
-  let cues = [], active, frame, mounted, sample, lastClause;
-  const samples = ['original','k','ch'].map(name=>new Audio(`escuta/${name}.wav`));
+  let cues = [], starts = [], active, frame, mounted, sample, lastClause;
+  const samples = ['original','k'].map(name=>new Audio(`escuta/${name}.wav`));
   const options = [...dialog.querySelectorAll('.escuta-options button')];
   function stopSample() {
     if (!sample) return;
@@ -85,15 +77,17 @@
   $('escuta-h').onclick = () => { audio.pause(); dialog.showModal(); };
   dialog.addEventListener('close',stopSample);
 
+  // Verse shown by the navigation: the one being heard, else the last one passed.
+  function verseAt(ms) {
+    let verse = verses[0];
+    for (const [v,start] of starts) if (start <= ms) verse = v;
+    return verse;
+  }
   function highlight(next) {
     if (next === active) return;
     for (const el of active?.nodes || []) el.classList.remove('escuta-now');
     active = next;
     for (const el of active?.nodes || []) el.classList.add('escuta-now');
-    for (const jump of jumps) {
-      if (Number(jump.dataset.start) === next?.verse) jump.setAttribute('aria-current','true');
-      else jump.removeAttribute('aria-current');
-    }
   }
   function follow(cue) {
     if (lastClause === cue.line) return;
@@ -103,17 +97,25 @@
     const a = cue.first.getBoundingClientRect().top, b = cue.line.getBoundingClientRect().bottom;
     if (a < top || b > bottom) window.scrollBy(0, a - top - Math.max(0,(bottom-top-(b-a))/3));
   }
+  let shown;
   function paint() {
     const ms = Math.round(audio.currentTime*1000);
     const next = cues.find(c => c.start <= ms && ms < c.end);
     highlight(next);
     if (next && !audio.paused) follow(next);
     slider.value = String(ms);
-    const seconds = Math.floor(ms/1000);
-    const label = '0:'+String(seconds).padStart(2,'0');
+    const verse = verseAt(ms);
+    if (verse !== shown) {
+      shown = verse;
+      $('escuta-verse').textContent = String(verse);
+      again.setAttribute('aria-label',`Ouvir de novo Gênesis 1,${verse}`);
+      $('escuta-prev').disabled = verse === verses[0];
+      $('escuta-next').disabled = verse === last;
+    }
+    const label = seconds(ms);
     if ($('escuta-time').textContent !== label || !slider.hasAttribute('aria-valuetext')) {
       $('escuta-time').textContent = label;
-      slider.setAttribute('aria-valuetext',`${seconds} de 19 segundos`);
+      slider.setAttribute('aria-valuetext',`${label} de ${seconds(total)}, Gênesis 1,${verse}`);
     }
   }
   function tick() {
@@ -130,13 +132,17 @@
     $('inline-guide-close')?.click();
     if ($('reader-text').querySelector('.has-tree-anchor')) $('tree-close').click();
     if (start != null) audio.currentTime = start/1000;
-    else if (audio.ended || audio.currentTime >= 18.83) audio.currentTime = 0;
+    else if (audio.ended || audio.currentTime*1000 >= cues.at(-1).end) audio.currentTime = 0;
     lastClause = null; audio.playbackRate = Number(speed.value);
     try { await audio.play(); } catch (error) {
       if (error.name !== 'AbortError') $('escuta-error').textContent = 'Não foi possível tocar o áudio local de Gênesis.';
     }
   }
+  const startOf = verse => starts.find(([v])=>v===verse)[1];
   play.onclick = () => audio.paused ? listen() : audio.pause();
+  again.onclick = () => listen(startOf(shown));
+  $('escuta-prev').onclick = () => listen(startOf(verses[Math.max(0,verses.indexOf(shown)-1)]));
+  $('escuta-next').onclick = () => listen(startOf(verses[Math.min(verses.length-1,verses.indexOf(shown)+1)]));
   audio.onplay = () => { play.textContent = 'Pausar'; tick(); };
   audio.onpause = () => { play.textContent = 'Ouvir'; cancelAnimationFrame(frame); };
   audio.onended = () => { paint(); highlight(null); play.textContent = 'Reouvir'; };
@@ -149,43 +155,43 @@
     slider.value = String(Number(slider.value) + (['ArrowLeft','ArrowDown'].includes(event.key) ? -250 : 250));
     slider.oninput();
   };
-  for (const jump of jumps) {
-    jump.onclick = () => listen(cues.find(c=>c.verse===Number(jump.dataset.start)).start);
-  }
 
   function prepare() {
     const rows = [], inserts = [];
-    for (const verse of [1,2,3]) {
+    for (const verse of verses) {
       const latin = [...$(`verse-${verse}`).querySelectorAll('.word[data-token]')];
       const reading = [];
       let index = 0;
-      for (const [,anchors,groups] of clauses.filter(c=>c[0]===verse)) {
+      for (const {latim:anchors,pt:groups,sem_par:alone=[]} of clauses.filter(c=>c.v===verse)) {
         const line = document.createElement('span'); line.lang = 'pt-BR'; line.className = 'escuta-pt';
         const first = latin[index];
-        const buttons = new Map();
-        for (const [id,phrase] of groups) {
-          if (buttons.has(id) || !anchors[id-1]) throw Error('Correspondência inválida');
+        const linked = anchors.map(()=>[]);
+        for (const [ids,phrase] of groups) {
+          const list = [ids].flat();
+          if (!list.length || list.some(id=>!Number.isInteger(id) || !anchors[id-1]) || new Set(list).size!==list.length) throw Error('Correspondência inválida');
           reading.push(phrase);
           const b = document.createElement('button'); b.type = 'button'; b.textContent = phrase;
           b.setAttribute('aria-label',`${phrase} — ouvir a partir daqui`);
-          b.onclick = () => listen(anchors[id-1][1]);
+          b.onclick = () => listen(Math.min(...list.map(id=>anchors[id-1][1])));
           if (line.childNodes.length) line.append(' ');
-          line.append(b); buttons.set(id,b);
+          line.append(b); for (const id of list) linked[id-1].push(b);
         }
+        // Every Latin word is either linked or explicitly left without a Portuguese counterpart.
+        if (alone.some(id=>!anchors[id-1] || linked[id-1].length) || linked.some((l,i)=>!l.length && !alone.includes(i+1))) throw Error('Palavra sem correspondência declarada');
         anchors.forEach(([word,start,end],i)=>{
-          const source = latin[index++], dest = buttons.get(i+1);
-          if (source?.textContent !== word || !dest || start < (rows.at(-1)?.end ?? 0) || end <= start || end > Number(slider.max)) throw Error('Âncora inválida');
-          rows.push({verse,start,end,nodes:[source,dest],first,line});
+          const source = latin[index++];
+          if (source?.textContent !== word || start < (rows.at(-1)?.end ?? 0) || end <= start || end > total) throw Error('Âncora inválida');
+          rows.push({verse,start,end,nodes:[source,...linked[i]],first,line});
         });
         inserts.push([latin[index-1],line]);
       }
-      if (index !== latin.length || reading.join(' ') !== guide[verse-1].reading) throw Error('Texto divergente');
+      if (index !== latin.length || reading.join(' ') !== guide[verse-1].reading) throw Error(`Texto divergente em Gn 1,${verse}`);
     }
     for (const [after,line] of inserts) after.after(line);
     return rows;
   }
   const endOfSample = new IntersectionObserver(([entry])=>{
-    if (entry.target === $('verse-3')) panel.toggleAttribute('data-past',entry.boundingClientRect.bottom <= 0);
+    panel.toggleAttribute('data-past',entry.boundingClientRect.bottom <= 0);
   });
   function mount() {
     const first = text.firstElementChild;
@@ -194,9 +200,10 @@
     endOfSample.disconnect(); panel.removeAttribute('data-past');
     if (!reader.hasAttribute('data-guide')) return;
     try { cues = prepare(); } catch (error) { console.warn('Escuta desativada:', error.message); return; }
+    starts = verses.map(v=>[v,cues.find(c=>c.verse===v).start]);
     audio.currentTime = 0; play.textContent = 'Ouvir'; panel.hidden = caption.hidden = false;
-    slider.value = '0'; slider.setAttribute('aria-valuetext','0 de 19 segundos'); $('escuta-time').textContent = '0:00';
-    endOfSample.observe($('verse-3'));
+    shown = null; slider.removeAttribute('aria-valuetext'); paint(); highlight(null); // nothing lit before listening
+    endOfSample.observe($(`verse-${last}`));
   }
   text.addEventListener('click',e=>{ if (e.target.closest('[data-token],[data-select-verse]')) stop(); },true);
   document.addEventListener('latinelege:render',mount);

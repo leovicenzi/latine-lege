@@ -3,7 +3,8 @@
   border:1px solid var(--line); border-radius:.65rem; box-shadow:0 .18rem .5rem #0001;
 }
 #view-reader:has(.has-tree-anchor) #escuta, #escuta[data-past] { position:static; }
-#escuta [aria-current] { border-color:var(--green); background:var(--verse); text-decoration:underline; text-underline-offset:.18em; }
+#escuta button:disabled { opacity:.45; cursor:default; }
+#escuta-again { font-variant-numeric:tabular-nums; }
 .verse-words:has(.escuta-pt) button { scroll-margin-block:11rem 5rem; }
 .escuta-controls { display:grid; grid-template-columns:5rem minmax(0,1fr) auto auto; gap:.5rem; align-items:center; }
 #escuta button, #escuta select { font-size:.92rem; padding:.3rem .45rem; min-height:2.55rem; }
@@ -11,6 +12,7 @@
 #escuta-progress { width:100%; min-width:0; padding:0; margin:0; cursor:pointer; accent-color:var(--green); height:2.6rem; }
 .escuta-jumps { display:flex; align-items:center; gap:.4rem; font-size:.92rem; color:var(--green); margin-top:.2rem; }
 .escuta-jumps button { min-width:2.6rem; }
+#escuta .escuta-jumps #escuta-again { min-width:6.2rem; }
 #escuta-h { margin-left:auto; }
 #escuta-caption { font-size:.86rem; color:var(--muted); margin:.45rem .2rem .35rem; }
 #view-reader .escuta-pt { display:block; margin:.1rem 0 .65rem; font:1.1rem/1.65 Georgia,serif; color:var(--muted); }
@@ -39,6 +41,7 @@
   #escuta-test form { float:none; text-align:right; }
   #escuta button, #escuta select { font-size:.85rem; padding:.25rem .3rem; }
   .escuta-jumps button { min-width:2.45rem; }
+  #escuta .escuta-jumps #escuta-again { min-width:5.6rem; }
   #escuta-test { padding:.9rem; }
 }
 @media print { #escuta, #escuta-caption, #escuta-test { display:none!important; }

@@ -1,48 +1,63 @@
-# Escuta em latim com tradução sincronizada · Gn 1,1–3
+# Escuta em latim com tradução sincronizada · Gn 1,1–8
 
-Experimento local sobre o leitor de `fef4d0a`, na branch `experimento/audio-gn-1`. **Não faz parte do site público.** O Git contém apenas código, intervalos de tempo, correspondências e estas notas. A voz é comunitária; `licensed:false` no registro do teste anterior não estabelece permissão de publicação. Os WAVs, respostas do provedor, IDs de geração, script de síntese e cópia montada ficam fora do repositório. Não há modelo, credencial, serviço de alinhamento, telemetria ou armazenamento de preferências de estudo no leitor.
+Experimento local sobre o leitor de `fef4d0a`, na branch `experimento/audio-gn-1`. **Não faz parte do site público.** O Git contém apenas código, intervalos de tempo, correspondências e estas notas. A voz é comunitária; `licensed:false` no registro do teste anterior não estabelece permissão de publicação. Os WAVs, respostas do provedor, IDs de geração, scripts de síntese e cópia montada ficam fora do repositório. Não há modelo, credencial, serviço de alinhamento, telemetria ou armazenamento de preferências de estudo no leitor.
+
+Cobre os dois primeiros dias da criação: 103 palavras latinas em 17 orações, 100 trechos portugueses e uma faixa de 57,081 s.
 
 ## Roteiro de escuta
 
-1. **Ouvir** a 1× sem olhar para a tradução. Depois repetir a 0,8×. Conferir em especial *princípio → creávit*, os dois *super* e as duas ocorrências de *lux*. Os botões 1, 2, 3 retomam a leitura no início do versículo, sem marcar progresso nem mudar a referência em estudo.
-2. **Comparar as duas linhas.** Na segunda, tocar em “sem forma”, “de Deus” e “Seja feita”. A leitura recomeça pelo termo latino correspondente, mantendo o restante da frase, sem palavras sintetizadas em isolamento. Tocar no latim pausa para consultar a árvore; o número original continua abrindo a gramática.
-3. **Testar o h.** Ouvir A, B e C antes de abrir a chave. Qual gravação soa mais perto de *ní-kil mí-ki*, sem chiado ou vogal extra? E qual preserva melhor acento e naturalidade? Marcar separadamente cada palavra. A ordem é fixa, não é um teste duplo-cego. A velocidade escolhida também vale para as amostras.
-4. **Revisar antes de ampliar.** Anotar versículo, palavra, velocidade e se o destaque adiantou ou atrasou. Não extrapolar a preferência para o restante da Vulgata. Se o contraste for promissor, repetir com o contexto de Jo 1,3 para *nihil* e outro trecho para *mihi*. Depois validar Gn 1,4–5, testar em aparelho físico e verificar os direitos de uso antes de qualquer publicação.
+1. **Ouvir** a 1× sem olhar para a tradução, depois a 0,8×. Os controles `‹`, `Gn 1,n ↺` e `›` levam ao versículo anterior, repetem o atual ou passam ao seguinte, sem marcar progresso nem mudar a referência em estudo.
+2. **Comparar as duas linhas.** Tocar num trecho português recomeça a leitura pela palavra latina correspondente, dentro da frase, sem sintetizar palavras isoladas. Tocar no latim pausa para consultar a árvore; o número continua abrindo a gramática.
+3. **Conferir as correspondências que não são uma por uma**, abaixo. Se o realce adiantar ou atrasar, anotar versículo, palavra e velocidade.
+4. **Testar o h.** A amostra A mantém `nihil mihi`; B, adotada, envia `nikil miki`.
 
-## O que foi testado em 25/12/2026 UTC
+## Correspondências
 
-- OpenRouter, [catálogo de fala](https://openrouter.ai/api/v1/models?output_modalities=speech) e [endpoint de `fish-audio/s3-pro:free`](https://openrouter.ai/api/v1/models/fish-audio/s3-pro:free/endpoints): preços de entrada e saída zero. A rota sem `:free` tinha preço positivo e não foi usada. A gratuidade é uma constatação da rodada, não um compromisso futuro.
-- Configuração escolhida em ensaio anterior: voz 2 **Italian Audio**, ID público `7d98e1802f204c0a9742b080b5c828f9`, `response_format: mp3`, somente `fish-audio`, `allow_fallbacks: false`. A direção italiana entre colchetes, preservada literalmente, pede leitura calma da Vulgata com pronúncia eclesiástica romana, sem canto, tradução nem comentários. A entrada não é IPA nem um modo fonético determinístico.
-- Gn 1,1–3: **a mesma tomada escolhida**, 19,069375 s, PCM16 mono 24 kHz, custo histórico confirmado US$ 0. Reutilizada sem nova chamada. A entrada daquele teste usava letras sem acentos de tonicidade, *ae* por *æ* e pontuação levemente diferente. A tela preserva a transcrição do projeto. Não há *nihil* ou *mihi* nos três versículos.
-- Sl 22,1, trecho após o título: `Dominus regit me, et … deerit.`. Só muda o par abaixo; ponto final para a frase isolada. Três pré-verificações de gratuidade e três POSTs de fala, sem repetição ou troca de provedor. As primeiras consultas de cobrança deram 404; novas consultas **GET** por ID confirmaram `total_cost = 0` para as três gerações em `fish-audio/s3-pro-20261202:free`. Não foram enviados dados do leitor ou amostras pessoais.
+A fonte do português é `reading` das lições (Gn 1,1–7) e do apoio do capítulo (Gn 1,8), não Matos Soares. Cada trecho português aponta para uma ou mais posições latinas da mesma oração ([alinhamento.json](alinhamento.json)). O realce segue a ordem do latim falado; os trechos portugueses podem acender fora da ordem da frase portuguesa.
 
-| Amostra | Entrada no lugar de … | Duração | Ganho de apresentação | Custo confirmado |
-|---|---|---:|---:|---:|
-| A | `nihil mihi` | 4,023 s | +5,4 dB | US$ 0 |
-| B | `nikil miki` | 3,892 s | +6,2 dB | US$ 0 |
-| C | `nichil michi` | 3,997 s | +7,8 dB | US$ 0 |
+- Uma palavra latina, vários trechos: *Vocavítque* (Gn 1,8) → “E … chamou”; *factúmque* (Gn 1,5) → “e … houve”.
+- Várias palavras latinas, um trecho: *factúmque est* → “houve”; *factum est* (Gn 1,7) → “se fez”, e em Gn 1,8 → “Houve”; *ab his* → “daquelas”.
+- Ordem invertida: *vidit Deus* → “Deus viu”; *lucem quod esset bona* → “que a luz era boa”; *dies unus* → “um dia”; *facta est lux* (Gn 1,3) → “a luz foi feita”.
+- Contrações: quando o latim tem preposição própria, a contração portuguesa acompanha a preposição (*a* → “das”, *in* → “no”, *sub* → “debaixo do”, *super* → “acima do”). Sem preposição latina, o genitivo leva o trecho inteiro (*aquárum* → “das águas;”).
+- Sem correspondente: o *et* de Gn 1,8 antes de *factum est*, porque a leitura própria começa nova frase em “Houve”. A declaração é explícita (`sem_par`); a montagem recusa qualquer outra palavra latina sem par.
 
-Decodificação de apresentação PCM16 mono a 24 kHz, sem cortes, compressão dinâmica ou mudança de velocidade. O italiano escreve *chi* para /ki/, daí C. Não se aplica regra geral a *h* nem se modifica o salmo na tela. Nas respostas MP3, `silencedetect` a −41 dB por pelo menos 40 ms encontra dois intervalos de baixa amplitude no trecho-alvo de B (2,375–2,433 e 2,845–2,906 s) e C (2,351–2,411 e 2,836–2,903 s), não em A. É sinal de diferença, não identificação de /k/. A transcrição automática também não resolve a qualidade da consoante. A preferência ainda depende da escuta humana.
+Essas escolhas são pedagógicas para acompanhar a escuta, não uma análise gramatical completa.
 
-## Como o realce funciona
+## O que foi gerado
 
-- [escuta.js](escuta.js) registra o intervalo `[início, fim)` de cada ocorrência em milissegundos, incluindo o início e excluindo o fim. Primeira estimativa local pelo alinhamento de atenção e DTW do Whisper large-v3-turbo, conferida por contraste de grafias, espectrograma e intervalos de silêncio. O reconhecedor livre chegou a juntar *super faciem* e separar *inanis*. O áudio orienta os tempos, não o texto. Os limites revistos ainda são estimativas, não timestamps fornecidos pelo Fish nem uma validação auditiva.
-- Cinco pares de linhas para 33 palavras. Gn 1,2 divide-se em três orações para manter os dois idiomas próximos. Cada segmento português corresponde a uma posição latina na oração, não a uma busca textual. *Dixítque* → “E disse”, *inánis* → “sem forma”. Em *Et facta est lux*, os últimos três realces em português visitam “feita”, “foi”, “a luz”, sem alterar a ordem de “E a luz foi feita”. A fonte é `reading` das lições, não Matos Soares. A montagem no navegador rejeita divergência do latim, da leitura portuguesa ou dos intervalos antes de inserir as linhas. Para novas passagens pode ser necessário admitir grupos de várias palavras latinas para um único trecho português.
-- A reprodução segue `HTMLAudioElement.currentTime`, não estimativas pelo comprimento da palavra ou uma cadeia de temporizadores. Recalcula por quadro, inclusive após busca e mudança de velocidade. Nas pausas entre orações o par se apaga. A pausa manual conserva o par. Ao trocar de tela ou abrir a árvore, a voz para. O realce não altera a largura dos termos. O acompanhamento ajusta a rolagem por trecho se faltar espaço, sem rolar a cada palavra.
-- O leitor continua utilizável por `file://`, inclusive sem JavaScript (controles nativos, sem sincronização). Os hashes de [Montar.hs](Montar.hs) vinculam os tempos à tomada correta. Nova geração, corte ou troca de voz exige novo alinhamento.
+Todas as chamadas usaram `fish-audio/s3-pro:free` via OpenRouter, voz 2 **Italian Audio** (`7d98e1802f204c0a9742b080b5c828f9`), `response_format: mp3`, somente `fish-audio`, `allow_fallbacks: false`, e a mesma direção italiana entre colchetes do ensaio escolhido. Antes de cada envio, o catálogo de fala e o endpoint confirmaram preço zero; depois, consultas GET por ID confirmaram `total_cost = 0`. A gratuidade é uma constatação destas rodadas, não um compromisso futuro.
+
+| Tomada | Entrada | Duração | Tratamento | Custo |
+|---|---|---:|---|---:|
+| Gn 1,1–3 | ensaio anterior, reutilizado sem nova chamada | 19,069 s | apresentação já existente (−23,6 LUFS, −1,0 dBTP) | US$ 0 |
+| Gn 1,4–8 | uma chamada, 25/12/2026 UTC, primeira tomada | 37,381 s | ganho constante +3,8 dB (−24,6 LUFS, pico −1,1 dBFS) | US$ 0 |
+| Sl 22,1 A / B / C | `nihil mihi` / `nikil miki` / `nichil michi` | ~4 s | ganho constante | US$ 0 |
+
+- Gn 1,4–8 segue o mesmo tratamento de superfície da tomada aprovada: sem acentos de tonicidade, *æ* por *ae*, pontuação do corpus. O ganho foi limitado pelo pico, por isso esta parte fica cerca de 1 LU abaixo de Gn 1,1–3; não houve compressão, corte ou mudança de velocidade.
+- A faixa combinada junta, em PCM16 mono 24 kHz, a tomada de Gn 1,1–3 sem alteração, 0,630625 s de silêncio e a de Gn 1,4–8, que começa exatamente em 19,700 s. Os SHA-256 das partes e da faixa estão em `alinhamento.json`; [Montar.hs](Montar.hs) recusa outra faixa.
+- **Regra do h:** só *mihi*, *nihil* e formas derivadas recebem *k* na entrada da voz (`mihi → miki`, `nihil → nikil`); o texto mostrado continua o do corpus. O *h* inicial continua mudo: *his* (Gn 1,7) foi enviado sem mudança. Gn 1,1–8 não contém *mihi* nem *nihil*, então nenhuma troca foi aplicada. Na escuta, B e C soaram iguais; a análise do sinal mostrou fechamentos de 59/62 ms em B e 61/67 ms em C. Ficou B, por ser a grafia mais simples; C saiu da interface.
+- Não se escutou automaticamente a pronúncia. A transcrição livre de Gn 1,4–8 devolveu as 70 palavras na ordem, sem omissão, com grafias do reconhecedor como *at tenebris*, *que* e *celum*; isso não valida acento, quantidade ou naturalidade.
+
+## Como os tempos foram obtidos
+
+- Gn 1,1–3: alinhamento de atenção e DTW do Whisper large-v3-turbo, corrigido manualmente por espectrograma e silêncios.
+- Gn 1,4–8: a tomada passa de 30 s, então foi dividida na pausa entre os versículos 5 e 6 antes do alinhamento forçado com o texto enviado. Depois, cada fronteira próxima de uma pausa de pelo menos 120 ms (`silencedetect`, −41 dB) foi levada às bordas dessa pausa, e o realce se apaga durante ela. Silêncios mais curtos são oclusões de consoantes, como o *t* de *a ténebris*, e não viraram fronteira. Uma correção manual: o *a* de Gn 1,4 (4,46–4,62 s na tomada). As fronteiras foram conferidas numa visão geral do espectrograma marcado, não palavra por palavra em detalhe. Precisão esperada: cerca de 0,1 s; nada disso é timestamp do provedor.
+- Intervalos `[início, fim)` em ms na faixa combinada. Nova geração, corte ou troca de voz exige novo alinhamento.
 
 ## Reconstruir sem chamadas externas
 
-Na raiz desta branch, depois de uma construção Haskell limpa. A pasta privada deve estar fora do repositório, conter os quatro WAVs exatos e ainda não conter `leitor/`. Não instalar nem tentar obter vozes como parte do build.
+Na raiz desta branch, depois de uma construção Haskell limpa. A pasta privada deve estar fora do repositório, conter `genesis-1-8.wav`, `original.wav` e `k.wav` exatos e ainda não conter `leitor/`. Não instalar nem obter vozes como parte do build.
 
 ```sh
 sh scripts/construir_haskell.sh build
 sh scripts/construir_haskell.sh check
 tmp=$(mktemp -d)
-ghc -Wall -Werror -O1 -icore/build-src -outputdir "$tmp" -o "$tmp/montar" pesquisa/audio-gn1/Montar.hs
+ghc -Wall -Werror -O1 -icore/build-src -icore/json-src -outputdir "$tmp" -o "$tmp/montar" pesquisa/audio-gn1/Montar.hs
 "$tmp/montar" "$PRIVADO"
 # Playwright disponível no ambiente de desenvolvimento, não no leitor
 node pesquisa/audio-gn1/testar.cjs "file://$PRIVADO/leitor/index.html"
 ```
 
-Para testar via HTTP use **apenas** a pasta `leitor/` e loopback, com suporte a `Range`. Passe o endereço local ao mesmo teste. Não sirva o diretório pai. [testar.cjs](testar.cjs) observa mídia real em Chromium a 320×550, 375×812 e 1280×900. Conferir 33 pares em sequência e visíveis, intervalos sem destaque, busca, pausa, velocidade, acesso à árvore, amostras mutuamente exclusivas, mudança de aba/capítulo, armazenamento bloqueado, ausência de requisições externas e alternativa sem JS. O teste verifica o comportamento da interface, não a exatidão dos limites fonéticos ou o benefício pedagógico.
+`Montar.hs` lê `alinhamento.json`, confere o hash da faixa declarada e das amostras do *h*, e embute o alinhamento na página como JSON seguro para `<script>`. No navegador, `escuta.js` recusa montar se o latim, a leitura portuguesa, a ordem dos tempos ou alguma correspondência divergir.
+
+Para testar via HTTP, sirva **apenas** a pasta `leitor/` em loopback, com suporte a `Range`, e passe o endereço ao mesmo teste. [testar.cjs](testar.cjs) observa mídia real em Chromium a 320×550, 375×812 e 1280×900. Confere a sequência completa das 103 palavras com seus trechos, visibilidade do par durante a rolagem, as 23 pausas sem realce, correspondências conferidas à mão, navegação por versículo, pausa e velocidade, acesso à árvore, amostras exclusivas, mudança de aba/capítulo/modo, armazenamento bloqueado, ausência de requisições externas e alternativa sem JS. O teste verifica a interface, não a exatidão fonética dos limites nem o benefício pedagógico.
