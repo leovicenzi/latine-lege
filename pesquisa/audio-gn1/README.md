@@ -15,12 +15,12 @@ Segue `.pi/skills/traducao-isotopica`: um segmento português para cada palavra 
 
 ## A página
 
-Só o texto. Cada versículo tem duas linhas; quem está **ouvindo latim lê o português em destaque**, e quem ouve **português lê o latim em destaque**. A língua falada fica embaixo, menor.
+Só o texto, em **interlinear contínuo**: cada segmento da tradução forma um par com as palavras latinas por cima e o português logo abaixo (ou o contrário), alinhados à esquerda. Os pares fluem e quebram linha como palavras; os versículos se emendam no mesmo parágrafo, marcados apenas por um número pequeno, que nunca fica sozinho no fim da linha. Quem está **ouvindo latim lê o português em destaque**, e quem ouve **português lê o latim em destaque**: a língua não falada fica em cima e maior; a falada, embaixo e menor. Quando uma linha é mais longa, a outra ganha espaço (*aquæ,* ↔ “(as) águas,”); é o custo do alinhamento.
 
 - **A voz deixa tinta:** na linha falada, as palavras já ditas escurecem e a palavra atual se preenche da esquerda para a direita, no ritmo da voz, com um traço fino abaixo.
-- **Marca-texto na tradução:** as palavras correspondentes do texto grande recebem um traço de marca-texto. Como a tradução segue a ordem latina, o traço caminha junto com a voz, e a família de cada palavra fica à vista (*appáreat* ↔ “apareça”).
-- **Foco:** durante a leitura, os outros versículos esmaecem; ao pausar, voltam ao normal. A página acompanha o versículo atual sem rolar a cada palavra.
-- **Navegação:** tocar numa palavra, de qualquer língua, recomeça dali (no texto grande, pela primeira palavra falada que corresponde a ela); o número do versículo recomeça o versículo, também pelo teclado.
+- **Marca-texto na tradução:** a palavra correspondente, logo acima da que está sendo dita, recebe um traço de marca-texto. Como a tradução segue a ordem latina, o traço caminha junto com a voz, e a família de cada palavra fica à vista (*appáreat* ↔ “apareça”).
+- **Foco:** durante a leitura, os outros versículos esmaecem; ao pausar, voltam ao normal. A página rola só quando a linha atual sai da faixa confortável da tela, não a cada palavra.
+- **Navegação:** tocar numa palavra, de qualquer língua, recomeça dali (no texto grande, pela primeira palavra falada que corresponde a ela); o número recomeça o versículo, também pelo teclado.
 - **Controles:** uma barra flutuante com tocar/pausar, **Latim | Português** e velocidade (1×, 0,8×, 0,65×). Trocar de língua durante a leitura continua no mesmo versículo, na outra voz. Uma linha fina na barra indica o progresso.
 - Os acréscimos portugueses entre parênteses aparecem em itálico mais claro. Movimento reduzido: sem animações; tema claro/escuro seguem o leitor. Sem JavaScript, há dois links para as faixas.
 
@@ -62,4 +62,4 @@ node pesquisa/audio-gn1/testar.cjs "file://$PRIVADO/leitor/index.html"
 
 `Montar.hs` confere os SHA-256 das duas faixas, o latim palavra por palavra contra `corpus/vulgate/Genesis.txt`, o português contra `isotopica.json`, a ordem dos tempos e que toda palavra latina tenha correspondência; só então acrescenta a aba **Ouvir** à cópia privada.
 
-[testar.cjs](testar.cjs) usa as faixas reais no Chromium: confere, com a faixa parada no meio de cada palavra, **todas as 1.206 palavras** nos dois sentidos (palavra falada e exatamente as suas correspondências acesas); toca, troca de voz no meio da leitura, toca na tradução, muda a velocidade, pausa e troca de aba a 320×550, 375×812 (escuro, movimento reduzido) e 1280×900; verifica que a aba **Ler** não tem áudio, armazenamento bloqueado, ausência de requisições externas e a versão sem JavaScript. Verifica a interface, não a exatidão fonética dos limites nem o benefício pedagógico.
+[testar.cjs](testar.cjs) usa as faixas reais no Chromium: confere, com a faixa parada no meio de cada palavra, **todas as 1.206 palavras** nos dois sentidos (palavra falada e exatamente as suas correspondências acesas); toca, troca de voz no meio da leitura, toca na tradução, muda a velocidade, pausa e troca de aba a 320×550, 375×812 (escuro, movimento reduzido) e 1280×900; confere o interlinear em cada tamanho (as duas linhas de cada par começam no mesmo ponto e se tocam, pares não se sobrepõem nem saem da tela, nenhum número se separa do seu versículo e nenhum versículo começa linha nova se ainda cabia na anterior); verifica que a aba **Ler** não tem áudio, armazenamento bloqueado, ausência de requisições externas e a versão sem JavaScript. Verifica a interface, não a exatidão fonética dos limites nem o benefício pedagógico.

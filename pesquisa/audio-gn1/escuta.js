@@ -12,40 +12,66 @@
   const names = {la: 'latim', pt: 'português'};
   let lang = 'la', cues = {la: [], pt: []}, verses = [], current = -1, frame, built = false, rate = 1;
 
-  // Build the text once: verse number, Latin line, Portuguese line, word spans.
+  // Build the text once, as continuous interlinear units: each unit stacks the Latin
+  // word(s) of one isotopic segment and the Portuguese words of that segment.
+  function span(word, key, start, end, v, box, added) {
+    const el = document.createElement('span'); el.className = 'w'; el.textContent = word;
+    if (added) el.classList.add('acrescimo'); // words the Portuguese adds, in parentheses
+    return {v, start, end, el, box, others: [], key};
+  }
   function build() {
-    const words = {la: [], pt: []};
+    const words = {la: [], pt: []}, text = document.createElement('div');
+    text.className = 'texto';
     for (const [n, la] of latim.versiculos.entries()) {
       const pt = portugues.versiculos[n];
       if (la.v !== n + 1 || pt.v !== la.v || pt.pares.length !== la.palavras.length) throw Error(`Gn 1,${la.v}`);
-      const box = document.createElement('div'); box.className = 'verso'; box.dataset.v = la.v;
+      const box = document.createElement('span'); box.className = 'verso'; box.dataset.v = la.v;
       const number = document.createElement('button'); number.type = 'button'; number.className = 'num';
       number.textContent = la.v; number.dataset.verso = la.v;
       number.setAttribute('aria-label', `Ouvir a partir de Gênesis 1,${la.v}`);
-      box.append(number);
-      const lines = {};
-      for (const [key, rows] of [['la', la.palavras], ['pt', pt.palavras]]) {
-        const p = document.createElement('p'); p.className = `linha ${key}`; p.lang = key === 'la' ? 'la' : 'pt-BR';
-        let added = false;
-        rows.forEach(([word, start, end], i) => {
-          const span = document.createElement('span'); span.className = 'w'; span.textContent = word;
-          if (key === 'pt' && word.startsWith('(')) added = true;
-          if (added) span.classList.add('acrescimo'); // words the Portuguese adds, in parentheses
-          if (key === 'pt' && word.includes(')')) added = false;
-          if (i) p.append(' ');
-          p.append(span);
-          words[key].push({v: la.v, i, start, end, el: span, box, others: []});
-        });
-        lines[key] = p; box.append(p);
+      // The number never stays behind at the end of a line: it travels with the first unit.
+      const lead = document.createElement('span'); lead.className = 'inicio';
+      lead.append(number);
+      box.append(lead);
+      // Consecutive Latin words sharing the same Portuguese words form one unit; the
+      // Portuguese of successive units must follow in order and cover the verse once.
+      const units = [];
+      la.palavras.forEach((w, i) => {
+        const key = pt.pares[i].join(',');
+        if (!key) throw Error(`palavra latina sem par em Gn 1,${la.v}`);
+        if (units.length && units.at(-1).key === key) units.at(-1).la.push(i); else units.push({key, la: [i], pt: pt.pares[i].map(j => j - 1)});
+      });
+      const order = units.flatMap(u => u.pt);
+      if (order.join() !== pt.palavras.map((_, j) => j).join()) throw Error(`tradução fora da ordem latina em Gn 1,${la.v}`);
+      let added = false;
+      const laCues = [], ptCues = [];
+      for (const u of units) {
+        const unit = document.createElement('span'); unit.className = 'u';
+        const rows = {};
+        for (const key of ['la', 'pt']) {
+          rows[key] = document.createElement('span'); rows[key].className = key; rows[key].lang = key === 'la' ? 'la' : 'pt-BR';
+          unit.append(rows[key]);
+        }
+        for (const i of u.la) {
+          const [word, start, end] = la.palavras[i];
+          const cue = span(word, 'la', start, end, la.v, box, false);
+          if (rows.la.childNodes.length) rows.la.append(' ');
+          rows.la.append(cue.el); laCues[i] = cue;
+        }
+        for (const j of u.pt) {
+          const [word, start, end] = pt.palavras[j];
+          if (word.startsWith('(')) added = true;
+          const cue = span(word, 'pt', start, end, la.v, box, added);
+          if (word.includes(')')) added = false;
+          if (rows.pt.childNodes.length) rows.pt.append(' ');
+          rows.pt.append(cue.el); ptCues[j] = cue;
+        }
+        for (const i of u.la) for (const j of u.pt) { laCues[i].others.push(ptCues[j].el); ptCues[j].others.push(laCues[i].el); }
+        if (lead.childNodes.length === 1) lead.append(unit); else box.append(' ', unit);
       }
+      words.la.push(...laCues); words.pt.push(...ptCues);
       verses.push({v: la.v, box, number});
-      // Correspondences (Latin position → Matos Soares positions) in both directions.
-      const laCues = words.la.slice(-la.palavras.length), ptCues = words.pt.slice(-pt.palavras.length);
-      pt.pares.forEach((list, i) => list.forEach(j => {
-        if (!ptCues[j - 1]) throw Error(`par fora do versículo ${la.v}`);
-        laCues[i].others.push(ptCues[j - 1].el);
-        ptCues[j - 1].others.push(laCues[i].el);
-      }));
+      text.append(box, ' ');
     }
     for (const key of ['la', 'pt']) {
       cues[key] = words[key];
@@ -53,7 +79,7 @@
     }
     const credit = document.createElement('p'); credit.className = 'credito';
     credit.textContent = 'Vulgata · tradução isotópica própria: entre parênteses, o que o português acrescenta';
-    host.append(...verses.map(v => v.box), credit);
+    host.append(text, credit);
     built = true;
   }
 
@@ -89,8 +115,9 @@
     for (const c of list()) { if (c.end <= ms) c.el.classList.add('dito'); else break; }
     paint(true);
   }
-  function follow(box) {
-    const r = box.getBoundingClientRect(), top = innerHeight * .18, bottom = innerHeight * .72;
+  // Scroll only when the current unit leaves the comfortable band, never word by word.
+  function follow(unit) {
+    const r = unit.getBoundingClientRect(), top = innerHeight * .18, bottom = innerHeight * .72;
     if (r.top < top || r.bottom > bottom) {
       window.scrollBy({top: r.top - innerHeight * .3, behavior: reduced.matches ? 'auto' : 'smooth'});
     }
@@ -112,8 +139,8 @@
         if (!box.classList.contains('atual')) {
           host.querySelectorAll('.verso.atual').forEach(el => el.classList.remove('atual'));
           box.classList.add('atual');
-          if (!a.paused) follow(box);
         }
+        if (!a.paused) follow(now.el.closest('.u'));
       }
     }
     const now = list()[current];

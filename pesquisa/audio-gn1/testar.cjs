@@ -43,6 +43,32 @@ const seek = (page, key, ms) => page.evaluate(([file, ms]) => new Promise(done =
   a.addEventListener('seeked', () => requestAnimationFrame(() => done()), {once: true}); a.currentTime = ms / 1000;
 }), [(key === 'la' ? latim : portugues).faixa.arquivo, ms]);
 
+// Interlinear layout: in every unit both rows start at the same x, sit right on top of
+// each other, units on a line never overlap, and verses run on in the same paragraph.
+const layout = page => page.evaluate(() => {
+  const bad = []; let rows = 0;
+  const units = [...document.querySelectorAll('#ouvir .u')];
+  units.forEach((u, n) => {
+    const [a, b] = [...u.children].map(r => r.getBoundingClientRect()).sort((x, y) => x.top - y.top);
+    if (Math.abs(a.left - b.left) > 1 || b.top - a.bottom > 4 || b.top < a.bottom - 4) bad.push(['par', n, a.left, b.left, a.bottom, b.top]);
+    const prev = units[n - 1]?.getBoundingClientRect(), box = u.getBoundingClientRect();
+    if (prev && Math.abs(prev.top - box.top) < 2) { if (box.left < prev.right - 0.5) bad.push(['sobreposição', n]); } else rows++;
+    if (box.right > innerWidth || box.left < 0) bad.push(['fora da tela', n]);
+  });
+  // A verse may start on a new line only when its number and first unit did not fit.
+  const right = document.querySelector('#ouvir .texto').getBoundingClientRect().right;
+  let joined = 0;
+  for (let v = 1; v < 31; v++) {
+    const end = [...document.querySelectorAll(`#ouvir [data-v="${v}"] .u`)].at(-1).getBoundingClientRect();
+    const num = document.querySelector(`#ouvir [data-v="${v + 1}"] .num`).getBoundingClientRect();
+    const start = document.querySelector(`#ouvir [data-v="${v + 1}"] .u`).getBoundingClientRect();
+    if (Math.abs(end.top - start.top) < 2) joined++;
+    else if (end.right + (start.right - num.left) + 12 < right) bad.push(['quebra forçada antes de', v + 1, end.right, start.right - num.left, right]);
+    if (Math.abs(num.top - start.top) > 8) bad.push(['número separado do versículo', v + 1]);
+  }
+  return {bad, units: units.length, rows, joined};
+});
+
 // Every word of both tracks, paused at its midpoint: the spoken word and exactly its correspondences.
 async function everyWord(browser) {
   const {page, errors, tap} = await open(browser, 1280, 900);
@@ -54,6 +80,14 @@ async function everyWord(browser) {
   assert.equal(await page.locator('#ouvir .la .w').count(), 538);
   assert.equal(await page.locator('#ouvir .pt .w').count(), ptWords);
   assert.deepEqual(await lit(page), {agora: [], marca: [], atual: []});
+  const units = portugues.versiculos.reduce((n, v) => n + new Set(v.pares.map(String)).size, 0);
+  for (const key of ['la', 'pt']) {
+    if (key === 'pt') await tap('[data-lingua="pt"]');
+    const l = await layout(page);
+    assert.deepEqual(l.bad, [], `interlinear ${key}`);
+    assert.equal(l.units, units); assert(l.joined > 0);
+  }
+  await tap('[data-lingua="la"]');
   for (const key of ['la', 'pt']) {
     if (key === 'pt') await tap('[data-lingua="pt"]');
     const big = await page.evaluate(k => {
@@ -99,6 +133,8 @@ async function playing(browser, width, height) {
   const {page, errors, tap} = await open(browser, width, height);
   await tap('#tab-listen'); await page.waitForSelector('#ouvir .verso');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const l = await layout(page);
+  assert.deepEqual(l.bad, [], `interlinear ${width}`);
   const bar = await page.locator('.ouvir-barra').boundingBox();
   assert(bar.x >= 0 && bar.x + bar.width <= width && bar.y + bar.height <= height);
   await tap('#ouvir-tocar');
@@ -129,7 +165,7 @@ async function playing(browser, width, height) {
   assert.equal(await page.locator('#ouvir .verso').count(), 31, 'sem reconstruir');
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`${width}×${height}: tocar, trocar de voz, tocar na tradução, ritmo, pausa e troca de aba: OK`);
+  console.log(`${width}×${height}: interlinear (${l.rows} linhas, ${l.joined} emendas), tocar, trocar de voz, tocar na tradução, ritmo, pausa e troca de aba: OK`);
 }
 
 (async () => {
