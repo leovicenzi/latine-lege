@@ -30,7 +30,7 @@
         rows.forEach(([word, start, end], i) => {
           const span = document.createElement('span'); span.className = 'w'; span.textContent = word;
           if (key === 'pt' && word.startsWith('(')) added = true;
-          if (added) span.classList.add('acrescimo'); // Matos Soares' own parenthetical additions
+          if (added) span.classList.add('acrescimo'); // words the Portuguese adds, in parentheses
           if (key === 'pt' && word.includes(')')) added = false;
           if (i) p.append(' ');
           p.append(span);
@@ -52,7 +52,7 @@
       words[key].forEach((cue, n) => { cue.el.dataset.k = `${key}${n}`; });
     }
     const credit = document.createElement('p'); credit.className = 'credito';
-    credit.textContent = 'Vulgata · tradução de Matos Soares';
+    credit.textContent = 'Vulgata · tradução isotópica própria: entre parênteses, o que o português acrescenta';
     host.append(...verses.map(v => v.box), credit);
     built = true;
   }

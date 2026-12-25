@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- Private variant of the built reader with an "Ouvir" tab. Never an input to the main
--- site. Matos Soares' text, its timings and correspondences stay in the private folder.
--- Usage: montar PRIVATE_DIR MATOS_SOARES_GENESIS
+-- site. Text and timings are in the repository; only the recordings are private.
+-- Usage: montar PRIVATE_DIR
 import Control.Monad (forM, forM_, unless, when, zipWithM_)
 import qualified Data.ByteString as B
 import qualified Data.Text as T
@@ -52,6 +52,18 @@ verses corpus doc = do
   unless (all (\(s, e) -> 0 <= s && s < e && e <= duration) times && ordered) (Left "tempos fora de ordem ou da faixa")
   pure ()
 
+-- Words of the isotopic translation, verse by verse, from its segments.
+isotopic :: Value -> Either String [(Int, [T.Text])]
+isotopic doc = do
+  vs <- array =<< field "versiculos" doc
+  forM vs $ \v -> do
+    n <- int =<< field "v" v
+    segments <- array =<< field "segmentos" v
+    texts <- forM segments $ \s -> array s >>= \xs -> case xs of
+      [_, t] -> text t
+      _ -> Left "segmento: [posições, texto]"
+    pure (n, T.words (T.unwords texts))
+
 chapterOne :: T.Text -> [(Int, [T.Text])]
 chapterOne src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == "1" ]
 
@@ -81,20 +93,20 @@ main :: IO ()
 main = do
   setLocaleEncoding utf8
   hSetEncoding stdout utf8
-  [input, matos] <- getArgs
+  [input] <- getArgs
   root <- canonicalizePath "."
   private <- canonicalizePath input
   let out = private </> "leitor"
       experiment = "pesquisa/audio-gn1"
       inside p = p == root || (T.pack root <> "/") `T.isPrefixOf` T.pack p
-  matosPath <- canonicalizePath matos
-  when (inside private || inside matosPath) (fail "Use pastas privadas fora do projeto.")
+  when (inside private) (fail "Use uma pasta privada fora do projeto.")
   vulgate <- chapterOne <$> T.readFile "corpus/vulgate/Genesis.txt"
-  soares <- chapterOne <$> T.readFile matosPath
+  iso <- either fail pure . parseJSON =<< T.readFile (experiment </> "isotopica.json")
+  isoWords <- either fail pure (isotopic iso)
   latin <- either fail pure . parseJSON =<< T.readFile (experiment </> "latim.json")
-  portuguese <- either fail pure . parseJSON =<< T.readFile (private </> "portugues.json")
+  portuguese <- either fail pure . parseJSON =<< T.readFile (experiment </> "portugues.json")
   either fail pure (verses vulgate latin)
-  either fail pure (verses soares portuguese)
+  either fail pure (verses isoWords portuguese)
   -- Every Latin word has a (possibly empty) list of Matos Soares positions within its verse.
   either fail pure $ do
     la <- array =<< field "versiculos" latin
@@ -104,7 +116,10 @@ main = do
         pw <- array =<< field "palavras" p
         pares <- array =<< field "pares" p
         unless (length pares == length lw) (Left "pares: uma lista por palavra latina")
-        forM_ pares $ \xs -> array xs >>= mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")))
+        forM_ pares $ \xs -> do
+          ys <- array xs
+          when (null ys) (Left "palavra latina sem correspondência")
+          mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")) ys)
       la pt
   page <- T.readFile "dist/haskell/index.html"
   la@(laFile, _) <- track private latin
@@ -121,7 +136,7 @@ main = do
   forM_ ["escuta.js", "escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
   let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
-      fallback = "<main>\n<noscript><p>Ouvir Gênesis 1 · <a href=\"escuta/" <> T.pack laFile <> "\">em latim</a> · <a href=\"escuta/" <> T.pack ptFile <> "\">em português (Matos Soares)</a></p></noscript>"
+      fallback = "<main>\n<noscript><p>Ouvir Gênesis 1 · <a href=\"escuta/" <> T.pack laFile <> "\">em latim</a> · <a href=\"escuta/" <> T.pack ptFile <> "\">em português (tradução isotópica)</a></p></noscript>"
       style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
       script = "<script id=\"escuta-latim\" type=\"application/json\">" <> jsJSON latin <> "</script>\n"
         <> "<script id=\"escuta-portugues\" type=\"application/json\">" <> jsJSON portuguese <> "</script>\n"

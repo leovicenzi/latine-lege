@@ -1,5 +1,5 @@
 // Tests the "Ouvir" tab of the private assembly with the real tracks.
-// Usage: node testar.cjs URL PRIVATE/portugues.json
+// Usage: node testar.cjs URL
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,7 +7,7 @@ const path = require('node:path');
 const url = new URL(process.argv[2]);
 assert(url.protocol === 'file:' || url.hostname === '127.0.0.1');
 const latim = JSON.parse(fs.readFileSync(path.join(__dirname, 'latim.json'), 'utf8'));
-const portugues = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const portugues = JSON.parse(fs.readFileSync(path.join(__dirname, 'portugues.json'), 'utf8'));
 const count = d => d.versiculos.reduce((n, v) => n + v.palavras.length, 0);
 assert.equal(count(latim), 538);
 const ptWords = count(portugues);
@@ -38,10 +38,10 @@ const lit = page => page.evaluate(() => ({
   agora: [...document.querySelectorAll('#ouvir .agora')].map(e => e.textContent),
   marca: [...document.querySelectorAll('#ouvir .marca')].map(e => e.textContent),
   atual: [...document.querySelectorAll('#ouvir .verso.atual')].map(e => Number(e.dataset.v))}));
-const seek = (page, key, ms) => page.evaluate(([key, ms]) => new Promise(done => {
-  const a = tracks.find(t => t.src.endsWith(key === 'la' ? 'gn1-latim.wav' : 'gn1-portugues.wav'));
+const seek = (page, key, ms) => page.evaluate(([file, ms]) => new Promise(done => {
+  const a = tracks.find(t => t.src.endsWith('/' + file));
   a.addEventListener('seeked', () => requestAnimationFrame(() => done()), {once: true}); a.currentTime = ms / 1000;
-}), [key, ms]);
+}), [(key === 'la' ? latim : portugues).faixa.arquivo, ms]);
 
 // Every word of both tracks, paused at its midpoint: the spoken word and exactly its correspondences.
 async function everyWord(browser) {
@@ -81,13 +81,15 @@ async function everyWord(browser) {
     const w = (key === 'la' ? latim : portugues).versiculos[v - 1].palavras[i - 1];
     await seek(page, key, (w[1] + w[2]) / 2); return (await lit(page)).marca;
   };
-  assert.deepEqual(await at('la', 1, 5), ['o', 'céu']);
-  assert.deepEqual(await at('la', 7, 10), []);
+  assert.deepEqual(await at('la', 1, 5), ['(o)', 'céu,']);
+  assert.deepEqual(await at('la', 3, 6), ['fez-se']);
+  assert.deepEqual(await at('la', 7, 11), ['daquelas,']);
   assert.deepEqual(await at('la', 26, 3), ['Façamos']);
   assert.deepEqual(await at('la', 31, 11), ['fez-se']);
   await tap('[data-lingua="pt"]');
-  assert.deepEqual(await at('pt', 5, 14), []);
-  assert.deepEqual(await at('pt', 3, 10), ['facta', 'est']);
+  assert.deepEqual(await at('pt', 3, 8), ['facta', 'est']);
+  assert.deepEqual(await at('pt', 9, 18), ['árida.']);
+  assert.equal(await page.locator('#ouvir .pt .acrescimo').count(), (portugues.versiculos.flatMap(v => v.palavras).filter(([w]) => /[()]/.test(w)).length)); // every word of an addition carries a parenthesis
   assert.deepEqual(errors, []);
   await page.close();
   console.log(`1280: ${538 + ptWords} palavras conferidas uma a uma, nos dois sentidos`);
@@ -112,8 +114,8 @@ async function playing(browser, width, height) {
   const box = await page.locator('#ouvir .verso.atual').boundingBox();
   assert(box.y < height * .75, `versículo atual visível (${box.y})`);
   // Touching a large (Latin) word starts the Portuguese voice at its earliest counterpart.
-  await page.locator('#ouvir [data-v="10"] .la .w').nth(8).click(); // Mária → mares
-  await page.waitForFunction(() => document.querySelector('#ouvir .pt .agora')?.textContent === 'mares.');
+  await page.locator('#ouvir [data-v="10"] .la .w').nth(8).click(); // Mária → Mares
+  await page.waitForFunction(() => document.querySelector('#ouvir .pt .agora')?.textContent === 'Mares.');
   // Speed cycles 1 → 0,8 → 0,65 → 1 for both voices.
   await tap('#ouvir-ritmo');
   assert.deepEqual(await page.evaluate(() => [tracks[0].playbackRate, tracks[1].playbackRate]), [0.8, 0.8]);
