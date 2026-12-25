@@ -133,7 +133,7 @@ if (require.main === module) {
     const rows = fs.readFileSync(path.join(__dirname, '../../corpus/vulgate/Genesis.txt'), 'utf8').split('\n').filter(l => l.startsWith('1\t'));
     const out = ['# Gn 1 em IPA · pronúncia eclesiástica romana', '',
       'Gerado por [`ipa.cjs`](ipa.cjs) a partir de `corpus/vulgate/Genesis.txt` (`node ipa.cjs --capitulo`). A sílaba tônica vem do acento do corpus; o resto, de regras. Transcrição ampla: não registra entonação nem variações regionais.', ''];
-    for (const l of rows) { const [, v, t] = l.split('\t'); out.push(`**${v}** ${t}  `, `[${line(t)}]`, ''); }
+    for (const l of rows) { const [, v, t] = l.split('\t'); out.push(`**${v}** ${t}\\`, `[${line(t)}]`, ''); }
     fs.writeFileSync(path.join(__dirname, 'IPA-GN-1.md'), out.join('\n'));
   } else for (const w of process.argv.slice(2)) console.log(w, ipa(w), tts(w));
 }
