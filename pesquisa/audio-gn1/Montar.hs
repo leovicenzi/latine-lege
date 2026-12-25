@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
--- A private variant of the built reader, never an input to the main site.
-import Control.Monad (forM_, unless, when)
+-- Private variant of the built reader with an "Ouvir" tab. Never an input to the main
+-- site. Matos Soares' text, its timings and correspondences stay in the private folder.
+-- Usage: montar PRIVATE_DIR MATOS_SOARES_GENESIS
+import Control.Monad (forM, forM_, unless, when, zipWithM_)
 import qualified Data.ByteString as B
 import qualified Data.Text as T
 import qualified Data.Text.IO as T
@@ -12,24 +14,55 @@ import System.FilePath ((</>), takeDirectory)
 import System.IO (hSetEncoding, stdout, utf8)
 import GHC.IO.Encoding (setLocaleEncoding)
 
--- The synchronization is specific to these exact PCM presentations, not just
--- to the passage, duration, provider or voice. Never substitute another take.
--- The Genesis track is declared (name and hash) inside alinhamento.json.
-recordings :: [(FilePath, String)]
-recordings =
-  [("original.wav", "643db46ec04597afcc7536958075c590800c163c817322b86ea3f1a90edb3533")
-  ,("k.wav", "3d4ce3749dcac39f26377c61feada6c5af13742f1e93d2396f8d8e08cd75ad4c")]
+field :: T.Text -> Value -> Either String Value
+field k (Object fs) = maybe (Left ("campo ausente: " ++ T.unpack k)) Right (lookup k fs)
+field k _ = Left ("objeto esperado para " ++ T.unpack k)
 
-declaredTrack :: Value -> Either String (FilePath, String)
-declaredTrack (Object fields)
-  | Just (Object audio) <- lookup "audio" fields
-  , Just (String name) <- lookup "arquivo" audio
-  , Just (String digest) <- lookup "sha256" audio
-  , Just (Array _) <- lookup "oracoes" fields
-  , T.all (\c -> c `elem` ("abcdefghijklmnopqrstuvwxyz0123456789-." :: String)) name
-  , T.length digest == 64
-  = Right (T.unpack name, T.unpack digest)
-declaredTrack _ = Left "alinhamento.json sem faixa declarada"
+text :: Value -> Either String T.Text
+text (String t) = Right t
+text _ = Left "texto esperado"
+
+int :: Value -> Either String Int
+int (Number n) | not (T.null n), T.all (`elem` ("0123456789" :: String)) n = Right (read (T.unpack n))
+int _ = Left "inteiro esperado"
+
+array :: Value -> Either String [Value]
+array (Array xs) = Right xs
+array _ = Left "lista esperada"
+
+-- Verse words with [start, end) times, checked against the corpus line and in order.
+verses :: [(Int, [T.Text])] -> Value -> Either String ()
+verses corpus doc = do
+  vs <- array =<< field "versiculos" doc
+  duration <- int =<< field "duracao_ms" =<< field "faixa" doc
+  rows <- forM vs $ \v -> do
+    n <- int =<< field "v" v
+    ws <- array =<< field "palavras" v
+    triples <- forM ws $ \w -> do
+      xs <- array w
+      case xs of
+        [a, b, c] -> (,,) <$> text a <*> int b <*> int c
+        _ -> Left "palavra: [texto, início, fim]"
+    expected <- maybe (Left ("versículo ausente no corpus: " ++ show n)) Right (lookup n corpus)
+    unless ([w | (w, _, _) <- triples] == expected) (Left ("texto diverge do corpus em Gn 1," ++ show n))
+    pure (n, triples, ())
+  unless (map (\(n, _, _) -> n) rows == [1 .. 31]) (Left "Gn 1 incompleto")
+  let times = concat [[(s, e) | (_, s, e) <- t] | (_, t, _) <- rows]
+      ordered = and (zipWith (\(_, e1) (s2, _) -> e1 <= s2) times (drop 1 times))
+  unless (all (\(s, e) -> 0 <= s && s < e && e <= duration) times && ordered) (Left "tempos fora de ordem ou da faixa")
+  pure ()
+
+chapterOne :: T.Text -> [(Int, [T.Text])]
+chapterOne src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == "1" ]
+
+track :: FilePath -> Value -> IO (FilePath, B.ByteString)
+track private doc = do
+  name <- either fail pure (text =<< field "arquivo" =<< field "faixa" doc)
+  digest <- either fail pure (text =<< field "sha256" =<< field "faixa" doc)
+  unless (T.all (`elem` ("abcdefghijklmnopqrstuvwxyz0123456789-." :: String)) name) (fail "nome de faixa inválido")
+  b <- B.readFile (private </> T.unpack name)
+  unless (T.pack (sha256 b) == digest) (fail ("Faixa diferente: " ++ T.unpack name))
+  pure (T.unpack name, b)
 
 copyPublic :: FilePath -> FilePath -> IO ()
 copyPublic out path = do
@@ -37,30 +70,46 @@ copyPublic out path = do
   when link (fail ("Link inesperado: " ++ path))
   folder <- doesDirectoryExist path
   if folder then listDirectory path >>= mapM_ (copyPublic out . (path </>))
-    else do
-      createDirectoryIfMissing True (out </> takeDirectory path)
-      copyFile path (out </> path)
+    else createDirectoryIfMissing True (out </> takeDirectory path) >> copyFile path (out </> path)
+
+once :: T.Text -> T.Text -> T.Text -> IO T.Text
+once marker replacement page = do
+  unless (T.count marker page == 1) (fail ("Estrutura do leitor incompatível: " ++ T.unpack marker))
+  pure (T.replace marker replacement page)
 
 main :: IO ()
 main = do
   setLocaleEncoding utf8
   hSetEncoding stdout utf8
-  [input] <- getArgs
+  [input, matos] <- getArgs
   root <- canonicalizePath "."
   private <- canonicalizePath input
   let out = private </> "leitor"
       experiment = "pesquisa/audio-gn1"
-  when (root == private || (T.pack root <> "/") `T.isPrefixOf` T.pack private)
-    (fail "Use uma pasta privada fora do projeto.")
+      inside p = p == root || (T.pack root <> "/") `T.isPrefixOf` T.pack p
+  matosPath <- canonicalizePath matos
+  when (inside private || inside matosPath) (fail "Use pastas privadas fora do projeto.")
+  vulgate <- chapterOne <$> T.readFile "corpus/vulgate/Genesis.txt"
+  soares <- chapterOne <$> T.readFile matosPath
+  latin <- either fail pure . parseJSON =<< T.readFile (experiment </> "latim.json")
+  portuguese <- either fail pure . parseJSON =<< T.readFile (private </> "portugues.json")
+  either fail pure (verses vulgate latin)
+  either fail pure (verses soares portuguese)
+  -- Every Latin word has a (possibly empty) list of Matos Soares positions within its verse.
+  either fail pure $ do
+    la <- array =<< field "versiculos" latin
+    pt <- array =<< field "versiculos" portuguese
+    zipWithM_ (\l p -> do
+        lw <- array =<< field "palavras" l
+        pw <- array =<< field "palavras" p
+        pares <- array =<< field "pares" p
+        unless (length pares == length lw) (Left "pares: uma lista por palavra latina")
+        forM_ pares $ \xs -> array xs >>= mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")))
+      la pt
   page <- T.readFile "dist/haskell/index.html"
-  unless (all (\s -> T.count s page == 1) ["</body>", "</head>", "<main>", "id=\"chapter-guide\""])
-    (fail "Estrutura do leitor incompatível.")
-  alignment <- either fail pure . parseJSON =<< T.readFile (experiment </> "alinhamento.json")
-  track <- either fail pure (declaredTrack alignment)
-  files <- mapM (\(name,digest) -> do
-      b <- B.readFile (private </> name)
-      unless (sha256 b == digest) (fail ("Tomada diferente: " ++ name))
-      pure (name,b)) (track : recordings)
+  la@(laFile, _) <- track private latin
+  pt@(ptFile, _) <- track private portuguese
+  let files = [la, pt]
   createDirectory out -- never overwrite a previous assembly
   withCurrentDirectory "dist/haskell" $
     forM_ ["assets", "adendos", "estatisticas", "data", "licoes.html", "docs"] (copyPublic out)
@@ -68,12 +117,19 @@ main = do
         ,"docs/BIBLIOTECA-GN-1-2.md", "docs/BIBLIOTECA-GN-1-3.md", "docs/BIBLIOTECA-MEDIEVAL.md"
         ,"docs/ETIMOLOGIA-GN-1-1-2.md", "docs/PROVENIENCIA.md", "corpus/vulgate"] (copyPublic out)
   createDirectory (out </> "escuta")
-  forM_ files $ \(name,b) -> B.writeFile (out </> "escuta" </> name) b
-  forM_ ["escuta.js","escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
-  let style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
-      script = "<script id=\"escuta-dados\" type=\"application/json\">" <> jsJSON alignment
-        <> "</script>\n<script src=\"escuta/escuta.js\" defer></script>\n</body>"
-      fallback = "<main>\n<noscript><p>Ouvir Gn 1,1–8 em latim · sem realce sincronizado</p><audio controls preload=\"none\" style=\"max-width:100%\" src=\"escuta/" <> T.pack (fst track) <> "\"></audio></noscript>"
-  T.writeFile (out </> "index.html") $ T.replace "<main>" fallback $
-    T.replace "</body>" script (T.replace "</head>" style page)
+  forM_ files $ \(name, b) -> B.writeFile (out </> "escuta" </> name) b
+  forM_ ["escuta.js", "escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
+  let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
+      section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
+      fallback = "<main>\n<noscript><p>Ouvir Gênesis 1 · <a href=\"escuta/" <> T.pack laFile <> "\">em latim</a> · <a href=\"escuta/" <> T.pack ptFile <> "\">em português (Matos Soares)</a></p></noscript>"
+      style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
+      script = "<script id=\"escuta-latim\" type=\"application/json\">" <> jsJSON latin <> "</script>\n"
+        <> "<script id=\"escuta-portugues\" type=\"application/json\">" <> jsJSON portuguese <> "</script>\n"
+        <> "<script src=\"escuta/escuta.js\" defer></script>\n</body>"
+  result <- once "data-view=\"reader\">Ler</button>" tab page
+    >>= once "<section id=\"view-review\"" section
+    >>= once "<main>" fallback
+    >>= once "</head>" style
+    >>= once "</body>" script
+  T.writeFile (out </> "index.html") result
   putStrLn (out </> "index.html")

@@ -1,48 +1,61 @@
-#escuta {
-  position:sticky; z-index:2; top:0; padding:.4rem .55rem; background:var(--surface);
-  border:1px solid var(--line); border-radius:.65rem; box-shadow:0 .18rem .5rem #0001;
-}
-#view-reader:has(.has-tree-anchor) #escuta, #escuta[data-past] { position:static; }
-#escuta button:disabled { opacity:.45; cursor:default; }
-#escuta-again { font-variant-numeric:tabular-nums; }
-.verse-words:has(.escuta-pt) button { scroll-margin-block:11rem 5rem; }
-.escuta-controls { display:grid; grid-template-columns:5rem minmax(0,1fr) auto auto; gap:.5rem; align-items:center; }
-#escuta button, #escuta select { font-size:.92rem; padding:.3rem .45rem; min-height:2.55rem; }
-#escuta-time { font: .85rem system-ui,sans-serif; font-variant-numeric:tabular-nums; color:var(--muted); }
-#escuta-progress { width:100%; min-width:0; padding:0; margin:0; cursor:pointer; accent-color:var(--green); height:2.6rem; }
-.escuta-jumps { display:flex; align-items:center; gap:.4rem; font-size:.92rem; color:var(--green); margin-top:.2rem; }
-.escuta-jumps button { min-width:2.6rem; }
-#escuta .escuta-jumps #escuta-again { min-width:6.2rem; }
-#escuta-h { margin-left:auto; }
-#escuta-caption { font-size:.86rem; color:var(--muted); margin:.45rem .2rem .35rem; }
-#view-reader .escuta-pt { display:block; margin:.1rem 0 .65rem; font:1.1rem/1.65 Georgia,serif; color:var(--muted); }
-#view-reader .escuta-pt:last-child { margin-bottom:0; }
-#view-reader .escuta-pt button { color:inherit; background:none; font:inherit; padding:0; border:0; border-radius:3px; }
-#view-reader .escuta-pt button:hover { text-decoration:underline; text-underline-offset:.2em; }
-#view-reader #reader-text button.escuta-now {
-  background:var(--green); color:var(--button-ink); text-decoration:underline solid currentColor;
-  text-decoration-thickness:.09em; text-underline-offset:.2em; box-shadow:0 0 0 2px var(--green);
-}
-#escuta-test { color:var(--ink); background:var(--surface); width:min(30rem,95vw); max-height:90dvh;
-  padding:1.2rem; border:1px solid var(--line); border-radius:.8rem; }
-#escuta-test::backdrop { background:#111b; }
-#escuta-test form { float:right; margin:0 0 .3rem .6rem; }
-#escuta-test h2 { font:1.55rem/1.35 Georgia,serif; margin:.15rem 0; }
-#escuta-test blockquote { margin:.4rem 0; font:1.35rem/1.55 Georgia,serif; }
-#escuta-test details { margin:.8rem 0; }
-#escuta-test small { color:var(--muted); }
-.escuta-options { display:flex; flex-wrap:wrap; gap:.4rem; }
-.escuta-options button { flex:auto; padding:.6rem .25rem; }
-.escuta-options button[aria-pressed=true] { color:var(--surface); background:var(--accent); text-decoration:underline; }
+/* "Ouvir": only the text, the language not being heard in front. */
+:root { --marca:#f4cf5a8c; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --marca:#c9972b66; } }
+:root[data-theme=dark] { --marca:#c9972b66; }
+:root[data-theme=light] { --marca:#f4cf5a8c; }
+
+#view-listen { padding-bottom:7rem; }
+#ouvir { max-width:40rem; margin:1.5rem auto 0; }
+#ouvir .verso { display:grid; grid-template-columns:2.2rem minmax(0,1fr); column-gap:.4rem; margin:0 0 1.9rem;
+  transition:opacity .5s ease; }
+#ouvir[data-tocando] .verso:not(.atual) { opacity:.32; }
+#ouvir .num { grid-row:1 / span 2; align-self:start; margin-top:.35rem; padding:.15rem 0; min-height:2.2rem;
+  background:none; border:0; color:var(--muted); font:.8rem/1 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+#ouvir .num:hover { color:var(--green); text-decoration:underline; }
+#ouvir .linha { margin:0; max-width:none; grid-column:2; }
+#ouvir .w { cursor:pointer; border-radius:.2em; }
+
+/* The text you read: large. The text you hear: small, beneath. */
+#ouvir[data-ouvindo=la] .pt, #ouvir[data-ouvindo=pt] .la { order:1; grid-row:1; font:1.5rem/1.7 Georgia,serif; color:var(--ink); }
+#ouvir[data-ouvindo=la] .la, #ouvir[data-ouvindo=pt] .pt { order:2; grid-row:2; margin-top:.35rem;
+  font:.98rem/1.6 Georgia,serif; color:var(--muted); letter-spacing:.005em; }
+#ouvir .acrescimo { font-style:italic; opacity:.7; }
+
+/* The voice leaves ink behind it: spoken words darken, the current one fills left to right. */
+#ouvir[data-ouvindo=la] .la .dito, #ouvir[data-ouvindo=pt] .pt .dito { color:var(--ink); }
+#ouvir[data-ouvindo=la] .la .agora, #ouvir[data-ouvindo=pt] .pt .agora {
+  color:transparent; --p:100%;
+  background:linear-gradient(90deg,var(--ink) var(--p),var(--muted) var(--p));
+  -webkit-background-clip:text; background-clip:text;
+  text-decoration:underline 2px var(--green); text-underline-offset:.28em; }
+
+/* The corresponding words in the large text receive a highlighter stroke. */
+#ouvir .marca { padding:0 .14em; margin:0 -.14em; background-image:linear-gradient(var(--marca),var(--marca)); background-repeat:no-repeat;
+  background-position:0 62%; background-size:100% 70%; animation:traco .28s ease-out; }
+@keyframes traco { from { background-size:0 70%; } to { background-size:100% 70%; } }
+
+.credito { max-width:40rem; margin:2rem auto 0; padding-left:2.6rem; font-size:.82rem; color:var(--muted); }
+
+.ouvir-barra { position:fixed; z-index:6; left:50%; bottom:max(1rem,env(safe-area-inset-bottom)); transform:translateX(-50%);
+  display:flex; align-items:center; gap:.35rem; padding:.4rem; border:1px solid var(--line); border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(6px);
+  box-shadow:0 .4rem 1.4rem #0002; overflow:hidden; }
+#view-listen[hidden] .ouvir-barra { display:none; }
+.ouvir-progresso { position:absolute; left:0; right:0; top:0; height:3px; }
+.ouvir-progresso span { display:block; height:100%; background:var(--green); transform-origin:0 50%; transform:scaleX(0); }
+.ouvir-barra button { min-height:2.75rem; border-radius:999px; font-size:.95rem; padding:.3rem .9rem; }
+#ouvir-tocar { min-width:2.75rem; padding:0; font-size:.95rem; }
+.ouvir-linguas { display:flex; border:1px solid var(--line); border-radius:999px; padding:2px; }
+.ouvir-linguas button { background:transparent; color:var(--muted); min-height:2.45rem; }
+.ouvir-linguas button[aria-pressed=true] { background:var(--verse); color:var(--ink); font-weight:600; }
+#ouvir-ritmo { background:transparent; color:var(--green); border:1px solid transparent; min-width:3.2rem; font-variant-numeric:tabular-nums; }
+
 @media (max-width:430px) {
-  #escuta { padding:.3rem; }
-  .escuta-controls { gap:.33rem; grid-template-columns:4.6rem minmax(0,1fr) auto auto; }
-  .escuta-jumps { gap:.25rem; }
-  #escuta-test form { float:none; text-align:right; }
-  #escuta button, #escuta select { font-size:.85rem; padding:.25rem .3rem; }
-  .escuta-jumps button { min-width:2.45rem; }
-  #escuta .escuta-jumps #escuta-again { min-width:5.6rem; }
-  #escuta-test { padding:.9rem; }
+  #ouvir { margin-top:1rem; }
+  #ouvir .verso { grid-template-columns:1.7rem minmax(0,1fr); margin-bottom:1.5rem; }
+  #ouvir[data-ouvindo=la] .pt, #ouvir[data-ouvindo=pt] .la { font-size:1.3rem; }
+  .ouvir-barra button { padding:.3rem .65rem; font-size:.9rem; }
+  .credito { padding-left:2.1rem; }
 }
-@media print { #escuta, #escuta-caption, #escuta-test { display:none!important; }
-  #view-reader #reader-text button.escuta-now { color:black; background:none; box-shadow:none; text-decoration:none; } }
+@media (prefers-reduced-motion:reduce) { #ouvir .marca { animation:none; } #ouvir .verso { transition:none; } }
+@media print { .ouvir-barra { display:none!important; } #ouvir .marca { background:none; } }

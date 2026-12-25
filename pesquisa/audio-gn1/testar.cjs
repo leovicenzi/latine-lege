@@ -1,156 +1,142 @@
-// Run on the private assembly. Observe real media elements, never mock the clock.
+// Tests the "Ouvir" tab of the private assembly with the real tracks.
+// Usage: node testar.cjs URL PRIVATE/portugues.json
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const url = new URL(process.argv[2]);
 assert(url.protocol === 'file:' || url.hostname === '127.0.0.1');
-const data = JSON.parse(fs.readFileSync(path.join(__dirname,'alinhamento.json'),'utf8'));
-const total = data.audio.duracao_ms;
-// Expected sequence: [verse, Latin position in the verse, Portuguese groups lit with it].
-const expected = [], gaps = [];
-{
-  const offset = {};
-  let previous;
-  for (const {v,latim,pt} of data.oracoes) {
-    latim.forEach(([,start,end],i)=>{
-      offset[v] = (offset[v] ?? 0) + 1;
-      expected.push([v,offset[v],pt.filter(([ids])=>[ids].flat().includes(i+1)).map(([,p])=>p).join('|')]);
-      if (previous && start - previous >= 150) gaps.push(Math.round((start + previous)/2));
-      previous = end;
-    });
-  }
-}
-const groups = data.oracoes.reduce((n,c)=>n+c.pt.length,0);
-assert.equal(expected.length,103); assert.equal(gaps.length,23); // pauses of at least 150 ms between highlighted words
+const latim = JSON.parse(fs.readFileSync(path.join(__dirname, 'latim.json'), 'utf8'));
+const portugues = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const count = d => d.versiculos.reduce((n, v) => n + v.palavras.length, 0);
+assert.equal(count(latim), 538);
+const ptWords = count(portugues);
 
-async function run(browser,width,height) {
-  const page = await browser.newPage({viewport:{width,height},hasTouch:width<760,
-    colorScheme:width===375?'dark':'light', reducedMotion:'reduce'});
-  page.setDefaultTimeout(6000);
+async function open(browser, width, height) {
+  const page = await browser.newPage({viewport: {width, height}, hasTouch: width < 760,
+    colorScheme: width === 375 ? 'dark' : 'light', reducedMotion: width === 375 ? 'reduce' : 'no-preference'});
+  page.setDefaultTimeout(8000);
   const errors = [];
-  page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',m=>{ if (m.type()==='warning' || m.type()==='error') errors.push(m.text()); });
-  page.on('response',r=>{if(r.status() >= 400) errors.push(r.url());});
-  await page.route('**/*',route=>{
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') errors.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
+  await page.route('**/*', route => {
     const target = new URL(route.request().url());
     if (url.protocol === target.protocol && target.origin === url.origin) return route.continue();
     errors.push(target.href); return route.abort();
   });
-  await page.addInitScript(()=>{
-    window.tracks=[];
-    window.Audio=new Proxy(Audio,{construct(type,args){ const audio=new type(...args); tracks.push(audio); return audio; }});
-    Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}});
+  await page.addInitScript(() => {
+    window.tracks = [];
+    window.Audio = new Proxy(Audio, {construct(type, args) { const a = new type(...args); tracks.push(a); return a; }});
+    Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});
   });
   await page.goto(url.href);
-  await page.waitForSelector('#escuta-play');
-  const tap = selector=> width<760 ? page.tap(selector) : page.click(selector);
-  const seek = ms=>page.evaluate(value=>{
-    const bar=document.querySelector('#escuta-progress'); bar.value=String(value);bar.dispatchEvent(new Event('input'));
-    return [...document.querySelectorAll('.escuta-now')].map(el=>el.textContent);
-  },ms);
-  await page.waitForFunction(()=>tracks.length===3 && tracks.every(a=>a.readyState>=1));
-  assert.deepEqual(await page.evaluate(()=>tracks.map(a=>[a.paused,Math.round(a.duration*1000)])),[[true,total],[true,4023],[true,3892]]);
-  assert.equal(await page.locator('.escuta-pt button').count(),groups);
-  assert.equal(await page.locator('.escuta-pt').count(),data.oracoes.length);
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  assert.equal(await page.locator('.escuta-now').count(),0);
-  assert.equal(await page.innerText('#escuta-again'),'Gn 1,1 ↺');
-  await page.evaluate(()=>{
-    window.record=[]; window.bad=[];
-    const $=s=>document.querySelector(s);
-    new MutationObserver(()=>{
-      const words=document.querySelectorAll('.word.escuta-now'), pts=[...document.querySelectorAll('.escuta-pt .escuta-now')];
-      if (!words.length && !pts.length) return;
-      if (words.length!==1) { bad.push('palavra'); return; }
-      const word=words[0];
-      const id=[Number(word.closest('.verse-line').dataset.verse),Number(word.dataset.token)+1,pts.map(p=>p.textContent).join('|')];
-      if (JSON.stringify(record.at(-1))===JSON.stringify(id)) return;
-      const support=$('#support-panel');
-      const min=$('#escuta').getBoundingClientRect().bottom;
-      const max=getComputedStyle(support).position==='fixed'?support.getBoundingClientRect().top:innerHeight;
-      for(const node of [word,...pts]) {
-        const box=node.getBoundingClientRect();
-        if (box.top<min-1 || box.bottom>max+1 || box.left<0 || box.right>innerWidth) bad.push([id,box.top,box.bottom,min,max]);
-      }
-      record.push(id);
-    }).observe($('#reader-text'),{attributes:true,attributeFilter:['class'],subtree:true});
-  });
-  await tap('#escuta-play');
-  await page.waitForFunction(()=>tracks[0].ended,null,{timeout:total+20000});
-  await page.waitForFunction(()=>!document.querySelector('.escuta-now'));
-  const log=await page.evaluate(()=>({record,bad}));
-  assert.deepEqual(log.record,expected,`${width}: ${JSON.stringify(log.record)}`);
-  assert.deepEqual(log.bad,[],`${width}: ${JSON.stringify(log.bad)}`);
-  assert.match(await page.innerText('#read-count'),/^0 de 31/);
-  for(const ms of gaps) assert.deepEqual(await seek(ms),[],`pausa ${ms}`);
-  // Independent spot checks of the correspondences, not derived from the JSON.
-  assert.deepEqual(await seek(6000),['inánis','sem forma']);
-  assert.deepEqual(await seek(15800),['Fiat','Seja feita']);
-  assert.deepEqual(await seek(17600),['facta','feita.']);
-  assert.deepEqual(await seek(18100),['est','foi']);
-  await page.press('#escuta-progress','ArrowRight');
-  assert.equal(await page.locator('.escuta-pt .escuta-now').innerText(),'a luz');
-  assert.deepEqual(await seek(21000),['lucem','a luz']);
-  assert.deepEqual(await seek(29500),['factúmque','e','houve']);
-  assert.deepEqual(await seek(30000),['est','houve']);
-  assert.deepEqual(await seek(37000),['aquárum:','das águas;']);
-  assert.deepEqual(await seek(45700),['his,','daquelas']);
-  assert.deepEqual(await seek(49500),['ita.','assim']);
-  assert.deepEqual(await seek(50500),['Vocavítque','E','chamou']);
-  assert.deepEqual(await seek(53200),['et']);
-  assert.deepEqual(await seek(56000),['secúndus.','segundo']);
-  assert.equal(await page.innerText('#escuta-again'),'Gn 1,8 ↺');
-  assert(await page.locator('#escuta-next').isDisabled());
-  // Verse navigation: previous, repeat, next; pause keeps the position.
-  await page.selectOption('#escuta-rate','0.8');
-  await tap('#escuta-prev'); await page.waitForSelector('#verse-7 .escuta-now');
-  assert.equal(await page.innerText('#escuta-again'),'Gn 1,7 ↺');
-  await tap('#escuta-play');
-  const time=await page.evaluate(()=>tracks[0].currentTime);
-  assert(time>=39.9 && time<42); await page.waitForTimeout(120);
-  assert.deepEqual(await page.evaluate(()=>[tracks[0].currentTime,tracks[0].paused,tracks[0].playbackRate]),[time,true,0.8]);
-  await tap('#escuta-again'); await page.waitForFunction(()=>!tracks[0].paused && tracks[0].currentTime < 40.5);
-  await tap('#escuta-next'); await page.waitForSelector('#verse-8 .escuta-now');
-  await seek(0); assert(await page.locator('#escuta-prev').isDisabled());
-  await tap('#escuta-next'); await page.waitForSelector('#verse-2 .escuta-now');
-  await page.waitForFunction(t=>tracks[0].currentTime>t+0.04,4.1);
-  await tap('#verse-2 .word[data-token="3"]');
-  await page.waitForSelector('#tree-overlay .tree-leaf');
-  assert(await page.evaluate(()=>tracks[0].paused && !document.querySelector('.escuta-now')));
-  await page.keyboard.press('Escape');
-  await tap('#verse-6 .escuta-pt button:nth-child(8)');
-  await page.waitForSelector('#verse-6 .word.escuta-now[data-token="7"]');
-  await tap('#verse-8 .escuta-pt button:nth-child(3)');
-  await page.waitForSelector('#verse-8 .word.escuta-now[data-token="0"]');
-  await tap('#escuta-h');
-  assert(await page.locator('#escuta-test[open]').isVisible());
-  assert.equal(await page.locator('.escuta-options button').count(),2);
-  for (const i of [1,2]) {
-    await tap(`.escuta-options button:nth-child(${i})`);
-    await page.waitForFunction(n=>tracks[n].currentTime>0.06 && !tracks[n].paused,i);
-    assert.equal(await page.evaluate(()=>tracks.filter(t=>!t.paused).length),1);
-  }
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(()=>tracks.every(t=>t.paused));
-  await tap('#escuta-play'); await page.waitForSelector('.escuta-now');
-  await tap('#tab-review'); await page.waitForFunction(()=>tracks.every(t=>t.paused));
-  await tap('#tab-reader');
-  await page.selectOption('#reading-mode','glosses'); assert.equal(await page.locator('.escuta-pt').count(),0);
-  await page.selectOption('#reading-mode','latin'); assert.equal(await page.locator('.escuta-pt button').count(),groups);
-  await page.selectOption('#chapter-select','2'); await page.waitForSelector('#escuta',{state:'hidden'});
-  assert.equal(await page.locator('.escuta-pt').count(),0);
-  assert.deepEqual(errors,[]);
-  await page.close(); console.log(width,height,`${expected.length} palavras, ${groups} trechos, ${gaps.length} pausas, navegação, árvores, comparação: OK`);
+  await page.waitForSelector('#tab-listen');
+  return {page, errors, tap: s => width < 760 ? page.tap(s) : page.click(s)};
 }
-(async()=>{
-  const browser=await chromium.launch();
+const lit = page => page.evaluate(() => ({
+  agora: [...document.querySelectorAll('#ouvir .agora')].map(e => e.textContent),
+  marca: [...document.querySelectorAll('#ouvir .marca')].map(e => e.textContent),
+  atual: [...document.querySelectorAll('#ouvir .verso.atual')].map(e => Number(e.dataset.v))}));
+const seek = (page, key, ms) => page.evaluate(([key, ms]) => new Promise(done => {
+  const a = tracks.find(t => t.src.endsWith(key === 'la' ? 'gn1-latim.wav' : 'gn1-portugues.wav'));
+  a.addEventListener('seeked', () => requestAnimationFrame(() => done()), {once: true}); a.currentTime = ms / 1000;
+}), [key, ms]);
+
+// Every word of both tracks, paused at its midpoint: the spoken word and exactly its correspondences.
+async function everyWord(browser) {
+  const {page, errors, tap} = await open(browser, 1280, 900);
+  assert.equal(await page.locator('#escuta, .escuta-pt').count(), 0, 'Ler sem áudio');
+  await page.focus('#tab-reader'); await page.keyboard.press('ArrowRight');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-listen');
+  await page.waitForSelector('#ouvir .verso');
+  assert.equal(await page.locator('#ouvir .verso').count(), 31);
+  assert.equal(await page.locator('#ouvir .la .w').count(), 538);
+  assert.equal(await page.locator('#ouvir .pt .w').count(), ptWords);
+  assert.deepEqual(await lit(page), {agora: [], marca: [], atual: []});
+  for (const key of ['la', 'pt']) {
+    if (key === 'pt') await tap('[data-lingua="pt"]');
+    const big = await page.evaluate(k => {
+      const size = s => parseFloat(getComputedStyle(document.querySelector(`#ouvir ${s}`)).fontSize);
+      return k === 'la' ? size('.pt') > size('.la') * 1.3 : size('.la') > size('.pt') * 1.3;
+    }, key);
+    assert(big, `predominância ao ouvir ${key}`);
+    const spoken = key === 'la' ? latim : portugues, other = key === 'la' ? portugues : latim;
+    for (const [n, v] of spoken.versiculos.entries()) {
+      for (const [i, [word, s, e]] of v.palavras.entries()) {
+        await seek(page, key, (s + e) / 2);
+        const pairs = portugues.versiculos[n].pares;
+        const targets = key === 'la' ? pairs[i].map(j => other.versiculos[n].palavras[j - 1][0])
+          : pairs.flatMap((list, k) => list.includes(i + 1) ? [other.versiculos[n].palavras[k][0]] : []);
+        const got = await lit(page);
+        assert.deepEqual(got.agora, [word], `${key} ${v.v}:${i + 1}`);
+        assert.deepEqual(got.marca.sort(), targets.sort(), `${key} ${v.v}:${i + 1} ${word}`);
+        assert.deepEqual(got.atual, [v.v]);
+      }
+    }
+  }
+  // Independent spot checks of the alignment (not derived from the data files).
+  await tap('[data-lingua="la"]');
+  const at = async (key, v, i) => {
+    const w = (key === 'la' ? latim : portugues).versiculos[v - 1].palavras[i - 1];
+    await seek(page, key, (w[1] + w[2]) / 2); return (await lit(page)).marca;
+  };
+  assert.deepEqual(await at('la', 1, 5), ['o', 'céu']);
+  assert.deepEqual(await at('la', 7, 10), []);
+  assert.deepEqual(await at('la', 26, 3), ['Façamos']);
+  assert.deepEqual(await at('la', 31, 11), ['fez-se']);
+  await tap('[data-lingua="pt"]');
+  assert.deepEqual(await at('pt', 5, 14), []);
+  assert.deepEqual(await at('pt', 3, 10), ['facta', 'est']);
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`1280: ${538 + ptWords} palavras conferidas uma a uma, nos dois sentidos`);
+}
+
+async function playing(browser, width, height) {
+  const {page, errors, tap} = await open(browser, width, height);
+  await tap('#tab-listen'); await page.waitForSelector('#ouvir .verso');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const bar = await page.locator('.ouvir-barra').boundingBox();
+  assert(bar.x >= 0 && bar.x + bar.width <= width && bar.y + bar.height <= height);
+  await tap('#ouvir-tocar');
+  await page.waitForFunction(() => tracks[0].currentTime > 1.2);
+  assert.deepEqual((await lit(page)).atual, [1]);
+  assert(await page.evaluate(() => document.querySelector('#ouvir').hasAttribute('data-tocando')));
+  // Switching language while playing continues from the same verse in the other voice.
+  await tap('#ouvir [data-verso="9"]');
+  await page.waitForFunction(() => tracks[0].currentTime > 58.2 && !tracks[0].paused);
+  await tap('[data-lingua="pt"]');
+  await page.waitForFunction(() => !tracks[1].paused && tracks[0].paused);
+  await page.waitForFunction(() => document.querySelector('#ouvir .verso.atual')?.dataset.v === '9');
+  const box = await page.locator('#ouvir .verso.atual').boundingBox();
+  assert(box.y < height * .75, `versículo atual visível (${box.y})`);
+  // Touching a large (Latin) word starts the Portuguese voice at its earliest counterpart.
+  await page.locator('#ouvir [data-v="10"] .la .w').nth(8).click(); // Mária → mares
+  await page.waitForFunction(() => document.querySelector('#ouvir .pt .agora')?.textContent === 'mares.');
+  // Speed cycles 1 → 0,8 → 0,65 → 1 for both voices.
+  await tap('#ouvir-ritmo');
+  assert.deepEqual(await page.evaluate(() => [tracks[0].playbackRate, tracks[1].playbackRate]), [0.8, 0.8]);
+  await tap('#ouvir-tocar'); await page.waitForFunction(() => tracks.every(t => t.paused));
+  await page.waitForFunction(() => !document.querySelector('#ouvir').hasAttribute('data-tocando'));
+  await tap('#ouvir-tocar'); await page.waitForFunction(() => !tracks[1].paused);
+  await tap('#tab-reader'); await page.waitForFunction(() => tracks.every(t => t.paused));
+  assert.equal(await page.locator('#reader-text .escuta-pt, #reader-text .agora').count(), 0);
+  assert.match(await page.innerText('#read-count'), /^0 de 31/);
+  await tap('#tab-listen');
+  assert.equal(await page.locator('#ouvir .verso').count(), 31, 'sem reconstruir');
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`${width}×${height}: tocar, trocar de voz, tocar na tradução, ritmo, pausa e troca de aba: OK`);
+}
+
+(async () => {
+  const browser = await chromium.launch();
   try {
-    await Promise.all([[320,550],[375,812],[1280,900]].map(size=>run(browser,...size)));
-    const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(url.href);
-    assert.equal(await plain.locator('.chapter-guide-static details').count(),31);
-    assert.equal(await plain.locator('#escuta').count(),0);
-    assert(await plain.locator(`audio[controls][src="escuta/${data.audio.arquivo}"]`).isVisible());
-    console.log('Sem JS: áudio nativo e 31 apoios disponíveis.');
+    await Promise.all([everyWord(browser), playing(browser, 320, 550), playing(browser, 375, 812), playing(browser, 1280, 900)]);
+    const plain = await browser.newPage({javaScriptEnabled: false}); await plain.goto(url.href);
+    assert.equal(await plain.locator('.chapter-guide-static details').count(), 31);
+    assert.equal(await plain.locator('a[href^="escuta/"][href$=".wav"]').count(), 2);
+    console.log('Sem JS: leitor, 31 apoios e as duas faixas em links nativos.');
   } finally { await browser.close(); }
 })();
