@@ -63,7 +63,7 @@ async function exercise(browser,width) {
     assert.equal(await page.locator('#word-tree .etym-trunk p').textContent(),trunk);
     await page.keyboard.press('Escape');
   }
-  for (const [v,explanation] of [[1,/acusativo singular/],[3,/perfeito passivo/],[8,/recebe o nome/],[31,/mais-que-perfeito/]]) {
+  for (const [v,explanation] of [[1,/acusativo singular/],[3,/perfeito passivo/],[8,/recebe o nome/],[9,/O et junta duas ordens/],[31,/mais-que-perfeito/]]) {
     const button = page.locator(`#verse-${v} .verse-number`);
     assert.equal(await button.getAttribute('aria-expanded'),'false');
     await button.scrollIntoViewIfNeeded();
@@ -210,6 +210,12 @@ async function compareReadings(browser,width) {
     await page.keyboard.press('Escape');
   }
   for (const [verse,start,end,companions,reading] of [
+    [9,4,14,['aquæ,','in','locum','unum:'],/singular e na voz ativa/],
+    [9,14,4,['árida.'],/plural e na voz passiva/],
+    [10,4,6,['vocávit','Terram,'],/objeto de appellávit/],
+    [10,6,4,['aquárum','appellávit','Mária.'],/objeto de vocávit/],
+    [10,2,8,['Deus','áridam','Terram,'],/ajuntamentos de águas/],
+    [10,8,2,['Deus','congregationésque','aquárum','Mária.'],/A parte seca recebe/],
     [3,4,8,['Fiat'],/continua como sujeito/],
     [3,8,4,['facta','est'],/sujeito de Fiat/],
     [4,4,10,['vidit','Deus','bona:'],/separa a luz/],
@@ -244,6 +250,9 @@ async function compareReadings(browser,width) {
     if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,peers] of [
+    [9,11,['Congregéntur','aquæ,','in','unum:']],[9,15,['appáreat']],
+    [10,3,['vocávit','Terram,','appellávit','Mária.']],[10,5,['vocávit','áridam']],
+    [10,7,['congregationésque']],[10,9,['congregationésque','aquárum','appellávit']],
     [1,2,['In']],[1,4,['creávit','cælum,','terram.']],[1,5,['creávit','et','terram.']],[1,7,['creávit','cælum,','et']],
     [2,1,['autem','erat','inánis','vácua,']],[2,6,['Terra','erat','inánis','et']],
     [2,11,['super','abýssi:']],[2,12,['super','fáciem']],[2,14,['Dei','ferebátur']],
@@ -310,6 +319,11 @@ async function compareReadings(browser,width) {
     if (width<400) await page.tap('#toggle-support');
   }
   for (const [v,n,question,answer,source] of [
+    [9,4,'A mesma palavra junto ao poço',/donec ómnia pécora congregéntur/,'https://alatius.com/ls/index.php?met=up&ord=grex'],
+    [9,11,'Que lugar ocupa um lieutenant?',/lugar-tenente/,'https://www.cnrtl.fr/etymologie/lieutenant'],
+    [9,14,'Quem são os apparitóres',/Saul enviou agentes/,'https://alatius.com/ls/index.php?met=up&ord=apparitor'],
+    [10,4,'E se o nome for uma mão?',/habébat manum áridam/,'https://alatius.com/ls/index.php?met=up&ord=aridus'],
+    [10,6,'A congregação precisa ser de pessoas?',/congregátio taurórum/,'https://www.cnrtl.fr/etymologie/congr%C3%A9gation'],
     [2,6,'Lugar vago e resposta vaga',/vagus et prófugus eris/,'https://dicionario.priberam.org/vago'],
     [2,6,'Uma terra ou vários recipientes?',/vasa sua vácua/,'https://alatius.com/ls/index.php?met=up&ord=vacuus'],
     [2,11,'A frente de uma casa',/facciata/,'https://www.treccani.it/vocabolario/facciata/'],
@@ -361,6 +375,13 @@ async function compareReadings(browser,width) {
     'https://en.wiktionary.org/wiki/%26#Glyph_origin');
   if (width<400) await page.tap('#toggle-support');
   for (const [verse,word,term,route] of [
+    [9,4,'congregate','congregō → congregaten → congregate'],
+    [9,11,'localizar','locus → locālis → local → localizar'],
+    [9,11,'lieutenant','locus → lieu → lieutenant'],
+    [9,14,'aparição','appāreō → appāritiō → aparição'],
+    [9,15,'aridez','āridus → árido → aridez'],
+    [10,4,'aridité','āridus → āriditās → aridité'],
+    [10,6,'congregacionalismo','congregātiō → congregacional → congregacionalismo'],
     [2,6,'vacúolo','vacuus → vácuo → vacúolo'],
     [2,6,'evacuar','vacuus → vacuāre → ēvacuāre → evacuar'],
     [2,11,'fachada','faciēs → faccia → facciata (IT) → fachada (PT)'],
@@ -545,6 +566,23 @@ async function compareReadings(browser,width) {
   await child.tap();
   assert.equal(await pair.locator('.through,.traced,[aria-pressed=true]').count(),0);
   assert.match(await page.locator('.tree-detail').innerText(),/árvore viva/);
+  await page.keyboard.press('Escape');
+  await open(9,14);
+  assert.deepEqual(await pair.locator('strong').allTextContents(),['aparecer','desaparecer']);
+  assert.equal(await pair.locator('.etym-link[data-prefix]').textContent(),'des-');
+  await base.tap();
+  assert.match(await page.locator('.tree-detail span').textContent(),/Com o prefixo des-, forma desaparecer/);
+  if (width===1280) {
+    await base.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await child.evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Space');
+  } else await child.tap();
+  assert.equal(await page.locator('.tree-detail strong').textContent(),
+    'appāreō → appārēscere → aparecer (g.-pt.) → aparecer → desaparecer');
+  assert.match(await page.locator('.tree-detail span').textContent(),/^des- \+ aparecer · português/);
+  assert.equal(await pair.locator('.through,.etym-link.traced').count(),2);
+  assert.equal(await pair.locator('[aria-pressed=true]').count(),1);
   await page.keyboard.press('Escape');
   await open(2,11);
   const faces = pair.filter({has:page.locator('strong[lang=fr]')});

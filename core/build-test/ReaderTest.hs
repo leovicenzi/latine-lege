@@ -106,6 +106,10 @@ runReaderTests = do
       mutateTree "[19,20,21,22]" "[0,20,21,22]"
       mutateTree "\"contrast\":\"semen\"" "\"contrast\":\" \""
       mutateTree "\"suffix\":\"-oso\"" "\"suffix\":\"-\""
+      let badPrefix = mutateTree "\"prefix\":\"des-\""
+      mapM_ badPrefix ["\"prefix\":\"-\"","\"prefix\":\"des\"","\"prefix\":\"-des\"","\"prefix\":\"des -\""
+                     ,"\"prefix\":\"des-\",\"suffix\":\"-er\"","\"prefix\":\"des-\",\"component\":\"des\""]
+      mutateTree "\"loan\":[\"en\",\"genre\"" "\"prefix\":\"des-\",\"loan\":[\"en\",\"genre\""
       mutateTree "\"component\":\"ce\"" "\"component\":\" \""
       mutateTree "\"component\":\"ce\"" "\"component\":\"-ce\""
       mutateTree "\"component\":\"ce\"" "\"component\":\"ce\",\"suffix\":\"-ce\""
@@ -146,6 +150,12 @@ runReaderTests = do
     (all (\route -> T.count ("data-path=\"" <> route <> "\"") trees == 1)
       ["vacuāre|ēvacuāre","facia","faccia","*abysmus","*abismus|abisme (fr. ant.)"]
       && T.count "<b class=\"etym-link\">-al</b><strong lang=\"pt\">abissal</strong>" trees == 1)
+  assert "two orders and two names; derivation, prefixation and composition in Genesis 1:9–10"
+    (T.count "data-contrast=\"aguas-seco\"" trees == 2
+      && T.count "data-contrast=\"nomes\" data-read-with=" trees == 2
+      && T.count "<b class=\"etym-link\" data-prefix>des-</b><strong lang=\"pt\">desaparecer</strong>" trees == 1
+      && T.count "<b class=\"etym-link\">-ez</b><strong lang=\"pt\">aridez</strong>" trees == 2
+      && T.count "<b class=\"etym-link\">+ tenant</b><strong lang=\"fr\">lieutenant</strong>" trees == 1)
   assert "itaque and itidem are Latin formations, not translations"
     (all (\word -> T.count ("<strong lang=\"la\">" <> word <> "</strong>") trees == 6) ["itaque","itidem"])
   assert "only the six conjunctions lead to the Romanian compound"

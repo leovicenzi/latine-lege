@@ -137,7 +137,8 @@ async function check(browser,width,reducedMotion) {
       'video empréstimo vídeo','bonus empréstimo bônus','pipistrello empréstimo pipistrelle',
       'mar -isco marisco','erva -açal ervaçal','că + ce căci','adágio -ário adagiário',
       'vácuo -olo vacúolo','face empréstimo face','facciata empréstimo fachada',
-      'abismo -ar abismar','abisso -al abissal'
+      'abismo -ar abismar','abisso -al abissal','congregacional -ismo congregacionalismo',
+      'local -izar localizar','lieu + tenant lieutenant','aparecer des- desaparecer','árido -ez aridez'
     ].sort());
     for (const [i,sample] of samples.flat().entries()) {
       const summary = details.nth(i).locator(':scope > summary');

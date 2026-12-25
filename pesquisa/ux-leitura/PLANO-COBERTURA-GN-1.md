@@ -68,6 +68,8 @@ Na base, sete fichas têm no máximo uma folha (*autem, super, dīcō, fīō, fa
 
 **[Aprofundamento J](APROFUNDAMENTO-GN-1-J.md):** *vácua*, *fáciem* e *abýssi* passaram de três para 19 tópicos ao todo. O capítulo reúne 533 termos e 369 tópicos. Em vez de multiplicar traduções na copa, *vazio* e *vide* ficam na exploração, com as respectivas bases latinas. Próximo recorte: comparar *Congregéntur* e *congregationésque* em Gn 1,9–10, junto de *appáreat* e *árida*. Verificar as etapas entre reunir as águas, o nome dado aos conjuntos e os usos posteriores dessas famílias.
 
+**[Aprofundamento K](APROFUNDAMENTO-GN-1-K.md):** Gn 1,9–10. Cinco famílias, seis ocorrências, mais uma construção ao abrir o número 9. A árvore agora distingue também prefixos de sufixos. O capítulo tem 540 termos e 390 tópicos. Nove famílias ainda têm apenas um tópico cada. Próximo recorte: em Gn 1,11–12, seguir *Gérminet* e *viréntem* e comparar os critérios expressos por *genus* e *species*, sem impor categorias botânicas modernas.
+
 ### Procedimento dos blocos
 
 Antes da expansão, criar uma matriz calculada com uma linha por posição: referência, superfície, lema ou alternativas, acepção, vínculo com construção, família, evidências e pendência. Usar os 538 endereços do corpus como denominador. Não guardar a matriz calculada como novo corpus. Atribuições individuais e reutilizações vêm de decisões editoriais explícitas; conferir no build cada superfície e rejeitar conflitos.

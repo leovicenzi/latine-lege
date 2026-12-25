@@ -17,7 +17,7 @@ Revisão de interface, 21 dez. 2026. Base para comparação: `7b48c05`. O objeti
 
 Revisão sobre `3316c8d`. Em Gn 1,11.11, *lignum* é a árvore viva. No ramo português, *lenho* é a madeira. Em vez de imprimir *lenho* como folha e repeti-lo como intermediário, uma única base sustenta *lenhoso*. A seta sobe da base para o resultado e indica **-oso**. Selecionar o resultado destaca também a base, sem pressionar dois botões. O texto explicita *lenho + -oso*; *lenha* e *lignina* continuam em outro caminho, por *ligna*. O mesmo desenho vale para *lignúmque* e *ligna*. No protótipo sem JS lê-se de cima para baixo, na ordem base, vínculo, resultado.
 
-Em `branches`, uma lista continua sendo uma folha independente. Um objeto reúne dois termos: `{base, suffix, derived}` para sufixação, `{base, component, derived}` para composição com outra palavra da mesma língua ou `{base, loan}` para empréstimo entre línguas. Só a base recebe etapas anteriores. Ambos contam no limite de cinco termos. Não se infere o vínculo pelo nome: *genre* francês e inglês são duas etapas, e *animal* latino e português também precisam de distinção. O francês *omnibus* fica uma vez na bifurcação dos percursos de *ônibus* e *bus*, não como terceira ponta. A ficha discrimina o que cada fonte diz sobre a via francesa.
+Em `branches`, uma lista continua sendo uma folha independente. Um objeto reúne dois termos: `{base, suffix, derived}` para sufixação, `{base, prefix, derived}` para prefixação, `{base, component, derived}` para composição com outra palavra da mesma língua ou `{base, loan}` para empréstimo entre línguas. Só a base recebe etapas anteriores. Ambos contam no limite de cinco termos. Não se infere o vínculo pelo nome: *genre* francês e inglês são duas etapas, e *animal* latino e português também precisam de distinção. O francês *omnibus* fica uma vez na bifurcação dos percursos de *ônibus* e *bus*, não como terceira ponta. A ficha discrimina o que cada fonte diz sobre a via francesa.
 
 Oito vínculos em sete fichas (18 posições). Reutilização das consultas registradas, sem novas datas de exame:
 
@@ -40,6 +40,12 @@ Na [quarta rodada](APROFUNDAMENTO-GN-1-D.md), o DEX dá *că + ce* para o romeno
 Na [rodada H](APROFUNDAMENTO-GN-1-H.md), *adágio + -ário → adagiário* mostra por que a incerteza precisa ficar no elo certo. A aproximação de *adagium* a *aiō* é discutida: o intermediário comum leva `?`. Já o nome português da coleção de provérbios tem formação explícita no Priberam. A seta entre os dois botões mostra `-ário`, sem interrogação.
 
 Na [rodada J](APROFUNDAMENTO-GN-1-J.md), em Gn 1,2, *fáciem* reúne dois empréstimos: FR *face* → PT *face* e IT *facciata* → PT *fachada*. Escolher o termo português destaca só a sua base. Em *abýssi*, dois pares de sufixação mantêm separados *abismo → abismar* e *abisso → abissal*. O asterisco de *\*abysmus* pertence ao caminho de *abismo*, não ao de *abisso*. Em *vácua*, a análise *vácuo + -olo → vacúolo* é do Priberam.
+
+### O prefixo vem antes; a base continua sendo a primeira escolha
+
+Na [rodada K](APROFUNDAMENTO-GN-1-K.md), *appáreat* mostra **aparecer → desaparecer**. O segundo botão revela **des- + aparecer**, não *aparecer + des-*. A ordem do teclado e do percurso histórico continua base → resultado. O leitor não corta as primeiras letras por conta própria: a ficha declara `prefix:"des-"` e o gerador marca a ligação com `data-prefix`. Sem JavaScript, o prefixo permanece na seta entre os termos.
+
+Um prefixo deve ter letras e um único hífen ao final. A formação usa só um de `prefix`, `suffix` e `component`, com dois termos distintos da mesma língua. Não se pode combiná-los com `loan`. O validador não tenta provar a derivação por concatenação. Compare no capítulo *des- + aparecer*, *árido + -ez*, *lieu + tenant* e *facciata* (IT) → *fachada* (PT).
 
 ### Quando a mesma palavra participa de duas ligações
 

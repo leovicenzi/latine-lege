@@ -119,16 +119,18 @@ renderTree surface contextual focus card = do
   where
     -- A named base can itself be selected. Never infer an edge from identical spellings.
     branch value@(Object _) = do
-      obj <- objectFields ["base"] ["derived","suffix","component","loan"] value
+      obj <- objectFields ["base"] ["derived","suffix","prefix","component","loan"] value
       (code,term,steps,baseHTML) <- required obj "base" >>= leaf
       (label,childHTML) <- case (lookup "derived" obj,lookup "loan" obj) of
         (Just result,Nothing) -> do
-          formation <- case (lookup "suffix" obj,lookup "component" obj) of
-            (Just (String suffix),Nothing)
+          formation <- case (lookup "suffix" obj,lookup "prefix" obj,lookup "component" obj) of
+            (Just (String suffix),Nothing,Nothing)
               | Just ending <- T.stripPrefix "-" suffix, not (T.null (T.strip ending)) -> Right suffix
-            (Nothing,Just (String word))
+            (Nothing,Just (String prefix),Nothing)
+              | Just start <- T.stripSuffix "-" prefix, not (T.null start), T.all isAlpha start -> Right prefix
+            (Nothing,Nothing,Just (String word))
               | not (T.null word), T.all isAlpha word -> Right ("+ " <> word)
-            _ -> Left "Árvore: sufixo ou componente inválido"
+            _ -> Left "Árvore: prefixo, sufixo ou componente inválido"
           (target,word,via,html) <- leaf result
           unless (null via && target == code && word /= term) (Left "Árvore: formação na mesma língua inválida")
           pure (formation,html)
@@ -137,7 +139,8 @@ renderTree surface contextual focus card = do
           unless (null via && target /= code) (Left "Árvore: empréstimo entre línguas inválido")
           pure ("empréstimo",html)
         _ -> Left "Árvore: ligação lexical inválida"
-      let link = "<div class=\"etym-next\"><b class=\"etym-link\">" <> escapeHTML label <> "</b>" <> childHTML <> "</div>"
+      let prefixAttr = maybe "" (const " data-prefix") (lookup "prefix" obj)
+          link = "<div class=\"etym-next\"><b class=\"etym-link\"" <> prefixAttr <> ">" <> escapeHTML label <> "</b>" <> childHTML <> "</div>"
       pure (2,group steps (baseHTML <> link))
     branch value = do
       (_,_,steps,html) <- leaf value

@@ -57,6 +57,8 @@ Em um teste com leitores, peça primeiro uma paráfrase e que apontem a palavra 
 
 [*Super*, *ut* e *ait*](APROFUNDAMENTO-GN-1-H.md): *superar* e *sobrar*, *do ut des* no Digesto, o que se guarda num *adagiário* e a divergência sobre *adagium*. [Consultas](APROFUNDAMENTO-GN-1-H-CONSULTAS.tsv).
 
+[Juntar as águas, dar nome aos mares](APROFUNDAMENTO-GN-1-K.md): em Gn 1,9–10, compare os dois verbos da ordem e os dois nomes dados. De *gregis* a *Congregéntur*, de *locum* a *lieutenant*, de *appáreat* a *desaparecer*. [Consultas](APROFUNDAMENTO-GN-1-K-CONSULTAS.tsv).
+
 [Um lugar vago, a face da terra e o fundo do abismo](APROFUNDAMENTO-GN-1-J.md): em Gn 1,2, por que *vago* e *vácuo* ficam na mesma árvore, por que *face* aparece em duas línguas e de onde vêm *abismar* e *abissal*. [Consultas](APROFUNDAMENTO-GN-1-J-CONSULTAS.tsv).
 
 [As 538 leituras por posição](APROFUNDAMENTO-GN-1-I.md): *aquárum*, *aquas*, *aquis* e as duas ocorrências de *lucem*. Na raiz, `node pesquisa/ux-leitura/conferir-leituras.cjs` verifica as árvores, os painéis e os destinos das comparações em Chromium offline.
