@@ -41,7 +41,15 @@ Todas via OpenRouter, `fish-audio/s3-pro:free`, somente `fish-audio`, `allow_fal
 
 **Conferência automática.** Transcrição livre de cada versículo (Whisper large-v3-turbo): português isotópico com 0 a 2,7 % de diferença de letras; no latim, diferenças de 0 a 3 % das letras depois de igualar grafias do mesmo som italiano (*acque/aquæ*, *cielo/cæli*, *erbam/herbam*, *facentem/faciéntem*). Isso detecta omissões e trocas; não valida acento, quantidade nem naturalidade.
 
-## Tempos e correspondências
+## Pronúncia: IPA eclesiástico
+
+A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pronúncia clássica) em vez de [ˈɛt.t͡ʃe]; em 1,30, *cunctis* saiu com [tʃ] (a transcrição automática ouviu “ciunctis”) em vez de [ˈkuŋk.tis].
+
+- **Referência.** [ipa.cjs](ipa.cjs) transcreve o latim do corpus em IPA pela pronúncia romana (regras no cabeçalho; sílaba tônica pelo acento do corpus). [IPA-GN-1.md](IPA-GN-1.md) traz o capítulo inteiro. Conferência com as transcrições “Ecclesiastical” do Wiktionary (também geradas por regras): **22 de 22 formas iguais** entre as coletadas até agora, desconsiderando pontos de sílaba, alongamento e abertura de *e/o*; muitas formas flexionadas não têm transcrição no Wiktionary, e a coleta segue lenta por limite de pedidos.
+- **O Fish aceita IPA.** A documentação do S3 Pro admite IPA “para qualquer língua” em dicionários de pronúncia e marcadores `<|phoneme_start|>…<|phoneme_end|>` no próprio texto; o latim está entre as 68 línguas. Pelo OpenRouter, os dicionários (API própria da Fish) não estão disponíveis, mas os marcadores no texto passam: não foram lidos em voz alta.
+- **Teste em 1,29–30** (quatro gerações gratuitas, US$ 0): *alvo* — texto normal com IPA só na palavra errada; *total* — todas as palavras em IPA. Com o IPA, a transcrição automática passou a ouvir “**et ce**dedi” e “**cunctis**” (antes, “ecce dedi”, inconclusivo, e “**ci**unctis”). A versão total ficou cerca de 20 % mais lenta e trouxe deslizes novos (“vorbis”, “volu cricelli”); a alvo conserva a frase natural. A transcrição automática ajuda a achar alguns erros, mas não julga a pronúncia: não percebeu o “eke” de *ecce*. A escolha depende da escuta, na página privada `comparar-ipa/`.
+
+
 
 - **Tempos:** alinhamento forçado do Whisper com o texto enviado a cada tomada; as palavras do reconhecedor são remapeadas às do corpus pelas letras. Cada pausa de pelo menos 120 ms (`silencedetect`, −41 dB) é ligada à fronteira de palavra mais próxima (até 0,3 s); silêncios menores são oclusões de consoantes. Gn 1,1–8 conservam os tempos já conferidos. Precisão esperada de cerca de 0,1 s. Intervalos `[início, fim)` em ms na faixa de cada língua, com 0,4 s de silêncio entre versículos.
 - **Correspondências:** saem da própria tradução — cada palavra latina acende as palavras do seu segmento, e vice-versa. Todas as 538 têm par; nenhuma ficou de fora.
