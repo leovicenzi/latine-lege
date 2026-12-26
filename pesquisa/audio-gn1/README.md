@@ -55,6 +55,8 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 
 - Comparando o reconhecimento de cada versículo com [IPA-GN-1.md](IPA-GN-1.md), só nos contrastes de consoante que mudam a palavra (k/tʃ, g/dʒ, sk/ʃ, gn, ts), a faixa latina tem **5 suspeitos em 538 palavras**: *étiam* (20), *Cete* (21), *Ecce* (29), *cunctis* e *vescéndum* (30). Vogais e outros detalhes não entram nessa conferência.
 - 23 gerações de teste, todas gratuitas. IPA na palavra resolveu *cunctis* e *étiam*, mas não *Cete*, *vescéndum* nem *ecce*. Grafias italianas na entrada da voz (a tela não muda) resolveram *étiam* (“ezziam”, “etsiam”), *Cete* (“Ciete”) e *vescéndum* (“vesciendum”, “vescèndum”). Para *ecce*, só “Etce” deu [ttʃ] — numa tomada sim, na seguinte não: a geração varia a cada pedido.
+- Escuta do usuário: aprovados *cunctis* (IPA), *étiam* (IPA ou “ezziam”) e *vescéndum* (“vescèndum”; “vesciendum” alonga o *i*); “Ciete” também alonga o *i*; “Etce” dá *ecce* com [t] longo demais (“etche”), e o alvo é [ˈɛtʃe], “éche”.
+- Terceira rodada (17 tomadas gratuitas, duas por grafia): o reconhecedor distingue [tʃ] simples (“e tʃ e”) de [ttʃ] (“e t tʃ e”). Para *ecce*, “Èce” e “E ce” deram [tʃ] simples nas duas tomadas; “Ece” e “ece” deram [k] nas duas; uma nota na instrução italiana acertou uma vez em duas (a nota não é lida). Para *Cete*, “cete” minúsculo acertou nas duas, “Cète” numa (na outra, vogal errada), IPA sem alongamento continuou [k]. Aguardando escuta.
 - Próximo passo proposto: para cada versículo afetado, algumas tomadas com a melhor correção, escolha automática pela conferência de fonemas e confirmação por escuta; depois, refazer só esses trechos da faixa latina e seus tempos.
 
 ## Tempos e correspondências
