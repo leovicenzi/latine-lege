@@ -1,15 +1,16 @@
-# Aba “Ouvir” · Gênesis 1 em latim e em português
+# Aba “Ouvir” · Gênesis 1–2 em latim e em português
 
 Experimento local sobre o leitor de `fef4d0a`, na branch `experimento/audio-gn-1`. **Não faz parte do site público.** A aba **Ler** voltou a ser a do leitor principal; o áudio passou a ter aba própria, **Ouvir**, com o capítulo inteiro.
 
-O português é uma **tradução isotópica própria** ([isotopica.json](isotopica.json)), não mais Matos Soares. Por ser do projeto, ela e todos os tempos ([latim.json](latim.json), [portugues.json](portugues.json)) estão no repositório. Só as gravações e a cópia montada ficam na pasta privada: as vozes comunitárias têm `licensed:false`, e o teste privado não autoriza publicação. Os arquivos da versão anterior com Matos Soares continuam só na pasta privada, fora de uso.
+O português é uma **tradução isotópica própria**, não mais Matos Soares. Cada capítulo tem uma pasta (`gn-1/`, `gn-2/`, listadas em [capitulos.json](capitulos.json)) com a tradução (`isotopica.json`), os tempos (`latim.json`, `portugues.json`) e as correções de pronúncia (`pronuncia.json`). Por ser do projeto, tudo isso está no repositório. Só as gravações e a cópia montada ficam na pasta privada: as vozes comunitárias têm `licensed:false`, e o teste privado não autoriza publicação. Os arquivos da versão anterior com Matos Soares continuam só na pasta privada, fora de uso.
 
 ## Tradução isotópica
 
-Segue `.pi/skills/traducao-isotopica`: um segmento português para cada palavra latina, **na ordem latina** (nenhum dos 31 versículos precisou ser reordenado), preferindo palavras da mesma família quando o sentido permite (*divísit* → “dividiu”, *congregéntur* → “congreguem-se”, *appáreat* → “apareça”, *lúceant* → “luzam”, *Cete* → “cetáceos”, *motábilem* → “móvel”, *másculum* → “macho”, *Benedixítque* → “E bendisse”). Os acréscimos exigidos pelo português ficam **entre parênteses** — “(o) céu”, “(a parte) árida” — e aparecem na tela em itálico claro; a voz os lê sem os parênteses.
+Segue `.pi/skills/traducao-isotopica` (Gn 1: 538 palavras latinas; Gn 2: 426): um segmento português para cada palavra latina, **na ordem latina** (nenhum dos 31 versículos precisou ser reordenado), preferindo palavras da mesma família quando o sentido permite (*divísit* → “dividiu”, *congregéntur* → “congreguem-se”, *appáreat* → “apareça”, *lúceant* → “luzam”, *Cete* → “cetáceos”, *motábilem* → “móvel”, *másculum* → “macho”, *Benedixítque* → “E bendisse”). Os acréscimos exigidos pelo português ficam **entre parênteses** — “(o) céu”, “(a parte) árida” — e aparecem na tela em itálico claro; a voz os lê sem os parênteses.
 
 - Contrações que traduzem uma preposição latina ficam sem parênteses, como no prompt original do método: *In* → “No”, *a ténebris* → “das trevas”.
-- Uma forma pode cobrir duas palavras latinas quando a ordem palavra a palavra ficaria opaca, preservando a família: *facta est* → “fez-se” (de *facere*), *ab his* → “daquelas”, *pósuit eas* → “pô-las”, *creávit illum* → “criou-o”.
+- Uma forma pode cobrir duas palavras latinas quando a ordem palavra a palavra ficaria opaca, preservando a família: *facta est* → “fez-se” (de *facere*), *ab his* → “daquelas”, *pósuit eas* → “pô-las”, *creávit illum* → “criou-o”. O interlinear não admite inverter a ordem: quando o português exige, as palavras latinas formam um só segmento (Gn 2: *custodíret illum* → “o custodiasse”, *non enim* → “pois não”, *in quocúmque enim die* → “pois em qualquer dia”, *Quam ob rem* → “Por isso”).
+- Em Gn 2, famílias à vista: *cessáverat* → “cessara”, *plúerat* → “chovera”, *ascendébat* → “ascendia”, *cómede* → “come”, *adhærébit* → “aderirá”, *erubescébant* → “enrubesciam”, *sciéntiæ* → “ciência”; *Virágo*/*viro* → “Varoa”/“varão”, para conservar o jogo de palavras.
 - Fica “dia um”, “dia segundo”, “dia terceiro”: o latim diz *dies unus* (cardinal) e põe o número depois.
 - Para 1,1–7 partiu-se das glosas das lições, ajustadas para a leitura em voz alta (por exemplo, *In* → “No” em vez de “em (o)”). Não substitui as lições, a leitura própria da aba **Ler** nem Matos Soares; é texto experimental para a escuta e deve ser revisto antes de ir para `editorial/`.
 
@@ -45,7 +46,7 @@ Todas via OpenRouter, `fish-audio/s3-pro:free`, somente `fish-audio`, `allow_fal
 
 A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pronúncia clássica) em vez de [ˈɛt.t͡ʃe]; em 1,30, *cunctis* saiu com [tʃ] (a transcrição automática ouviu “ciunctis”) em vez de [ˈkuŋk.tis].
 
-- **Referência.** [ipa.cjs](ipa.cjs) transcreve o latim do corpus em IPA pela pronúncia romana (regras no cabeçalho; sílaba tônica pelo acento do corpus). [IPA-GN-1.md](IPA-GN-1.md) traz o capítulo inteiro. Conferência com as transcrições “Ecclesiastical” do Wiktionary (também geradas por regras): **22 de 22 formas iguais** entre as coletadas até agora, desconsiderando pontos de sílaba, alongamento e abertura de *e/o*; muitas formas flexionadas não têm transcrição no Wiktionary, e a coleta segue lenta por limite de pedidos.
+- **Referência.** [ipa.cjs](ipa.cjs) transcreve o latim do corpus em IPA pela pronúncia romana (regras no cabeçalho; sílaba tônica pelo acento do corpus). [IPA-GN-1.md](IPA-GN-1.md) traz o capítulo inteiro (`node ipa.cjs --capitulo 1`). Conferência com as transcrições “Ecclesiastical” do Wiktionary (também geradas por regras): **22 de 22 formas iguais** entre as coletadas até agora, desconsiderando pontos de sílaba, alongamento e abertura de *e/o*; muitas formas flexionadas não têm transcrição no Wiktionary, e a coleta segue lenta por limite de pedidos.
 - **O Fish aceita IPA.** A documentação do S3 Pro admite IPA “para qualquer língua” em dicionários de pronúncia e marcadores `<|phoneme_start|>…<|phoneme_end|>` no próprio texto; o latim está entre as 68 línguas. Pelo OpenRouter, os dicionários (API própria da Fish) não estão disponíveis, mas os marcadores no texto passam: não foram lidos em voz alta.
 - **Teste em 1,29–30** (quatro gerações gratuitas, US$ 0): *alvo* — texto normal com IPA só na palavra errada; *total* — todas as palavras em IPA. Com o IPA, a transcrição automática passou a ouvir “**et ce**dedi” e “**cunctis**” (antes, “ecce dedi”, inconclusivo, e “**ci**unctis”). A versão total ficou cerca de 20 % mais lenta e trouxe deslizes novos (“vorbis”, “volu cricelli”); a alvo conserva a frase natural. A transcrição automática ajuda a achar alguns erros, mas não julga a pronúncia: não percebeu o “eke” de *ecce*. A escolha depende da escuta, na página privada `comparar-ipa/`.
 
@@ -60,6 +61,15 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 - **Aplicado.** Escuta final: para *ecce*, “Èce” (duas tomadas) e “E ce” tomada 2 ficaram bons; para *Cete*, “cete” (duas tomadas) e “Cète” ficaram bons. Entraram na faixa latina (`gn1-latim-v2.wav`, 5 min 07 s) as tomadas registradas em [pronuncia.json](pronuncia.json): *étiam* e *cunctis* em IPA; *Cete*, *Ecce* e *vescéndum* com as grafias “cete”, “Èce” e “vescèndum”. Só esses quatro versículos foram refeitos e realinhados contra o texto do corpus; os demais conservaram seus tempos, deslocados pela nova duração. A conferência por fonemas da faixa nova não encontra nenhuma suspeita nos 31 versículos ([conferir-fonemas.py](conferir-fonemas.py), ferramenta de desenvolvimento com torch/transformers, fora da construção).
 - Para outra passagem: transcrever com `ipa.cjs`, gerar, conferir com `conferir-fonemas.py`, corrigir os suspeitos com IPA na palavra ou grafia italiana (várias tomadas, escolha pelo reconhecedor) e confirmar por escuta, sobretudo vogais e comprimento, que o reconhecedor não julga.
 
+## Gênesis 2
+
+Mesmo processo, já com as ferramentas acima: tradução isotópica, latim em uma tomada por versículo (mesma voz e direção), português com a voz Narrador, alinhamento e conferência por fonemas. 25 + 25 gerações, mais 10 de correção, todas gratuitas.
+
+- Latim: 4 min 01 s; português: 3 min 58 s (550 palavras). Transcrição livre dentro de 3,8 % de letras no latim e 2,5 % no português.
+- A conferência por fonemas da primeira faixa latina achou 2 suspeitos, ambos em 2,9: *étiam* ([t]) e *sciéntiæ* ([k], “skientsie”; a mesma palavra em 2,17 saiu certa). Na regravação, *vescéndum*, que saíra certo, voltou a dar [k] em várias tomadas. A tomada escolhida corrige as três de propósito — *étiam* e *sciéntiæ* em IPA, “vescèndum” — e não tem suspeitas. 2,23 foi regravado porque um pico isolado deixava o versículo 3 dB abaixo. Registro em [gn-2/pronuncia.json](gn-2/pronuncia.json); **essas escolhas ainda não foram confirmadas por escuta**.
+- [IPA-GN-2.md](IPA-GN-2.md): transcrição do capítulo. O transcritor ganhou o ditongo grego inicial *eu* (*Euphrátes*) e a tônica de *Igitur* (2,1), que o corpus deixa sem acento na maiúscula.
+- Na página, uma linha discreta acima do texto escolhe o capítulo (Gênesis **1** · **2**); trocar de capítulo para a voz e mantém a língua e a velocidade. Cada capítulo só carrega seu texto e suas faixas quando é aberto.
+
 ## Tempos e correspondências
 
 - **Tempos:** alinhamento forçado do Whisper com o texto enviado a cada tomada; as palavras do reconhecedor são remapeadas às do corpus pelas letras. Cada pausa de pelo menos 120 ms (`silencedetect`, −41 dB) é ligada à fronteira de palavra mais próxima (até 0,3 s); silêncios menores são oclusões de consoantes. Gn 1,1–8 conservam os tempos já conferidos. Precisão esperada de cerca de 0,1 s. Intervalos `[início, fim)` em ms na faixa de cada língua, com 0,4 s de silêncio entre versículos.
@@ -68,7 +78,7 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 
 ## Reconstruir sem chamadas externas
 
-Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha `gn1-latim-v2.wav` e `gn1-isotopica.wav` exatos, sem `leitor/`:
+Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha as faixas declaradas em cada `latim.json`/`portugues.json` (`gn1-latim-v2.wav`, `gn1-isotopica.wav`, `gn2-latim.wav`, `gn2-isotopica.wav`), exatas, sem `leitor/`:
 
 ```sh
 sh scripts/construir_haskell.sh build
@@ -79,6 +89,6 @@ ghc -Wall -Werror -O1 -icore/build-src -icore/json-src -outputdir "$tmp" -o "$tm
 node pesquisa/audio-gn1/testar.cjs "file://$PRIVADO/leitor/index.html"
 ```
 
-`Montar.hs` confere os SHA-256 das duas faixas, o latim palavra por palavra contra `corpus/vulgate/Genesis.txt`, o português contra `isotopica.json`, a ordem dos tempos e que toda palavra latina tenha correspondência; só então acrescenta a aba **Ouvir** à cópia privada.
+`Montar.hs` lê `capitulos.json` e, para cada capítulo, confere os SHA-256 das duas faixas, o latim palavra por palavra contra o capítulo de `corpus/vulgate/Genesis.txt`, o português contra o `isotopica.json` da pasta, a ordem dos tempos e que toda palavra latina tenha correspondência; só então acrescenta a aba **Ouvir** à cópia privada.
 
-[testar.cjs](testar.cjs) usa as faixas reais no Chromium: confere, com a faixa parada no meio de cada palavra, **todas as 1.206 palavras** nos dois sentidos (palavra falada e exatamente as suas correspondências acesas); toca, troca de voz no meio da leitura, toca na tradução, muda a velocidade, pausa e troca de aba a 320×550, 375×812 (escuro, movimento reduzido) e 1280×900; confere o interlinear em cada tamanho (as duas linhas de cada par começam no mesmo ponto e se tocam, pares não se sobrepõem nem saem da tela, nenhum número se separa do seu versículo e nenhum versículo começa linha nova se ainda cabia na anterior); verifica que a aba **Ler** não tem áudio, armazenamento bloqueado, ausência de requisições externas e a versão sem JavaScript. Verifica a interface, não a exatidão fonética dos limites nem o benefício pedagógico.
+[testar.cjs](testar.cjs) usa as faixas reais no Chromium: confere, com a faixa parada no meio de cada palavra, **todas as palavras de todos os capítulos** nos dois sentidos (2.182 em Gn 1–2) (palavra falada e exatamente as suas correspondências acesas); toca, troca de voz no meio da leitura, toca na tradução, muda a velocidade, troca de capítulo, pausa e troca de aba a 320×550, 375×812 (escuro, movimento reduzido) e 1280×900; confere o interlinear em cada tamanho (as duas linhas de cada par começam no mesmo ponto e se tocam, pares não se sobrepõem nem saem da tela, nenhum número se separa do seu versículo e nenhum versículo começa linha nova se ainda cabia na anterior); verifica que a aba **Ler** não tem áudio, armazenamento bloqueado, ausência de requisições externas e a versão sem JavaScript. Verifica a interface, não a exatidão fonética dos limites nem o benefício pedagógico.

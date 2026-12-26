@@ -35,8 +35,10 @@ function segments(token) {
   for (let i = 0; i < s.length; i++) {
     const c = s[i], n = s[i + 1];
     if (vowelLetter(c)) {
-      // "au" is the only diphthong written with plain letters in this corpus.
+      // Diphthongs written with plain letters: "au", and Greek initial "eu" before a consonant
+      // (Euphrátes); "Deus", "eum" keep the hiatus.
       if (c === 'a' && n === 'u' && !(i + 2 < s.length && vowelLetter(s[i + 2]))) { segs.push({p: 'au̯', v: true, at: i}); i++; continue; }
+      if (c === 'e' && n === 'u' && i === 0 && i + 2 < s.length && !vowelLetter(s[i + 2]) && !/^eu[mn]/.test(word)) { segs.push({p: 'eu̯', v: true, at: i}); i++; continue; }
       const base = {a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', y: 'i', æ: 'e', œ: 'e'}[c];
       segs.push({p: base, v: true, at: i, open: c === 'æ' || c === 'œ'});
       continue;
@@ -96,13 +98,17 @@ function syllables(segs) {
   return out;
 }
 
+// Stress the corpus leaves unmarked on a capital (Igitur, Gn 2,1; cf. ígitur, 2,7): syllable index.
+const STRESS = {igitur: 0};
+
 function ipa(token) {
   const {segs, stress} = segments(token);
+  const key = letters(token).chars.join('');
   const sylls = syllables(segs);
   if (!segs.length) return '';
   let stressed = 0; // monosyllables carry the mark too, as in Wiktionary
   if (sylls.length > 1) {
-    stressed = stress >= 0 ? sylls.findIndex(sy => sy.some(s => s.v && (s.at === stress || (s.p === 'au̯' && s.at + 1 === stress)))) : sylls.length - 2;
+    stressed = key in STRESS ? STRESS[key] : stress >= 0 ? sylls.findIndex(sy => sy.some(s => s.v && (s.at === stress || (s.p === 'au̯' && s.at + 1 === stress)))) : sylls.length - 2;
     if (stressed < 0) stressed = sylls.length - 2;
   }
   return sylls.map((sy, k) => {
@@ -110,7 +116,7 @@ function ipa(token) {
     const body = sy.map(s => {
       if (!s.v) return s.p;
       let p = s.p;
-      if (k === stressed) { if (p === 'e') p = 'ɛ'; if (p === 'o') p = 'ɔ'; if (open && k < sylls.length - 1 && p !== 'au̯') p += 'ː'; }
+      if (k === stressed) { if (p === 'e') p = 'ɛ'; if (p === 'o') p = 'ɔ'; if (open && k < sylls.length - 1 && !p.endsWith('u̯')) p += 'ː'; }
       else if (s.open) p = 'e';
       return p;
     }).join('');
@@ -128,17 +134,18 @@ const line = text => text.split(/\s+/).map(w => { const m = w.match(/^(.*?)([.,:
 module.exports.line = line;
 
 if (require.main === module) {
+  const fs = require('fs'), path = require('path');
   if (process.argv[2] === '--esperado') {
-    // Expected transcription per word of latim.json, for conferir-fonemas.py.
-    const l = require('./latim.json');
+    // Expected transcription per word of <pasta>/latim.json, for conferir-fonemas.py.
+    const l = JSON.parse(fs.readFileSync(path.join(__dirname, process.argv[3] || 'gn-1', 'latim.json'), 'utf8'));
     console.log(JSON.stringify(l.versiculos.map(v => ({v: v.v, inicio: v.palavras[0][1], fim: v.palavras.at(-1)[2],
       palavras: v.palavras.map(([w]) => ({w, ipa: ipa(w.replace(/[.,:;!?]/g, ''))}))}))));
   } else if (process.argv[2] === '--capitulo') {
-    const fs = require('fs'), path = require('path');
-    const rows = fs.readFileSync(path.join(__dirname, '../../corpus/vulgate/Genesis.txt'), 'utf8').split('\n').filter(l => l.startsWith('1\t'));
-    const out = ['# Gn 1 em IPA · pronúncia eclesiástica romana', '',
-      'Gerado por [`ipa.cjs`](ipa.cjs) a partir de `corpus/vulgate/Genesis.txt` (`node ipa.cjs --capitulo`). A sílaba tônica vem do acento do corpus; o resto, de regras. Transcrição ampla: não registra entonação nem variações regionais.', ''];
+    const c = process.argv[3] || '1';
+    const rows = fs.readFileSync(path.join(__dirname, '../../corpus/vulgate/Genesis.txt'), 'utf8').split('\n').filter(l => l.startsWith(`${c}\t`));
+    const out = [`# Gn ${c} em IPA · pronúncia eclesiástica romana`, '',
+      `Gerado por [\`ipa.cjs\`](ipa.cjs) a partir de \`corpus/vulgate/Genesis.txt\` (\`node ipa.cjs --capitulo ${c}\`). A sílaba tônica vem do acento do corpus; o resto, de regras. Transcrição ampla: não registra entonação nem variações regionais.`, ''];
     for (const l of rows) { const [, v, t] = l.split('\t'); out.push(`**${v}** ${t}\\`, `[${line(t)}]`, ''); }
-    fs.writeFileSync(path.join(__dirname, 'IPA-GN-1.md'), out.join('\n'));
+    fs.writeFileSync(path.join(__dirname, `IPA-GN-${c}.md`), out.join('\n'));
   } else for (const w of process.argv.slice(2)) console.log(w, ipa(w), tts(w));
 }

@@ -1,0 +1,43 @@
+{
+ "nota": "Gn 2. O texto mostrado é sempre o do corpus; isto registra o que foi enviado à voz latina em vez da grafia do corpus. Mesmas regras gerais de Gn 1. Correções escolhidas pela conferência de fonemas e ainda não confirmadas por escuta.",
+ "correcoes": [
+  {
+   "v": 9,
+   "palavra": "étiam",
+   "ipa": "ˈɛː.t͡si.am",
+   "metodo": "IPA",
+   "entrada": "<|phoneme_start|>ˈɛttsjam<|phoneme_end|>",
+   "tomada": "g2-09-tres-2",
+   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
+   "observacao": "mesma correção aprovada em Gn 1,20"
+  },
+  {
+   "v": 9,
+   "palavra": "sciéntiæ",
+   "ipa": "ʃiˈɛn.t͡si.e",
+   "metodo": "IPA",
+   "entrada": "<|phoneme_start|>ʃiˈɛntsie<|phoneme_end|>",
+   "tomada": "g2-09-tres-2",
+   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
+   "observacao": "a tomada original deu [k] (\"skientsie\"); \"sciènzie\" também deu [k]; IPA e \"scienzie\" deram [ʃ]. Em 2,17 a palavra saiu certa sem correção"
+  },
+  {
+   "v": 9,
+   "palavra": "vescéndum",
+   "ipa": "veˈʃɛn.dum",
+   "metodo": "grafia",
+   "entrada": "vescèndum",
+   "tomada": "g2-09-tres-2",
+   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
+   "observacao": "correção aprovada em Gn 1,30; sem ela, várias tomadas novas voltaram a dar [k]"
+  }
+ ],
+ "outras": [
+  {
+   "v": 23,
+   "motivo": "volume: a primeira tomada tinha um pico isolado e ficou 3 dB abaixo; nova tomada sem mudança de texto",
+   "tomada": "g2-23-nova-2",
+   "sha256_tomada": "a3cf2639f569e155e792640ac17a99073ff27357164556607a81a7f5c5233e8e"
+  }
+ ]
+}

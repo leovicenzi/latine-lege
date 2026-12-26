@@ -1,6 +1,6 @@
 # Gn 1 em IPA · pronúncia eclesiástica romana
 
-Gerado por [`ipa.cjs`](ipa.cjs) a partir de `corpus/vulgate/Genesis.txt` (`node ipa.cjs --capitulo`). A sílaba tônica vem do acento do corpus; o resto, de regras. Transcrição ampla: não registra entonação nem variações regionais.
+Gerado por [`ipa.cjs`](ipa.cjs) a partir de `corpus/vulgate/Genesis.txt` (`node ipa.cjs --capitulo 1`). A sílaba tônica vem do acento do corpus; o resto, de regras. Transcrição ampla: não registra entonação nem variações regionais.
 
 **1** In princípio creávit Deus cælum, et terram.\
 [ˈin prinˈt͡ʃiː.pi.o kreˈaː.vit ˈdɛː.us ˈt͡ʃɛː.lum, ˈɛt ˈtɛr.ram.]

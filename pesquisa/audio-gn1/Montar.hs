@@ -46,11 +46,16 @@ verses corpus doc = do
     expected <- maybe (Left ("versículo ausente no corpus: " ++ show n)) Right (lookup n corpus)
     unless ([w | (w, _, _) <- triples] == expected) (Left ("texto diverge do corpus em Gn 1," ++ show n))
     pure (n, triples, ())
-  unless (map (\(n, _, _) -> n) rows == [1 .. 31]) (Left "Gn 1 incompleto")
+  unless (map (\(n, _, _) -> n) rows == map fst corpus) (Left "capítulo incompleto")
   let times = concat [[(s, e) | (_, s, e) <- t] | (_, t, _) <- rows]
       ordered = and (zipWith (\(_, e1) (s2, _) -> e1 <= s2) times (drop 1 times))
   unless (all (\(s, e) -> 0 <= s && s < e && e <= duration) times && ordered) (Left "tempos fora de ordem ou da faixa")
   pure ()
+
+-- Two tracks per chapter, in order.
+pairs :: [a] -> [[a]]
+pairs (a : b : rest) = [a, b] : pairs rest
+pairs _ = []
 
 -- Words of the isotopic translation, verse by verse, from its segments.
 isotopic :: Value -> Either String [(Int, [T.Text])]
@@ -64,8 +69,42 @@ isotopic doc = do
       _ -> Left "segmento: [posições, texto]"
     pure (n, T.words (T.unwords texts))
 
-chapterOne :: T.Text -> [(Int, [T.Text])]
-chapterOne src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == "1" ]
+chapter :: Int -> T.Text -> [(Int, [T.Text])]
+chapter n src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == T.pack (show n) ]
+
+-- One chapter: its files checked against the corpus, its two tracks against their hashes.
+data Chapter = Chapter { number :: Int, latinDoc :: Value, ptDoc :: Value }
+
+loadChapter :: T.Text -> FilePath -> Value -> IO Chapter
+loadChapter vulgate experiment entry = do
+  n <- either fail pure (int =<< field "capitulo" entry)
+  dir <- either fail pure (text =<< field "pasta" entry)
+  unless (T.all (`elem` ("abcdefghijklmnopqrstuvwxyz0123456789-" :: String)) dir) (fail "pasta inválida")
+  let d = experiment </> T.unpack dir
+      corpus = chapter n vulgate
+  when (null corpus) (fail ("capítulo ausente do corpus: " ++ show n))
+  latin <- either fail pure . parseJSON =<< T.readFile (d </> "latim.json")
+  iso <- either fail pure . parseJSON =<< T.readFile (d </> "isotopica.json")
+  isoWords <- either fail pure (isotopic iso)
+  portuguese <- either fail pure . parseJSON =<< T.readFile (d </> "portugues.json")
+  either fail pure (verses corpus latin)
+  either fail pure (verses isoWords portuguese)
+  -- Every Latin word has a non-empty list of Portuguese positions within its verse.
+  either fail pure $ do
+    la <- array =<< field "versiculos" latin
+    pt <- array =<< field "versiculos" portuguese
+    unless (length la == length pt) (Left "versículos diferentes")
+    zipWithM_ (\l p -> do
+        lw <- array =<< field "palavras" l
+        pw <- array =<< field "palavras" p
+        pares <- array =<< field "pares" p
+        unless (length pares == length lw) (Left "pares: uma lista por palavra latina")
+        forM_ pares $ \xs -> do
+          ys <- array xs
+          when (null ys) (Left "palavra latina sem correspondência")
+          mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")) ys)
+      la pt
+  pure (Chapter n latin portuguese)
 
 track :: FilePath -> Value -> IO (FilePath, B.ByteString)
 track private doc = do
@@ -100,31 +139,11 @@ main = do
       experiment = "pesquisa/audio-gn1"
       inside p = p == root || (T.pack root <> "/") `T.isPrefixOf` T.pack p
   when (inside private) (fail "Use uma pasta privada fora do projeto.")
-  vulgate <- chapterOne <$> T.readFile "corpus/vulgate/Genesis.txt"
-  iso <- either fail pure . parseJSON =<< T.readFile (experiment </> "isotopica.json")
-  isoWords <- either fail pure (isotopic iso)
-  latin <- either fail pure . parseJSON =<< T.readFile (experiment </> "latim.json")
-  portuguese <- either fail pure . parseJSON =<< T.readFile (experiment </> "portugues.json")
-  either fail pure (verses vulgate latin)
-  either fail pure (verses isoWords portuguese)
-  -- Every Latin word has a (possibly empty) list of Matos Soares positions within its verse.
-  either fail pure $ do
-    la <- array =<< field "versiculos" latin
-    pt <- array =<< field "versiculos" portuguese
-    zipWithM_ (\l p -> do
-        lw <- array =<< field "palavras" l
-        pw <- array =<< field "palavras" p
-        pares <- array =<< field "pares" p
-        unless (length pares == length lw) (Left "pares: uma lista por palavra latina")
-        forM_ pares $ \xs -> do
-          ys <- array xs
-          when (null ys) (Left "palavra latina sem correspondência")
-          mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")) ys)
-      la pt
+  vulgate <- T.readFile "corpus/vulgate/Genesis.txt"
+  list <- either fail pure . (array =<<) . parseJSON =<< T.readFile (experiment </> "capitulos.json")
+  chapters <- mapM (loadChapter vulgate experiment) list
   page <- T.readFile "dist/haskell/index.html"
-  la@(laFile, _) <- track private latin
-  pt@(ptFile, _) <- track private portuguese
-  let files = [la, pt]
+  files <- concat <$> mapM (\c -> mapM (track private) [latinDoc c, ptDoc c]) chapters
   createDirectory out -- never overwrite a previous assembly
   withCurrentDirectory "dist/haskell" $
     forM_ ["assets", "adendos", "estatisticas", "data", "licoes.html", "docs"] (copyPublic out)
@@ -136,10 +155,10 @@ main = do
   forM_ ["escuta.js", "escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
   let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
-      fallback = "<main>\n<noscript><p>Ouvir Gênesis 1 · <a href=\"escuta/" <> T.pack laFile <> "\">em latim</a> · <a href=\"escuta/" <> T.pack ptFile <> "\">em português (tradução isotópica)</a></p></noscript>"
+      fallback = "<main>\n<noscript><p>Ouvir Gênesis: " <> T.intercalate " · " [ "capítulo " <> T.pack (show (number c)) <> " <a href=\"escuta/" <> T.pack la <> "\">em latim</a>, <a href=\"escuta/" <> T.pack pt <> "\">em português</a>" | (c, [(la, _), (pt, _)]) <- zip chapters (pairs files) ] <> "</p></noscript>"
       style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
-      script = "<script id=\"escuta-latim\" type=\"application/json\">" <> jsJSON latin <> "</script>\n"
-        <> "<script id=\"escuta-portugues\" type=\"application/json\">" <> jsJSON portuguese <> "</script>\n"
+      payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c)] | c <- chapters ]
+      script = "<script id=\"escuta-capitulos\" type=\"application/json\">" <> jsJSON payload <> "</script>\n"
         <> "<script src=\"escuta/escuta.js\" defer></script>\n</body>"
   result <- once "data-view=\"reader\">Ler</button>" tab page
     >>= once "<section id=\"view-review\"" section

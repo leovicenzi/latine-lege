@@ -5,7 +5,12 @@
 :root[data-theme=light] { --marca:#f4cf5a8c; }
 
 #view-listen { padding-bottom:7rem; }
-#ouvir { max-width:46rem; margin:1.5rem auto 0; }
+#ouvir { max-width:46rem; margin:.4rem auto 0; }
+.ouvir-capitulos { max-width:46rem; margin:1.2rem auto 0; display:flex; align-items:center; gap:.2rem; font:.85rem system-ui,sans-serif; color:var(--muted); scroll-margin-top:4.5rem; }
+.ouvir-capitulos span { margin-right:.25rem; }
+.ouvir-capitulos button { min-width:2.75rem; min-height:2.75rem; padding:0 .6rem; border-radius:999px; background:transparent; color:var(--muted); border:1px solid transparent; font-variant-numeric:tabular-nums; }
+.ouvir-capitulos button:hover { color:var(--green); }
+.ouvir-capitulos button[aria-pressed=true] { color:var(--ink); border-color:var(--line); background:var(--verse); font-weight:600; }
 /* One continuous interlinear text: verses run on; only a small number marks them. */
 #ouvir .texto { line-height:1; }
 #ouvir .u, #ouvir .num { transition:opacity .5s ease; }

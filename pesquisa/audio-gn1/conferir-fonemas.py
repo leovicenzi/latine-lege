@@ -1,7 +1,7 @@
 # Phoneme check of the Latin track against IPA-GN-1 (development tool, not part of the build).
 # Recognizes each verse straight to IPA (wav2vec2 XLSR-53 espeak, no orthographic prior) and
 # flags only consonant contrasts that change the word: k/tʃ, g/dʒ, sk/ʃ, gn, ts.
-# Usage: python conferir-fonemas.py PRIVATE/gn1-latim-v2.wav   (needs torch, transformers, soundfile, scipy)
+# Usage: python conferir-fonemas.py PRIVATE/track.wav gn-1   (needs torch, transformers, soundfile, scipy)
 import json,re,subprocess,sys
 from pathlib import Path
 import torch,soundfile as sf
@@ -42,7 +42,7 @@ def align(a,b):
         elif D[i][j]==D[i-1][j]+1: i-=1
         else: j-=1
     return ops
-verses=json.loads(subprocess.check_output(['node',str(HERE/'ipa.cjs'),'--esperado']))
+verses=json.loads(subprocess.check_output(['node',str(HERE/'ipa.cjs'),'--esperado',sys.argv[2] if len(sys.argv)>2 else 'gn-1']))
 total=0
 for v in verses:
     seq=[];owner=[]
