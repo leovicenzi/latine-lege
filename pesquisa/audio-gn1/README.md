@@ -51,6 +51,14 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 
 
 
+**Segunda rodada (escuta do usuário + reconhecedor de fonemas).** O IPA em todas as palavras foi descartado: palavras soavam erradas e a voz perdia a identidade. Com IPA só na palavra, *cunctis* melhorou, mas *ecce* virou “etke”. Para não depender só do ouvido, entrou um reconhecedor de fonemas que transcreve direto em IPA (wav2vec2 XLSR-53 espeak), sem a tendência da transcrição comum de “corrigir” a grafia: ele leu “e t k e” onde o usuário ouviu “etke” e “e k” onde ouviu “eke”, e confirmou que a voz produz [tʃ] em *princípio*, *cælum* e *dicens*. O erro de *ecce* é da palavra: a voz parece ter decorado a pronúncia clássica.
+
+- Comparando o reconhecimento de cada versículo com [IPA-GN-1.md](IPA-GN-1.md), só nos contrastes de consoante que mudam a palavra (k/tʃ, g/dʒ, sk/ʃ, gn, ts), a faixa latina tem **5 suspeitos em 538 palavras**: *étiam* (20), *Cete* (21), *Ecce* (29), *cunctis* e *vescéndum* (30). Vogais e outros detalhes não entram nessa conferência.
+- 23 gerações de teste, todas gratuitas. IPA na palavra resolveu *cunctis* e *étiam*, mas não *Cete*, *vescéndum* nem *ecce*. Grafias italianas na entrada da voz (a tela não muda) resolveram *étiam* (“ezziam”, “etsiam”), *Cete* (“Ciete”) e *vescéndum* (“vesciendum”, “vescèndum”). Para *ecce*, só “Etce” deu [ttʃ] — numa tomada sim, na seguinte não: a geração varia a cada pedido.
+- Próximo passo proposto: para cada versículo afetado, algumas tomadas com a melhor correção, escolha automática pela conferência de fonemas e confirmação por escuta; depois, refazer só esses trechos da faixa latina e seus tempos.
+
+## Tempos e correspondências
+
 - **Tempos:** alinhamento forçado do Whisper com o texto enviado a cada tomada; as palavras do reconhecedor são remapeadas às do corpus pelas letras. Cada pausa de pelo menos 120 ms (`silencedetect`, −41 dB) é ligada à fronteira de palavra mais próxima (até 0,3 s); silêncios menores são oclusões de consoantes. Gn 1,1–8 conservam os tempos já conferidos. Precisão esperada de cerca de 0,1 s. Intervalos `[início, fim)` em ms na faixa de cada língua, com 0,4 s de silêncio entre versículos.
 - **Correspondências:** saem da própria tradução — cada palavra latina acende as palavras do seu segmento, e vice-versa. Todas as 538 têm par; nenhuma ficou de fora.
 - Pausas detectadas em sequência (menos de 20 ms entre elas) contam como uma só; uma palavra que o alinhamento espremeu abaixo de 60 ms recebe esse mínimo da vizinha contínua (três palavras no português). Com esse procedimento, os tempos de 18 palavras latinas de 1,9–31 foram refeitos; a faixa latina não mudou.
