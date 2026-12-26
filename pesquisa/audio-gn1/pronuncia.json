@@ -1,0 +1,55 @@
+{
+ "nota": "O texto mostrado é sempre o do corpus. Isto registra o que foi enviado à voz latina em vez da grafia do corpus, palavra por palavra, depois de escuta do usuário e conferência por fonemas. Regras gerais para todas as palavras: sem acentos de tonicidade; æ/œ como ae/oe; mihi → miki e nihil → nikil (nenhum em Gn 1).",
+ "correcoes": [
+  {
+   "v": 20,
+   "palavra": "étiam",
+   "ipa": "ˈɛː.t͡si.am",
+   "metodo": "IPA",
+   "entrada": "<|phoneme_start|>ˈɛttsjam<|phoneme_end|>",
+   "tomada": "fix-20-ipa",
+   "sha256_tomada": "792bf0d1d6d0dbc92f07dc88a5dbf3b8edb46a6143b50c33efd3707e1b0bd16d",
+   "observacao": "\"ezziam\" também aprovado"
+  },
+  {
+   "v": 21,
+   "palavra": "Cete",
+   "ipa": "ˈt͡ʃɛː.te",
+   "metodo": "grafia",
+   "entrada": "cete",
+   "tomada": "c3-cete-min-1",
+   "sha256_tomada": "44899d0fdf75cd93b1c8c2b6b24355f64435fc7b5b7486f8eeb16954fe2beab5",
+   "observacao": "\"Ciete\" alongava o i; IPA continuou [k]; \"Cète\" aprovado também"
+  },
+  {
+   "v": 29,
+   "palavra": "Ecce",
+   "ipa": "ˈɛt.t͡ʃe",
+   "metodo": "grafia",
+   "entrada": "Èce",
+   "tomada": "e3-ece-grave-1",
+   "sha256_tomada": "2da20ff2140ff677a3b7050412d909eabfffcd5052800a67b03fb8336f82575a",
+   "observacao": "IPA dava \"etke\"; \"Etce\" dava [t] longo (\"etche\"); \"Èce\" acertou nas duas tomadas. A referência do Wiktionary e de IPA-GN-1 tem [tt͡ʃ] geminado; por escuta preferiu-se o som mais leve, perto de [ˈɛtʃe] (\"éche\")."
+  },
+  {
+   "v": 30,
+   "palavra": "cunctis",
+   "ipa": "ˈkuŋk.tis",
+   "metodo": "IPA",
+   "entrada": "<|phoneme_start|>ˈkuŋktis<|phoneme_end|>",
+   "tomada": "fix-30-vescendum-grave",
+   "sha256_tomada": "3030220fea76ebcd39abe47706bc7b72529d751d3553e9f940776f1f522f44be",
+   "observacao": "mesma tomada de vescéndum"
+  },
+  {
+   "v": 30,
+   "palavra": "vescéndum",
+   "ipa": "veˈʃɛn.dum",
+   "metodo": "grafia",
+   "entrada": "vescèndum",
+   "tomada": "fix-30-vescendum-grave",
+   "sha256_tomada": "3030220fea76ebcd39abe47706bc7b72529d751d3553e9f940776f1f522f44be",
+   "observacao": "\"vesciendum\" alongava o i; IPA continuou [k]"
+  }
+ ]
+}

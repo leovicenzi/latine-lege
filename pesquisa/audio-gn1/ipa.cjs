@@ -128,7 +128,12 @@ const line = text => text.split(/\s+/).map(w => { const m = w.match(/^(.*?)([.,:
 module.exports.line = line;
 
 if (require.main === module) {
-  if (process.argv[2] === '--capitulo') {
+  if (process.argv[2] === '--esperado') {
+    // Expected transcription per word of latim.json, for conferir-fonemas.py.
+    const l = require('./latim.json');
+    console.log(JSON.stringify(l.versiculos.map(v => ({v: v.v, inicio: v.palavras[0][1], fim: v.palavras.at(-1)[2],
+      palavras: v.palavras.map(([w]) => ({w, ipa: ipa(w.replace(/[.,:;!?]/g, ''))}))}))));
+  } else if (process.argv[2] === '--capitulo') {
     const fs = require('fs'), path = require('path');
     const rows = fs.readFileSync(path.join(__dirname, '../../corpus/vulgate/Genesis.txt'), 'utf8').split('\n').filter(l => l.startsWith('1\t'));
     const out = ['# Gn 1 em IPA · pronúncia eclesiástica romana', '',

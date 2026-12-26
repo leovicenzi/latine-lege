@@ -30,7 +30,7 @@ Todas via OpenRouter, `fish-audio/s3-pro:free`, somente `fish-audio`, `allow_fal
 
 | Faixa | Voz | Conteúdo | Duração | Nível |
 |---|---|---|---:|---|
-| Latim | Italian Audio `7d98e180…` (a escolhida antes) | Gn 1,1–3 e 1,4–8 reaproveitadas; 1,9–31 uma tomada por versículo | 5 min 05 s | −24,1 LUFS, pico −1,0 dBFS |
+| Latim | Italian Audio `7d98e180…` (a escolhida antes) | Gn 1,1–3 e 1,4–8 reaproveitadas; 1,9–31 uma tomada por versículo; 1,20, 21, 29 e 30 refeitos para a pronúncia | 5 min 07 s | −24 LUFS, pico −1,0 dBFS |
 | Português | **Narrador** `dfe49f8d…` | tradução isotópica, uma tomada por versículo | 5 min 07 s | −24 LUFS por versículo |
 
 **Escolha da voz portuguesa.** O catálogo descreve a voz italiana como masculina, de meia-idade, grave, séria, calma e pausada, de narração documental. Entre as vozes portuguesas masculinas de narração, foram excluídas as que imitam pessoas reais ou personagens. Três candidatas leram Gn 1,1–3 de Matos Soares, na versão anterior: **Narrador** (meia-idade, grave, séria, calma, pausada), *valentino portugues* (madura, solene) e *NARRAÇÃO VOZ GROSSA*. As duas primeiras não tiveram nenhum erro na transcrição automática; a terceira leu “em forma” por *informe*. Ficou **Narrador**, a mais próxima da descrição da italiana e do mesmo ritmo (19,5 s contra 19,1 s do latim em Gn 1,1–3). Escolha por descrição e verificação automática, não por escuta; *valentino portugues* é a alternativa natural.
@@ -57,7 +57,8 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 - 23 gerações de teste, todas gratuitas. IPA na palavra resolveu *cunctis* e *étiam*, mas não *Cete*, *vescéndum* nem *ecce*. Grafias italianas na entrada da voz (a tela não muda) resolveram *étiam* (“ezziam”, “etsiam”), *Cete* (“Ciete”) e *vescéndum* (“vesciendum”, “vescèndum”). Para *ecce*, só “Etce” deu [ttʃ] — numa tomada sim, na seguinte não: a geração varia a cada pedido.
 - Escuta do usuário: aprovados *cunctis* (IPA), *étiam* (IPA ou “ezziam”) e *vescéndum* (“vescèndum”; “vesciendum” alonga o *i*); “Ciete” também alonga o *i*; “Etce” dá *ecce* com [t] longo demais (“etche”), e o alvo é [ˈɛtʃe], “éche”.
 - Terceira rodada (17 tomadas gratuitas, duas por grafia): o reconhecedor distingue [tʃ] simples (“e tʃ e”) de [ttʃ] (“e t tʃ e”). Para *ecce*, “Èce” e “E ce” deram [tʃ] simples nas duas tomadas; “Ece” e “ece” deram [k] nas duas; uma nota na instrução italiana acertou uma vez em duas (a nota não é lida). Para *Cete*, “cete” minúsculo acertou nas duas, “Cète” numa (na outra, vogal errada), IPA sem alongamento continuou [k]. Aguardando escuta.
-- Próximo passo proposto: para cada versículo afetado, algumas tomadas com a melhor correção, escolha automática pela conferência de fonemas e confirmação por escuta; depois, refazer só esses trechos da faixa latina e seus tempos.
+- **Aplicado.** Escuta final: para *ecce*, “Èce” (duas tomadas) e “E ce” tomada 2 ficaram bons; para *Cete*, “cete” (duas tomadas) e “Cète” ficaram bons. Entraram na faixa latina (`gn1-latim-v2.wav`, 5 min 07 s) as tomadas registradas em [pronuncia.json](pronuncia.json): *étiam* e *cunctis* em IPA; *Cete*, *Ecce* e *vescéndum* com as grafias “cete”, “Èce” e “vescèndum”. Só esses quatro versículos foram refeitos e realinhados contra o texto do corpus; os demais conservaram seus tempos, deslocados pela nova duração. A conferência por fonemas da faixa nova não encontra nenhuma suspeita nos 31 versículos ([conferir-fonemas.py](conferir-fonemas.py), ferramenta de desenvolvimento com torch/transformers, fora da construção).
+- Para outra passagem: transcrever com `ipa.cjs`, gerar, conferir com `conferir-fonemas.py`, corrigir os suspeitos com IPA na palavra ou grafia italiana (várias tomadas, escolha pelo reconhecedor) e confirmar por escuta, sobretudo vogais e comprimento, que o reconhecedor não julga.
 
 ## Tempos e correspondências
 
@@ -67,7 +68,7 @@ A escuta revelou erros na voz latina: em 1,29, *ecce* saiu como “eke” (pron�
 
 ## Reconstruir sem chamadas externas
 
-Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha `gn1-latim.wav` e `gn1-isotopica.wav` exatos, sem `leitor/`:
+Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha `gn1-latim-v2.wav` e `gn1-isotopica.wav` exatos, sem `leitor/`:
 
 ```sh
 sh scripts/construir_haskell.sh build
