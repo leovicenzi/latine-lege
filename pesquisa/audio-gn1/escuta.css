@@ -14,7 +14,8 @@
 .ouvir-lugar { margin-left:auto; font-variant-numeric:tabular-nums; }
 
 #ouvir { max-width:46rem; margin:0 auto; min-height:calc(100dvh - 21rem); display:flex; flex-direction:column; justify-content:center; gap:2.2rem; padding:1.5rem 0; }
-.unidade { line-height:1; }
+.unidade { line-height:1; text-align:center; } /* the phrase is centred; each word pair stays left-aligned */
+.unidade .u { text-align:left; }
 .unidade.atual { --big:1.75rem; --small:1.02rem; }
 .unidade.contexto { --big:1.05rem; --small:.74rem; opacity:.3; cursor:pointer; transition:opacity .25s ease; }
 .unidade.contexto:hover { opacity:.5; }
