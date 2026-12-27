@@ -164,13 +164,16 @@ main = do
   createDirectory (out </> "escuta")
   forM_ files $ \(name, b) -> B.writeFile (out </> "escuta" </> name) b
   forM_ ["escuta.js", "escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
+  -- Content-addressed URLs, as in the main reader: a new version is never served from cache.
+  jsHash <- sha256 <$> B.readFile (experiment </> "escuta.js")
+  cssHash <- sha256 <$> B.readFile (experiment </> "escuta.css")
   let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
       fallback = "<main>\n<noscript><p>Ouvir Gênesis: " <> T.intercalate " · " [ "capítulo " <> T.pack (show (number c)) <> " <a href=\"escuta/" <> T.pack la <> "\">em latim</a>, <a href=\"escuta/" <> T.pack pt <> "\">em português</a>" | (c, [(la, _), (pt, _)]) <- zip chapters (pairs files) ] <> "</p></noscript>"
-      style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
+      style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css?v=" <> T.pack cssHash <> "\">\n</head>"
       payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c), ("unidades", unitsDoc c)] | c <- chapters ]
       script = "<script id=\"escuta-capitulos\" type=\"application/json\">" <> jsJSON payload <> "</script>\n"
-        <> "<script src=\"escuta/escuta.js\" defer></script>\n</body>"
+        <> "<script src=\"escuta/escuta.js?v=" <> T.pack jsHash <> "\" defer></script>\n</body>"
   result <- once "data-view=\"reader\">Ler</button>" tab page
     >>= once "<section id=\"view-review\"" section
     >>= once "<main>" fallback
