@@ -67,9 +67,66 @@ const seek = (page, file, ms) => page.evaluate(([file, ms]) => new Promise(done 
 const idle = page => page.waitForFunction(() => tracks.every(t => t.paused) && !document.querySelector('#ouvir').hasAttribute('data-tocando'));
 const words = (d, u, key) => (key === 'la' ? u.li : u.pj).map(i => d.versiculos[u.n].palavras[i]);
 
-// Every unit of every chapter: its words, its neighbours, the position line, and — paused at
-// the midpoint of each word, in both languages — the spoken word with exactly its counterparts.
-async function everyUnit(browser) {
+// Every displayed step (a unit, or a part of one on narrow screens), walked with › and stopped.
+// Returns, per chapter, the Latin and Portuguese words of each step and its position line.
+async function walk(page, tap, n, each) {
+  if (n !== 1) await tap(`[data-capitulo="${n}"]`);
+  const steps = [];
+  for (let k = 0; ; k++) {
+    if (k > 0) { await tap('#ouvir-seguinte'); await tap('#ouvir-tocar'); } // advance (autoplays), then stop
+    await idle(page);
+    const s = await page.evaluate(() => {
+      const cur = document.querySelector('.unidade.atual');
+      const tops = [...cur.querySelectorAll('.u')].map(u => Math.round(u.getBoundingClientRect().top));
+      return {la: [...cur.querySelectorAll('.la .w')].map(e => e.textContent), pt: [...cur.querySelectorAll('.pt .w')].map(e => e.textContent),
+        lugar: document.querySelector('.ouvir-lugar').textContent, fit: Number(cur.style.getPropertyValue('--fit') || 1),
+        segs: tops.length, oneLine: new Set(tops).size === 1, overflow: cur.scrollWidth > cur.clientWidth + 1,
+        ctxOneLine: [...document.querySelectorAll('.unidade.contexto')].every(c => new Set([...c.querySelectorAll('.u')].map(u => Math.round(u.getBoundingClientRect().top))).size <= 1),
+        last: document.querySelector('#ouvir-seguinte').disabled};
+    });
+    steps.push(s);
+    if (each) await each(s, k);
+    if (s.last) break;
+  }
+  return steps;
+}
+// Steps reproduce each chapter's words in order; parts of one unit are consecutive and numbered.
+function checkSteps(c, steps, label) {
+  const la = c.latim.versiculos.flatMap(v => v.palavras.map(w => w[0])), pt = c.portugues.versiculos.flatMap(v => v.palavras.map(w => w[0]));
+  assert.deepEqual(steps.flatMap(s => s.la), la, `${label}: latim completo e em ordem`);
+  assert.deepEqual(steps.flatMap(s => s.pt), pt, `${label}: português completo e em ordem`);
+  for (const s of steps) {
+    assert(s.oneLine && !s.overflow, `${label}: uma linha só em ${s.lugar}`);
+    assert(s.ctxOneLine, `${label}: vizinhas em uma linha em ${s.lugar}`);
+    assert(s.fit >= 0.72 - 1e-6 || s.segs === 1, `${label}: fonte reduzida demais em ${s.lugar} (${s.fit})`);
+  }
+  const units = steps.map(s => s.lugar.match(/· (\d+)\/(\d+)(?: · (\d+)\/(\d+))?$/));
+  assert(units.every(Boolean));
+  assert.deepEqual([...new Set(units.map(m => Number(m[1])))], c.units.map((_, i) => i + 1), `${label}: todas as unidades, em ordem`);
+  units.forEach((m, i) => { if (m[3]) assert.equal(Number(units[i - Number(m[3]) + 1][1]), Number(m[1]), `${label}: partes seguidas`); });
+  return steps.length - c.units.length;
+}
+
+// One line on every screen, in both languages: walk all steps of both chapters.
+async function oneLine(browser, width, height) {
+  const {page, errors, tap} = await open(browser, width, height);
+  await tap('#tab-listen'); await page.waitForSelector('.unidade.atual');
+  const extra = [];
+  for (const key of ['la', 'pt']) {
+    await tap(`[data-lingua="${key}"]`);
+    for (const c of chapters) {
+      if (c.n === 1 && key === 'pt') await tap('[data-capitulo="1"]');
+      const steps = await walk(page, tap, c.n === 1 && key === 'la' ? 1 : c.n);
+      extra.push(checkSteps(c, steps, `${width} ${key} Gn ${c.n}`));
+    }
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`${width}×${height}: todas as telas em uma linha, nas duas línguas (partes extras: latim ${extra[0]}+${extra[1]}, português ${extra[2]}+${extra[3]})`);
+}
+
+// Every word, paused at its midpoint, in both languages: the spoken word and exactly its counterparts.
+async function everyWord(browser) {
   const {page, errors, tap} = await open(browser, 1280, 900);
   assert.equal(await page.locator('#escuta, .escuta-pt').count(), 0, 'Ler sem áudio');
   await page.focus('#tab-reader'); await page.keyboard.press('ArrowRight');
@@ -77,34 +134,31 @@ async function everyUnit(browser) {
   await page.waitForSelector('.unidade.atual');
   let total = 0;
   for (const c of chapters) {
-    if (c.n !== 1) await tap(`[data-capitulo="${c.n}"]`);
-    for (const [k, u] of c.units.entries()) {
-      if (k > 0) { await tap('#ouvir-seguinte'); await tap('#ouvir-tocar'); } // advance (autoplays), then stop
-      await idle(page);
-      const s = await state(page);
-      assert.equal(s.lugar, `${c.n},${u.v} · ${k + 1}/${c.units.length}`);
-      assert.deepEqual(s.atual, words(c.latim, u, 'la').map(w => w[0]));
-      assert.deepEqual(s.antes, k ? words(c.latim, c.units[k - 1], 'la').map(w => w[0]) : []);
-      assert.deepEqual(s.depois, k + 1 < c.units.length ? words(c.latim, c.units[k + 1], 'la').map(w => w[0]) : []);
+    // Word positions in chapter order: [verse index, word index].
+    const where = key => (key === 'la' ? c.latim : c.portugues).versiculos.flatMap((v, n) => v.palavras.map((w, i) => [n, i, w]));
+    const seq = {la: where('la'), pt: where('pt')}, next = {la: 0, pt: 0};
+    const steps = await walk(page, tap, c.n, async s => {
       for (const key of ['la', 'pt']) {
         const d = key === 'la' ? c.latim : c.portugues;
-        for (const [i, [word, a, b]] of words(d, u, key).entries()) {
+        for (const word of s[key]) {
+          const [n, i, [w, a, b]] = seq[key][next[key]++];
+          assert.equal(word, w);
           await seek(page, d.faixa.arquivo, (a + b) / 2);
-          const idx = (key === 'la' ? u.li : u.pj)[i], pairs = c.portugues.versiculos[u.n].pares;
-          const targets = key === 'la' ? pairs[idx].map(j => c.portugues.versiculos[u.n].palavras[j - 1][0])
-            : pairs.flatMap((list, li) => list.includes(idx + 1) ? [c.latim.versiculos[u.n].palavras[li][0]] : []);
+          const pairs = c.portugues.versiculos[n].pares;
+          const targets = key === 'la' ? pairs[i].map(j => c.portugues.versiculos[n].palavras[j - 1][0])
+            : pairs.flatMap((list, li) => list.includes(i + 1) ? [c.latim.versiculos[n].palavras[li][0]] : []);
           const got = await state(page);
-          assert.deepEqual(got.agora, [word], `Gn ${c.n},${u.v} ${key} ${word}`);
-          assert.deepEqual(got.marca.sort(), targets.sort(), `Gn ${c.n},${u.v} ${key} ${word}`);
+          assert.deepEqual(got.agora, [w], `Gn ${c.n},${n + 1} ${key} ${w}`);
+          assert.deepEqual(got.marca.sort(), targets.sort(), `Gn ${c.n},${n + 1} ${key} ${w}`);
           total++;
         }
       }
-    }
-    assert(await page.locator('#ouvir-seguinte').isDisabled(), 'última unidade');
+    });
+    checkSteps(c, steps, `1280 Gn ${c.n}`);
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`1280: ${chapters.reduce((n, c) => n + c.units.length, 0)} unidades e ${total} palavras conferidas uma a uma, nos dois sentidos`);
+  console.log(`1280: ${total} palavras conferidas uma a uma, nos dois sentidos`);
 }
 
 // The whole current unit sits between the tabs and the floating bar.
@@ -131,22 +185,27 @@ async function playing(browser, width, height) {
   assert(!look.overflow && look.barInside && look.aligned, JSON.stringify(look));
   assert(look.curTop > 0 && look.curBottom < look.barTop, `unidade visível acima da barra ${JSON.stringify(look)}`);
   assert(look.faint.every(o => o < 0.5), 'vizinhas apagadas');
-  // ▶ plays the unit and stops at its end, waiting.
+  // ▶ plays the step and stops at its end, waiting.
+  const stepSpan = key => page.evaluate(k => { const d = document.querySelector('.unidade.atual').dataset; return [Number(d[`${k}Inicio`]), Number(d[`${k}Fim`])]; }, key);
+  const lugar = () => page.evaluate(() => document.querySelector('.ouvir-lugar').textContent);
+  const stopsAtEnd = async (key, track, label) => {
+    const [, end] = await stepSpan(key);
+    await page.waitForFunction(() => document.querySelector('#ouvir-tocar').textContent === '↻', null, {timeout: 15000});
+    const t = await page.evaluate(i => tracks[i].currentTime * 1000, track);
+    assert(t >= end - 1 && t <= end + 80, `${label}: parou no fim do trecho (${t}, ${end})`);
+  };
+  const first = await lugar();
   await tap('#ouvir-tocar');
   await page.waitForFunction(() => !tracks[0].paused);
-  await page.waitForFunction(() => document.querySelector('#ouvir-tocar').textContent === '↻', null, {timeout: 15000});
-  let t = await page.evaluate(() => tracks[0].currentTime * 1000);
-  const [, e1] = span(c.units[0], 'la');
-  assert(t >= e1 && t <= span(c.units[1], 'la')[0] + 40, `parou no fim da unidade 1 (${t}, ${e1})`);
+  await stopsAtEnd('la', 0, 'primeira');
   await page.waitForTimeout(400); assert(await page.evaluate(() => tracks[0].paused), 'espera');
-  // › advances and plays the next unit, which stops at its end too.
+  // › advances and plays the next step, which stops at its end too.
   await tap('#ouvir-seguinte');
   await page.waitForFunction(() => !tracks[0].paused);
-  assert.equal((await state(page)).lugar, '1,2 · 2/112');
+  const second = await lugar(); assert.notEqual(second, first);
   assert.equal(await visible(page), true, 'unidade inteira visível');
-  await page.waitForFunction(() => document.querySelector('#ouvir-tocar').textContent === '↻', null, {timeout: 15000});
-  t = await page.evaluate(() => tracks[0].currentTime * 1000);
-  assert(t >= span(c.units[1], 'la')[1] && t < span(c.units[2], 'la')[0], `parou no fim da unidade 2 (${t})`);
+  await stopsAtEnd('la', 0, 'segunda');
+  let t;
   // Pause and resume within a unit.
   await tap('#ouvir-tocar'); await page.waitForFunction(() => !tracks[0].paused);
   await tap('#ouvir-tocar'); await idle(page);
@@ -154,33 +213,33 @@ async function playing(browser, width, height) {
   await tap('#ouvir-tocar'); await page.waitForFunction(p => !tracks[0].paused && tracks[0].currentTime >= p, paused);
   // ‹ goes back and plays; touching the faint next unit goes there.
   await tap('#ouvir-anterior'); await page.waitForFunction(() => !tracks[0].paused);
-  assert.equal((await state(page)).lugar, '1,1 · 1/112');
-  await page.click('.unidade.seguinte'); await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '1,2 · 2/112');
+  assert.equal(await lugar(), first);
+  await page.click('.unidade.seguinte'); await page.waitForFunction(s => document.querySelector('.ouvir-lugar').textContent === s, second);
   // Keyboard → and a swipe to the left both advance.
   await tap('#ouvir-tocar'); await idle(page);
   await page.evaluate(() => document.activeElement.blur());
   await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '1,2 · 3/112');
+  await page.waitForFunction(s => document.querySelector('.ouvir-lugar').textContent !== s, second);
+  const third = await lugar();
   await page.evaluate(() => {
     const el = document.querySelector('#ouvir'), r = el.getBoundingClientRect(), y = r.top + r.height / 2;
     el.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerType: 'touch', clientX: r.left + r.width * 0.8, clientY: y}));
     el.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerType: 'touch', clientX: r.left + r.width * 0.2, clientY: y + 5}));
   });
-  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '1,2 · 4/112');
+  await page.waitForFunction(s => document.querySelector('.ouvir-lugar').textContent !== s, third);
   assert.equal(await visible(page), true, 'unidade inteira visível');
-  // Touching a word of the current unit plays from that word to the unit's end.
+  // Touching a word of the current step plays from that word.
   await tap('#ouvir-tocar'); await idle(page);
-  const u = c.units[3], third = words(c.latim, u, 'la')[2];
-  await page.locator('.unidade.atual .la .w').nth(2).click();
+  const target = await page.evaluate(() => { const w = [...document.querySelectorAll('.unidade.atual .la .w')]; return w[Math.min(1, w.length - 1)].textContent; });
+  const words = c.latim.versiculos.flatMap(v => v.palavras);
+  await page.locator('.unidade.atual .la .w').nth(await page.evaluate(() => Math.min(1, document.querySelectorAll('.unidade.atual .la .w').length - 1))).click();
   await page.waitForFunction(() => !tracks[0].paused);
   t = await page.evaluate(() => tracks[0].currentTime * 1000);
-  assert(t >= third[1] - 20 && t < third[2], `começou na palavra tocada (${t})`);
-  // Portuguese: the large text becomes Latin, the Portuguese voice plays the same unit and stops.
+  assert(words.some(([w, a, b]) => w === target && t >= a - 20 && t < b), `começou na palavra tocada (${target}, ${t})`);
+  // Portuguese: the large text becomes Latin, the Portuguese voice plays the step and stops.
   await tap('[data-lingua="pt"]');
   await page.waitForFunction(() => !tracks[1].paused && tracks[0].paused);
-  await page.waitForFunction(() => document.querySelector('#ouvir-tocar').textContent === '↻', null, {timeout: 15000});
-  t = await page.evaluate(() => tracks[1].currentTime * 1000);
-  assert(t >= span(u, 'pt')[1] && t < span(c.units[4], 'pt')[0], `português parou no fim (${t})`);
+  await stopsAtEnd('pt', 1, 'português');
   const big = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.atual .la')).fontSize) > 1.3 * parseFloat(getComputedStyle(document.querySelector('.atual .pt')).fontSize));
   assert(big, 'latim em destaque ao ouvir português');
   // Eco: Portuguese → Latin → Portuguese for the chosen language, layout unchanged, then waits.
@@ -196,30 +255,23 @@ async function playing(browser, width, height) {
   // Chapter 2: first unit, audio stopped, language and speed kept.
   await tap('#ouvir-tocar'); await page.waitForFunction(() => !tracks[0].paused);
   await tap('[data-capitulo="2"]');
-  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '2,1 · 1/83');
+  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent.startsWith('2,1 · 1/83'));
   await idle(page);
-  // The longest unit (2,4: 9 words) still fits between tabs and bar after moving to it.
-  await page.evaluate(() => document.activeElement.blur());
-  for (let k = 0; k < 11; k++) await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '2,4 · 12/83');
-  assert.equal(await visible(page), true, 'unidade longa inteira visível');
-  await tap('#ouvir-tocar'); await idle(page);
-  await tap('[data-capitulo="1"]'); await tap('[data-capitulo="2"]');
-  await page.waitForFunction(() => document.querySelector('.ouvir-lugar').textContent === '2,1 · 1/83');
   await tap('#ouvir-tocar'); await page.waitForFunction(() => tracks.length === 4 && !tracks[2].paused && tracks[2].playbackRate === 0.8);
   await tap('#tab-reader'); await page.waitForFunction(() => tracks.every(t => t.paused));
   assert.match(await page.innerText('#read-count'), /^0 de 31/);
   await tap('#tab-listen');
-  assert.equal((await state(page)).lugar, '2,1 · 1/83', 'volta onde estava');
+  assert((await lugar()).startsWith('2,1 · 1/83'), 'volta onde estava');
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`${width}×${height}: layout, parar no fim, ‹ ›, vizinha, teclado, deslizar, palavra, português, eco, ritmo, capítulo e aba: OK`);
+  console.log(`${width}×${height}: layout, parar no fim do trecho, ‹ ›, vizinha, teclado, deslizar, palavra, português, eco, ritmo, capítulo e aba: OK`);
 }
 
 (async () => {
   const browser = await chromium.launch();
   try {
-    await Promise.all([everyUnit(browser), playing(browser, 320, 568), playing(browser, 375, 812), playing(browser, 1280, 900)]);
+    await Promise.all([everyWord(browser), oneLine(browser, 320, 568), oneLine(browser, 375, 812), oneLine(browser, 1280, 900)]);
+    await Promise.all([playing(browser, 320, 568), playing(browser, 375, 812), playing(browser, 1280, 900)]);
     const plain = await browser.newPage({javaScriptEnabled: false}); await plain.goto(url.href);
     assert.equal(await plain.locator('.chapter-guide-static details').count(), 31);
     assert.equal(await plain.locator('a[href^="escuta/"][href$=".wav"]').count(), 2 * chapters.length);

@@ -6,24 +6,24 @@
 :root[data-theme=light] { --marca:#f4cf5a8c; }
 
 #view-listen { padding-bottom:8.5rem; }
-.ouvir-capitulos { max-width:46rem; margin:1rem auto 0; display:flex; align-items:center; gap:.2rem; font:.85rem system-ui,sans-serif; color:var(--muted); }
+.ouvir-capitulos { max-width:60rem; margin:1rem auto 0; display:flex; align-items:center; gap:.2rem; font:.85rem system-ui,sans-serif; color:var(--muted); }
 .ouvir-capitulos > span:first-child { margin-right:.25rem; }
 .ouvir-capitulos button { min-width:2.75rem; min-height:2.75rem; padding:0 .6rem; border-radius:999px; background:transparent; color:var(--muted); border:1px solid transparent; font-variant-numeric:tabular-nums; }
 .ouvir-capitulos button:hover { color:var(--green); }
 .ouvir-capitulos button[aria-pressed=true] { color:var(--ink); border-color:var(--line); background:var(--verse); font-weight:600; }
 .ouvir-lugar { margin-left:auto; font-variant-numeric:tabular-nums; }
 
-#ouvir { max-width:46rem; margin:0 auto; min-height:calc(100dvh - 21rem); display:flex; flex-direction:column; justify-content:center; gap:2.2rem; padding:1.5rem 0; }
-.unidade { line-height:1; text-align:center; } /* the phrase is centred; each word pair stays left-aligned */
+#ouvir { position:relative; max-width:60rem; margin:0 auto; min-height:calc(100dvh - 21rem); display:flex; flex-direction:column; justify-content:center; gap:2.2rem; padding:1.5rem 0; }
+.unidade { line-height:1; text-align:center; white-space:nowrap; font-size:calc(1rem * var(--fit,1)); } /* one line, centred; spaces scale with the text; each word pair stays left-aligned */
 .unidade .u { text-align:left; }
-.unidade.atual { --big:1.75rem; --small:1.02rem; }
-.unidade.contexto { --big:1.05rem; --small:.74rem; opacity:.3; cursor:pointer; transition:opacity .25s ease; }
+.unidade.atual { --big:calc(1.75rem * var(--fit,1)); --small:calc(1.02rem * var(--fit,1)); }
+.unidade.contexto { --big:calc(1.05rem * var(--fit,1)); --small:calc(.74rem * var(--fit,1)); overflow:hidden; opacity:.3; cursor:pointer; transition:opacity .25s ease; }
 .unidade.contexto:hover { opacity:.5; }
 .unidade.contexto:empty { min-height:2.6rem; cursor:default; }
-.unidade .u { display:inline-flex; flex-direction:column; vertical-align:top; margin:0 .12em .7em 0; white-space:nowrap; }
-.unidade.atual .u { margin-bottom:.9rem; }
+.unidade .u { display:inline-flex; flex-direction:column; vertical-align:top; margin:0 .12em 0 0; white-space:nowrap; }
+.unidade.sonda { position:absolute; left:0; top:0; visibility:hidden; pointer-events:none; }
 .unidade .num { display:inline-block; vertical-align:top; margin:.25em .3rem 0 0; font:.72rem/1 system-ui,sans-serif; color:var(--muted); font-variant-numeric:tabular-nums; }
-.unidade.atual .num { font-size:.8rem; }
+.unidade.atual .num { font-size:calc(.8rem * var(--fit,1)); }
 .unidade.atual .w { cursor:pointer; border-radius:.2em; }
 
 #ouvir[data-ouvindo=la] .pt, #ouvir[data-ouvindo=pt] .la { order:1; font:var(--big)/1.35 Georgia,serif; color:var(--ink); }
@@ -41,7 +41,7 @@
   background-position:0 62%; background-size:100% 70%; animation:traco .28s ease-out; }
 @keyframes traco { from { background-size:0 70%; } to { background-size:100% 70%; } }
 
-.credito { max-width:46rem; margin:.5rem auto 0; font-size:.82rem; color:var(--muted); }
+.credito { max-width:60rem; margin:.5rem auto 0; font-size:.82rem; color:var(--muted); }
 
 .ouvir-barra { position:fixed; z-index:6; left:50%; bottom:max(1rem,env(safe-area-inset-bottom)); transform:translateX(-50%);
   display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem .6rem; padding:.4rem .5rem; max-width:calc(100vw - 1rem);
@@ -61,8 +61,8 @@
 
 @media (max-width:520px) {
   #ouvir { gap:1.6rem; min-height:calc(100dvh - 22rem); }
-  .unidade.atual { --big:1.4rem; --small:.9rem; }
-  .unidade.contexto { --big:.92rem; --small:.66rem; }
+  .unidade.atual { --big:calc(1.4rem * var(--fit,1)); --small:calc(.9rem * var(--fit,1)); }
+  .unidade.contexto { --big:calc(.92rem * var(--fit,1)); --small:calc(.66rem * var(--fit,1)); }
   .ouvir-barra { width:calc(100vw - 1rem); }
   .ouvir-barra button { padding:.3rem .6rem; font-size:.9rem; }
 }

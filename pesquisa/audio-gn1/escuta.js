@@ -37,23 +37,13 @@
         const mine = segs.filter(s => s.la[0] >= first && s.la[0] < end);
         const unit = {v: la.v, first: k === 0, segs: mine.map(s => ({
           la: s.la.map(i => la.palavras[i]), pt: s.pt.map(j => pt.palavras[j]), ptIndex: s.pt}))};
-        for (const key of ['la', 'pt']) {
-          const words = unit.segs.flatMap(s => s[key]);
-          unit[key] = {first: words[0], last: words.at(-1)};
-          order[key].push(...words);
-        }
+        for (const key of ['la', 'pt']) order[key].push(...unit.segs.flatMap(s => s[key]));
         c.units.push(unit);
       });
     }
-    // Each unit plays from just before its first word to just after its last, never into a neighbour.
-    for (const key of ['la', 'pt']) {
-      const all = order[key];
-      for (const u of c.units) {
-        const a = all.indexOf(u[key].first), b = all.indexOf(u[key].last);
-        const prevEnd = a > 0 ? all[a - 1][2] : 0, nextStart = b + 1 < all.length ? all[b + 1][1] : Infinity;
-        u[key].span = [Math.max(prevEnd, u[key].first[1] - 80), Math.min(nextStart, u[key].last[2] + 180)];
-      }
-    }
+    c.order = order;
+    c.steps = c.units.map((u, i) => ({unit: i, segs: u.segs, part: 0, parts: 1, first: u.first, v: u.v}));
+    c.steps.forEach(s => spans(c, s));
     c.tracks = {la: new Audio(`escuta/${c.latim.faixa.arquivo}`), pt: new Audio(`escuta/${c.portugues.faixa.arquivo}`)};
     for (const [key, a] of Object.entries(c.tracks)) {
       a.preload = 'metadata'; a.playbackRate = rate;
@@ -65,6 +55,59 @@
     c.built = true;
   }
 
+  // Each step plays from just before its first word to just after its last, never into a neighbour.
+  function spans(c, s) {
+    for (const key of ['la', 'pt']) {
+      const words = s.segs.flatMap(g => g[key]), all = c.order[key];
+      const a = all.indexOf(words[0]), b = all.indexOf(words.at(-1));
+      const prevEnd = a > 0 ? all[a - 1][2] : 0, nextStart = b + 1 < all.length ? all[b + 1][1] : Infinity;
+      s[key] = {span: [Math.max(prevEnd, words[0][1] - 80), Math.min(nextStart, words.at(-1)[2] + 180)]};
+    }
+  }
+  // One line, always: a unit shrinks to fit (down to MIN of its size); if it still does not fit,
+  // it is shown in consecutive parts, cut between word pairs so that the parts are as even as possible.
+  const MIN = 0.72, DECIDE = MIN + 0.02; // a little room for rounding between measure and display
+  let laidOut = '';
+  function layout(c, keepWord) {
+    const probe = document.createElement('div'); probe.className = 'unidade atual sonda';
+    host.append(probe);
+    const width = host.clientWidth;
+    const steps = [];
+    c.units.forEach((u, i) => {
+      probe.replaceChildren(...renderSegs({...u, segs: u.segs}, false));
+      const cols = [...probe.querySelectorAll('.u')].map(e => e.getBoundingClientRect());
+      const numW = u.first ? probe.querySelector('.num').getBoundingClientRect().width + 6 : 0;
+      const span = (a, b) => cols[b].right - cols[a].left + (a === 0 ? numW : 0);
+      const n = cols.length;
+      let groups = [[0, n - 1]];
+      if (span(0, n - 1) * DECIDE > width) {
+        // Smallest number of parts whose widest part fits at MIN; within it, the most even split.
+        for (let k = 2; k <= n; k++) {
+          let best = null;
+          const walk = (start, left, acc) => {
+            if (left === 1) { const g = [...acc, [start, n - 1]], m = Math.max(...g.map(([a, b]) => span(a, b))); if (!best || m < best.m) best = {g, m}; return; }
+            for (let end = start; end <= n - left; end++) walk(end + 1, left - 1, [...acc, [start, end]]);
+          };
+          walk(0, k, []);
+          groups = best.g;
+          if (best.m * DECIDE <= width) break;
+        }
+      }
+      groups.forEach(([a, b], part) => steps.push({unit: i, v: u.v, first: u.first && a === 0, part, parts: groups.length,
+        segs: u.segs.slice(a, b + 1), fit: Math.min(1, width / span(a, b))}));
+    });
+    probe.remove();
+    steps.forEach(s => spans(c, s));
+    c.steps = steps;
+    laidOut = `${c.capitulo}:${lang}:${width}`;
+    if (keepWord) pos = Math.max(0, steps.findIndex(s => s.segs.some(g => g.la.includes(keepWord))));
+  }
+  function relayout() {
+    if (!ch.built || view.hidden || laidOut === `${ch.capitulo}:${lang}:${host.clientWidth}`) return;
+    const word = ch.steps[pos]?.segs[0].la[0];
+    stopAll(); speaking = null; layout(ch, word); render(); showPlaying(false);
+  }
+
   // ---- rendering: previous, current and next unit ----
   function wordSpan(word, added) {
     const el = document.createElement('span'); el.className = 'w'; el.textContent = word;
@@ -74,9 +117,14 @@
   function renderUnit(u, n, role) {
     const box = document.createElement('div');
     box.className = `unidade ${role}`; box.dataset.n = n; box.lang = 'la';
+    box.append(...renderSegs(u, role === 'atual'));
+    return box;
+  }
+  function renderSegs(u, live) {
+    const out = [];
     if (u.first) {
       const num = document.createElement('span'); num.className = 'num'; num.textContent = u.v;
-      num.setAttribute('aria-label', `versículo ${u.v}`); box.append(num, ' ');
+      num.setAttribute('aria-label', `versículo ${u.v}`); out.push(num, ' ');
     }
     let added = false;
     for (const s of u.segs) {
@@ -94,30 +142,43 @@
         if (rows[key].childNodes.length) rows[key].append(' ');
         rows[key].append(el); els[key].push(el);
       }
-      if (role === 'atual') {
+      if (live) {
         for (const key of ['la', 'pt']) s[key].forEach(([word, start, end], i) => {
           els[key][i].dataset.k = `${key}${cues[key].length}`;
           cues[key].push({start, end, el: els[key][i], others: els[other(key)]});
         });
       }
-      box.append(unit, ' ');
+      out.push(unit, ' ');
     }
-    return box;
+    return out;
   }
   function render() {
     cues = {la: [], pt: []}; current = -1;
-    const u = ch.units[pos];
-    const before = pos > 0 ? renderUnit(ch.units[pos - 1], pos - 1, 'contexto anterior') : document.createElement('div');
-    const after = pos + 1 < ch.units.length ? renderUnit(ch.units[pos + 1], pos + 1, 'contexto seguinte') : document.createElement('div');
+    const u = ch.steps[pos], total = ch.units.length;
+    const before = pos > 0 ? renderUnit(ch.steps[pos - 1], pos - 1, 'contexto anterior') : document.createElement('div');
+    const after = pos + 1 < ch.steps.length ? renderUnit(ch.steps[pos + 1], pos + 1, 'contexto seguinte') : document.createElement('div');
     before.classList.add('contexto', 'anterior'); after.classList.add('contexto', 'seguinte');
     before.setAttribute('aria-hidden', 'true'); after.setAttribute('aria-hidden', 'true');
     const main = renderUnit(u, pos, 'atual');
-    main.setAttribute('aria-label', `Gênesis ${ch.capitulo},${u.v}, unidade ${pos + 1} de ${ch.units.length}`);
+    const part = u.parts > 1 ? ` · ${u.part + 1}/${u.parts}` : '';
+    main.setAttribute('aria-label', `Gênesis ${ch.capitulo},${u.v}, unidade ${u.unit + 1} de ${total}${u.parts > 1 ? `, parte ${u.part + 1} de ${u.parts}` : ''}`);
+    main.style.setProperty('--fit', u.fit ?? 1);
+    // The stretch of each track this step plays, exposed for checking.
+    for (const key of ['la', 'pt']) { main.dataset[`${key}Inicio`] = Math.round(u[key].span[0]); main.dataset[`${key}Fim`] = Math.round(u[key].span[1]); }
     host.replaceChildren(before, main, after);
-    place.textContent = `${ch.capitulo},${u.v} · ${pos + 1}/${ch.units.length}`;
+    // Safety: if rounding still leaves the line a little too wide, shrink by what is missing.
+    for (let k = 0; k < 3 && main.scrollWidth > main.clientWidth; k++) {
+      u.fit = (u.fit ?? 1) * main.clientWidth / main.scrollWidth * 0.995;
+      main.style.setProperty('--fit', u.fit);
+    }
+    // Faint neighbours: one line too, shrunk as needed.
+    for (const ctx of [before, after]) if (ctx.childNodes.length) {
+      ctx.style.setProperty('--fit', Math.max(0.45, Math.min(1, host.clientWidth / ctx.scrollWidth)));
+    }
+    place.textContent = `${ch.capitulo},${u.v} · ${u.unit + 1}/${total}${part}`;
     requestAnimationFrame(reveal);
     $('ouvir-anterior').disabled = pos === 0;
-    $('ouvir-seguinte').disabled = pos === ch.units.length - 1;
+    $('ouvir-seguinte').disabled = pos === ch.steps.length - 1;
   }
 
   // Keep the whole current unit between the tabs and the floating bar (small screens).
@@ -165,7 +226,7 @@
     host.removeAttribute('data-tocando');
   }
   async function speak(key, fromMs) {
-    const u = ch.units[pos], [start, end] = u[key].span, a = ch.tracks[key];
+    const u = ch.steps[pos], [start, end] = u[key].span, a = ch.tracks[key];
     speaking = key; host.dataset.falando = key; stopAt = end;
     clear();
     a.currentTime = (fromMs ?? start) / 1000; a.playbackRate = rate;
@@ -191,14 +252,14 @@
     speak(fromMs == null && eco ? lang : key, fromMs);
   }
   function go(n, autoplay) {
-    if (n < 0 || n >= ch.units.length) return;
+    if (n < 0 || n >= ch.steps.length) return;
     stopAll(); speaking = null; pos = n; render(); showPlaying(false);
     if (autoplay) playUnit();
   }
   function toggle() {
     if (pending || playingNow()) { stopAll(); return; }
     // Resume a paused unit where it stopped; otherwise start it again.
-    if (speaking && !finished() && ch.tracks[speaking].currentTime * 1000 > ch.units[pos][speaking].span[0] + 30) {
+    if (speaking && !finished() && ch.tracks[speaking].currentTime * 1000 > ch.steps[pos][speaking].span[0] + 30) {
       const a = ch.tracks[speaking]; a.playbackRate = rate; a.play().catch(() => {});
     } else playUnit();
   }
@@ -206,11 +267,14 @@
     const was = pending || playingNow();
     lang = next; host.dataset.ouvindo = lang;
     bar.querySelectorAll('[data-lingua]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lingua === lang)));
-    if (was) playUnit(); else { stopAll(); speaking = null; clear(); }
+    const word = ch.steps[pos].segs[0].la[0];
+    stopAll(); speaking = null; layout(ch, word); render(); // the large language sets the widths
+    if (was) playUnit();
   }
   function setChapter(c) {
     stopAll(); speaking = null;
     ch = c; if (!c.built) build(c);
+    layout(c);
     for (const a of Object.values(c.tracks)) a.playbackRate = rate;
     nav.querySelectorAll('[data-capitulo]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.capitulo) === c.capitulo)));
     go(0, false);
@@ -296,4 +360,7 @@
     }
   }).observe(view, {attributes: true, attributeFilter: ['hidden']});
   window.addEventListener('pagehide', stopAll);
+  // Rotation or resizing changes what fits on one line.
+  let resizeTimer;
+  new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(relayout, 150); }).observe(host);
 })();
