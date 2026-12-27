@@ -1,0 +1,30 @@
+{
+  "nota": "Unidades de respiração de Gn 2: para cada versículo, as posições latinas (1-based) em que começa uma unidade. Ponto de partida: pausas >= 300 ms da voz latina; unidades com mais de 8 palavras cortadas em pontuação ou antes de conjunção/relativo; nunca dentro de um segmento isotópico. Revisão editorial à mão: unidades que separavam pares (cælum / et terram; boni / et mali), palavras isoladas (Créscite, Tigris) e cortes no meio de uma oração (quæ habent / in semetípsis); unidades longas sem pontuação cortadas antes de um novo sintagma.",
+  "versiculos": [
+    {"v": 1, "inicios": [1, 7]},
+    {"v": 2, "inicios": [1, 9, 13]},
+    {"v": 3, "inicios": [1, 5, 8, 16]},
+    {"v": 4, "inicios": [1, 7, 10]},
+    {"v": 5, "inicios": [1, 9, 14, 21]},
+    {"v": 6, "inicios": [1, 6]},
+    {"v": 7, "inicios": [1, 9, 16]},
+    {"v": 8, "inicios": [1, 9]},
+    {"v": 9, "inicios": [1, 6, 10, 14, 20]},
+    {"v": 10, "inicios": [1, 7, 10]},
+    {"v": 11, "inicios": [1, 4, 11]},
+    {"v": 12, "inicios": [1, 7, 10]},
+    {"v": 13, "inicios": [1, 6]},
+    {"v": 14, "inicios": [1, 6, 10]},
+    {"v": 15, "inicios": [1, 6, 12]},
+    {"v": 16, "inicios": [1, 4]},
+    {"v": 17, "inicios": [1, 8, 10, 17]},
+    {"v": 18, "inicios": [1, 5, 11]},
+    {"v": 19, "inicios": [1, 7, 10, 14, 18, 23, 30]},
+    {"v": 20, "inicios": [1, 7, 11, 15]},
+    {"v": 21, "inicios": [1, 8, 15]},
+    {"v": 22, "inicios": [1, 6, 12]},
+    {"v": 23, "inicios": [1, 3, 9, 14, 17]},
+    {"v": 24, "inicios": [1, 8, 10, 14]},
+    {"v": 25, "inicios": [1, 5, 10]}
+  ]
+}

@@ -73,7 +73,7 @@ chapter :: Int -> T.Text -> [(Int, [T.Text])]
 chapter n src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == T.pack (show n) ]
 
 -- One chapter: its files checked against the corpus, its two tracks against their hashes.
-data Chapter = Chapter { number :: Int, latinDoc :: Value, ptDoc :: Value }
+data Chapter = Chapter { number :: Int, latinDoc :: Value, ptDoc :: Value, unitsDoc :: Value }
 
 loadChapter :: T.Text -> FilePath -> Value -> IO Chapter
 loadChapter vulgate experiment entry = do
@@ -104,7 +104,18 @@ loadChapter vulgate experiment entry = do
           when (null ys) (Left "palavra latina sem correspondência")
           mapM_ (\x -> int x >>= \i -> unless (1 <= i && i <= length pw) (Left "par fora do versículo")) ys)
       la pt
-  pure (Chapter n latin portuguese)
+  -- Breath units: per verse, ascending 1-based Latin positions starting at 1.
+  units <- either fail pure . parseJSON =<< T.readFile (d </> "unidades.json")
+  either fail pure $ do
+    us <- array =<< field "versiculos" units
+    unless (length us == length corpus) (Left "unidades: um registro por versículo")
+    zipWithM_ (\u (v, ws) -> do
+        n' <- int =<< field "v" u
+        starts <- mapM int =<< array =<< field "inicios" u
+        unless (n' == v && take 1 starts == [1] && and (zipWith (<) starts (drop 1 starts)) && all (<= length ws) starts)
+          (Left ("unidades inválidas em " ++ show n ++ "," ++ show v)))
+      us corpus
+  pure (Chapter n latin portuguese units)
 
 track :: FilePath -> Value -> IO (FilePath, B.ByteString)
 track private doc = do
@@ -157,7 +168,7 @@ main = do
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
       fallback = "<main>\n<noscript><p>Ouvir Gênesis: " <> T.intercalate " · " [ "capítulo " <> T.pack (show (number c)) <> " <a href=\"escuta/" <> T.pack la <> "\">em latim</a>, <a href=\"escuta/" <> T.pack pt <> "\">em português</a>" | (c, [(la, _), (pt, _)]) <- zip chapters (pairs files) ] <> "</p></noscript>"
       style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css\">\n</head>"
-      payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c)] | c <- chapters ]
+      payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c), ("unidades", unitsDoc c)] | c <- chapters ]
       script = "<script id=\"escuta-capitulos\" type=\"application/json\">" <> jsJSON payload <> "</script>\n"
         <> "<script src=\"escuta/escuta.js\" defer></script>\n</body>"
   result <- once "data-view=\"reader\">Ler</button>" tab page
