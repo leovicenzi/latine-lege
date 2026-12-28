@@ -79,18 +79,27 @@
       const numW = u.first ? probe.querySelector('.num').getBoundingClientRect().width + 6 : 0;
       const span = (a, b) => cols[b].right - cols[a].left + (a === 0 ? numW : 0);
       const n = cols.length;
+      // Silence in the speaking voice between segment g and g+1 (cuts there end in a pause).
+      const pause = g => { const w1 = u.segs[g][lang].at(-1), w2 = u.segs[g + 1]?.[lang][0]; return w2 ? w2[1] - w1[2] >= 150 : true; };
       let groups = [[0, n - 1]];
       if (span(0, n - 1) * DECIDE > width) {
-        // Smallest number of parts whose widest part fits at MIN; within it, the most even split.
+        // Smallest number of parts that fit; among those, cuts where the voice pauses first,
+        // then the most even split. If nothing fits, the most even split with the most parts.
         for (let k = 2; k <= n; k++) {
-          let best = null;
+          let best = null, even = null;
           const walk = (start, left, acc) => {
-            if (left === 1) { const g = [...acc, [start, n - 1]], m = Math.max(...g.map(([a, b]) => span(a, b))); if (!best || m < best.m) best = {g, m}; return; }
+            if (left === 1) {
+              const g = [...acc, [start, n - 1]], m = Math.max(...g.map(([a, b]) => span(a, b)));
+              const pauses = g.slice(0, -1).filter(([, b]) => pause(b)).length;
+              if (!even || m < even.m) even = {g, m};
+              if (m * DECIDE <= width && (!best || pauses > best.pauses || (pauses === best.pauses && m < best.m))) best = {g, m, pauses};
+              return;
+            }
             for (let end = start; end <= n - left; end++) walk(end + 1, left - 1, [...acc, [start, end]]);
           };
           walk(0, k, []);
-          groups = best.g;
-          if (best.m * DECIDE <= width) break;
+          groups = (best || even).g;
+          if (best) break;
         }
       }
       groups.forEach(([a, b], part) => steps.push({unit: i, v: u.v, first: u.first && a === 0, part, parts: groups.length,
@@ -209,11 +218,12 @@
   }
 
   // ---- playback ----
+  const FADE = 140;
   const playingNow = () => speaking && !ch.tracks[speaking].paused;
   const finished = () => !queue.length && speaking && ch.tracks[speaking].currentTime * 1000 >= stopAt - 1;
   function stopAll() {
     clearTimeout(pending); pending = null; queue = [];
-    for (const c of chapters) if (c.built) for (const a of Object.values(c.tracks)) a.pause();
+    for (const c of chapters) if (c.built) for (const a of Object.values(c.tracks)) { a.pause(); a.volume = 1; }
     cancelAnimationFrame(frame); showPlaying(false);
   }
   function showPlaying(on) {
@@ -229,16 +239,18 @@
     const u = ch.steps[pos], [start, end] = u[key].span, a = ch.tracks[key];
     speaking = key; host.dataset.falando = key; stopAt = end;
     clear();
-    a.currentTime = (fromMs ?? start) / 1000; a.playbackRate = rate;
+    a.currentTime = (fromMs ?? start) / 1000; a.playbackRate = rate; a.volume = 1;
     try { await a.play(); } catch (error) { if (error.name !== 'AbortError') console.warn(error.message); }
   }
   function tick() {
     cancelAnimationFrame(frame);
     if (!speaking) return;
-    const a = ch.tracks[speaking];
+    const a = ch.tracks[speaking], left = stopAt - a.currentTime * 1000;
     paint(speaking);
-    if (a.currentTime * 1000 >= stopAt) {
-      a.pause(); clear();
+    // Fade out over the last FADE ms instead of a dry cut, which sounds like an interruption.
+    a.volume = left < FADE ? Math.max(0, left / FADE) : 1;
+    if (left <= 0) {
+      a.pause(); a.volume = 1; clear();
       if (queue.length) { const next = queue.shift(); pending = setTimeout(() => { pending = null; speak(next); }, 450); }
       else showRepeat();
       return;
@@ -260,7 +272,7 @@
     if (pending || playingNow()) { stopAll(); return; }
     // Resume a paused unit where it stopped; otherwise start it again.
     if (speaking && !finished() && ch.tracks[speaking].currentTime * 1000 > ch.steps[pos][speaking].span[0] + 30) {
-      const a = ch.tracks[speaking]; a.playbackRate = rate; a.play().catch(() => {});
+      const a = ch.tracks[speaking]; a.playbackRate = rate; a.volume = 1; a.play().catch(() => {});
     } else playUnit();
   }
   function setLang(next) {

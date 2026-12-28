@@ -91,7 +91,7 @@ async function walk(page, tap, n, each) {
   return steps;
 }
 // Steps reproduce each chapter's words in order; parts of one unit are consecutive and numbered.
-function checkSteps(c, steps, label) {
+function checkSteps(c, steps, label, key = 'la') {
   const la = c.latim.versiculos.flatMap(v => v.palavras.map(w => w[0])), pt = c.portugues.versiculos.flatMap(v => v.palavras.map(w => w[0]));
   assert.deepEqual(steps.flatMap(s => s.la), la, `${label}: latim completo e em ordem`);
   assert.deepEqual(steps.flatMap(s => s.pt), pt, `${label}: português completo e em ordem`);
@@ -104,7 +104,14 @@ function checkSteps(c, steps, label) {
   assert(units.every(Boolean));
   assert.deepEqual([...new Set(units.map(m => Number(m[1])))], c.units.map((_, i) => i + 1), `${label}: todas as unidades, em ordem`);
   units.forEach((m, i) => { if (m[3]) assert.equal(Number(units[i - Number(m[3]) + 1][1]), Number(m[1]), `${label}: partes seguidas`); });
-  return steps.length - c.units.length;
+  // Cuts between parts of one unit: how many fall where the speaking voice pauses (>= 150 ms).
+  const d = key === 'la' ? c.latim : c.portugues, times = d.versiculos.flatMap(v => v.palavras);
+  let at = 0, cuts = 0, paused = 0;
+  steps.forEach((s, i) => {
+    at += s[key].length;
+    if (units[i + 1]?.[3] && Number(units[i + 1][3]) > 1) { cuts++; if (times[at][1] - times[at - 1][2] >= 150) paused++; }
+  });
+  return {extra: steps.length - c.units.length, cuts, paused};
 }
 
 // One line on every screen, in both languages: walk all steps of both chapters.
@@ -117,12 +124,13 @@ async function oneLine(browser, width, height) {
     for (const c of chapters) {
       if (c.n === 1 && key === 'pt') await tap('[data-capitulo="1"]');
       const steps = await walk(page, tap, c.n === 1 && key === 'la' ? 1 : c.n);
-      extra.push(checkSteps(c, steps, `${width} ${key} Gn ${c.n}`));
+      extra.push(checkSteps(c, steps, `${width} ${key} Gn ${c.n}`, key));
     }
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`${width}×${height}: todas as telas em uma linha, nas duas línguas (partes extras: latim ${extra[0]}+${extra[1]}, português ${extra[2]}+${extra[3]})`);
+  const sum = f => extra.reduce((n, x) => n + x[f], 0);
+  console.log(`${width}×${height}: todas as telas em uma linha, nas duas línguas (partes extras: latim ${extra[0].extra}+${extra[1].extra}, português ${extra[2].extra}+${extra[3].extra}; cortes em pausa: ${sum('paused')}/${sum('cuts')})`);
 }
 
 // Every word, paused at its midpoint, in both languages: the spoken word and exactly its counterparts.
@@ -195,9 +203,11 @@ async function playing(browser, width, height) {
     assert(t >= end - 1 && t <= end + 80, `${label}: parou no fim do trecho (${t}, ${end})`);
   };
   const first = await lugar();
+  await page.evaluate(() => { window.menorVolume = 1; setInterval(() => { menorVolume = Math.min(menorVolume, tracks[0].volume); }, 15); });
   await tap('#ouvir-tocar');
   await page.waitForFunction(() => !tracks[0].paused);
   await stopsAtEnd('la', 0, 'primeira');
+  assert.deepEqual(await page.evaluate(() => [menorVolume < 0.6, tracks[0].volume]), [true, 1], 'esmaece no fim e volta ao volume normal');
   await page.waitForTimeout(400); assert(await page.evaluate(() => tracks[0].paused), 'espera');
   // › advances and plays the next step, which stops at its end too.
   await tap('#ouvir-seguinte');

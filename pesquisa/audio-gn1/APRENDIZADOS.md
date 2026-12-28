@@ -1,0 +1,54 @@
+# Áudio: plano e aprendizados para a etapa paga
+
+## Plano (decidido em 27/12/2026)
+
+1. **Fase atual — testes no plano gratuito.** Continuar experimentando com `fish-audio/s3-pro:free` via OpenRouter e registrar aqui o que funciona, com números, para que a etapa paga gaste o mínimo.
+2. **Nada de publicar os áudios da fase gratuita.** Os termos da Fish (*Terms of Use*, em vigor desde 18/08/2024) limitam o plano gratuito a uso “internal, personal, non-commercial … not on behalf of or for the benefit of any third party”; usuários de *Paid Services* recebem licença comercial. As vozes usadas (“Italian Audio”, “Narrador”) são da comunidade e têm `licensed:false`; entre as 147 vozes italianas e portuguesas mais usadas do catálogo, nenhuma tinha licença. A aba **Ouvir** fica só na cópia privada; o site público não muda.
+3. **Etapa paga — opção B: clonar a voz do usuário no plano pago** (2ª das opções apresentadas: voz própria + uso pago, direitos limpos; exige gravar amostras e revalidar a pronúncia). *A confirmar com o usuário que “B” é esta opção e não a regravação paga com as vozes atuais.*
+4. Antes da etapa paga: fixar a configuração (instrução, tratamento do texto, correções de pronúncia, forma de dividir as gravações) e só então gerar, com orçamento estimado a partir desta tabela.
+
+## Custo
+
+- Preço consultado: variante paga de `fish-audio/s3-pro` US$ 15 por milhão de caracteres de entrada (`prompt 0.000015`); variante `:free` a zero. Reconfirmar antes de gastar.
+- Até 27/12/2026: 214 pedidos, 70.465 caracteres → **US$ 1,06** se fossem pagos.
+- **57 % desses caracteres são a instrução entre colchetes** repetida em cada pedido (≈ 260 caracteres). Sem ela, seriam US$ 0,45. Testar instrução curta ou nenhuma (pendente).
+- Gn 1–2 completos, uma tomada por versículo nas duas línguas: ≈ 112 pedidos. Correções de pronúncia: algumas tomadas extras por palavra difícil.
+
+## O que funciona (e o que não)
+
+**Infraestrutura**
+- Limite do plano gratuito: 20 pedidos por minuto; o 429 não gera áudio e pode ser repetido. Espaçar ≥ 4,5 s.
+- Fixar `provider.only = ["fish-audio"]` e `allow_fallbacks: false`; conferir preço zero antes de cada pedido e o custo por ID depois (a consulta de cobrança pode dar 404 por alguns segundos).
+- O macOS não distingue maiúsculas nos nomes de pasta: dar nomes distintos às tomadas (`sciEnzie` e `scienzie` colidiram).
+- **Uma tomada por versículo** é melhor que tomadas longas: corrigir um erro custa um versículo; o alinhamento automático trabalha em janelas de até 30 s.
+
+**Instrução e texto**
+- Latim com a voz italiana e instrução italiana entre colchetes: boa pronúncia eclesiástica de base. A instrução não é lida.
+- Texto **sem acentos** (configuração inicial): a voz adivinha a tônica e erra em parte (*paradísi* → paRÁdisi, *cómedas* → coMÉdas).
+- Texto **com os acentos agudos do corpus**: em teste, *paradísi* acertou nas 4 tomadas e o *p* de *voluptátis* apareceu nas 8; falta a escuta.
+- Português (tradução isotópica) com a voz Narrador: transcrição automática sem erros de palavra.
+
+**Correções de pronúncia**
+- Marcadores de fonemas em IPA (`<|phoneme_start|>…<|phoneme_end|>`) passam pelo OpenRouter. Funcionaram para *cunctis*, *étiam* e às vezes *sciéntiæ*; falharam para *ecce* (“etke”), *Cete* e *vescéndum*. **IPA em todas as palavras estraga a voz** (muda de timbre, palavras erradas).
+- Quando a voz “decorou” a forma clássica, funciona **grafia italiana** só na entrada: *ecce* → “Èce”, *Cete* → “cete” (minúscula), *vescéndum* → “vescèndum”, *étiam* → “ezziam”. “Ciete” e “vesciendum” alongam o *i*; “Etce” alonga o *t*.
+- *mihi*, *nihil* → “miki”, “nikil” (escolha do usuário); o *h* inicial fica mudo.
+- A variação entre tomadas é grande: a mesma entrada acerta numa e erra na seguinte. Gerar 2–3 tomadas e escolher pela conferência automática.
+
+**Conferência automática (antes da escuta, não no lugar dela)**
+- Transcrição livre (Whisper): acha omissões e trocas, mas “corrige” a grafia latina e não percebe erros como o “eke”.
+- Reconhecedor de fonemas (wav2vec2 XLSR-53 espeak, direto em IPA): concorda com o ouvido nas consoantes; usar **janelas por palavra** (a janela do versículo inteiro mascarou *sciéntiæ*); a marca de alongamento indica onde caiu a tônica.
+- Altura da voz (pyin): saltos de mais de 12 semitons são defeito do sintetizador (*Adæ vero*, 18 semitons); entoação normal fica abaixo de ~10.
+- Volume: normalizar cada tomada para −24 LUFS com pico ≤ −1 dB; um pico isolado pode obrigar a regravar.
+
+**Divisão em unidades de respiração**
+- As pausas de ≥ 300 ms da voz caem todas em pontuação; servem de ponto de partida para as unidades.
+- Finais de unidade “interrompidos” (observação do usuário, 27/12): nenhum corta som (o som se apaga em até 80 ms, dentro da margem de 180 ms); a voz baixa o tom na maioria dos finais (mediana −2,7 semitons em ponto, vírgula ou dois-pontos), mas fica quase plana nos cortes sem pontuação (−1,0); 18 finais, em latim e português, caem onde não há pausa. Em teste: esmaecer o volume no fim, cortar as partes de tela onde houver pausa, e gravar unidades como frases independentes.
+- Aplicado na página: esmaecimento do volume nos últimos 140 ms de cada trecho (no iOS o volume não é controlável por página; ali o corte continua seco), e partes de tela cortadas, quando possível, onde a voz pausa (375 px: 30 de 70 cortes; 320 px: 44 de 129 — nos demais não há pausa dentro da unidade).
+- **Unidades gravadas sozinhas** (Gn 1,1–9, 25 pedidos gratuitos, mesma voz, instrução e texto): todas leram todas as palavras; o final desce mais que no recorte da leitura contínua na maioria das unidades (ex.: *In princípio … terram*: +0,1 → −3,0 semitons; *Dixit quoque Deus: Fiat firmaméntum…*: +0,9 → −4,3); a voz sai em média ~1 semitom mais aguda (103 × 96 Hz) e com menos variação entre unidades. Custo: os mesmos caracteres de texto, mas a instrução se repete por unidade (≈ 3,5 pedidos por versículo em vez de 1) — com a instrução atual, quase o triplo; com instrução curta, perto do mesmo. Aguardando escuta em `comparar-ipa/finais/` (recorte seco × esmaecido × gravada sozinha).
+
+## Pendentes para a fase gratuita
+
+- [ ] Escuta das tomadas com acentos (Gn 2,8–20); se aprovado, regravar Gn 1–2 com acentos.
+- [ ] Unidades gravadas como frases independentes × recorte da leitura contínua (finais, consistência da voz entre pedidos, custo).
+- [ ] Instrução curta ou nenhuma: efeito na pronúncia (economia de até 57 %).
+- [ ] Lista de grafias/IPA aprovadas reutilizável como dicionário de pronúncia (a etapa paga direto na Fish também aceita dicionários).

@@ -1,6 +1,6 @@
 # Aba “Ouvir” · Gênesis 1–2 em latim e em português
 
-Experimento local sobre o leitor de `fef4d0a`, na branch `experimento/audio-gn-1`. **Não faz parte do site público.** A aba **Ler** voltou a ser a do leitor principal; o áudio passou a ter aba própria, **Ouvir**, com o capítulo inteiro.
+Experimento local sobre o leitor de `fef4d0a`, na branch `experimento/audio-gn-1`. **Não faz parte do site público.** **Plano: testes no plano gratuito, sem publicar os áudios; publicação só na etapa paga, com a voz do usuário clonada** — termos, custos e tudo o que já se aprendeu em [APRENDIZADOS.md](APRENDIZADOS.md). A aba **Ler** voltou a ser a do leitor principal; o áudio passou a ter aba própria, **Ouvir**, com o capítulo inteiro.
 
 O português é uma **tradução isotópica própria**, não mais Matos Soares. Cada capítulo tem uma pasta (`gn-1/`, `gn-2/`, listadas em [capitulos.json](capitulos.json)) com a tradução (`isotopica.json`), os tempos (`latim.json`, `portugues.json`) e as correções de pronúncia (`pronuncia.json`). Por ser do projeto, tudo isso está no repositório. Só as gravações e a cópia montada ficam na pasta privada: as vozes comunitárias têm `licensed:false`, e o teste privado não autoriza publicação. Os arquivos da versão anterior com Matos Soares continuam só na pasta privada, fora de uso.
 
