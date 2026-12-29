@@ -4,6 +4,10 @@
 -- Usage: montar PRIVATE_DIR
 import Control.Monad (forM, forM_, unless, when, zipWithM_)
 import qualified Data.ByteString as B
+import Data.Function (on)
+import Data.List (groupBy)
+import LatineLege.Build.Corpus (Corpus(..), Book(..), Verse(..), tokenSurface)
+import LatineLege.Build.Inputs (loadProject, importProjectCorpus)
 import qualified Data.Text as T
 import qualified Data.Text.IO as T
 import LatineLege.Build.Hash (sha256)
@@ -69,13 +73,13 @@ isotopic doc = do
       _ -> Left "segmento: [posições, texto]"
     pure (n, T.words (T.unwords texts))
 
-chapter :: Int -> T.Text -> [(Int, [T.Text])]
-chapter n src = [ (read (T.unpack v), T.words t) | l <- T.lines src, [c, v, t] <- [T.splitOn "\t" l], c == T.pack (show n) ]
+chapter :: Int -> Book -> [(Int, [T.Text])]
+chapter n book = [(verseNumber v, map tokenSurface (verseTokens v)) | v <- bookVerses book, verseChapter v == n]
 
 -- One chapter: its files checked against the corpus, its two tracks against their hashes.
 data Chapter = Chapter { number :: Int, latinDoc :: Value, ptDoc :: Value, unitsDoc :: Value }
 
-loadChapter :: T.Text -> FilePath -> Value -> IO Chapter
+loadChapter :: Book -> FilePath -> Value -> IO Chapter
 loadChapter vulgate experiment entry = do
   n <- either fail pure (int =<< field "capitulo" entry)
   dir <- either fail pure (text =<< field "pasta" entry)
@@ -139,18 +143,32 @@ once marker replacement page = do
   unless (T.count marker page == 1) (fail ("Estrutura do leitor incompatível: " ++ T.unpack marker))
   pure (T.replace marker replacement page)
 
+-- One roll per actual chapter, in catalogue order. Include headings and
+-- bracketed words in the measure, exactly as in the reader's token inventory.
+shelves :: Corpus -> Value
+shelves (Corpus books) = Array (map shelf books)
+  where
+    num = Number . T.pack . show
+    shelf book = Object [("id", String (bookId book)), ("title", String (bookTitle book)),
+      ("rolls", Array [roll v vs | vs@(v:_) <- groupBy ((==) `on` verseChapter) (bookVerses book)])]
+    roll v vs = Object [("chapter", num (verseChapter v)), ("first", num (verseNumber v)),
+      ("verses", num (length vs)), ("words", num (sum (map (length . verseTokens) vs)))]
+
 main :: IO ()
 main = do
   setLocaleEncoding utf8
   hSetEncoding stdout utf8
   [input] <- getArgs
-  root <- canonicalizePath "."
+  (root, project, _) <- loadProject "."
   private <- canonicalizePath input
   let out = private </> "leitor"
       experiment = "pesquisa/audio-gn1"
       inside p = p == root || (T.pack root <> "/") `T.isPrefixOf` T.pack p
   when (inside private) (fail "Use uma pasta privada fora do projeto.")
-  vulgate <- T.readFile "corpus/vulgate/Genesis.txt"
+  (corpus, _, _) <- importProjectCorpus root project
+  vulgate <- case filter ((== "Genesis") . bookId) (corpusBooks corpus) of
+    [book] -> pure book
+    _ -> fail "Gênesis ausente no catálogo"
   list <- either fail pure . (array =<<) . parseJSON =<< T.readFile (experiment </> "capitulos.json")
   chapters <- mapM (loadChapter vulgate experiment) list
   page <- T.readFile "dist/haskell/index.html"
@@ -164,11 +182,15 @@ main = do
   createDirectory (out </> "escuta")
   forM_ files $ \(name, b) -> B.writeFile (out </> "escuta" </> name) b
   -- Version the parchment inside the stylesheet before hashing the stylesheet itself.
-  forM_ ["escuta.js", "velino.jpg"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
+  forM_ ["escuta.js", "estante.js", "velino.jpg", "nogueira.jpg"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
   grainHash <- sha256 <$> B.readFile (out </> "escuta/velino.jpg")
-  css <- once "velino.jpg" ("velino.jpg?v=" <> T.pack grainHash) =<< T.readFile (experiment </> "escuta.css")
+  woodHash <- sha256 <$> B.readFile (out </> "escuta/nogueira.jpg")
+  styles <- mapM (T.readFile . (experiment </>)) ["escuta.css", "estante.css"]
+  css <- once "velino.jpg" ("velino.jpg?v=" <> T.pack grainHash) (T.unlines styles)
+    >>= once "nogueira.jpg" ("nogueira.jpg?v=" <> T.pack woodHash)
   T.writeFile (out </> "escuta/escuta.css") css
   jsHash <- sha256 <$> B.readFile (out </> "escuta/escuta.js")
+  shelfHash <- sha256 <$> B.readFile (out </> "escuta/estante.js")
   cssHash <- sha256 <$> B.readFile (out </> "escuta/escuta.css")
   let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
@@ -176,7 +198,9 @@ main = do
       style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css?v=" <> T.pack cssHash <> "\">\n</head>"
       payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c), ("unidades", unitsDoc c)] | c <- chapters ]
       script = "<script id=\"escuta-capitulos\" type=\"application/json\">" <> jsJSON payload <> "</script>\n"
-        <> "<script src=\"escuta/escuta.js?v=" <> T.pack jsHash <> "\" defer></script>\n</body>"
+        <> "<script id=\"estante-livros\" type=\"application/json\">" <> jsJSON (shelves corpus) <> "</script>\n"
+        <> "<script src=\"escuta/escuta.js?v=" <> T.pack jsHash <> "\" defer></script>\n"
+        <> "<script src=\"escuta/estante.js?v=" <> T.pack shelfHash <> "\" defer></script>\n</body>"
   result <- once "data-view=\"reader\">Ler</button>" tab page
     >>= once "<section id=\"view-review\"" section
     >>= once "<main>" fallback

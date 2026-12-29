@@ -370,7 +370,9 @@
 
   // ---- chrome: chapter line with position, floating bar ----
   const nav = document.createElement('nav'); nav.className = 'ouvir-capitulos'; nav.setAttribute('aria-label', 'Capítulo');
-  nav.innerHTML = `<span>Gênesis</span> ${chapters.map(c => `<button type="button" data-capitulo="${c.capitulo}" aria-pressed="false" aria-label="Gênesis ${c.capitulo}">${c.capitulo}</button>`).join(' ')}<span class="ouvir-lugar" aria-live="polite"></span>`;
+  nav.innerHTML = `<button id="ouvir-estante" type="button" aria-haspopup="dialog" aria-controls="estante">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 20V4h20v16zM2 12h20M6 7v5m4-6v6m4-5 2 5m-9 3v5m4-6v6m5-5v5"/></svg>Estante</button>
+    <span class="ouvir-livro">Gênesis</span> ${chapters.map(c => `<button type="button" data-capitulo="${c.capitulo}" aria-pressed="false" aria-label="Gênesis ${c.capitulo}">${c.capitulo}</button>`).join(' ')}<span class="ouvir-lugar" aria-live="polite"></span>`;
   scroll.before(nav);
   const place = nav.querySelector('.ouvir-lugar');
   const credit = document.createElement('p'); credit.className = 'credito';
@@ -393,6 +395,7 @@
   view.append(bar);
   const play = $('ouvir-tocar');
 
+  $('ouvir-estante').addEventListener('click', () => { stopAll(); settle(); });
   play.onclick = toggle;
   $('ouvir-anterior').onclick = () => go(pos - 1, true);
   $('ouvir-seguinte').onclick = () => go(pos + 1, true);
@@ -435,13 +438,13 @@
   // Keyboard: ← → between units, space to play/pause when no control has the focus.
   document.addEventListener('keydown', e => {
     const t = e.target instanceof Element ? e.target : document.body;
-    if (view.hidden || e.altKey || e.ctrlKey || e.metaKey || t.closest('input,select,textarea')) return;
+    if (view.hidden || $('estante')?.open || e.altKey || e.ctrlKey || e.metaKey || t.closest('input,select,textarea')) return;
     if (e.key === 'ArrowRight' && !t.closest('[role=tab]')) { e.preventDefault(); go(pos + 1, true); }
     else if (e.key === 'ArrowLeft' && !t.closest('[role=tab]')) { e.preventDefault(); go(pos - 1, true); }
     else if (e.key === ' ' && !t.closest('button,a')) { e.preventDefault(); toggle(); }
   });
   new MutationObserver(() => {
-    if (view.hidden) { settle(); stopAll(); return; }
+    if (view.hidden) { $('estante')?.close(); settle(); stopAll(); return; }
     if (!ch.built) {
       try { host.dataset.ouvindo = lang; setChapter(ch); }
       catch (error) { host.textContent = `Escuta indisponível: dados divergentes (${error.message}).`; }

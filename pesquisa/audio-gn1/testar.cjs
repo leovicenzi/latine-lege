@@ -174,6 +174,78 @@ async function everyWord(browser) {
   console.log(`1280: ${total} palavras conferidas uma a uma, nos dois sentidos`);
 }
 
+// Derive every compartment independently from the TSV sources, not from the assembly.
+function inventory() {
+  const lines = f => fs.readFileSync(path.join(__dirname, '../..', f), 'utf8').trimEnd().split(/\r?\n/);
+  return lines('editorial/livros.tsv').map(line => {
+    const [id, title] = line.split('\t'), rolls = [];
+    for (const row of lines(`corpus/vulgate/${id}.txt`)) {
+      const [c, v, text] = row.split('\t');
+      if (rolls.at(-1)?.chapter !== +c) rolls.push({chapter:+c, first:+v, verses:0, words:0});
+      rolls.at(-1).verses++; rolls.at(-1).words += text.trim().split(/\s+/).length;
+    }
+    return {id, title, rolls};
+  });
+}
+async function library(browser, width, height) {
+  const {page, tap, errors} = await open(browser, width, height);
+  await tap('#tab-listen'); await tap('#ouvir-estante');
+  const books = inventory(), rolls = books.flatMap(b => b.rolls);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(document.getElementById('estante-livros').textContent)), books);
+  assert.deepEqual([books.length, rolls.length, rolls.reduce((n, r) => n + r.words, 0)], [73, 1334, 612431]);
+  const issues = await page.evaluate(() => {
+    const all = JSON.parse(document.getElementById('estante-livros').textContent), issues = [];
+    const select = document.querySelector('#estante-livro');
+    for (const b of all) {
+      select.value = b.id; select.dispatchEvent(new Event('change'));
+      const cells = [...document.querySelectorAll('#nichos button')];
+      if (cells.length !== b.rolls.length || document.querySelector('#estante-capitulo').length !== cells.length) issues.push(b.id);
+      const dialog = document.getElementById('estante');
+      if (dialog.scrollWidth > dialog.clientWidth || dialog.scrollHeight > dialog.clientHeight + 1) issues.push(`overflow: ${b.id}`);
+      cells.forEach((el, i) => {
+        const r = b.rolls[i], d = parseFloat(el.style.getPropertyValue('--diametro')) * 16;
+        const tube = el.querySelector('.guardado'), label = el.querySelector('.etiqueta');
+        if (Math.abs(d*d - 540 - 5.8*r.words) > .15 || el.scrollWidth > el.clientWidth + 1 || label.offsetWidth > el.clientWidth ||
+            tube.offsetHeight + label.offsetHeight > el.clientHeight || label.textContent !== String(r.chapter) ||
+            Boolean(tube.querySelector('i')) !== (b.id === 'Genesis' && r.chapter <= 2)) issues.push(`${b.id} ${r.chapter}`);
+      });
+    }
+    return issues;
+  });
+  assert.deepEqual(issues, []);
+  assert(await page.isDisabled('#livro-depois'));
+  await page.selectOption('#estante-livro', 'Psalmi');
+  await page.selectOption('#estante-capitulo', '118');
+  assert.match(await page.textContent('#estante-detalhe'), /176 versículos · 1\.801 palavras/);
+  assert(await page.isHidden('#estante-ouvir'));
+  const selected = '#nichos [aria-pressed=true]';
+  await page.focus(selected); await page.keyboard.press('ArrowRight');
+  assert.equal(await page.inputValue('#estante-capitulo'), '119');
+  await page.keyboard.press('ArrowDown'); assert(Number(await page.inputValue('#estante-capitulo')) > 119);
+  await page.keyboard.press('End'); assert.equal(await page.inputValue('#estante-capitulo'), '150');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ouvir-estante');
+  assert.match((await state(page)).lugar, /^1,1 · 1\/112/);
+  await tap('#ouvir-estante');
+  assert.equal(await page.inputValue('#estante-capitulo'), '150', 'lembra a escolha na sessão');
+  await tap('#livro-depois'); assert.equal(await page.inputValue('#estante-capitulo'), '1');
+  await tap('#livro-antes'); assert.equal(await page.inputValue('#estante-livro'), 'Psalmi');
+  await page.selectOption('#estante-livro', 'Machabæorum 1');
+  await page.selectOption('#estante-capitulo', '5'); await tap('#estante-ler');
+  await page.waitForFunction(() => document.getElementById('chapter-title').textContent === '1 Macabeus · 5');
+  await page.waitForSelector('#view-reader:not([hidden])');
+  await tap('#tab-listen'); await tap('#ouvir-estante');
+  await page.selectOption('#estante-livro', 'Genesis');
+  await tap('#nichos button:nth-child(2)'); await tap('#estante-ouvir');
+  await page.waitForFunction(() => tracks.length === 4 && !tracks[2].paused);
+  assert.match((await state(page)).lugar, /^2,1 · 1\/83/);
+  await tap('#ouvir-estante'); await idle(page);
+  assert.equal(await page.inputValue('#estante-capitulo'), '2');
+  await tap('#estante-fechar'); assert(await page.isHidden('#estante'));
+  assert.deepEqual(errors, []); await page.close();
+  console.log(`${width}×${height}: estante, 73 livros e 1.334 nichos, medidas, teclado, Ler e Ouvir: OK`);
+}
+
 // Inspect a turn at a fixed animation time, independent of the machine's frame rate.
 async function winding(browser) {
   const {page, tap, errors} = await open(browser, 1280, 900);
@@ -327,6 +399,7 @@ async function playing(browser, width, height) {
 (async () => {
   const browser = await chromium.launch();
   try {
+    await Promise.all([library(browser, 320, 568), library(browser, 568, 320), library(browser, 1280, 900)]);
     await winding(browser);
     await Promise.all([everyWord(browser), oneLine(browser, 320, 568), oneLine(browser, 375, 812), oneLine(browser, 1280, 900)]);
     await Promise.all([playing(browser, 320, 568), playing(browser, 375, 812), playing(browser, 1280, 900)]);

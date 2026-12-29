@@ -14,6 +14,15 @@ Segue `.pi/skills/traducao-isotopica` (Gn 1: 538 palavras latinas; Gn 2: 426): u
 - Fica “dia um”, “dia segundo”, “dia terceiro”: o latim diz *dies unus* (cardinal) e põe o número depois.
 - Para 1,1–7 partiu-se das glosas das lições, ajustadas para a leitura em voz alta (por exemplo, *In* → “No” em vez de “em (o)”). Não substitui as lições, a leitura própria da aba **Ler** nem Matos Soares; é texto experimental para a escuta e deve ser revisto antes de ir para `editorial/`.
 
+## Estante de pergaminhos
+
+**Ouvir → Estante** abre um livro por vez, com um nicho numerado por capítulo. Escolha o livro pelo nome ou pelas setas. Toque num rolo ou escolha o número em **Capítulo** para conferir quantos versículos e palavras ele contém. **Ler** abre o primeiro versículo na aba de leitura. O selo vermelho identifica as gravações disponíveis (Gn 1 e 2); só nesses capítulos aparece também **Ouvir**, que inicia ou retoma a escuta. Abrir a estante pausa a voz. Fechar não troca o trecho em escuta.
+
+- No teclado, Tab entra na prateleira pelo rolo escolhido. As setas percorrem os nichos; ↑ e ↓ buscam o centro mais próximo na fileira vizinha. Home e End selecionam as extremidades. Escape fecha a estante. A posição fica só na memória da página.
+- [Montar.hs](Montar.hs) usa o importador do leitor e calcula o inventário dos 73 livros na montagem privada. São 1.334 capítulos e 612.431 palavras gráficas, inclusive títulos e palavras entre colchetes. O inventário não contém cópias dos textos nem exige carregar todos os livros no navegador.
+- A área de papel enrolado cresce com a contagem de palavras, não com a quantidade de versículos. O diâmetro inclui uma haste de tamanho fixo: `√(540 + 5,8 × palavras)` em unidades de 1/16 rem, com a mesma redução para todos os rolos em telas estreitas. É uma escala visual de comparação, não uma medida histórica. Cada nicho reserva espaço para o seu rolo e a altura de cada prateleira acompanha o maior da fileira. A textura de [nogueira](nogueira.jpg) é original, gerada com veios e nós procedurais.
+- [testar.cjs](testar.cjs) reconta os capítulos diretamente nos arquivos TSV, compara todos os nichos e testa teclado, toque, seleção e abertura nas duas abas, inclusive referências com espaços e ligaturas.
+
 ## A página: uma unidade de respiração por vez
 
 Em vez do capítulo corrido, a aba mostra **uma unidade de respiração** — grande, com latim e português alinhados palavra a palavra — e, **bem apagadas**, a anterior e a seguinte, para dar contexto. Quem ouve latim lê o português em destaque, e vice-versa.
@@ -83,7 +92,7 @@ Mesmo processo, já com as ferramentas acima: tradução isotópica, latim em um
 
 ## Reconstruir sem chamadas externas
 
-Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha as faixas declaradas em cada `latim.json`/`portugues.json` (`gn1-latim-v2.wav`, `gn1-isotopica.wav`, `gn2-latim.wav`, `gn2-isotopica.wav`), exatas, sem `leitor/`:
+Depois de uma construção Haskell limpa, com uma pasta privada fora do repositório que contenha as faixas declaradas em cada `latim.json`/`portugues.json` (`gn1-latim-un.wav`, `gn1-isotopica-un.wav`, `gn2-latim-un.wav`, `gn2-isotopica-un.wav`), exatas, sem `leitor/`:
 
 ```sh
 sh scripts/construir_haskell.sh build

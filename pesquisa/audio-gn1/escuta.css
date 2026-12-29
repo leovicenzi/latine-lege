@@ -19,9 +19,9 @@
     background:radial-gradient(ellipse at 50% 46%,#533724,transparent 72%) fixed,var(--paper);
   }
 }
-#view-listen { padding-bottom:8.5rem; }
+#view-listen { padding-bottom:8.5rem; --grain:url('velino.jpg'); }
 .ouvir-capitulos { max-width:60rem; margin:.6rem auto; display:flex; align-items:center; gap:.2rem; font:.88rem system-ui,sans-serif; color:var(--muted); }
-.ouvir-capitulos > span:first-child { margin-right:.25rem; font:small-caps 1.22rem Georgia,serif; letter-spacing:.06em; color:var(--green); }
+.ouvir-livro { margin-right:.25rem; font:small-caps 1.22rem Georgia,serif; letter-spacing:.06em; color:var(--green); }
 .ouvir-capitulos button { min-width:2.75rem; min-height:2.75rem; padding:0; border-radius:50%; background:transparent; color:var(--muted); font:1.1rem Georgia,serif; }
 .ouvir-capitulos button:hover { color:var(--green); }
 .ouvir-capitulos button[aria-pressed=true] { color:var(--ink); border-color:var(--line); background:var(--verse); box-shadow:inset 0 0 0 3px var(--paper); font-weight:600; }
@@ -30,7 +30,7 @@
 /* A continuous sheet passes behind two stationary axes. The moving layers
    overscan by at least one line pitch so that neither edge can flash through. */
 .pergaminho {
-  --grain:url('velino.jpg'); --axis:clamp(1rem,3.35svh,1.95rem);
+  --axis:clamp(1rem,3.35svh,1.95rem);
   --edge:2.3rem; --tip:clamp(1rem,calc(50vw - 32.5rem),3.4rem);
   --ink:#2c170c; --muted:#5a381e; --green:#882617; --marca:#e8ae3c91;
   position:relative; isolation:isolate; max-width:60rem; margin:auto;
@@ -130,7 +130,7 @@
 @media (max-width:520px) {
   .pergaminho { height:clamp(15rem,calc(100svh - 23rem - env(safe-area-inset-bottom)),36rem); --axis:clamp(.9rem,2.9svh,1.45rem); }
   .ouvir-capitulos { margin:.25rem auto; gap:0; font-size:.79rem; }
-  .ouvir-capitulos > span:first-child { font-size:1.02rem; letter-spacing:.025em; }
+  .ouvir-livro { display:none; }
   .unidade.atual { --big:calc(1.4rem * var(--fit,1)); --small:calc(.9rem * var(--fit,1)); }
   .unidade.contexto { --big:calc(.92rem * var(--fit,1)); --small:calc(.66rem * var(--fit,1)); }
   .ouvir-barra { gap:.2rem; padding:.32rem .5rem; width:19rem; bottom:max(.5rem,env(safe-area-inset-bottom)); }
