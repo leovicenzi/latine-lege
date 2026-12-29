@@ -49,10 +49,25 @@
 - **Gravação por unidade (adotada, 27/12).** As 195 unidades de Gn 1–2 gravadas uma a uma, em latim e em português (mesma voz, instrução e texto; correções aprovadas aplicadas por unidade), unidas numa faixa por capítulo com 0,25 s de silêncio — a página toca cada unidade inteira, com o final natural. Conferência automática por unidade, regravação das sinalizadas (até duas rodadas) e escolha da tomada com menos suspeitas: latim 38 unidades sinalizadas na 1ª passagem, 5 restam (todas “tônica suspeita”, o critério menos confiável, e um *p* em *voluptátis*), listadas em `gn-*/pronuncia.json` como “a ouvir”; português, só falsos alarmes de transcrição (“Dia 2º”) e um salto de altura, regravado. Lida sozinha, a unidade pausa mais nas vírgulas: nas telas estreitas, mais partes de tela caem em pausas (375 px: 42 de 70; 320 px: 62 de 129).
 - O que resolveu nas regravações: **o acento do corpus** na palavra (tônica, e o *p* de *-pt-*: *séptimo*, *óptimum*, *voluptátis* na maioria); grafias italianas *celi* (*cæli*), *animanzia* (*animántia*, [ts]); IPA para *Gehon* ([dʒ]) e *sumpta* (*p*). *lignum* ([ɲ]) acertou só com nova tomada.
 
+**Instrução curta (teste de 27/12, Gn 3,1–5).** 18 unidades provisórias (cortes na pontuação, ainda sem pausas de gravação), 4 variantes × 2 tomadas = 144 pedidos gratuitos; mesma voz e texto sem acentos.
+
+| Variante | Instrução | Caracteres | Tomadas limpas | Custo pago (36 tomadas) | Velocidade |
+|---|---|---:|---:|---:|---:|
+| A | a atual, completa, em italiano | 240 | 30/36 | US$ 0,146 | 3,93 sílabas/s |
+| B | “[Latino ecclesiastico, pronuncia romana: c e g dolci davanti a e, i.]” | 70 | 29/36 | US$ 0,054 | 3,93 |
+| C | “[Latino ecclesiastico.]” | 24 | 30/36 | US$ 0,029 | 4,06 |
+| D | nenhuma | 0 | 29/36 | US$ 0,017 | 4,15 |
+
+- **B leu a própria instrução em voz alta** numa tomada (“c e g dolci davanti a e, i…”) e teve o pior salto de altura (29 semitons): **instruções que descrevem letras e sons podem ser lidas** — evitar.
+- **O *sc* antes de *e/i* depende da instrução completa**: *véscimur* deu [ʃ] numa tomada de A e [k] (“véskimur”) nas duas tomadas de B, C e D. Sem a instrução completa, corrigir *sc* por palavra (a testar: grafia italiana ou IPA).
+- O restante é equivalente: as mesmas tônicas suspeitas em todas (*fécerat*, *éritis*), *lignum* sem [ɲ] ocasional em A e C. Sem instrução a leitura é ~6 % mais rápida (a instrução pede calma; a página já tem 0,8×).
+- Hipótese de trabalho para a etapa paga: **instrução mínima (C) ou nenhuma (D) + dicionário de correções por palavra** — 80–89 % mais barato que A. Falta a escuta: estilo, naturalidade e “italiano eclesiástico” não são medidos pela conferência automática (`comparar-ipa/instrucao/`).
+
 ## Pendentes para a fase gratuita
 
 - [ ] Escuta das tomadas com acentos (Gn 2,8–20); se aprovado, regravar Gn 1–2 com acentos.
 - [x] Unidades gravadas como frases independentes × recorte da leitura contínua → **adotada a gravação por unidade**.
 - [ ] Escutar as 5 unidades marcadas “a ouvir” em `gn-*/pronuncia.json`.
-- [ ] **Instrução curta ou nenhuma**: efeito na pronúncia (com unidades, economia de até 85 %).
+- [x] Instrução curta ou nenhuma: medida (acima); **falta a escuta**.
+- [ ] Corrigir *sc* + *e/i* por palavra com instrução mínima (*véscimur*, *sciéntes*, *Scit*).
 - [ ] Lista de grafias/IPA aprovadas reutilizável como dicionário de pronúncia (a etapa paga direto na Fish também aceita dicionários).
