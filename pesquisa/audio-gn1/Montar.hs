@@ -163,10 +163,13 @@ main = do
         ,"docs/ETIMOLOGIA-GN-1-1-2.md", "docs/PROVENIENCIA.md", "corpus/vulgate"] (copyPublic out)
   createDirectory (out </> "escuta")
   forM_ files $ \(name, b) -> B.writeFile (out </> "escuta" </> name) b
-  forM_ ["escuta.js", "escuta.css"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
-  -- Content-addressed URLs, as in the main reader: a new version is never served from cache.
-  jsHash <- sha256 <$> B.readFile (experiment </> "escuta.js")
-  cssHash <- sha256 <$> B.readFile (experiment </> "escuta.css")
+  -- Version the parchment inside the stylesheet before hashing the stylesheet itself.
+  forM_ ["escuta.js", "velino.jpg"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
+  grainHash <- sha256 <$> B.readFile (out </> "escuta/velino.jpg")
+  css <- once "velino.jpg" ("velino.jpg?v=" <> T.pack grainHash) =<< T.readFile (experiment </> "escuta.css")
+  T.writeFile (out </> "escuta/escuta.css") css
+  jsHash <- sha256 <$> B.readFile (out </> "escuta/escuta.js")
+  cssHash <- sha256 <$> B.readFile (out </> "escuta/escuta.css")
   let tab = "data-view=\"reader\">Ler</button>\n  <button id=\"tab-listen\" role=\"tab\" aria-selected=\"false\" aria-controls=\"view-listen\" data-view=\"listen\" tabindex=\"-1\">Ouvir</button>"
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
       fallback = "<main>\n<noscript><p>Ouvir Gênesis: " <> T.intercalate " · " [ "capítulo " <> T.pack (show (number c)) <> " <a href=\"escuta/" <> T.pack la <> "\">em latim</a>, <a href=\"escuta/" <> T.pack pt <> "\">em português</a>" | (c, [(la, _), (pt, _)]) <- zip chapters (pairs files) ] <> "</p></noscript>"

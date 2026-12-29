@@ -125,6 +125,11 @@ async function oneLine(browser, width, height) {
       if (c.n === 1 && key === 'pt') await tap('[data-capitulo="1"]');
       const steps = await walk(page, tap, c.n === 1 && key === 'la' ? 1 : c.n);
       extra.push(checkSteps(c, steps, `${width} ${key} Gn ${c.n}`, key));
+      await page.waitForSelector('.saindo', {state:'detached'});
+      assert(await page.evaluate(() => {
+        const rolls = [...document.querySelectorAll('.volta')].map(el => el.getBoundingClientRect().height);
+        return rolls[0] > rolls[1] && document.querySelectorAll('#ouvir > *').length === 3;
+      }), 'no fim do capítulo o papel se acumula no rolo superior');
     }
   }
   assert.deepEqual(errors, []);
@@ -169,6 +174,45 @@ async function everyWord(browser) {
   console.log(`1280: ${total} palavras conferidas uma a uma, nos dois sentidos`);
 }
 
+// Inspect a turn at a fixed animation time, independent of the machine's frame rate.
+async function winding(browser) {
+  const {page, tap, errors} = await open(browser, 1280, 900);
+  await tap('#tab-listen'); await page.waitForSelector('.unidade.atual');
+  const heights = () => page.evaluate(() => [...document.querySelectorAll('.volta')].map(e => e.getBoundingClientRect().height));
+  const initial = await heights();
+  assert(initial[0] < initial[1]);
+  for (const direction of [1, -1]) {
+    const motion = await page.evaluate(d => {
+      const root = document.querySelector('.pergaminho');
+      const offset = selector => new DOMMatrixReadOnly(getComputedStyle(root.querySelector(selector)).transform).m42;
+      document.querySelector(d > 0 ? '#ouvir-seguinte' : '#ouvir-anterior').click();
+      for (const a of root.getAnimations({subtree:true})) { a.pause(); a.currentTime = a.effect.getTiming().duration * .3; }
+      return ['.atual', '.pautas i', '.folha .fibra', '.superior .fibra', '.inferior .fibra'].map(offset);
+    }, direction);
+    const [ink, lines, sheet, upper, lower] = motion;
+    assert(ink * direction > 0 && upper * direction < 0 && lower * direction < 0, 'sentido de enrolamento');
+    assert(Math.abs(sheet - ink) < 1 && Math.abs(lines - ink) < 1, 'a escrita e as vinhetas acompanham o papel');
+    await page.evaluate(() => document.querySelector('.pergaminho').getAnimations({subtree:true}).forEach(a => a.finish()));
+    await page.waitForSelector('.saindo', {state:'detached'});
+    const h = await heights();
+    if (direction > 0) assert(h[0] > initial[0] && h[1] < initial[1]);
+    else assert.deepEqual(h, initial);
+  }
+  await page.evaluate(() => {
+    for (const id of ['seguinte','seguinte','anterior','seguinte']) document.getElementById('ouvir-' + id).click();
+  });
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForSelector('.saindo', {state:'detached'});
+  assert.match((await state(page)).lugar, /· 3\/112$/);
+  assert.deepEqual(await page.evaluate(() => {
+    document.querySelector('#ouvir-anterior').click();
+    return [document.querySelector('#ouvir').children.length, document.querySelector('.pergaminho').getAnimations({subtree:true}).length];
+  }), [3, 0], 'três posições sem animação com movimento reduzido');
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log('Pergaminho: avanço, volta, espessuras, escrita solidária ao papel, inversão rápida e movimento reduzido: OK');
+}
+
 // The whole current unit sits between the tabs and the floating bar.
 const visible = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => {
   const cur = document.querySelector('.unidade.atual').getBoundingClientRect();
@@ -185,12 +229,15 @@ async function playing(browser, width, height) {
   const look = await page.evaluate(() => {
     const r = s => document.querySelector(s).getBoundingClientRect(), bar = r('.ouvir-barra'), cur = r('.unidade.atual');
     const rows = [...document.querySelectorAll('.unidade.atual .u')].map(u => [...u.children].map(x => x.getBoundingClientRect()).sort((x, y) => x.top - y.top));
+    const sheet = r('.pergaminho');
     return {overflow: document.documentElement.scrollWidth > innerWidth, curTop: cur.top, curBottom: cur.bottom, barTop: bar.top,
+      scrollVisible: sheet.top >= r('#main-tabs').bottom && sheet.bottom < bar.top,
+      rollers: [...document.querySelectorAll('.rolo')].every(e => e.getAttribute('aria-hidden') === 'true'),
       barInside: bar.left >= 0 && bar.right <= innerWidth && bar.bottom <= innerHeight,
       faint: [...document.querySelectorAll('.unidade.contexto')].map(e => Number(getComputedStyle(e).opacity)),
       aligned: rows.every(([a, b]) => Math.abs(a.left - b.left) < 1.5 && Math.abs(b.top - a.bottom) < 5)};
   });
-  assert(!look.overflow && look.barInside && look.aligned, JSON.stringify(look));
+  assert(!look.overflow && look.barInside && look.aligned && look.scrollVisible && look.rollers, JSON.stringify(look));
   assert(look.curTop > 0 && look.curBottom < look.barTop, `unidade visível acima da barra ${JSON.stringify(look)}`);
   assert(look.faint.every(o => o < 0.5), 'vizinhas apagadas');
   // ▶ plays the step and stops at its end, waiting.
@@ -280,6 +327,7 @@ async function playing(browser, width, height) {
 (async () => {
   const browser = await chromium.launch();
   try {
+    await winding(browser);
     await Promise.all([everyWord(browser), oneLine(browser, 320, 568), oneLine(browser, 375, 812), oneLine(browser, 1280, 900)]);
     await Promise.all([playing(browser, 320, 568), playing(browser, 375, 812), playing(browser, 1280, 900)]);
     const plain = await browser.newPage({javaScriptEnabled: false}); await plain.goto(url.href);

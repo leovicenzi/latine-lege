@@ -161,13 +161,84 @@
     }
     return out;
   }
-  function render() {
+  // The two drums are fixed in space. The grain passes behind them, with the
+  // writing; on the visible face of each drum the paper travels the other way.
+  const scroll = document.createElement('div'); scroll.className = 'pergaminho';
+  const drum = side => `<div class="rolo ${side}" aria-hidden="true">
+    <i class="haste"></i><div class="volta"><i class="fibra"></i></div><i class="haste"></i></div>`;
+  scroll.innerHTML = `<div class="folha" aria-hidden="true"><i class="fibra"></i></div>
+    <div class="pautas" aria-hidden="true"><i></i></div>${drum('superior')}${drum('inferior')}`;
+  host.replaceWith(scroll); scroll.append(host);
+  const drums = [...scroll.querySelectorAll('.volta')];
+  const grain = [...scroll.querySelectorAll('.fibra')];
+  const dividers = scroll.querySelector('.pautas i');
+  const turn = {duration: 490, easing: 'cubic-bezier(.25,.08,.2,1)'};
+  function settle() {
+    for (const a of scroll.getAnimations({subtree: true})) a.cancel();
+    host.querySelector('.saindo')?.remove();
+  }
+  reduced.addEventListener('change', () => { if (reduced.matches) settle(); });
+
+  // Measure the ink, not the full-width click target. A line moving to or from
+  // the centre keeps its place even when the two fitted font sizes differ.
+  function ink(line) {
+    const left = line.firstElementChild.getBoundingClientRect(), right = line.lastElementChild.getBoundingClientRect();
+    return {width: right.right - left.left, height: right.height, opacity: getComputedStyle(line).opacity};
+  }
+  function capture(direction) {
+    // Reverse mid-turn from the visible position rather than jumping to the end.
+    const pitch = host.getBoundingClientRect().height / 3;
+    const matrix = getComputedStyle(dividers).transform;
+    const shift = matrix === 'none' ? 0 : new DOMMatrixReadOnly(matrix).m42 / pitch;
+    // On repeated taps, bound the travel by the extra grain beyond the clip.
+    const travel = direction * Math.max(.01, Math.min(1.45, 1 + direction * shift));
+    const lines = new Map([...host.children].map(line => [line.dataset.n, ink(line)]));
+    return {travel, lines, tail: host.children[direction > 0 ? 0 : 2]};
+  }
+  function wind(previous) {
+    const pitch = host.getBoundingClientRect().height / 3;
+    const progress = pos / Math.max(1, ch.steps.length - 1);
+    drums.forEach((drum, i) => {
+      const from = drum.style.transform;
+      // Cross-sectional area, rather than radius, grows with the amount wound.
+      drum.style.transform = `scaleY(${Math.sqrt(.30 + .70 * (i ? 1 - progress : progress))})`;
+      if (previous) drum.animate([{transform: from}, {transform: drum.style.transform}], turn);
+    });
+    grain.forEach((layer, i) => {
+      const offset = i ? 72 : -pitch;
+      layer.style.backgroundPositionY = `${pos * offset}px`;
+      if (previous) layer.animate([{transform: `translateY(${-previous.travel * offset}px)`}, {transform: 'none'}], turn);
+    });
+    if (!previous) return;
+    const {travel, lines, tail} = previous;
+    const shift = `translateY(${travel * pitch}px)`;
+    dividers.animate([{transform: shift}, {transform: 'none'}], turn);
+    for (const row of host.children) {
+      const old = lines.get(row.dataset.n), now = ink(row);
+      const scale = old ? `scale(${old.width / now.width},${old.height / now.height})` : 'scaleY(.12)';
+      row.animate([{transform: `${shift} ${scale}`, opacity: old?.opacity ?? 0}, {transform: 'none', opacity: now.opacity}], turn);
+    }
+    // The outgoing context curls away behind the spindle. It carries neither
+    // playback cues nor click targets, and is discarded even on rapid reversals.
+    const end = `translateY(-50%) translateY(${-Math.sign(travel) * pitch}px)`;
+    tail.className = 'unidade contexto saindo';
+    tail.style.top = travel > 0 ? '16.6667%' : '83.3333%';
+    host.append(tail);
+    tail.animate([{transform: `${end} ${shift}`, opacity: lines.get(tail.dataset.n).opacity},
+      {transform: `${end} scaleY(.12)`, opacity: 0}], turn).onfinish = () => tail.remove();
+  }
+  function render(direction = 0) {
+    const previous = direction ? capture(direction) : null;
+    settle();
     cues = {la: [], pt: []}; current = -1;
     const u = ch.steps[pos], total = ch.units.length;
     const before = pos > 0 ? renderUnit(ch.steps[pos - 1], pos - 1, 'contexto anterior') : document.createElement('div');
     const after = pos + 1 < ch.steps.length ? renderUnit(ch.steps[pos + 1], pos + 1, 'contexto seguinte') : document.createElement('div');
     before.classList.add('contexto', 'anterior'); after.classList.add('contexto', 'seguinte');
-    before.setAttribute('aria-hidden', 'true'); after.setAttribute('aria-hidden', 'true');
+    for (const line of [before, after]) {
+      line.setAttribute('aria-hidden', 'true');
+      if (!line.hasChildNodes()) line.innerHTML = '<i class="florao"></i>';
+    }
     const main = renderUnit(u, pos, 'atual');
     const part = u.parts > 1 ? ` · ${u.part + 1}/${u.parts}` : '';
     main.setAttribute('aria-label', `Gênesis ${ch.capitulo},${u.v}, unidade ${u.unit + 1} de ${total}${u.parts > 1 ? `, parte ${u.part + 1} de ${u.parts}` : ''}`);
@@ -184,19 +255,23 @@
     for (const ctx of [before, after]) if (ctx.childNodes.length) {
       ctx.style.setProperty('--fit', Math.max(0.45, Math.min(1, host.clientWidth / ctx.scrollWidth)));
     }
+    wind(previous);
     place.textContent = `${ch.capitulo},${u.v} · ${u.unit + 1}/${total}${part}`;
     requestAnimationFrame(reveal);
     $('ouvir-anterior').disabled = pos === 0;
     $('ouvir-seguinte').disabled = pos === ch.steps.length - 1;
   }
 
-  // Keep the whole current unit between the tabs and the floating bar (small screens).
+  // Use the stationary frame, never the travelling ink, to decide whether
+  // to scroll the page. On short screens the header can scroll off first.
   function reveal() {
-    const main = host.querySelector('.unidade.atual'); if (!main || view.hidden) return;
-    const r = main.getBoundingClientRect(), barTop = bar.getBoundingClientRect().top - 12;
-    const top = ($('main-tabs')?.getBoundingClientRect().bottom ?? 0) + 8;
-    if (r.bottom > barTop) window.scrollBy({top: Math.min(r.bottom - barTop, r.top - top), behavior: 'auto'});
-    else if (r.top < top) window.scrollBy({top: r.top - top, behavior: 'auto'});
+    if (view.hidden) return;
+    const barTop = bar.getBoundingClientRect().top - 8;
+    const tabs = $('main-tabs').getBoundingClientRect();
+    const sheet = scroll.getBoundingClientRect();
+    const r = sheet.height <= barTop - tabs.height - 6 ? sheet : host.getBoundingClientRect();
+    if (r.bottom > barTop) window.scrollBy({top: Math.min(r.bottom - barTop, r.top - tabs.height - 6), behavior: 'auto'});
+    else if (r.top < tabs.bottom + 6) window.scrollBy({top: r.top - tabs.bottom - 6, behavior: 'auto'});
   }
 
   // ---- highlight of the speaking language within the current unit ----
@@ -265,7 +340,8 @@
   }
   function go(n, autoplay) {
     if (n < 0 || n >= ch.steps.length) return;
-    stopAll(); speaking = null; pos = n; render(); showPlaying(false);
+    const direction = autoplay && !reduced.matches && Math.abs(n - pos) === 1 ? n - pos : 0;
+    stopAll(); speaking = null; pos = n; render(direction); showPlaying(false);
     if (autoplay) playUnit();
   }
   function toggle() {
@@ -295,11 +371,11 @@
   // ---- chrome: chapter line with position, floating bar ----
   const nav = document.createElement('nav'); nav.className = 'ouvir-capitulos'; nav.setAttribute('aria-label', 'Capítulo');
   nav.innerHTML = `<span>Gênesis</span> ${chapters.map(c => `<button type="button" data-capitulo="${c.capitulo}" aria-pressed="false" aria-label="Gênesis ${c.capitulo}">${c.capitulo}</button>`).join(' ')}<span class="ouvir-lugar" aria-live="polite"></span>`;
-  host.before(nav);
+  scroll.before(nav);
   const place = nav.querySelector('.ouvir-lugar');
   const credit = document.createElement('p'); credit.className = 'credito';
   credit.textContent = 'Vulgata · tradução isotópica própria: entre parênteses, o que o português acrescenta';
-  host.after(credit);
+  scroll.after(credit);
   const bar = document.createElement('div'); bar.className = 'ouvir-barra';
   bar.innerHTML = `<span class="ouvir-passos">
       <button type="button" id="ouvir-anterior" aria-label="Unidade anterior">‹</button>
@@ -365,7 +441,7 @@
     else if (e.key === ' ' && !t.closest('button,a')) { e.preventDefault(); toggle(); }
   });
   new MutationObserver(() => {
-    if (view.hidden) { stopAll(); return; }
+    if (view.hidden) { settle(); stopAll(); return; }
     if (!ch.built) {
       try { host.dataset.ouvindo = lang; setChapter(ch); }
       catch (error) { host.textContent = `Escuta indisponível: dados divergentes (${error.message}).`; }
