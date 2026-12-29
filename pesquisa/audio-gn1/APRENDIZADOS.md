@@ -12,7 +12,8 @@
 - Preço consultado: variante paga de `fish-audio/s3-pro` US$ 15 por milhão de caracteres de entrada (`prompt 0.000015`); variante `:free` a zero. Reconfirmar antes de gastar.
 - Até 27/12/2026: 214 pedidos, 70.465 caracteres → **US$ 1,06** se fossem pagos.
 - **57 % desses caracteres são a instrução entre colchetes** repetida em cada pedido (≈ 260 caracteres). Sem ela, seriam US$ 0,45. Testar instrução curta ou nenhuma (pendente).
-- Gn 1–2 completos, uma tomada por versículo nas duas línguas: ≈ 112 pedidos. Correções de pronúncia: algumas tomadas extras por palavra difícil.
+- **Gravando por unidade de respiração** (decisão de 27/12, abaixo): 433 pedidos (390 unidades + 43 regravações), 93.332 caracteres → **US$ 1,40** se pagos; **85 % é instrução** — sem ela, US$ 0,21. Encurtar a instrução passa a ser o teste de maior retorno.
+- Gn 1–2 completos, uma tomada por versículo nas duas línguas: ≈ 112 pedidos; por unidade de respiração: 390 pedidos (Gn 1: 112 + 112; Gn 2: 83 + 83). Correções: ≈ 11 % de regravações (43).
 
 ## O que funciona (e o que não)
 
@@ -44,11 +45,14 @@
 - As pausas de ≥ 300 ms da voz caem todas em pontuação; servem de ponto de partida para as unidades.
 - Finais de unidade “interrompidos” (observação do usuário, 27/12): nenhum corta som (o som se apaga em até 80 ms, dentro da margem de 180 ms); a voz baixa o tom na maioria dos finais (mediana −2,7 semitons em ponto, vírgula ou dois-pontos), mas fica quase plana nos cortes sem pontuação (−1,0); 18 finais, em latim e português, caem onde não há pausa. Em teste: esmaecer o volume no fim, cortar as partes de tela onde houver pausa, e gravar unidades como frases independentes.
 - Aplicado na página: esmaecimento do volume nos últimos 140 ms de cada trecho (no iOS o volume não é controlável por página; ali o corte continua seco), e partes de tela cortadas, quando possível, onde a voz pausa (375 px: 30 de 70 cortes; 320 px: 44 de 129 — nos demais não há pausa dentro da unidade).
-- **Unidades gravadas sozinhas** (Gn 1,1–9, 25 pedidos gratuitos, mesma voz, instrução e texto): todas leram todas as palavras; o final desce mais que no recorte da leitura contínua na maioria das unidades (ex.: *In princípio … terram*: +0,1 → −3,0 semitons; *Dixit quoque Deus: Fiat firmaméntum…*: +0,9 → −4,3); a voz sai em média ~1 semitom mais aguda (103 × 96 Hz) e com menos variação entre unidades. Custo: os mesmos caracteres de texto, mas a instrução se repete por unidade (≈ 3,5 pedidos por versículo em vez de 1) — com a instrução atual, quase o triplo; com instrução curta, perto do mesmo. Aguardando escuta em `comparar-ipa/finais/` (recorte seco × esmaecido × gravada sozinha).
+- **Unidades gravadas sozinhas** (Gn 1,1–9, 25 pedidos gratuitos, mesma voz, instrução e texto): todas leram todas as palavras; o final desce mais que no recorte da leitura contínua na maioria das unidades (ex.: *In princípio … terram*: +0,1 → −3,0 semitons; *Dixit quoque Deus: Fiat firmaméntum…*: +0,9 → −4,3); a voz sai em média ~1 semitom mais aguda (103 × 96 Hz) e com menos variação entre unidades. Custo: os mesmos caracteres de texto, mas a instrução se repete por unidade (≈ 3,5 pedidos por versículo em vez de 1) — com a instrução atual, quase o triplo; com instrução curta, perto do mesmo. Escuta do usuário (27/12): o esmaecimento não resolve todos os casos; **a unidade gravada sozinha é melhor → adotada**.
+- **Gravação por unidade (adotada, 27/12).** As 195 unidades de Gn 1–2 gravadas uma a uma, em latim e em português (mesma voz, instrução e texto; correções aprovadas aplicadas por unidade), unidas numa faixa por capítulo com 0,25 s de silêncio — a página toca cada unidade inteira, com o final natural. Conferência automática por unidade, regravação das sinalizadas (até duas rodadas) e escolha da tomada com menos suspeitas: latim 38 unidades sinalizadas na 1ª passagem, 5 restam (todas “tônica suspeita”, o critério menos confiável, e um *p* em *voluptátis*), listadas em `gn-*/pronuncia.json` como “a ouvir”; português, só falsos alarmes de transcrição (“Dia 2º”) e um salto de altura, regravado. Lida sozinha, a unidade pausa mais nas vírgulas: nas telas estreitas, mais partes de tela caem em pausas (375 px: 42 de 70; 320 px: 62 de 129).
+- O que resolveu nas regravações: **o acento do corpus** na palavra (tônica, e o *p* de *-pt-*: *séptimo*, *óptimum*, *voluptátis* na maioria); grafias italianas *celi* (*cæli*), *animanzia* (*animántia*, [ts]); IPA para *Gehon* ([dʒ]) e *sumpta* (*p*). *lignum* ([ɲ]) acertou só com nova tomada.
 
 ## Pendentes para a fase gratuita
 
 - [ ] Escuta das tomadas com acentos (Gn 2,8–20); se aprovado, regravar Gn 1–2 com acentos.
-- [ ] Unidades gravadas como frases independentes × recorte da leitura contínua (finais, consistência da voz entre pedidos, custo).
-- [ ] Instrução curta ou nenhuma: efeito na pronúncia (economia de até 57 %).
+- [x] Unidades gravadas como frases independentes × recorte da leitura contínua → **adotada a gravação por unidade**.
+- [ ] Escutar as 5 unidades marcadas “a ouvir” em `gn-*/pronuncia.json`.
+- [ ] **Instrução curta ou nenhuma**: efeito na pronúncia (com unidades, economia de até 85 %).
 - [ ] Lista de grafias/IPA aprovadas reutilizável como dicionário de pronúncia (a etapa paga direto na Fish também aceita dicionários).

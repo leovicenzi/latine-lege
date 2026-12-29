@@ -1,43 +1,175 @@
 {
- "nota": "Gn 2. O texto mostrado é sempre o do corpus; isto registra o que foi enviado à voz latina em vez da grafia do corpus. Mesmas regras gerais de Gn 1. Correções escolhidas pela conferência de fonemas e ainda não confirmadas por escuta.",
+ "nota": "Gn 2, uma tomada por unidade de respiração. O texto mostrado é sempre o do corpus; isto lista, por unidade, o que foi enviado à voz latina em vez da grafia sem acentos. \"acento do corpus\" = a palavra com o acento agudo do corpus (tônica e, em -pt-, o p); \"grafia\" = grafia italiana; \"IPA\" = marcador de fonemas. Escolha da tomada: menos suspeitas na conferência automática (fonemas por palavra, altura); as aprovadas por escuta nas rodadas anteriores (ecce, Cete, étiam, cunctis, vescéndum, sciéntiæ) foram mantidas.",
  "correcoes": [
   {
-   "v": 9,
-   "palavra": "étiam",
-   "ipa": "ˈɛː.t͡si.am",
-   "metodo": "IPA",
-   "entrada": "<|phoneme_start|>ˈɛttsjam<|phoneme_end|>",
-   "tomada": "g2-09-tres-2",
-   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
-   "observacao": "mesma correção aprovada em Gn 1,20"
+   "v": 2,
+   "unidade": 1,
+   "palavra": "fécerat",
+   "entrada": "fécerat",
+   "metodo": "acento do corpus",
+   "tomada": "un2-02-1-r1"
+  },
+  {
+   "v": 3,
+   "unidade": 1,
+   "palavra": "diéi",
+   "entrada": "diéi",
+   "metodo": "acento do corpus",
+   "tomada": "un2-03-1-r2"
+  },
+  {
+   "v": 3,
+   "unidade": 1,
+   "palavra": "séptimo",
+   "entrada": "séptimo",
+   "metodo": "acento do corpus",
+   "tomada": "un2-03-1-r2"
+  },
+  {
+   "v": 5,
+   "unidade": 2,
+   "palavra": "priúsquam",
+   "entrada": "priúsquam",
+   "metodo": "acento do corpus",
+   "tomada": "un2-05-2-r1"
+  },
+  {
+   "v": 5,
+   "unidade": 3,
+   "palavra": "plúerat",
+   "entrada": "plúerat",
+   "metodo": "acento do corpus",
+   "tomada": "un2-05-3-r1"
+  },
+  {
+   "v": 6,
+   "unidade": 2,
+   "palavra": "univérsam",
+   "entrada": "univérsam",
+   "metodo": "acento do corpus",
+   "tomada": "un2-06-2-r2"
+  },
+  {
+   "v": 7,
+   "unidade": 1,
+   "palavra": "ígitur",
+   "entrada": "ígitur",
+   "metodo": "acento do corpus",
+   "tomada": "un2-07-1-r1"
   },
   {
    "v": 9,
-   "palavra": "sciéntiæ",
-   "ipa": "ʃiˈɛn.t͡si.e",
-   "metodo": "IPA",
-   "entrada": "<|phoneme_start|>ʃiˈɛntsie<|phoneme_end|>",
-   "tomada": "g2-09-tres-2",
-   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
-   "observacao": "a tomada original deu [k] (\"skientsie\"); \"sciènzie\" também deu [k]; IPA e \"scienzie\" deram [ʃ]. Em 2,17 a palavra saiu certa sem correção"
-  },
-  {
-   "v": 9,
+   "unidade": 3,
    "palavra": "vescéndum",
-   "ipa": "veˈʃɛn.dum",
-   "metodo": "grafia",
    "entrada": "vescèndum",
-   "tomada": "g2-09-tres-2",
-   "sha256_tomada": "dbb25be2bccbb4daa6c45ef41c8853a357d604482395593d91c6a9baccd805ef",
-   "observacao": "correção aprovada em Gn 1,30; sem ela, várias tomadas novas voltaram a dar [k]"
-  }
- ],
- "outras": [
+   "metodo": "grafia",
+   "tomada": "un2-09-3"
+  },
+  {
+   "v": 9,
+   "unidade": 4,
+   "palavra": "étiam",
+   "entrada": "<|phoneme_start|>ˈɛttsjam<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un2-09-4-r1"
+  },
+  {
+   "v": 9,
+   "unidade": 5,
+   "palavra": "sciéntiæ",
+   "entrada": "<|phoneme_start|>ʃiˈɛntsie<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un2-09-5"
+  },
+  {
+   "v": 12,
+   "unidade": 1,
+   "palavra": "óptimum",
+   "entrada": "óptimum",
+   "metodo": "acento do corpus",
+   "tomada": "un2-12-1-r1"
+  },
+  {
+   "v": 12,
+   "unidade": 2,
+   "palavra": "invenítur",
+   "entrada": "invenítur",
+   "metodo": "acento do corpus",
+   "tomada": "un2-12-2-r1"
+  },
+  {
+   "v": 13,
+   "unidade": 1,
+   "palavra": "Gehon",
+   "entrada": "<|phoneme_start|>ˈdʒɛːon<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un2-13-1-r2"
+  },
+  {
+   "v": 14,
+   "unidade": 3,
+   "palavra": "Euphrátes",
+   "entrada": "Euphrátes",
+   "metodo": "acento do corpus",
+   "tomada": "un2-14-3-r1"
+  },
+  {
+   "v": 18,
+   "unidade": 3,
+   "palavra": "adjutórium",
+   "entrada": "adjutórium",
+   "metodo": "acento do corpus",
+   "tomada": "un2-18-3-r1"
+  },
+  {
+   "v": 20,
+   "unidade": 1,
+   "palavra": "animántia",
+   "entrada": "animanzia",
+   "metodo": "grafia",
+   "tomada": "un2-20-1-r2"
+  },
+  {
+   "v": 20,
+   "unidade": 4,
+   "palavra": "inveniebátur",
+   "entrada": "inveniebátur",
+   "metodo": "acento do corpus",
+   "tomada": "un2-20-4-r1"
+  },
   {
    "v": 23,
-   "motivo": "volume: a primeira tomada tinha um pico isolado e ficou 3 dB abaixo; nova tomada sem mudança de texto",
-   "tomada": "g2-23-nova-2",
-   "sha256_tomada": "a3cf2639f569e155e792640ac17a99073ff27357164556607a81a7f5c5233e8e"
+   "unidade": 5,
+   "palavra": "sumpta",
+   "entrada": "<|phoneme_start|>ˈsumpta<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un2-23-5-r2"
+  },
+  {
+   "v": 24,
+   "unidade": 3,
+   "palavra": "adhærébit",
+   "entrada": "adhaerébit",
+   "metodo": "acento do corpus",
+   "tomada": "un2-24-3-r1"
+  }
+ ],
+ "a_ouvir": [
+  {
+   "v": 8,
+   "unidade": 1,
+   "tomada": "un2-08-1",
+   "suspeita": [
+    "voluptátis: p ausente"
+   ]
+  },
+  {
+   "v": 11,
+   "unidade": 3,
+   "tomada": "un2-11-3",
+   "suspeita": [
+    "náscitur: tônica suspeita (esperada: naː)"
+   ]
   }
  ]
 }
