@@ -7,7 +7,7 @@ html:has(#estante[open]) { overflow:hidden; }
 #estante {
   --wood:url('nogueira.jpg'); --light:#f7deb1; --focus:#ffdb8a;
   color-scheme:dark; color:var(--light); padding:0; margin:3vh auto auto; width:min(68rem,96vw); max-width:none;
-  max-height:94vh; max-height:94dvh; border:1px solid #291207; border-radius:.8rem;
+  height:94vh; height:94dvh; max-height:62rem; border:1px solid #291207; border-radius:.8rem;
   background:#371b0f; box-shadow:0 2rem 6rem #12060091,0 0 0 2px #c99b69,inset 0 0 0 1px #794729;
   font:1rem/1.35 Georgia,serif; overflow:auto;
 }
@@ -22,11 +22,47 @@ html:has(#estante[open]) { overflow:hidden; }
 #estante-titulo { font:normal 1.65rem/1.25 Georgia,serif; margin:0; }
 .estante-tampa span,.estante-indice span,#estante-detalhe { font:.84rem/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
 .estante-tampa span { color:#ead0a2; }
-#estante-fechar,#livro-antes,#livro-depois { padding:0; color:var(--light); background:transparent; font:1.75rem/1 Georgia,serif; border-radius:50%; }
-#estante-fechar:hover,#livro-antes:enabled:hover,#livro-depois:enabled:hover { background:#ffe2ae20; border-color:#ebc17b7a; }
-.estante-indice { background:#2e180f; gap:.3rem; padding:.55rem .9rem; }
+#estante-fechar { padding:0; color:var(--light); background:transparent; font:1.75rem/1 Georgia,serif; border-radius:50%; }
+#estante-voltar { color:var(--light); border-color:#946739; background:#51311f; padding:.25rem .8rem; }
+#estante-fechar:hover,#estante-voltar:hover { background:#ffe2ae20; border-color:#ebc17b7a; }
+.estante-palco { flex:1; min-height:0; position:relative; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse,#200c04a6,#130702ec),var(--wood); }
+#estante-livros-todos { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-color:#af8048 #28150c; border-inline:.55rem solid #5d3018; }
+#estante-livros-todos[inert] { opacity:0; }
+#estante-livros-todos h3 { display:flex; align-items:center; gap:1rem; margin:0; padding:.36rem 6%;
+  color:#efd09a; font:small-caps 1rem/1.2 Georgia,serif; letter-spacing:.065em; text-align:center;
+  background:linear-gradient(#1a0805a1,#271007ca),var(--wood); box-shadow:inset 0 1px #b57c4a,inset 0 -1px #925425; }
+#estante-livros-todos h3::before,#estante-livros-todos h3::after { content:''; height:1px; flex:1; background:linear-gradient(90deg,transparent,#dbab65); }
+#estante-livros-todos h3::after { transform:scaleX(-1); }
+.livros-fileira { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));
+  padding:0 .22rem; gap:0 .18rem; background:linear-gradient(#130601bc,#241005b0),var(--wood); }
+/* Horizontal leather spines. The gilt boss carries the chapter count. */
+#estante .lombada { --couro:#6c2920; position:relative; min-width:0; min-height:3.26rem;
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:.3rem; padding:.3rem .96rem .36rem;
+  color:#fff0c8; text-shadow:0 1px 2px #150802; border:0; border-bottom:.26rem solid #301407; border-radius:.43rem;
+  font:1rem/1.08 Georgia,serif; text-wrap:balance; scroll-margin-block:.35rem;
+  background:linear-gradient(#13060299,#fff1be24 17%,transparent 48%,#12050142 76%,#0c0301a8),
+    linear-gradient(90deg,#1c0a0280,transparent 12% 88%,#210c0370),var(--grain) var(--veio) 40% / 17rem auto,var(--couro);
+  background-blend-mode:normal,normal,multiply,normal;
+  box-shadow:inset 0 1px 2px #ffedbb66,inset 0 -2px 3px #10060391,0 -1px 0 #190702,0 2px #89542d;
+  transition:filter .2s ease; }
+#estante .lombada:nth-child(5n+2) { --couro:#215651; }
+#estante .lombada:nth-child(5n+3) { --couro:#895030; }
+#estante .lombada:nth-child(5n+4) { --couro:#324763; }
+#estante .lombada:nth-child(5n) { --couro:#603142; }
+.lombada::before,.lombada::after { content:''; position:absolute; inset-block:0; width:3px;
+  border-inline:1px solid #e1b967a8; background:linear-gradient(#442005,#ffdd9191 22%,#c9953b36 58%,#442005);
+  box-shadow:-1px 0 2px #18080288,1px 0 2px #18080299; }
+.lombada::before { left:.4rem; }.lombada::after { right:.4rem; }
+.lombada small { display:grid; place-items:center; min-width:1.75rem; height:1.75rem; padding-inline:.14rem;
+  color:#ffe1a3; background:#18080147; font:.82rem Georgia,serif; border:1px solid #e0b365b3; border-radius:50%; }
+#estante .lombada:is(:hover,:focus-visible) { z-index:1; filter:brightness(1.28); }
+#estante-rolos { position:absolute; inset:0; width:100%; height:fit-content; max-height:100%; margin:auto;
+  display:flex; flex-direction:column; box-shadow:0 1rem 3rem #0b0301b3,0 0 0 1px #c28c52; }
+.estante-indice { background:#2e180f; gap:.7rem; padding:.55rem .9rem; }
 #estante select { color:#ffebc3; background:#4e2e1e; border:1px solid #8f663f; border-radius:.4rem; padding:.35rem .6rem; cursor:pointer; }
-#estante-livro { width:15rem; min-width:0; font:1.23rem Georgia,serif; }
+#estante-livro { margin:0; min-width:0; font:1.32rem/1.1 Georgia,serif; }
 #estante-total { margin-left:.55rem; }
 .estante-legenda { margin-left:auto; display:flex; align-items:center; gap:.4rem; padding-right:.7rem; }
 .estante-legenda i,.guardado i { display:grid; place-items:center; width:1.45rem; height:1.45rem;
@@ -92,14 +128,33 @@ html:has(#estante[open]) { overflow:hidden; }
 #estante-ouvir { background:linear-gradient(#aa422c,#792416); color:#fff2d6; }
 #estante-ouvir span { font-size:.75rem; margin-right:.18rem; }
 .estante-acoes button:hover { filter:brightness(1.2); }
+/* Fit all thirteen rows on laptop screens. Smaller displays scroll inside
+   the case rather than making book titles or touch targets any smaller. */
+@media (min-width:71rem) and (max-height:55rem) {
+  .estante-tampa { padding-block:.35rem; }
+  #estante-livros-todos h3 { padding-block:.17rem; }
+  #estante .lombada { min-height:clamp(2.75rem,calc((94dvh - 7.6rem) / 13),3.26rem);
+    padding-block:.18rem; border-bottom:0; font-size:.94rem; }
+}
+@media (min-width:71rem) and (max-height:47rem) {
+  .estante-tampa { padding-block:.15rem; }
+  .estante-tampa > div { display:flex; align-items:baseline; gap:1.25rem; }
+}
 @media (max-width:640px) {
   #ouvir-estante { margin-right:.4rem; padding-inline:.5rem; gap:.25rem; font-size:.92rem; }
-  #estante { margin-top:2dvh; max-height:96dvh; }
+  #estante { margin-top:2dvh; height:96dvh; }
+  #estante-livros-todos { border-inline-width:.2rem; }
+  #estante-livros-todos h3 { font-size:.91rem; gap:.5rem; padding:.6rem .25rem; }
+  .livros-fileira { grid-template-columns:repeat(auto-fill,minmax(min(100%,8.8rem),1fr)); }
+  #estante .lombada { padding-inline:.61rem; gap:.1rem; font-size:.9rem; min-height:3.5rem; }
+  .lombada::before { left:.18rem; }.lombada::after { right:.18rem; }
+  .lombada small { min-width:1.44rem; height:1.44rem; font-size:.73rem; }
   .estante-tampa { padding:.55rem .45rem .55rem .8rem; }
   #estante-titulo { font-size:1.2rem; }
-  .estante-indice { display:grid; grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; gap:.15rem; padding:.34rem; }
-  #estante-livro { width:100%; font-size:1.02rem; }
-  #estante-total { grid-column:1/3; grid-row:2; }
+  .estante-indice { display:grid; grid-template-columns:auto 1fr; gap:.15rem; padding:.34rem; }
+  #estante-voltar { padding-inline:.6rem; }
+  #estante-livro { text-align:center; font-size:1.12rem; }
+  #estante-total { grid-column:1/2; grid-row:2; }
   .estante-legenda { grid-column:2/-1; grid-row:2; }
   .estante-tampa span,.estante-indice span,#estante-detalhe { font-size:.77rem; }
   .estante-legenda i { width:1.1rem; height:1.1rem; font-size:.5rem; }
@@ -122,7 +177,7 @@ html:has(#estante[open]) { overflow:hidden; }
   #estante-titulo { font-size:1.05rem; }
   .estante-tampa span,.estante-legenda { display:none; }
   .estante-indice,.estante-ficha { display:flex; gap:.3rem; padding:.2rem .5rem; flex-wrap:nowrap; }
-  #estante-livro { width:13rem; }
+  #estante-livro { margin-left:.6rem; }
   #estante-total { white-space:nowrap; }
   .estante-acoes { margin-left:auto; }
   .estante-acoes button { padding:.25rem .65rem; white-space:nowrap; }
@@ -137,7 +192,9 @@ html:has(#estante[open]) { overflow:hidden; }
   #estante[open] { animation:abrir-estante .24s ease-out; }
   @keyframes abrir-estante { from { opacity:0; transform:translateY(-.65rem); } }
 }
-@media (prefers-reduced-motion:reduce) { .guardado { transition:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .guardado,#estante .lombada { transition:none; }
+}
 @media (forced-colors:active) {
   #estante .nicho { border:1px solid ButtonText; }
   #estante .nicho[aria-pressed=true] .etiqueta { outline:3px solid Highlight; }

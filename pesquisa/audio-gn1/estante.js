@@ -14,10 +14,12 @@
         <span>${count(books.length, 'livro')} · ${count(total, 'pergaminho')}</span></div>
       <button type="button" id="estante-fechar" aria-label="Fechar estante">×</button>
     </div>
+    <div class="estante-palco">
+    <div id="estante-livros-todos"></div>
+    <div id="estante-rolos" role="group" aria-labelledby="estante-livro" hidden>
     <div class="estante-indice">
-      <button type="button" id="livro-antes" aria-label="Livro anterior">‹</button>
-      <select id="estante-livro" aria-label="Livro" autofocus></select>
-      <button type="button" id="livro-depois" aria-label="Próximo livro">›</button>
+      <button type="button" id="estante-voltar" aria-label="Voltar a todos os livros">‹ Livros</button>
+      <h3 id="estante-livro"></h3>
       <span id="estante-total"></span>
       <span class="estante-legenda"><i id="estante-selo" aria-hidden="true">▶</i><span id="estante-disponivel"></span></span>
     </div>
@@ -29,17 +31,43 @@
         <button type="button" id="estante-ler">Ler</button>
         <button type="button" id="estante-ouvir"><span aria-hidden="true">▶</span> Ouvir</button>
       </div>
-    </div>`;
+    </div>
+    </div></div>`;
   $('view-listen').append(dialog);
-  const book = $('estante-livro'), chapter = $('estante-capitulo'), shelves = $('nichos');
+  const wall = $('estante-livros-todos'), drawer = $('estante-rolos');
+  const chapter = $('estante-capitulo'), shelves = $('nichos');
   const hear = $('estante-ouvir');
   // The existing chapter buttons are the authority for available recordings.
   const recordings = new Map([...document.querySelectorAll('.ouvir-capitulos [data-capitulo]')]
     .map(button => [Number(button.dataset.capitulo), button]));
-  const recording = roll => book.value === 'Genesis' && recordings.get(roll.chapter);
-  const currentBook = () => books[book.selectedIndex];
-  const currentRoll = () => currentBook().rolls[chapter.selectedIndex];
-  for (const b of books) book.add(new Option(b.title, b.id));
+  let book = books[0];
+  const remembered = new Map();
+  const recording = roll => book.id === 'Genesis' && recordings.get(roll.chapter);
+  const currentRoll = () => book.rolls[chapter.selectedIndex];
+
+  // One continuous shelf in catalogue order, not a paginated book picker.
+  const volumes = [];
+  const matthew = books.findIndex(b => b.id === 'Matthæus');
+  for (const [title, group] of [['Antigo Testamento', books.slice(0, matthew)], ['Novo Testamento', books.slice(matthew)]]) {
+    const heading = document.createElement('h3');
+    heading.textContent = `${title} · ${count(group.length, 'livro')}`;
+    const row = document.createElement('div'); row.className = 'livros-fileira';
+    row.setAttribute('role', 'group'); row.setAttribute('aria-label', title);
+    for (const b of group) {
+      const button = document.createElement('button');
+      button.className = 'lombada'; button.type = 'button'; button.tabIndex = -1;
+      button.dataset.livro = b.id;
+      button.title = `${b.title}, ${count(b.rolls.length, 'capítulo')}`;
+      button.setAttribute('aria-label', button.title);
+      button.style.setProperty('--veio', `${13 + volumes.length * 23 % 74}%`);
+      button.innerHTML = '<span></span><small></small>';
+      button.firstElementChild.textContent = b.title;
+      button.lastElementChild.textContent = b.rolls.length;
+      button.onclick = () => enterBook(b, button);
+      row.append(button); volumes.push(button);
+    }
+    wall.append(heading, row);
+  }
 
   // A scroll seen end-on: each half turn adds a little to the radius.
   // The area around the core represents the amount of parchment, so the
@@ -72,6 +100,7 @@
     const previous = shelves.querySelector('[aria-pressed=true]');
     if (previous) { previous.setAttribute('aria-pressed', 'false'); previous.tabIndex = -1; }
     chapter.selectedIndex = index;
+    remembered.set(book.id, index);
     const button = shelves.children[index], roll = currentRoll();
     button.setAttribute('aria-pressed', 'true'); button.tabIndex = 0;
     $('estante-versos').textContent = count(roll.verses, 'versículo');
@@ -80,10 +109,9 @@
     if (focus) button.focus({preventScroll:true});
     button.scrollIntoView({block:'nearest', inline:'nearest'});
   }
-  function fill(index) {
-    const b = currentBook();
-    $('livro-antes').disabled = book.selectedIndex === 0;
-    $('livro-depois').disabled = book.selectedIndex === books.length - 1;
+  function fill(b) {
+    $('estante-livro').textContent = b.title;
+    drawer.style.maxWidth = `${Math.max(40, b.rolls.length * 7)}rem`;
     $('estante-total').textContent = count(b.rolls.length, 'capítulo');
     const available = b.rolls.filter(recording).length;
     $('estante-selo').hidden = !available;
@@ -91,22 +119,19 @@
     chapter.replaceChildren(...b.rolls.map(r => new Option(r.chapter, r.chapter)));
     shelves.replaceChildren(...b.rolls.map(cubby));
     shelves.parentElement.scrollTop = 0;
-    selectRoll(index);
+    selectRoll(remembered.get(b.id) ?? 0);
   }
-  book.onchange = () => fill(0);
   chapter.onchange = () => selectRoll(chapter.selectedIndex);
-  $('livro-antes').onclick = () => { book.selectedIndex--; fill(0); };
-  $('livro-depois').onclick = () => { book.selectedIndex++; fill(0); };
   shelves.onclick = event => {
     const target = event.target.closest('.nicho');
     if (target) selectRoll([...shelves.children].indexOf(target));
   };
   // A single tab stop even for Psalms. Vertical arrows find the closest centre
   // on the adjacent shelf; rows need not contain the same number of rolls.
-  shelves.onkeydown = event => {
+  function move(event, cells, select) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const cells = [...shelves.children];
-    let i = chapter.selectedIndex;
+    let i = cells.indexOf(event.target);
+    if (i < 0) return;
     switch (event.key) {
       case 'ArrowRight': i++; break;
       case 'ArrowLeft': i--; break;
@@ -129,19 +154,69 @@
       default: return;
     }
     event.preventDefault();
-    if (cells[i]) selectRoll(i, true);
-  };
-  // Keep the browsed shelf in memory. Follow the player if the listener
-  // switches to a different recording with the chapter shortcuts.
+    if (cells[i]) select(i);
+  }
+  shelves.onkeydown = event => move(event, [...shelves.children], i => selectRoll(i, true));
+  wall.onkeydown = event => move(event, volumes, i => focusBook(volumes[i]));
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let origin = volumes[0], motion = [];
+  function focusBook(button) {
+    origin.tabIndex = -1; origin = button; origin.tabIndex = 0;
+    origin.focus({preventScroll:true});
+    if (!motion.length) origin.scrollIntoView({block:'nearest'});
+  }
+  function settle() {
+    for (const animation of motion) animation.cancel();
+    motion = [];
+    drawer.hidden = !wall.inert;
+  }
+  // Both planes use the same camera centre. A clicked spine grows in place
+  // and dissolves into the chapter case travelling out of that exact rectangle.
+  function zoom(out) {
+    if (reduced.matches || !drawer.animate) { settle(); return; }
+    if (motion.length) { for (const a of motion) a.reverse(); return; }
+    const source = origin.getBoundingClientRect(), target = drawer.getBoundingClientRect();
+    const x = source.left + source.width / 2 - target.left - target.width / 2;
+    const y = source.top + source.height / 2 - target.top - target.height / 2;
+    const small = `translate(${x}px,${y}px) scale(${source.width / target.width},${source.height / target.height})`;
+    const large = `translate(${-3 * x}px,${-3 * y}px) scale(3)`;
+    const timing = {duration:560, easing:'cubic-bezier(.38,.03,.19,1)', direction:out ? 'reverse' : 'normal'};
+    motion = [wall.animate([{transform:'none', opacity:1}, {opacity:0, offset:.78}, {transform:large, opacity:0}], timing),
+      drawer.animate([{transform:small, opacity:0}, {opacity:0, offset:.17}, {opacity:1, offset:.30}, {transform:'none', opacity:1}], timing)];
+    const flight = motion[1];
+    flight.onfinish = () => { if (motion.includes(flight)) settle(); };
+  }
+  function enterBook(b, button) {
+    settle();
+    book = b; focusBook(button);
+    drawer.hidden = false; drawer.inert = false;
+    fill(b);
+    wall.inert = true;
+    shelves.children[chapter.selectedIndex].focus({preventScroll:true});
+    zoom(false);
+  }
+  function back() {
+    drawer.inert = true; wall.inert = false;
+    focusBook(origin); zoom(true);
+  }
+  $('estante-voltar').onclick = back;
+  drawer.parentElement.onclick = event => { if (wall.inert && event.target === drawer.parentElement) back(); };
+  dialog.oncancel = event => { if (wall.inert) { event.preventDefault(); back(); } };
+  dialog.onclose = settle;
+  reduced.addEventListener('change', settle);
+  window.addEventListener('resize', () => { if (motion.length) settle(); });
   let lastAudio;
   $('ouvir-estante').addEventListener('click', () => {
     const active = [...recordings].find(([, button]) => button.getAttribute('aria-pressed') === 'true')?.[0];
-    dialog.showModal();
-    if (!shelves.childElementCount || active !== lastAudio) {
+    if (active !== lastAudio) {
       lastAudio = active;
-      book.value = 'Genesis';
-      fill(Math.max(0, currentBook().rolls.findIndex(r => r.chapter === active)));
-    } else selectRoll(chapter.selectedIndex);
+      const i = books.findIndex(b => b.id === 'Genesis');
+      remembered.set('Genesis', Math.max(0, books[i].rolls.findIndex(r => r.chapter === active)));
+      origin.tabIndex = -1; origin = volumes[i];
+    }
+    wall.inert = false; settle();
+    dialog.showModal(); focusBook(origin);
   });
   $('estante-fechar').onclick = () => dialog.close();
   hear.onclick = () => {
@@ -151,7 +226,7 @@
   };
   $('estante-ler').onclick = () => {
     const roll = currentRoll();
-    const hash = `#${encodeURIComponent(book.value)}/${roll.chapter}/${roll.first}`;
+    const hash = `#${encodeURIComponent(book.id)}/${roll.chapter}/${roll.first}`;
     dialog.close();
     // The reader already handles references, including non-ASCII book IDs.
     $('tab-reader').click(); $('tab-reader').focus();
