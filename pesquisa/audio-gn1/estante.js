@@ -12,6 +12,11 @@
     <div class="estante-tampa">
       <div><h2 id="estante-titulo">Estante de pergaminhos</h2>
         <span>${count(books.length, 'livro')} · ${count(total, 'pergaminho')}</span></div>
+      <button type="button" id="estante-distancia" hidden>
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13"/><path class="mais" d="M10 7V13"/>
+        </svg>
+      </button>
       <button type="button" id="estante-fechar" aria-label="Fechar estante">×</button>
     </div>
     <div class="estante-palco">
@@ -45,29 +50,138 @@
   const recording = roll => book.id === 'Genesis' && recordings.get(roll.chapter);
   const currentRoll = () => book.rolls[chapter.selectedIndex];
 
-  // One continuous shelf in catalogue order, not a paginated book picker.
-  const volumes = [];
+  const diameterOf = roll => Math.sqrt(540 + 5.8 * roll.words);
+  const abbreviations = ('Gn Ex Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr Esd Ne Tb Jt Est Jó Sl Pr Ecl Ct Sb Eclo ' +
+    'Is Jr Lm Br Ez Dn Os Jl Am Ab Jn Mq Na Hab Sf Ag Zc Ml 1Mc 2Mc Mt Mc Lc Jo At Rm 1Cor 2Cor Gl Ef Fl Cl ' +
+    '1Ts 2Ts 1Tm 2Tm Tt Fm Hb Tg 1Pd 2Pd 1Jo 2Jo 3Jo Jd Ap').split(' ');
+  const volumes = books.map((b, i) => {
+    const button = document.createElement('button');
+    button.className = 'secao'; button.type = 'button'; button.tabIndex = -1;
+    button.dataset.livro = b.id;
+    button.title = `${b.title}, ${count(b.rolls.length, 'capítulo')}`;
+    button.setAttribute('aria-label', button.title);
+    button.style.flexGrow = b.rolls.length;
+    button.style.setProperty('--veio', `${i * 79}px`);
+    button.innerHTML = '<span class="miniaturas" aria-hidden="true"></span><span class="letreiro"><b></b><small></small></span>';
+    button.querySelector('b').textContent = b.title;
+    button.querySelector('small').textContent = b.rolls.length;
+    button.onclick = () => enterBook(b, button);
+    return button;
+  });
   const matthew = books.findIndex(b => b.id === 'Matthæus');
-  for (const [title, group] of [['Antigo Testamento', books.slice(0, matthew)], ['Novo Testamento', books.slice(matthew)]]) {
-    const heading = document.createElement('h3');
-    heading.textContent = `${title} · ${count(group.length, 'livro')}`;
-    const row = document.createElement('div'); row.className = 'livros-fileira';
-    row.setAttribute('role', 'group'); row.setAttribute('aria-label', title);
-    for (const b of group) {
-      const button = document.createElement('button');
-      button.className = 'lombada'; button.type = 'button'; button.tabIndex = -1;
-      button.dataset.livro = b.id;
-      button.title = `${b.title}, ${count(b.rolls.length, 'capítulo')}`;
-      button.setAttribute('aria-label', button.title);
-      button.style.setProperty('--veio', `${13 + volumes.length * 23 % 74}%`);
-      button.innerHTML = '<span></span><small></small>';
-      button.firstElementChild.textContent = b.title;
-      button.lastElementChild.textContent = b.rolls.length;
-      button.onclick = () => enterBook(b, button);
-      row.append(button); volumes.push(button);
+  const testaments = [['Antigo Testamento', 0, matthew], ['Novo Testamento', matthew, books.length]];
+
+  // Partition each Testament into full-width shelves in catalogue order. Try
+  // breaks only between books. Prefer near-square niches, few rails and enough
+  // room for the shortest labels. A book never needs a second nameplate.
+  function shelvesFor(start, end, columns, width) {
+    const best = [];
+    best[start] = {cost:0};
+    for (let i = start; i < end; i++) {
+      let n = 0, shortest = Infinity;
+      for (let j = i + 1; j <= end && (j - i) * 44 <= width; j++) {
+        const size = books[j - 1].rolls.length;
+        n += size; shortest = Math.min(shortest, size);
+        const rows = Math.min(shortest, Math.max(1, Math.round(n / columns)));
+        const crowding = Math.max(0, 44 - width * shortest / n) / 44;
+        // Price unused capacity as well as crowding: a one-chapter book
+        // by itself on a whole shelf would otherwise cost almost nothing.
+        const capacity = rows * columns;
+        const cost = best[i].cost + 4 + (n - capacity) ** 2 / capacity + n * crowding ** 2 * .4;
+        if (!best[j] || cost < best[j].cost) best[j] = {cost, start:i, end:j, rows, n};
+      }
     }
-    wall.append(heading, row);
+    const plan = [];
+    for (let j = end; j > start; j = best[j].start) plan.unshift(best[j]);
+    return plan;
   }
+  function miniatures(i, rows) {
+    const box = volumes[i].firstElementChild, rolls = books[i].rolls;
+    if (box.childElementCount === rows) return;
+    box.replaceChildren();
+    for (let r = 0; r < rows; r++) {
+      // Spread any remainder over the rows instead of leaving empty bays.
+      const line = document.createElement('span');
+      const boundary = k => Math.round(k * rolls.length / rows);
+      for (const roll of rolls.slice(boundary(r), boundary(r + 1))) {
+        const cell = document.createElement('i');
+        cell.dataset.rolo = roll.chapter;
+        const d = diameterOf(roll);
+        cell.style.flexGrow = 50 + d;
+        cell.style.setProperty('--tom', `${(roll.words % 4) * 100 / 3}%`);
+        cell.style.setProperty('--rolo', `${Math.min(88, 36 + .63 * d)}cqmin`);
+        line.append(cell);
+      }
+      box.append(line);
+    }
+  }
+  const distance = $('estante-distancia');
+  const groups = testaments.map(([title, start, end]) => {
+    const heading = document.createElement('h3');
+    heading.textContent = `${title} · ${count(end - start, 'livro')}`;
+    const group = document.createElement('div'); group.className = 'livros-fileira';
+    group.setAttribute('role', 'group'); group.setAttribute('aria-label', title);
+    wall.append(heading, group);
+    return {heading, group, start, end};
+  });
+  let distant = false, geometry;
+  const bandHeight = band => Math.max(44, 18 + band.rows * 13);
+  function arrange() {
+    const width = wall.clientWidth, height = wall.clientHeight;
+    if (!width || !height) return;
+    const focused = document.activeElement;
+    // Keep normal-size touch targets by default. For a distant view, re-pack
+    // at a wider virtual width before reducing the shelves, never the controls.
+    const space = height - groups.reduce((h, g) => h + g.heading.offsetHeight, 0);
+    const plan = scale => {
+      const columns = Math.max(1, Math.round(Math.min(width / (14 * scale), Math.sqrt(total * width / (height * .72)))));
+      return groups.map(g => shelvesFor(g.start, g.end, columns, Math.max(width / scale, 44)));
+    };
+    const needed = layout => layout.flat().reduce((h, band) => h + bandHeight(band), 0);
+    let scale = 1, layout = plan(scale);
+    distance.hidden = needed(layout) <= space || !CSS.supports('zoom', '.8');
+    if (distant && !distance.hidden) {
+      for (let percent = 96; percent >= 24 && needed(layout) * scale > space - 1; percent -= 4) {
+        scale = percent / 100; layout = plan(scale);
+      }
+    }
+    distance.title = scale < 1 ? 'Aproximar a estante' : 'Ver a estante inteira';
+    distance.setAttribute('aria-label', distance.title);
+    distance.classList.toggle('distante', scale < 1);
+    const key = `${width}:${scale}:${layout.flat().map(b => `${b.end}/${b.rows}`).join()}`;
+    if (geometry === key) return;
+    geometry = key;
+    wall.style.setProperty('--escala', scale);
+    for (const [k, {group}] of groups.entries()) {
+      group.replaceChildren();
+      for (const band of layout[k]) {
+        const shelf = document.createElement('div'); shelf.className = 'prateleira';
+        shelf.style.flexGrow = band.n;
+        shelf.style.minHeight = `${bandHeight(band)}px`;
+        for (let i = band.start; i < band.end; i++) {
+          miniatures(i, band.rows);
+          shelf.append(volumes[i]);
+        }
+        group.append(shelf);
+      }
+    }
+    // Measure actual type, including user font substitutions. Full book names
+    // remain available on focus and hover even on the narrowest brass plates.
+    for (const [i, el] of volumes.entries()) {
+      el.querySelector('b').textContent = books[i].title;
+      el.querySelector('small').hidden = false;
+    }
+    const measures = volumes.map(el => [el.clientWidth - 16, el.querySelector('b').offsetWidth, el.querySelector('small').offsetWidth]);
+    measures.forEach(([space, name, number], i) => {
+      if (name + number + 5 > space) volumes[i].querySelector('small').hidden = true;
+      if (name > space) volumes[i].querySelector('b').textContent = abbreviations[i] || books[i].title;
+    });
+    if (volumes.includes(focused)) focusBook(focused);
+  }
+  distance.onclick = () => {
+    distant = !distant; arrange(); focusBook(origin);
+  };
+  new ResizeObserver(arrange).observe(wall);
 
   // A scroll seen end-on: each half turn adds a little to the radius.
   // The area around the core represents the amount of parchment, so the
@@ -83,7 +197,7 @@
   }
   function cubby(roll) {
     const button = document.createElement('button');
-    const diameter = Math.sqrt(540 + 5.8 * roll.words);
+    const diameter = diameterOf(roll);
     const audio = recording(roll);
     button.type = 'button'; button.className = 'nicho'; button.tabIndex = -1;
     button.setAttribute('aria-pressed', 'false');
@@ -171,8 +285,8 @@
     motion = [];
     drawer.hidden = !wall.inert;
   }
-  // Both planes use the same camera centre. A clicked spine grows in place
-  // and dissolves into the chapter case travelling out of that exact rectangle.
+  // Both planes use the same camera centre, from the miniature section
+  // to the full-size chapter case.
   function zoom(out) {
     if (reduced.matches || !drawer.animate) { settle(); return; }
     if (motion.length) { for (const a of motion) a.reverse(); return; }
@@ -202,7 +316,14 @@
   }
   $('estante-voltar').onclick = back;
   drawer.parentElement.onclick = event => { if (wall.inert && event.target === drawer.parentElement) back(); };
-  dialog.oncancel = event => { if (wall.inert) { event.preventDefault(); back(); } };
+  // A dialog's native cancel event may stop being cancelable after repeated
+  // Escapes. Handle the inner level first; leave closing the dialog native.
+  drawer.onkeydown = event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) {
+      event.preventDefault(); back();
+    }
+  };
+  dialog.oncancel = event => { if (wall.inert && event.cancelable) { event.preventDefault(); back(); } };
   dialog.onclose = settle;
   reduced.addEventListener('change', settle);
   window.addEventListener('resize', () => { if (motion.length) settle(); });
@@ -216,7 +337,7 @@
       origin.tabIndex = -1; origin = volumes[i];
     }
     wall.inert = false; settle();
-    dialog.showModal(); focusBook(origin);
+    dialog.showModal(); arrange(); focusBook(origin);
   });
   $('estante-fechar').onclick = () => dialog.close();
   hear.onclick = () => {

@@ -181,13 +181,15 @@ main = do
         ,"docs/ETIMOLOGIA-GN-1-1-2.md", "docs/PROVENIENCIA.md", "corpus/vulgate"] (copyPublic out)
   createDirectory (out </> "escuta")
   forM_ files $ \(name, b) -> B.writeFile (out </> "escuta" </> name) b
-  -- Version the parchment inside the stylesheet before hashing the stylesheet itself.
-  forM_ ["escuta.js", "estante.js", "velino.jpg", "nogueira.jpg"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
+  -- Version the images inside the stylesheet before hashing the stylesheet itself.
+  forM_ ["escuta.js", "estante.js", "velino.jpg", "nogueira.jpg", "rolos.png"] $ \name -> copyFile (experiment </> name) (out </> "escuta" </> name)
   grainHash <- sha256 <$> B.readFile (out </> "escuta/velino.jpg")
   woodHash <- sha256 <$> B.readFile (out </> "escuta/nogueira.jpg")
+  rollsHash <- sha256 <$> B.readFile (out </> "escuta/rolos.png")
   styles <- mapM (T.readFile . (experiment </>)) ["escuta.css", "estante.css"]
   css <- once "velino.jpg" ("velino.jpg?v=" <> T.pack grainHash) (T.unlines styles)
     >>= once "nogueira.jpg" ("nogueira.jpg?v=" <> T.pack woodHash)
+    >>= once "rolos.png" ("rolos.png?v=" <> T.pack rollsHash)
   T.writeFile (out </> "escuta/escuta.css") css
   jsHash <- sha256 <$> B.readFile (out </> "escuta/escuta.js")
   shelfHash <- sha256 <$> B.readFile (out </> "escuta/estante.js")
