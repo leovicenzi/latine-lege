@@ -193,21 +193,18 @@ async function library(browser, width, height) {
   const books = inventory(), rolls = books.flatMap(b => b.rolls);
   assert.deepEqual(await page.evaluate(() => JSON.parse(document.getElementById('estante-livros').textContent)), books);
   assert.deepEqual([books.length, rolls.length, rolls.reduce((n, r) => n + r.words, 0)], [73, 1334, 612431]);
-  assert.deepEqual(await page.locator('.secao').evaluateAll(items => items.map(item =>
-    [item.dataset.livro, item.getAttribute('aria-label'), Number(item.querySelector('small').textContent),
-      [...item.querySelectorAll('.miniaturas i')].map(r => Number(r.dataset.rolo))])),
+  assert.deepEqual(await page.locator('.caixa').evaluateAll(items => items.map(item =>
+    [item.dataset.livro, item.querySelector('.secao').getAttribute('aria-label'), Number(item.querySelector('small').textContent),
+      [...item.querySelectorAll('.nicho')].map(r => Number(r.dataset.rolo))])),
     books.map(b => [b.id, `${b.title}, ${b.rolls.length} capítulo${b.rolls.length === 1 ? '' : 's'}`,
       b.rolls.length, b.rolls.map(r => r.chapter)]));
-  assert.deepEqual(await page.locator('.livros-fileira').evaluateAll(groups => groups.map(g => g.querySelectorAll('.secao').length)), [46, 27]);
+  assert.deepEqual(await page.locator('.caixaria').evaluateAll(groups => groups.map(g => g.querySelectorAll('.secao').length)), [46, 27]);
   const volume = id => `.secao[data-livro="${id}"]`;
   const overview = '#estante-livros-todos', drawer = '#estante-rolos';
-  const closed = () => page.waitForSelector(drawer, {state:'hidden'});
+  const landed = () => page.waitForFunction(() => !document.getElementById('estante-movel').getAnimations().length);
+  const closed = async () => { await page.waitForSelector(drawer, {state:'hidden'}); await landed(); };
   const openVolume = async id => {
-    await tap(volume(id));
-    await page.waitForFunction(() => {
-      const el = document.getElementById('estante-rolos');
-      return !el.hidden && !el.getAnimations().length;
-    });
+    await tap(volume(id)); await page.waitForSelector(drawer); await landed();
     assert.equal(await page.textContent('#estante-livro'), books.find(b => b.id === id).title);
   };
   assert(await page.isHidden(drawer));
@@ -223,10 +220,17 @@ async function library(browser, width, height) {
       return Math.abs(edge - row.right) <= 1;
     };
     const area = id => {
-      const box = wall.querySelector(`[data-livro="${id}"] .miniaturas`);
+      const box = wall.querySelector(`.caixa[data-livro="${id}"]`);
       return box.clientWidth * box.clientHeight;
     };
-    return {filled:[...wall.querySelectorAll('.prateleira, .miniaturas > span')].every(full),
+    const tiled = [...wall.querySelectorAll('.caixaria')].every(group => {
+      const bounds = group.getBoundingClientRect(), rects = [...group.children].map(el => el.getBoundingClientRect());
+      return rects.every((r, i) => r.left >= bounds.left - 1 && r.top >= bounds.top - 1 && r.right <= bounds.right + 1 &&
+        r.bottom <= bounds.bottom + 1 && rects.slice(i+1).every(s => Math.min(r.right,s.right) - Math.max(r.left,s.left) < 1 ||
+          Math.min(r.bottom,s.bottom) - Math.max(r.top,s.top) < 1)) &&
+        Math.abs(rects.reduce((sum,r) => sum + r.width*r.height, 0) / (bounds.width*bounds.height) - 1) < .001;
+    });
+    return {filled:tiled && [...wall.querySelectorAll('.rolos > div')].every(full),
       overflow:wall.scrollWidth > wall.clientWidth, height:wall.scrollHeight - wall.clientHeight,
       ratio:area('Psalmi') / area('Genesis'), single:area('Judæ') / area('Genesis')};
   });
@@ -237,7 +241,7 @@ async function library(browser, width, height) {
   } else {
     await tap('#estante-distancia');
     assert(await page.locator(overview).evaluate(wall => {
-      const frame = wall.getBoundingClientRect(), rolls = [...wall.querySelectorAll('.miniaturas i')];
+      const frame = wall.getBoundingClientRect(), rolls = [...wall.querySelectorAll('.nicho')];
       return rolls.length === 1334 && rolls.every(el => {
         const r = el.getBoundingClientRect();
         return r.width > 2 && r.height > 2 && r.top >= frame.top && r.bottom <= frame.bottom &&
@@ -263,27 +267,29 @@ async function library(browser, width, height) {
   await page.keyboard.press('Escape'); await closed();
   assert.equal(await page.evaluate(() => document.activeElement.dataset.livro), last);
   assert.equal(await page.locator(overview).evaluate(e => e.scrollTop), top, 'retorno à mesma prateleira');
-  // The full-size case starts exactly over its miniature section. Follow
-  // both centres as they move, then reverse mid-way.
+  // Keep the same rolls, positions and neighbours through an interrupted zoom.
   await page.keyboard.press('Home');
+  await page.locator(volume('Regum 1')).scrollIntoViewIfNeeded();
   const zoom = await page.evaluate(() => {
-    const wall = document.getElementById('estante-livros-todos'), drawer = document.getElementById('estante-rolos');
-    const origin = document.activeElement;
-    const start = origin.getBoundingClientRect();
-    origin.click();
-    const flights = [wall, drawer].flatMap(el => el.getAnimations());
-    for (const a of flights) { a.pause(); a.currentTime = 0; }
-    const first = drawer.getBoundingClientRect();
-    for (const a of flights) a.currentTime = a.effect.getTiming().duration * .35;
-    const middle = drawer.getBoundingClientRect(), section = origin.getBoundingClientRect();
-    const aligned = (a,b) => Math.abs((a.left + a.right - b.left - b.right) / 2) < 1 &&
-      Math.abs((a.top + a.bottom - b.top - b.bottom) / 2) < 1;
-    const result = [flights.length, aligned(start,first), aligned(middle,section),
-      Math.abs(first.width - start.width) < 1 && middle.width > first.width && section.width > start.width];
+    const world = document.getElementById('estante-movel');
+    const origin = document.querySelector('.secao[data-livro="Regum 1"]');
+    const rolls = [...world.querySelectorAll('.nicho')];
+    const sample = () => rolls.map(el => el.getBoundingClientRect());
+    const same = (a,b) => a.every((r,i) => Math.abs(r.x-b[i].x) < 1 && Math.abs(r.y-b[i].y) < 1 && Math.abs(r.width-b[i].width) < 1);
+    const freeze = t => {
+      const [a] = world.getAnimations(); a.pause(); a.currentTime = a.effect.getTiming().duration*t;
+      return sample();
+    };
+    const before = sample(); origin.click();
+    const start = freeze(0), mid = freeze(.36), k = mid[0].width / before[0].width;
+    const uniform = mid.every((r,i) => Math.abs((r.x-mid[0].x) - k*(before[i].x-before[0].x)) < 1 &&
+      Math.abs((r.y-mid[0].y) - k*(before[i].y-before[0].y)) < 1 && Math.abs(r.height - k*before[i].height) < 1);
     document.getElementById('estante-voltar').click();
-    return result;
+    const back = freeze(0);
+    return [same(before,start), k > 1, uniform, same(mid,back), rolls.every(r => r.isConnected)];
   });
-  assert.deepEqual(zoom, [2,true,true,true], 'zoom a partir do livro, com centro comum');
+  assert.deepEqual(zoom, [true,true,true,true,true], 'uma única transformação para os 1.334 rolos');
+  await page.evaluate(() => document.getElementById('estante-movel').getAnimations()[0].finish());
   await closed();
   await page.emulateMedia({reducedMotion:'reduce'});
   const issues = await page.evaluate(() => {
@@ -293,17 +299,26 @@ async function library(browser, width, height) {
       const button = volumes[n];
       if (button.scrollWidth > button.clientWidth + 1 || button.clientWidth < 44 || button.clientHeight < 44) issues.push(`seção: ${b.id}`);
       button.click();
-      if (document.querySelector('#estante-livro').textContent !== b.title || document.querySelector('#estante-rolos').getAnimations().length) issues.push(`zoom: ${b.id}`);
+      if (document.querySelector('#estante-livro').textContent !== b.title || document.querySelector('#estante-movel').getAnimations().length) issues.push(`zoom: ${b.id}`);
       const cells = [...document.querySelectorAll('#nichos button')];
       if (cells.length !== b.rolls.length || document.querySelector('#estante-capitulo').length !== cells.length) issues.push(b.id);
       const dialog = document.getElementById('estante');
       if (dialog.scrollWidth > dialog.clientWidth || dialog.scrollHeight > dialog.clientHeight + 1) issues.push(`overflow: ${b.id}`);
+      const grid = document.getElementById('nichos');
+      if (grid.parentElement !== button.parentElement || grid.inert || (cells.length >= 7 && grid.childElementCount < 2)) issues.push(`caixa: ${b.id}`);
+      if (b.id === 'Regum 1' || b.id === 'Regum 2') {
+        const frame = document.getElementById('estante-livros-todos').getBoundingClientRect();
+        const visible = [...document.querySelectorAll('.caixa:not(.aberta) .nicho')].some(el => {
+          const r = el.getBoundingClientRect();
+          return Math.min(frame.right,r.right)-Math.max(frame.left,r.left)>6 && Math.min(frame.bottom,r.bottom)-Math.max(frame.top,r.top)>6;
+        });
+        if (!visible || grid.childElementCount < 3) issues.push(`vizinhos: ${b.id}`);
+      }
       cells.forEach((el, i) => {
-        const r = b.rolls[i], d = parseFloat(el.style.getPropertyValue('--diametro')) * 16;
-        const tube = el.querySelector('.guardado'), label = el.querySelector('.etiqueta');
-        if (Math.abs(d*d - 540 - 5.8*r.words) > .15 || el.scrollWidth > el.clientWidth + 1 || label.offsetWidth > el.clientWidth ||
-            tube.offsetHeight + label.offsetHeight > el.clientHeight || label.textContent !== String(r.chapter) ||
-            Boolean(tube.querySelector('i')) !== (b.id === 'Genesis' && r.chapter <= 2)) issues.push(`${b.id} ${r.chapter}`);
+        const r = b.rolls[i], d = parseFloat(el.style.flexGrow) - 50;
+        const rect = el.getBoundingClientRect(), label = el.querySelector('.etiqueta'), plate = label.getBoundingClientRect();
+        if (Math.abs(d*d - 540 - 5.8*r.words) > .15 || plate.width > rect.width + 1 || plate.height > rect.height + 1 ||
+            label.textContent !== String(r.chapter) || Boolean(el.querySelector('i')) !== (b.id === 'Genesis' && r.chapter <= 2)) issues.push(`${b.id} ${r.chapter}`);
       });
       document.getElementById('estante-voltar').click();
     }
@@ -335,7 +350,7 @@ async function library(browser, width, height) {
   await page.waitForSelector('#view-reader:not([hidden])');
   await tap('#tab-listen'); await tap('#ouvir-estante');
   await openVolume('Genesis');
-  await tap('#nichos button:nth-child(2)'); await tap('#estante-ouvir');
+  await tap('#nichos [data-rolo="2"]'); await tap('#estante-ouvir');
   await page.waitForFunction(() => tracks.length === 4 && !tracks[2].paused);
   assert.match((await state(page)).lugar, /^2,1 · 1\/83/);
   await tap('#ouvir-estante'); await idle(page);
