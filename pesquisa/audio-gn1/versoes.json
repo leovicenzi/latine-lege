@@ -1,0 +1,21 @@
+[
+  {"id": "isotopica", "rotulo": "Isotópica", "lingua": "pt-BR",
+   "descricao": "tradução própria, na ordem latina · a que a voz lê"},
+  {"id": "matos-soares", "rotulo": "Matos Soares", "lingua": "pt", "privado": true,
+   "descricao": "P.e Manuel de Matos Soares, da Vulgata, com passagens próximas do hebraico (Gn 2,8; 3,16) · cópia local, edição não identificada · só nesta cópia privada"},
+  {"id": "figueiredo", "rotulo": "Figueiredo", "lingua": "pt", "arquivo": "versoes/figueiredo.txt",
+   "descricao": "António Pereira de Figueiredo, da Vulgata (1778–1790) · Lisboa, 1885",
+   "fonte": "https://archive.org/details/india.history.resource.105919"},
+  {"id": "scio", "rotulo": "Scío", "lingua": "es", "arquivo": "versoes/scio.txt",
+   "descricao": "Felipe Scío de San Miguel, da Vulgata (1790–1793) · Nova York, 1832",
+   "fonte": "https://archive.org/details/labibliasagrada00biblgoog"},
+  {"id": "sacy", "rotulo": "Sacy", "lingua": "fr", "arquivo": "versoes/sacy.txt",
+   "descricao": "Lemaistre de Sacy, da Vulgata (século XVII) · ed. 1855",
+   "fonte": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se"},
+  {"id": "martini", "rotulo": "Martini", "lingua": "it", "arquivo": "versoes/martini.txt",
+   "descricao": "Antonio Martini, da Vulgata (1769–1781)",
+   "fonte": "https://www.laparola.net/testo.php?riferimento=Genesi+1&versioni%5B%5D=Martini"},
+  {"id": "douay", "rotulo": "Douay-Rheims", "lingua": "en", "arquivo": "versoes/douay.txt",
+   "descricao": "Douay-Rheims, da Vulgata (1609–1610), revisão de Challoner (1749–1752)",
+   "fonte": "https://www.gutenberg.org/ebooks/8300"}
+]

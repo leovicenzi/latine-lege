@@ -4,8 +4,9 @@
 -- Usage: montar PRIVATE_DIR
 import Control.Monad (forM, forM_, unless, when, zipWithM_)
 import qualified Data.ByteString as B
+import Data.Char (isDigit)
 import Data.Function (on)
-import Data.List (groupBy)
+import Data.List (groupBy, nub, sort)
 import LatineLege.Build.Corpus (Corpus(..), Book(..), Verse(..), tokenSurface)
 import LatineLege.Build.Inputs (loadProject, importProjectCorpus)
 import qualified Data.Text as T
@@ -143,6 +144,82 @@ once marker replacement page = do
   unless (T.count marker page == 1) (fail ("Estrutura do leitor incompatível: " ++ T.unpack marker))
   pure (T.replace marker replacement page)
 
+-- Other Bible translations shown beside the isotopic one. One file per version, one
+-- line per verse: "C:V<TAB>piece | piece | {n,m} piece". Each piece belongs to the
+-- next breath unit unless braces name others (translations reorder the Latin).
+-- Every unit of every recorded verse must receive some text.
+unitCounts :: Chapter -> Either String [(Int, Int)]
+unitCounts c = do
+  us <- array =<< field "versiculos" (unitsDoc c)
+  forM us $ \u -> (,) <$> (int =<< field "v" u) <*> (length <$> (array =<< field "inicios" u))
+
+natural :: T.Text -> Either String Int
+natural t | not (T.null t), T.all isDigit t, T.length t < 5 = Right (read (T.unpack t))
+natural t = Left ("número inválido: " ++ T.unpack t)
+
+pieces :: Int -> T.Text -> Either String [([Int], T.Text)]
+pieces n line = do
+  ps <- go 0 (T.splitOn " | " line)
+  unless (sort (nub (concatMap fst ps)) == [1 .. n]) (Left "nem todas as unidades têm trecho")
+  pure ps
+  where
+    go :: Int -> [T.Text] -> Either String [([Int], T.Text)]
+    go _ [] = Right []
+    go prev (p : rest) = do
+      (labels, t) <- case T.stripPrefix "{" p of
+        Just r | (inside, after) <- T.breakOn "} " r, not (T.null after) ->
+          (\ls -> (ls, T.drop 2 after)) <$> mapM natural (T.splitOn "," inside)
+        _ -> Right ([prev + 1], p)
+      when (T.null t || T.strip t /= t) (Left "trecho vazio ou com espaços nas pontas")
+      unless (not (null labels) && all (\l -> 1 <= l && l <= n) labels) (Left "unidade fora do versículo")
+      ((labels, t) :) <$> go (maximum labels) rest
+
+version :: [Chapter] -> T.Text -> Either String [(Int, Value)]
+version chapters source = do
+  rows <- forM [l | l <- T.lines source, not (T.null (T.strip l)), not ("#" `T.isPrefixOf` l)] $ \l ->
+    case T.splitOn "\t" l of
+      [ref, txt] | [c, v] <- T.splitOn ":" ref -> (\a b -> ((a, b), txt)) <$> natural c <*> natural v
+      _ -> Left ("linha inválida: " ++ T.unpack (T.take 40 l))
+  unless (length (nub (map fst rows)) == length rows) (Left "versículo repetido")
+  forM chapters $ \c -> do
+    counts <- unitCounts c
+    perVerse <- forM counts $ \(v, n) -> do
+      txt <- maybe (Left ("falta Gn " ++ show (number c) ++ "," ++ show v)) Right (lookup (number c, v) rows)
+      ps <- either (\e -> Left ("Gn " ++ show (number c) ++ "," ++ show v ++ ": " ++ e)) Right (pieces n txt)
+      pure (Array [Array [Array (map (Number . T.pack . show) ls), String t] | (ls, t) <- ps])
+    pure (number c, Array perVerse)
+
+-- Versions listed in versoes.json, in order. The isotopic one comes from the chapter
+-- data; public ones from the repository; private ones (copyrighted) from the private
+-- folder, and are simply left out when that file is absent.
+versions :: FilePath -> FilePath -> [Chapter] -> IO [(Value, Maybe [(Int, Value)])]
+versions experiment private chapters = do
+  list <- either fail pure . (array =<<) . parseJSON =<< T.readFile (experiment </> "versoes.json")
+  found <- forM list $ \meta -> do
+    vid <- either fail pure (text =<< field "id" meta)
+    unless (not (T.null vid) && T.all (`elem` ("abcdefghijklmnopqrstuvwxyz-" :: String)) vid) (fail "id de versão inválido")
+    let opt k = case meta of Object fs -> lookup k fs; _ -> Nothing
+        public = [(k, val) | Object fs <- [meta], (k, val) <- fs, k `elem` ["id", "rotulo", "lingua", "descricao", "fonte"]]
+    path <- case (opt "arquivo", opt "privado") of
+      (Just (String f), Nothing) | not (".." `T.isInfixOf` f) -> pure (Just (experiment </> T.unpack f))
+      (Nothing, Just (Boolean True)) -> pure (Just (private </> "versoes" </> T.unpack vid ++ ".txt"))
+      (Nothing, Nothing) | vid == "isotopica" -> pure Nothing
+      _ -> fail ("versão sem arquivo: " ++ T.unpack vid)
+    case path of
+      Nothing -> pure (Just (Object public, Nothing))
+      Just p -> do
+        present <- doesFileExist p
+        if not present && opt "privado" == Just (Boolean True)
+          then putStrLn ("Versão privada ausente, omitida: " ++ T.unpack vid) >> pure Nothing
+          else do
+            body <- T.readFile p
+            vs <- either (\e -> fail (T.unpack vid ++ ": " ++ e)) pure (version chapters body)
+            pure (Just (Object public, Just vs))
+  let kept = [x | Just x <- found]
+  unless ([v | (Object fs, _) <- kept, Just (String v) <- [lookup "id" fs]] `startsWith` ["isotopica"]) (fail "a isotópica deve vir primeiro")
+  pure kept
+  where startsWith xs ys = take (length ys) xs == ys
+
 -- One roll per actual chapter, in catalogue order. Include headings and
 -- bracketed words in the measure, exactly as in the reader's token inventory.
 shelves :: Corpus -> Value
@@ -172,6 +249,8 @@ main = do
   list <- either fail pure . (array =<<) . parseJSON =<< T.readFile (experiment </> "capitulos.json")
   chapters <- mapM (loadChapter vulgate experiment) list
   page <- T.readFile "dist/haskell/index.html"
+  others <- versions experiment private chapters
+  let versionsOf n = Object [(vid, vs) | (Object fs, Just per) <- others, Just (String vid) <- [lookup "id" fs], Just vs <- [lookup n per]]
   files <- concat <$> mapM (\c -> mapM (track private) [latinDoc c, ptDoc c]) chapters
   createDirectory out -- never overwrite a previous assembly
   withCurrentDirectory "dist/haskell" $
@@ -198,9 +277,10 @@ main = do
       section = "<section id=\"view-listen\" role=\"tabpanel\" aria-labelledby=\"tab-listen\" hidden><div id=\"ouvir\"></div></section>\n  <section id=\"view-review\""
       fallback = "<main>\n<noscript><p>Ouvir Gênesis: " <> T.intercalate " · " [ "capítulo " <> T.pack (show (number c)) <> " <a href=\"escuta/" <> T.pack la <> "\">em latim</a>, <a href=\"escuta/" <> T.pack pt <> "\">em português</a>" | (c, [(la, _), (pt, _)]) <- zip chapters (pairs files) ] <> "</p></noscript>"
       style = "<link rel=\"stylesheet\" href=\"escuta/escuta.css?v=" <> T.pack cssHash <> "\">\n</head>"
-      payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c), ("unidades", unitsDoc c)] | c <- chapters ]
+      payload = Array [ Object [("capitulo", Number (T.pack (show (number c)))), ("latim", latinDoc c), ("portugues", ptDoc c), ("unidades", unitsDoc c), ("versoes", versionsOf (number c))] | c <- chapters ]
       script = "<script id=\"escuta-capitulos\" type=\"application/json\">" <> jsJSON payload <> "</script>\n"
         <> "<script id=\"estante-livros\" type=\"application/json\">" <> jsJSON (shelves corpus) <> "</script>\n"
+        <> "<script id=\"escuta-versoes\" type=\"application/json\">" <> jsJSON (Array (map fst others)) <> "</script>\n"
         <> "<script src=\"escuta/escuta.js?v=" <> T.pack jsHash <> "\" defer></script>\n"
         <> "<script src=\"escuta/estante.js?v=" <> T.pack shelfHash <> "\" defer></script>\n</body>"
   result <- once "data-view=\"reader\">Ler</button>" tab page

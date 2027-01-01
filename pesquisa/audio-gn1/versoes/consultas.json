@@ -1,0 +1,122 @@
+[
+ {
+  "url": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se",
+  "final_url": "https://fr.wikisource.org/wiki/Bible_Sacy/Gen%C3%A8se",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:00.181568+00:00",
+  "bytes": 334768,
+  "sha256": "97fead4fe93e4c605106cc9896786bb6df481fa42474df60951367001ea36cc1"
+ },
+ {
+  "url": "https://archive.org/download/india.history.resource.105919/105919_djvu.txt",
+  "final_url": "https://dn721801.ca.archive.org/0/items/india.history.resource.105919/105919_djvu.txt",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:00.780421+00:00",
+  "bytes": 4398440,
+  "sha256": "e431c7f3227e97f8de24ed2ff222951d41bca3cc8e0fee0e547947cdca6f7562"
+ },
+ {
+  "url": "https://archive.org/metadata/india.history.resource.105919",
+  "final_url": "https://archive.org/metadata/india.history.resource.105919",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:04.803906+00:00",
+  "bytes": 6457,
+  "sha256": "1f62e4484030b85bdf947e22c37ba24668b3d895d9aece1dd61aa17ecf3d56f9"
+ },
+ {
+  "url": "https://www.gutenberg.org/cache/epub/8300/pg8300.txt",
+  "final_url": "https://www.gutenberg.org/cache/epub/8300/pg8300.txt",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:05.954708+00:00",
+  "bytes": 5650498,
+  "sha256": "65ffc9eff384c1c8ffe1cbd2bf58964b228f8057c516ac7594196068f6a65c4b"
+ },
+ {
+  "url": "https://www.laparola.net/testo.php?riferimento=Genesi+1&versioni%5B%5D=Martini",
+  "final_url": "https://www.laparola.net/testo.php?riferimento=Genesi+1&versioni%5B%5D=Martini",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:14.052297+00:00",
+  "bytes": 37082,
+  "sha256": "4087becf82520f563cb5ef7e2d54783f861321b5a2a398d0eb6636f9f460f957"
+ },
+ {
+  "url": "https://www.laparola.net/versioni.php",
+  "final_url": "https://www.laparola.net/versioni.php",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:15.612470+00:00",
+  "bytes": 40968,
+  "sha256": "39a37202aab36f5377b873f5222757ea68e19eeea95e75fe6043e07fff0ad63f"
+ },
+ {
+  "url": "https://www.laparola.net/testo.php?riferimento=Genesi+2&versioni%5B%5D=Martini",
+  "final_url": "https://www.laparola.net/testo.php?riferimento=Genesi+2&versioni%5B%5D=Martini",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:50.482510+00:00",
+  "bytes": 36311,
+  "sha256": "b5f6a7d9395635197d70d9ea4a88c893456183e1fcfcf4b71ff5a3e8f2af9542"
+ },
+ {
+  "url": "https://www.laparola.net/testo.php?riferimento=Genesi+3&versioni%5B%5D=Martini",
+  "final_url": "https://www.laparola.net/testo.php?riferimento=Genesi+3&versioni%5B%5D=Martini",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:54:51.710685+00:00",
+  "bytes": 36504,
+  "sha256": "dd516f1463a9f638f584e008cf25a3c130ca46627de544fc311b7825f7846ec7"
+ },
+ {
+  "url": "https://archive.org/metadata/labibliasagrada00biblgoog",
+  "final_url": "https://archive.org/metadata/labibliasagrada00biblgoog",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:55:18.297362+00:00",
+  "bytes": 226963,
+  "sha256": "022adce1b88fbc4941f7edca45138115072caf52ac92f73ae8ee347445171590"
+ },
+ {
+  "url": "https://archive.org/download/india.history.resource.105919/page/n6.jpg",
+  "final_url": "https://ia800807.us.archive.org/BookReader/BookReaderImages.php?id=india.history.resource.105919&itemPath=%2F7%2Fitems%2Findia.history.resource.105919&server=ia800807.us.archive.org&page=n6.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:57:58.400574+00:00",
+  "bytes": 620372,
+  "sha256": "2ee5b19d7a261719f8cc756eacd0d1c9341949a7b19caa4923291c8fd7e89bbf"
+ },
+ {
+  "url": "https://archive.org/download/india.history.resource.105919/page/n7.jpg",
+  "final_url": "https://ia800807.us.archive.org/BookReader/BookReaderImages.php?id=india.history.resource.105919&itemPath=%2F7%2Fitems%2Findia.history.resource.105919&server=ia800807.us.archive.org&page=n7.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:58:01.957039+00:00",
+  "bytes": 665190,
+  "sha256": "48663726b851a7ae16421a6dcfe0a7b39fe7c127dfb784335ba04e38ceffbb99"
+ },
+ {
+  "url": "https://archive.org/download/labibliasagrada00biblgoog/page/n9.jpg",
+  "final_url": "https://ia802803.us.archive.org/BookReader/BookReaderImages.php?id=labibliasagrada00biblgoog&itemPath=%2F14%2Fitems%2Flabibliasagrada00biblgoog&server=ia802803.us.archive.org&page=n9.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:59:31.143698+00:00",
+  "bytes": 550256,
+  "sha256": "7c3dc9a727b44f4d5a95c493dcd4b1fd3f0b07d367517fdad5658719b3f6e1f4"
+ },
+ {
+  "url": "https://archive.org/download/labibliasagrada00biblgoog/page/n11.jpg",
+  "final_url": "https://ia802803.us.archive.org/BookReader/BookReaderImages.php?id=labibliasagrada00biblgoog&itemPath=%2F14%2Fitems%2Flabibliasagrada00biblgoog&server=ia802803.us.archive.org&page=n11.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:59:48.940407+00:00",
+  "bytes": 2020531,
+  "sha256": "75ffc6a8010b661530337a2d5343fbe8bbdd7b90518470458136936bb5217e8a"
+ },
+ {
+  "url": "https://archive.org/download/labibliasagrada00biblgoog/page/n12.jpg",
+  "final_url": "https://ia802803.us.archive.org/BookReader/BookReaderImages.php?id=labibliasagrada00biblgoog&itemPath=%2F14%2Fitems%2Flabibliasagrada00biblgoog&server=ia802803.us.archive.org&page=n12.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:59:52.684991+00:00",
+  "bytes": 2590462,
+  "sha256": "7bdcb045b1b107cc2c68e0fe9a2de728bc1ed7592b7374bfd89cacec0628ff10"
+ },
+ {
+  "url": "https://archive.org/download/labibliasagrada00biblgoog/page/n13.jpg",
+  "final_url": "https://ia802803.us.archive.org/BookReader/BookReaderImages.php?id=labibliasagrada00biblgoog&itemPath=%2F14%2Fitems%2Flabibliasagrada00biblgoog&server=ia802803.us.archive.org&page=n13.jpg",
+  "status": 200,
+  "accessed_at": "2027-01-01T11:59:57.122533+00:00",
+  "bytes": 2469965,
+  "sha256": "123a8aab5cca4e701a0455e5f7517a2329dcc2957c3d935d48893cbb5f8a8f9e"
+ }
+]

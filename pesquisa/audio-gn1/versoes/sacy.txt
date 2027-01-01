@@ -1,0 +1,83 @@
+# Lemaistre de Sacy, La sainte Bible (ed. 1855), texto do Wikisource francês (Bible Sacy/Genèse). Itálicos omitidos; espaços finos antes da pontuação conservados.
+# Uma linha por versículo: capítulo:versículo, tabulação e os trechos separados por " | ".
+# Cada trecho corresponde à unidade latina seguinte; {n} ou {n,m} indica outra unidade quando a tradução muda a ordem.
+1:1	Au commencement Dieu créa le ciel et la terre.
+1:2	La terre était informe et toute nue ; | les ténèbres couvraient la face de l’abîme ; | et l’Esprit de Dieu était porté sur les eaux.
+1:3	Or Dieu dit : | Que la lumière soit faite. | Et la lumière fut faite.
+1:4	Dieu vit que la lumière était bonne, | et il sépara la lumière d’avec les ténèbres.
+1:5	Il donna à la lumière le nom de Jour, et aux ténèbres le nom de Nuit. | Et du soir et du matin se fit le premier jour.
+1:6	Dieu dit aussi : Que le firmament soit fait au milieu des eaux, | et qu’il sépare les eaux d’avec les eaux.
+1:7	Et Dieu fit le firmament ; et il sépara les eaux | qui étaient sous le firmament, | d’avec celles qui étaient au-dessus du firmament. | Et cela se fit ainsi.
+1:8	Et Dieu donna au firmament le nom de Ciel. | Et du soir et du matin se fit | le second jour.
+1:9	Dieu dit encore : | Que les eaux qui sont sous le ciel se rassemblent | en un seul lieu, | et que l’élément aride paraisse. | Et cela se fit ainsi.
+1:10	Dieu donna à l’élément aride le nom de Terre, | et il appela Mers toutes ces eaux rassemblées. | Et il vit que cela était bon.
+1:11	Dieu dit encore : | Que la terre produise de l’herbe verte qui porte de la graine, | et des arbres fruitiers qui portent du fruit chacun selon son espèce, | et qui renferment leur semence en eux-mêmes pour se reproduire sur la terre. | Et cela se fit ainsi.
+1:12	La terre produisit donc de l’herbe verte | qui portait de la graine selon son espèce, | et des arbres fruitiers | qui renfermaient leur semence en eux-mêmes, chacun selon son espèce. | Et Dieu vit que cela était bon.
+1:13	Et du soir et du matin se fit | le troisième jour.
+1:14	Dieu dit aussi : | Que des corps de lumière soient faits dans le firmament du ciel, | afin qu’ils séparent le jour d’avec la nuit, | et qu’ils servent de signes pour marquer les temps et les saisons, | les jours et les années :
+1:15	qu’ils luisent dans le firmament du ciel, | et qu’ils éclairent la terre. | Et cela se fit ainsi.
+1:16	Dieu fit donc deux grands corps lumineux, | l’un plus grand pour présider au jour, | et l’autre moindre pour présider à la nuit : | il fit aussi les étoiles.
+1:17	Et il les mit dans le firmament du ciel | pour luire sur la terre,
+1:18	pour présider au jour et à la nuit, | et pour séparer la lumière d’avec les ténèbres. | Et Dieu vit que cela était bon.
+1:19	Et du soir et du matin se fit | le quatrième jour.
+1:20	Dieu dit encore : | Que les eaux produisent des animaux vivants qui nagent dans l’eau, | et des oiseaux qui volent sur la terre sous le firmament du ciel.
+1:21	Dieu créa donc les grands poissons, | et tous les animaux qui ont la vie et le mouvement, | que les eaux produisirent chacun selon son espèce, | et il créa aussi tous les oiseaux selon leur espèce. | Il vit que cela était bon.
+1:22	Et il les bénit, en disant : | Croissez et multipliez-vous, | et remplissez les eaux de la mer; | et que les oiseaux se multiplient sur la terre.
+1:23	Et du soir et du matin se fit | le cinquième jour.
+1:24	Dieu dit aussi : | Que la terre produise des animaux vivants chacun selon son espèce, | les animaux domestiques, les reptiles | et les bêtes sauvages de la terre selon leurs différentes espèces. | Et cela se fit ainsi.
+1:25	Dieu fit donc les bêtes sauvages de la terre selon leurs espèces, | les animaux domestiques | et tous les reptiles chacun selon son espèce. | Et Dieu vit que cela était bon.
+1:26	Il dit ensuite : | Faisons l’homme à notre image et à notre ressemblance, | et qu’il commande aux poissons de la mer, | aux oiseaux du ciel, aux bêtes, | à toute la terre, et à tous les reptiles qui se meuvent sur la terre.
+1:27	Dieu créa donc l’homme à son image ; | il le créa à l’image de Dieu, | et il les créa mâle et femelle.
+1:28	Dieu les bénit, | et il leur dit : | Croissez et multipliez-vous ; | remplissez la terre, et vous l’assujettissez, | et dominez sur les poissons de la mer, sur les oiseaux du ciel, | et sur tous les animaux qui se meuvent sur la terre.
+1:29	Dieu dit encore : | Je vous ai donné toutes les herbes | qui portent leur graine sur la terre, | et tous les arbres | qui renferment en eux-mêmes leur semence chacun selon son espèce, | afin qu’ils vous servent de nourriture,
+1:30	et à tous les animaux de la terre, | à tous les oiseaux du ciel, | à tout ce qui se meut sur la terre, | et qui est vivant et animé, | afin qu’ils aient de quoi se nourrir. | Et cela se fit ainsi.
+1:31	Dieu vit toutes les choses qu’il avait faites ; | et elles étaient très-bonnes. | Et du soir et du matin se fit | le sixième jour.
+2:1	Le ciel et la terre furent donc ainsi achevés | avec tous leurs ornements.
+2:2	Dieu termina au septième jour tout l’ouvrage qu’il avait fait ; | et il se reposa le septième jour, | après avoir achevé tous ses ouvrages.
+2:3	Il bénit le septième jour, | et il le sanctifia, | parce qu’il avait cessé en ce jour de produire tous les ouvrages | qu’il avait créés.
+2:4	Telle a été l’origine du ciel et de la terre ; | et c’est ainsi qu’ils furent créés | au jour que le Seigneur Dieu fit l’un et l’autre,
+2:5	et qu’il créa toutes les plantes des champs avant qu’elles fussent sorties de la terre, | et toutes les herbes de la campagne avant qu’elles eussent poussé. | Car le Seigneur Dieu n’avait pas encore fait pleuvoir sur la terre ; | et il n’y avait point d’homme pour la labourer.
+2:6	Mais il s’élevait de la terre une fontaine | qui en arrosait toute la surface.
+2:7	Le Seigneur Dieu forma donc l’homme du limon de la terre, | il répandit sur son visage un souffle de vie, | et l’homme devint vivant et animé.
+2:8	Or le Seigneur Dieu avait planté dès le commencement un jardin délicieux, | dans lequel il mit l’homme qu’il avait formé.
+2:9	Le Seigneur Dieu avait aussi produit de la terre | toutes sortes d’arbres beaux à la vue, | et dont le fruit était agréable au goût, | et l’arbre de vie au milieu du paradis, | avec l’arbre de la science du bien et du mal.
+2:10	Dans ce lieu de délices il sortait de la terre un fleuve | pour arroser le paradis ; | et de là ce fleuve se divise en quatre canaux :
+2:11	L’un s’appelle Phison, | et c’est celui qui coule tout autour du pays de Hévilath, | où il vient de l’or ;
+2:12	et l’or de cette terre est très-bon. | C’est là aussi que se trouve le bdellium | et la pierre d’onyx.
+2:13	Le second fleuve s’appelle Géhon, | et c’est celui qui coule tout autour du pays d’Ethiopie.
+2:14	Le troisième fleuve s’appelle le Tigre, | qui se répand vers les Assyriens. | Et l’Euphrate est le quatrième de ces fleuves.
+2:15	Le Seigneur Dieu prit donc l’homme, | et le mit dans le paradis de délices, | afin qu’il le cultivât et qu’il le gardât.
+2:16	Il lui fit aussi ce commandement, et lui dit : | Mangez de tous les fruits des arbres du paradis.
+2:17	{2} Mais ne mangez point | {1} du fruit de l’arbre de la science du bien et du mal. | {3} Car au même temps que vous en mangerez, | vous mourrez très-certainement.
+2:18	Le Seigneur Dieu dit aussi : | Il n’est pas bon que l’homme soit seul ; | faisons-lui une aide semblable à lui.
+2:19	Le Seigneur Dieu ayant donc formé de la terre | tous les animaux terrestres, | et tous les oiseaux du ciel, | il les amena devant Adam, | afin qu’il vît comment il les appellerait. | Et le nom qu’Adam donna à chacun des animaux | est son nom véritable.
+2:20	Adam appela donc tous les animaux d’un nom qui leur était propre, | tant les oiseaux du ciel | que les bêtes de la terre. | Mais il ne se trouvait point d’aide pour Adam, qui lui fût semblable.
+2:21	Le Seigneur Dieu envoya donc à Adam un profond sommeil ; | et lorsqu’il était endormi, il tira une de ses côtes, | et mit de la chair à la place.
+2:22	Et le Seigneur Dieu forma | la femme | {1} de la côte | qu’il avait tirée d’Adam, | et l’amena à Adam.
+2:23	Alors Adam dit : | Voilà maintenant l’os de mes os, | et la chair de ma chair. | Celle-ci s’appellera d’un nom qui marque l’homme, | parce qu’elle a été prise de l’homme.
+2:24	C’est pourquoi l’homme quittera son père | et sa mère, | et s’attachera à sa femme, | et ils seront deux dans une seule chair.
+2:25	{2} Or Adam et sa femme | {1} étaient alors tous deux nus, | {3} et ils n’en rougissaient point.
+3:1	Or le serpent était le plus fin de tous les animaux | que le Seigneur Dieu avait formés sur la terre. | Et il dit à la femme : | Pourquoi Dieu vous a-t-il commandé | de ne pas manger du fruit de tous les arbres qui sont dans le paradis ?
+3:2	La femme lui répondit : | Nous mangeons du fruit de tous les arbres qui sont dans le paradis :
+3:3	mais pour ce qui est du fruit de l’arbre | qui est au milieu du paradis, | Dieu nous a commandé de n’en point manger, | et de n’y point toucher, | de peur que nous ne fussions en danger de mourir.
+3:4	Le serpent repartit à la femme : | Assurément vous ne mourrez point.
+3:5	Mais c’est que Dieu sait, | qu’aussitôt que vous aurez mangé de ce fruit, | vos yeux seront ouverts, | et vous serez comme des dieux, | connaissant le bien et le mal.
+3:6	La femme considéra donc | que le fruit de cet arbre était bon à manger ; | qu’il était beau et agréable à la vue. | Et en ayant pris, elle en mangea, | et en donna à son mari, qui en mangea aussi.
+3:7	En même temps leurs yeux furent ouverts à tous deux : | ils reconnurent qu’ils étaient nus ; | et ils entrelacèrent des feuilles de figuier, | et s’en firent de quoi se couvrir.
+3:8	Et comme ils eurent entendu la voix du Seigneur Dieu | qui se promenait dans le paradis | après midi, lorsqu’il s’élève un vent doux, | ils se retirèrent | {6} au milieu des arbres du paradis, | {4} pour se cacher | de devant sa face.
+3:9	Alors le Seigneur Dieu appela Adam, | et lui dit : | Où êtes-vous ?
+3:10	Adam lui répondit : | J’ai entendu votre voix dans le paradis, | et j’ai eu peur, | parce que j’étais nu : | c’est pourquoi je me suis caché.
+3:11	Le Seigneur lui repartit : | Et d’où avez-vous su que vous étiez nu, | sinon de ce que | vous avez mangé | {3} du fruit de l’arbre | dont je vous avais défendu de manger ?
+3:12	Adam lui répondit : | La femme que vous m’avez donnée pour compagne, | m’a présenté du fruit de cet arbre ; | et j’en ai mangé.
+3:13	Le Seigneur Dieu dit à la femme : | Pourquoi avez-vous fait cela ? | Elle répondit : | Le serpent m’a trompée ; et j’ai mangé de ce fruit.
+3:14	Alors le Seigneur Dieu dit au serpent : | Parce que tu as fait cela, | tu es maudit entre tous les animaux | et toutes les bêtes de la terre : | tu ramperas sur le ventre, | et tu mangeras la terre | tous les jours de ta vie.
+3:15	Je mettrai une inimitié entre toi et la femme, | entre sa race et la tienne. | Elle te brisera la tête, | et tu tâcheras de la mordre par le talon.
+3:16	Dieu dit aussi à la femme : | Je vous affligerai de plusieurs maux pendant votre grossesse ; | vous enfanterez dans la douleur : | vous serez sous la puissance de votre mari, | et il vous dominera.
+3:17	Il dit ensuite à Adam : | Parce que vous avez écouté la voix de votre femme, | et que vous avez mangé du fruit de l’arbre | dont je vous avais défendu de manger, | la terre sera maudite à cause de ce que vous avez fait, | et vous n’en tirerez de quoi vous nourrir | pendant toute votre vie | {6} qu’avec beaucoup de travail.
+3:18	Elle vous produira des épines et des ronces, | et vous vous nourrirez de l’herbe de la terre.
+3:19	Vous mangerez votre pain à la sueur de votre visage, | jusqu’à ce que vous retourniez en la terre | d’où vous avez été tiré : | car vous êtes poudre, | et vous retournerez en poudre.
+3:20	Et Adam donna à sa femme le nom d’Eve, qui signifie la vie, | parce qu’elle était la mère de tous les vivants.
+3:21	Le Seigneur Dieu fit aussi | à Adam et à sa femme | des habits de peaux dont il les revêtit.
+3:22	Et il dit : | Voilà Adam devenu comme l’un de nous, | sachant le bien et le mal. | Empêchons donc maintenant qu’il ne porte sa main | à l’arbre de vie, qu’il ne prenne aussi de son fruit, | et que mangeant de ce fruit il ne vive éternellement.
+3:23	Le Seigneur Dieu le fit sortir ensuite | du jardin de délices, | afin qu’il allât travailler à la culture de la terre dont il avait été tiré.
+3:24	Et l’en ayant chassé, | il mit des chérubins devant le jardin de délices, | qui faisaient étinceler une épée de feu, | pour garder le chemin qui conduisait à l’arbre de vie.

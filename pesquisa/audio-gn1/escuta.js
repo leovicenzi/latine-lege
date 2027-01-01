@@ -35,7 +35,7 @@
       starts.forEach((first, k) => {
         const end = k + 1 < starts.length ? starts[k + 1] : la.palavras.length;
         const mine = segs.filter(s => s.la[0] >= first && s.la[0] < end);
-        const unit = {v: la.v, first: k === 0, segs: mine.map(s => ({
+        const unit = {v: la.v, k, first: k === 0, segs: mine.map(s => ({
           la: s.la.map(i => la.palavras[i]), pt: s.pt.map(j => pt.palavras[j]), ptIndex: s.pt}))};
         for (const key of ['la', 'pt']) order[key].push(...unit.segs.flatMap(s => s[key]));
         c.units.push(unit);
@@ -258,6 +258,7 @@
     wind(previous);
     place.textContent = `${ch.capitulo},${u.v} · ${u.unit + 1}/${total}${part}`;
     requestAnimationFrame(reveal);
+    if (panelMode) { fillPanel(); requestAnimationFrame(placePanel); }
     $('ouvir-anterior').disabled = pos === 0;
     $('ouvir-seguinte').disabled = pos === ch.steps.length - 1;
   }
@@ -376,8 +377,122 @@
   scroll.before(nav);
   const place = nav.querySelector('.ouvir-lugar');
   const credit = document.createElement('p'); credit.className = 'credito';
-  credit.textContent = 'Vulgata · tradução isotópica própria: entre parênteses, o que o português acrescenta';
+  credit.innerHTML = '<span>Vulgata · tradução isotópica própria: entre parênteses, o que o português acrescenta</span>';
   scroll.after(credit);
+
+  // ---- the same unit in other Bible translations: hover the line, or use the button ----
+  // The isotopic translation is one version among them. Each stays in its own language
+  // and spelling; pieces are aligned to the Latin breath units in versoes/*.txt.
+  const versionList = JSON.parse($('escuta-versoes')?.textContent || '[]');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const panel = document.createElement('section'); panel.id = 'versoes'; panel.className = 'versoes'; panel.hidden = true;
+  panel.setAttribute('aria-labelledby', 'versoes-titulo');
+  panel.innerHTML = `<div class="versoes-cabeca"><h2 id="versoes-titulo">Traduções desta frase</h2>
+      <label><input type="checkbox" class="versoes-todo"> Versículo inteiro</label>
+      <button type="button" class="versoes-fechar" aria-label="Fechar traduções">×</button></div>
+    <p class="versoes-latim" lang="la"></p><ul class="versoes-lista"></ul>
+    <div class="versoes-pe"><details><summary>Sobre estas traduções</summary><p>Todas partem da Vulgata. O projeto dividiu cada versículo conforme as frases latinas; quando uma tradução muda a ordem, a frase pode aparecer em partes, separadas por “…”. A voz lê só a isotópica. Textos antigos com a grafia das edições consultadas.</p>
+        <ul>${versionList.map(v => `<li><b>${esc(v.rotulo)}</b>: ${esc(v.descricao)}${v.fonte ? ` · <a href="${esc(v.fonte)}" target="_blank" rel="noopener">fonte</a>` : ''}</li>`).join('')}</ul></details></div>`;
+  let panelMode = null, wholeVerse = false, hoverTimer, leaveTimer, shown = '';
+  if (versionList.length > 1) {
+    credit.insertAdjacentHTML('beforeend', ` <button type="button" id="ouvir-versoes" aria-expanded="false" aria-controls="versoes">Outras traduções (${versionList.length - 1})</button>`);
+    credit.after(panel);
+  }
+  // Words the Portuguese adds, in parentheses, as in the interlinear line.
+  function isotopicHtml(text) {
+    let added = false;
+    return text.split(' ').map(w => {
+      if (w.startsWith('(')) added = true;
+      const out = added ? `<span class="acrescimo">${esc(w)}</span>` : esc(w);
+      if (w.includes(')')) added = false;
+      return out;
+    }).join(' ');
+  }
+  function fillPanel() {
+    const u = ch.units[ch.steps[pos].unit], k = u.k + 1, same = ch.units.filter(x => x.v === u.v);
+    // A new unit starts at the top of the leaf; re-filling the same one keeps the reader's place.
+    if (shown !== `${ch.capitulo}:${ch.steps[pos].unit}`) { shown = `${ch.capitulo}:${ch.steps[pos].unit}`; panel.scrollTop = 0; }
+    panel.querySelector('#versoes-titulo').textContent = `Gênesis ${ch.capitulo},${u.v}${same.length > 1 ? ` · frase ${k} de ${same.length}` : ''}`;
+    panel.querySelector('.versoes-latim').textContent = u.segs.flatMap(g => g.la.map(w => w[0])).join(' ');
+    panel.querySelector('.versoes-lista').innerHTML = versionList.map(meta => {
+      const iso = meta.id === 'isotopica';
+      const pieces = iso ? same.map((x, i) => [[i + 1], x.segs.flatMap(g => g.pt.map(w => w[0])).join(' ')]) : ch.versoes?.[meta.id]?.[u.v - 1];
+      if (!pieces) return '';
+      const html = t => iso ? isotopicHtml(t) : esc(t);
+      let body;
+      if (wholeVerse) body = pieces.map(([ls, t]) => ls.includes(k) ? `<mark>${html(t)}</mark>` : `<span class="fora">${html(t)}</span>`).join(' ');
+      else {
+        const mine = pieces.map((p, i) => [i, p]).filter(([, [ls]]) => ls.includes(k));
+        body = mine.map(([i, [, t]], j) => (j && i > mine[j - 1][0] + 1 ? ' … ' : j ? ' ' : '') + html(t)).join('');
+      }
+      return `<li data-versao="${esc(meta.id)}"${iso ? ' class="isotopica"' : ''}><span class="versao" title="${esc(meta.descricao)}">${esc(meta.rotulo)} <small>${esc(meta.lingua.slice(0, 2).toUpperCase())}</small></span>
+        <span class="texto" lang="${esc(meta.lingua)}">${body}</span></li>`;
+    }).join('');
+  }
+  // Beside the current line, never over it: below if there is room, otherwise above.
+  function placePanel() {
+    if (panel.hidden) return;
+    const line = host.querySelector('.unidade.atual'), box = host.getBoundingClientRect();
+    const top = box.top + (line ? line.offsetTop : 0), bottom = top + (line ? line.offsetHeight : box.height);
+    const sheet = scroll.getBoundingClientRect(), floor = bar.getBoundingClientRect().top - 8;
+    // Keep the chapter line and the tabs reachable.
+    const ceiling = Math.max($('main-tabs').getBoundingClientRect().bottom + 6, nav.getBoundingClientRect().bottom + 4);
+    const width = Math.min(640, innerWidth - 16, Math.max(300, sheet.width));
+    panel.style.width = `${width}px`;
+    panel.style.left = `${Math.round(Math.max(8, Math.min(innerWidth - width - 8, sheet.left + (sheet.width - width) / 2)))}px`;
+    const below = floor - bottom - 6, above = top - 6 - ceiling, need = panel.scrollHeight;
+    if (Math.max(below, above) < 180) {
+      // Very short screens: the leaf covers the sheet; its heading repeats the Latin unit.
+      panel.style.maxHeight = `${Math.max(120, floor - ceiling)}px`; panel.style.top = `${Math.round(ceiling)}px`;
+      panel.dataset.lado = 'sobre'; return;
+    }
+    const down = below >= Math.min(need, 200) || below >= above;
+    const room = down ? below : above;
+    panel.style.maxHeight = `${room}px`;
+    panel.style.top = `${Math.round(down ? bottom + 6 : top - 6 - Math.min(need, room))}px`;
+    panel.dataset.lado = down ? 'abaixo' : 'acima';
+  }
+  function openPanel(mode) {
+    clearTimeout(hoverTimer); clearTimeout(leaveTimer);
+    panelMode = mode; panel.dataset.modo = mode;
+    fillPanel(); panel.hidden = false; placePanel();
+    // A preview must never hide the line it explains; on short screens use the button.
+    if (mode === 'preview' && panel.dataset.lado === 'sobre') { panelMode = null; panel.hidden = true; return; }
+    $('ouvir-versoes').setAttribute('aria-expanded', 'true');
+  }
+  function closePanel(returnFocus) {
+    clearTimeout(hoverTimer); clearTimeout(leaveTimer);
+    if (!panelMode) return;
+    panelMode = null; panel.hidden = true;
+    $('ouvir-versoes').setAttribute('aria-expanded', 'false');
+    if (returnFocus) $('ouvir-versoes').focus();
+  }
+  function closeSoon() {
+    if (panelMode !== 'preview') return;
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => { if (panelMode === 'preview' && !panel.matches(':hover') && !host.querySelector('.unidade.atual:hover')) closePanel(); }, 300);
+  }
+  if (versionList.length > 1) {
+    $('ouvir-versoes').onclick = () => panelMode === 'pinned' ? closePanel() : openPanel('pinned');
+    panel.querySelector('.versoes-fechar').onclick = () => closePanel(true);
+    panel.querySelector('.versoes-todo').onchange = e => { wholeVerse = e.target.checked; fillPanel(); panel.scrollTop = 0; placePanel(); };
+    panel.querySelector('details').ontoggle = placePanel;
+    // A mouse resting on the current line previews; a click on a word still plays it.
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    host.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse' || !fine.matches || panelMode === 'pinned' || !e.target.closest('.unidade.atual')) return;
+      clearTimeout(leaveTimer);
+      if (!panelMode) { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => openPanel('preview'), 400); }
+    });
+    host.addEventListener('pointerout', e => {
+      if (e.pointerType !== 'mouse' || !e.target.closest('.unidade.atual') || e.relatedTarget?.closest?.('.unidade.atual')) return;
+      clearTimeout(hoverTimer); closeSoon();
+    });
+    panel.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
+    panel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeSoon(); });
+    addEventListener('resize', placePanel);
+    addEventListener('scroll', placePanel, {passive: true});
+  }
   const bar = document.createElement('div'); bar.className = 'ouvir-barra';
   bar.innerHTML = `<span class="ouvir-passos">
       <button type="button" id="ouvir-anterior" aria-label="Unidade anterior">‹</button>
@@ -395,7 +510,7 @@
   view.append(bar);
   const play = $('ouvir-tocar');
 
-  $('ouvir-estante').addEventListener('click', () => { stopAll(); settle(); });
+  $('ouvir-estante').addEventListener('click', () => { stopAll(); settle(); closePanel(); });
   play.onclick = toggle;
   $('ouvir-anterior').onclick = () => go(pos - 1, true);
   $('ouvir-seguinte').onclick = () => go(pos + 1, true);
@@ -438,13 +553,15 @@
   // Keyboard: ← → between units, space to play/pause when no control has the focus.
   document.addEventListener('keydown', e => {
     const t = e.target instanceof Element ? e.target : document.body;
-    if (view.hidden || $('estante')?.open || e.altKey || e.ctrlKey || e.metaKey || t.closest('input,select,textarea')) return;
+    if (view.hidden || $('estante')?.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape' && panelMode) { e.preventDefault(); closePanel(panel.contains(t) || t.id === 'ouvir-versoes'); return; }
+    if (t.closest('input,select,textarea')) return;
     if (e.key === 'ArrowRight' && !t.closest('[role=tab]')) { e.preventDefault(); go(pos + 1, true); }
     else if (e.key === 'ArrowLeft' && !t.closest('[role=tab]')) { e.preventDefault(); go(pos - 1, true); }
     else if (e.key === ' ' && !t.closest('button,a')) { e.preventDefault(); toggle(); }
   });
   new MutationObserver(() => {
-    if (view.hidden) { $('estante')?.close(); settle(); stopAll(); return; }
+    if (view.hidden) { $('estante')?.close(); settle(); stopAll(); closePanel(); return; }
     if (!ch.built) {
       try { host.dataset.ouvindo = lang; setChapter(ch); }
       catch (error) { host.textContent = `Escuta indisponível: dados divergentes (${error.message}).`; }

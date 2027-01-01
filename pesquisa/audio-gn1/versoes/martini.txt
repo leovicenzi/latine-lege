@@ -1,0 +1,83 @@
+# Antonio Martini (tradução concluída em 1781), texto de laparola.net. Título dos capítulos omitido.
+# Uma linha por versículo: capítulo:versículo, tabulação e os trechos separados por " | ".
+# Cada trecho corresponde à unidade latina seguinte; {n} ou {n,m} indica outra unidade quando a tradução muda a ordem.
+1:1	Al principio creò Dio il cielo e la terra.
+1:2	E la terra era informe e vota, | e le tenebre erano sopra la faccia dell'abisso: | e lo spirito di Dio si movea sopra le acque.
+1:3	E Dio disse: | Sia fatta la luce. | E la luce fu fatta.
+1:4	E Dio vide, che la luce era buona: | e divise la luce dalle tenebre.
+1:5	E la luce nominò giorno, e le tenebre notte. | E della sera e della mattina si compié il primo giorno.
+1:6	Disse ancora Dio: Sia fatto il firmamento nel mezzo alle acque: | e separi acque da acque.
+1:7	E fece Dio il firmamento, e separò le acque, | che eran sotto il firmamento | da quelle che erano sopra il firmamento. | E fu fatto così.
+1:8	E al firmamento diede Dio il nome di cielo. | E della sera e della mattina si compié | il secondo giorno.
+1:9	Disse ancora Dio: | Si radunino le acque, che sono sotto il cielo, | in un sol luogo: | e l'arida apparisca. | E così fu fatto.
+1:10	E all'arida diede Dio il nome di terra, | e le raunate delle acque le chiamò mari. | E Dio vide, che ciò bene stava.
+1:11	E disse: | La terra germini erba verdeggiante, e che faccia il seme, | e piante fruttifere, che diano il frutto secondo la specie loro, | che in sé stesse contengono la lor semenza sopra la terra. | E così fu fatto.
+1:12	E la terra produsse l'erba verdeggiante, | e che fa il seme secondo la sua specie; | e le piante, che danno frutto, | e delle quali ognuna ha la propria semenza secondo la sua specie. | E vide Dio, che ciò bene stava.
+1:13	E della sera e della mattina si compié | il terzo giorno.
+1:14	E disse Dio: | Sieno fatti i luminari nel firmamento del cielo, | e distinguano il dì, e la notte; | e segnino le stagioni, | i giorni e gli anni.
+1:15	E risplendano nel firmamento del cielo, | e illuminino la terra. | E così fu fatto.
+1:16	E fece Dio due luminari grandi: | il luminar maggiore, che presedesse al giorno; | e il luminar minore, che presedesse alla notte: | e le stelle.
+1:17	E le collocò nel firmamento del cielo, | affinché rischiarasser la terra.
+1:18	E presedessero al dì, e alla notte, | e dividesser la luce dalle tenebre. | E vide Dio, che ciò bene stava.
+1:19	E della sera e della mattina si compié | il quarto giorno.
+1:20	Disse ancora Dio: | Producano le acque i rettili animati e viventi, | e i volatili sopra la terra sotto il firmamento del cielo.
+1:21	E creò Dio i grandi pesci, | e tutti gli animali viventi, e aventi moto: | prodotti dalle acque secondo la loro specie, | e tutti i volatili secondo il genere loro. | E vide Dio, che ciò bene stava.
+1:22	E li benedisse dicendo: | Crescete, e moltiplicate, | e popolate le acque del mare: | e moltiplichino gli uccelli sopra la terra.
+1:23	E della sera e della mattina si compié | il quinto giorno.
+1:24	Disse ancora Dio: | Produca la terra animali viventi secondo la loro specie; | animali domestici, e rettili, | e bestie salvatiche della terra secondo la loro specie. | E fu fatto così.
+1:25	E fece Dio le bestie salvatiche della terra secondo la loro specie, | e gli animali domestici, | e tutti i rettili della terra secondo la loro specie. | E vide Dio, che ciò bene stava.
+1:26	E disse: | Facciamo l'uomo a nostra immagine e somiglianza; | ed ei presieda a' pesci del mare, | e a' volatili del cielo, e alle bestie, | e a tutta la terra e a tutti i rettili, che si muovono sopra la terra.
+1:27	E Dio creò l'uomo a sua somiglianza: | a somiglianza di Dio lo creò: | lo creò maschio, e femmina.
+1:28	E benedisseli Dio | e disse: | Crescete e moltiplicate: | e riempite la terra, e assoggettatela: | e abbiate dominio sopra i pesci del mare: e i volatili dell'aria, | e tutti gli animali, che si muovono sopra la terra.
+1:29	E disse Dio: | Ecco ch'io v'ho dato tutte l'erbe, | che fanno seme sopra la terra | e tutte le piante, | che hanno in sé stesse semenza della loro specie, | perché a voi servano di cibo.
+1:30	E a tutti gli animali della terra, | e a tutti gli uccelli dell'aria, | e a quanti si muovono sopra la terra | animali viventi, | affinché abbiano da mangiare. | E così fu fatto.
+1:31	E Dio vide tutte le cose, che avea fatte, | ed erano buone assai. | E della sera e della mattina si formò | il sesto giorno.
+2:1	Furono adunque compiuti i cieli, e la terra, | e tutto l'ornato loro.
+2:2	E Dio ebbe compiuta il settimo giorno l'opera, ch'egli avea fatta: | e riposò il settimo giorno | da tutte le opere, che avea compiute.
+2:3	E benedisse il settimo giorno, | e lo santificò: | perché in esso avea riposato da tutte le opere, | che Dio avea create e fatte.
+2:4	Tale fu la origine del cielo, e della terra, | quando l'uno, e l'altra fu creata | nel giorno, in cui il Signore Dio fece il cielo, e la terra.
+2:5	E tutte le piante de' campi, prima che nascessero sulla terra, | e tutte l'erbe della terra, prima che (da essa) spuntassero: | imperocché il Signore non avea mandato pioggia sopra la terra; | e uomo non era, che la coltivasse.
+2:6	Ma saliva dalla terra una fonte | ad inaffiare la superficie della terra.
+2:7	Il Signore Dio adunque formò l'uomo di fango della terra, | e gl'ispirò in faccia un soffio di vita: | e l'uomo fu fatto anima vivente.
+2:8	Or il Signore avea piantato da principio un paradiso di delizie; | dove collocò l'uomo, che avea formato.
+2:9	E il Signor Dio avea prodotto dalla terra | ogni sorta di piante belle a vedersi, | e di frutto dolce a mangiare, | e l'albero eziandio della vita in mezzo al paradiso, | e l'albero della scienza del bene e del male.
+2:10	E da questo luogo di delizie scaturiva un fiume | ad inaffiare il paradiso, | il qual (fiume) di là si divide in quattro capi.
+2:11	Uno dicesi Phison; | ed è quello, che gira attorno il paese di Hevilath, | dove nasce l'oro.
+2:12	E l'oro di quel paese è ottimo: | ivi trovasi il bdellio, | e la pietra oniche.
+2:13	E il nome del secondo fiume è Gehon: | ed è quello che gira per tutta la terra d'Etiopia.
+2:14	Il nome poi del terzo fiume è Tigri, | che scorre verso gli Assirii. | E il quarto fiume egli è l'Eufrate.
+2:15	Il Signore Dio adunque prese l'uomo, | e lo collocò nel paradiso di delizie, | affinché lo coltivasse e lo custodisse.
+2:16	E gli fe' comando, dicendo: | Mangia di tutte le piante del paradiso.
+2:17	Ma del frutto dell'albero della scienza del bene e del male | non mangiarne: | imperocché in qualunque giorno tu ne mangerai, | indubitatamente morrai.
+2:18	Disse ancora Dio: | Non è bene, che l'uomo sia solo: | facciamogli un aiuto, che a lui rassomigli.
+2:19	Avendo adunque il Signore Dio formati dalla terra | tutti gli animali terrestri, | e tutti gli uccelli dell'aria, | li condusse ad Adamo, | perché ei vedesse il nome da darsi ad essi: | e ognun de' nomi, che diede Adamo agli animali viventi, | è il vero nome di essi.
+2:20	E Adamo impose nomi convenienti a tutti gli animali, | e a tutti i volatili dell'aria, | e a tutte le bestie della terra: | ma non si trovava per Adamo un aiuto, che a lui somigliasse.
+2:21	Mandò adunque il Signore Dio ad Adamo un profondo sonno; | e mentre egli era addormentato, gli tolse una delle sue costole, | e mise in luogo di essa della carne.
+2:22	E della costola, | che avea tolto da Adamo, | {1} ne fabbricò il Signore Dio | una donna: | e menolla ad Adamo.
+2:23	E Adamo disse: | Questo adesso osso delle mie ossa, | e carne della mia carne, | ella dall'uomo avrà il nome, | perocché è stata tratta dall'uomo.
+2:24	Per la qual cosa l'uomo lascerà il padre suo, | e la madre, | e starà unito alla sua moglie, | e i due saranno sol una carne.
+2:25	E l'uno e l'altra, | Adamo cioè, e la sua moglie, | {1} erano ignudi; | {3} e non ne aveano vergogna.
+3:1	Ma il serpente era il più astuto di tutti gli animali della terra | fatti dal Signore Dio. | Questi disse alla donna: | Per qual motivo comandovvi Iddio, | che non di tutte le piante del paradiso mangiaste i frutti?
+3:2	Cui rispose la donna: | Del frutto delle piante, che sono nel paradiso, noi ne mangiamo:
+3:3	Ma del frutto dell'albero, | che è nel mezzo del paradiso, | ci ordinò il Signore di non mangiare, | e di non toccare, | affinché per disgrazia noi non abbiamo a morire.
+3:4	Ma il serpente disse alla donna: | Assolutamente voi non morrete.
+3:5	Imperocché sa Dio, | che in qualunque tempo ne mangerete, | si apriranno i vostri occhi: | e sarete come Dei, | conoscitori del bene, e del male.
+3:6	Vide adunque la donna, | che il frutto dell'albero era buono a mangiarsi, | e bello a vedere, e appetitoso all'aspetto: | e colse il frutto, e mangiollo; | e ne diede a suo marito, il quale ne mangiò.
+3:7	E si apersero gli occhi ad ambedue: | ed avendo conosciuto, che erano ignudi | cucirono delle foglie di fico, | e se ne fecero delle cinture.
+3:8	E avendo udita la voce del Signore Dio, | che camminava nel paradiso | nel tempo, che levasi il vento dopo il mezzodì, | si nascose Adamo, e la sua moglie | alla vista del Signore | in mezzo agli alberi del paradiso.
+3:9	E il Signore Dio chiamò Adamo, | e dissegli: | Dove sei tu?
+3:10	E quegli rispose: | Ho udito la tua voce nel paradiso: | ed ho avuto ribrezzo, | perché era ignudo, | e mi sono ascoso.
+3:11	A cui disse Dio: | Ma e chi ti fece conoscere, che eri ignudo, | se non | l'aver tu mangiato | {3} del frutto, | del quale io aveva a te comandato di non mangiare?
+3:12	E Adamo disse: | La donna datami da te per compagna, | mi ha dato del frutto, | e l'ho io mangiato.
+3:13	E il Signore Dio disse alla donna: | Perché facesti tal cosa? | Ed ella rispose: | Il serpente mi ha sedotta, ed io ho mangiato.
+3:14	E il Signore Dio disse al serpente: | Perché tu hai fatto questo, | maledetto tu tra tutti gli animali, | e le bestie della terra: | tu camminerai sul tuo ventre | e mangerai terra | per tutt'i giorni di tua vita.
+3:15	Porrò inimicizia tra te, e la donna, | e tra il seme tuo, e il seme di lei. | Ella schiaccerà la tua testa, | e tu tenderai insidie al calcagno di lei.
+3:16	E alla donna ancor disse: | Io moltiplicherò i tuoi affanni e le tue gravidanze; | con dolore partorirai i figliuoli, | e sarai sotto la potestà del marito, | ed ei ti dominerà.
+3:17	E ad Adamo disse: | Perché hai ascoltata la voce della tua consorte, | e hai mangiato del frutto, | del quale io ti avea comandato di non mangiare, | maledetta la terra per quello che tu hai fatto: | da lei trarrai con grandi fatiche il nudrimento | per tutti i giorni della tua vita.
+3:18	Ella produrrà per te spine e triboli, | e mangerai l'erba della terra.
+3:19	Mediante il sudore della tua faccia mangerai il tuo pane, | fino a tanto che tu ritorni alla terra, | dalla quale sei stato tratto: | perocché tu sei polvere, | e in polvere tornerai.
+3:20	E Adamo pose alla sua moglie il nome di Eva, | perché ella era per esser la madre di tutti i viventi.
+3:21	E fece ancora il Signore Dio | ad Adamo, e alla sua moglie | delle tonache di pelle, delle quali li rivestì.
+3:22	E disse: | Ecco, che Adamo è diventato come uno di noi, | conoscitore del bene, e del male: | ora adunque, che a sorte non istenda egli la mano sua, | e colga dell'albero della vita; | e ne mangi, e viva in eterno.
+3:23	E il Signore Dio lo discacciò | dal paradiso di delizie, | affinché lavorasse la terra: da cui era stato tratto.
+3:24	E discacciatone Adamo, | collocò davanti al paradiso di delizie un Cherubino | con una spada, che gettava fiamme, e faceva ruota | a custodire la strada, che menava all'albero della vita.

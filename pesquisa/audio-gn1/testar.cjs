@@ -426,6 +426,120 @@ const visible = page => page.evaluate(() => new Promise(done => requestAnimation
   done(cur.top >= tabs.bottom - 1 && cur.bottom <= bar.top + 1 ? true : [cur.top, cur.bottom, tabs.bottom, bar.top]);
 }))));
 
+// Other translations, read here straight from versoes.json and versoes/*.txt: independent of Montar.hs.
+const versionMeta = read('versoes.json');
+function parseVersion(file) {
+  const out = {};
+  for (const line of fs.readFileSync(path.join(__dirname, file), 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [ref, txt] = line.split('\t'), [c, v] = ref.split(':').map(Number);
+    let last = 0;
+    (out[c] ??= [])[v - 1] = txt.split(' | ').map(p => {
+      const m = p.match(/^\{([\d,]+)\} (.*)$/s), labels = m ? m[1].split(',').map(Number) : [last + 1];
+      last = Math.max(...labels);
+      return [labels, m ? m[2] : p];
+    });
+  }
+  return out;
+}
+const publicVersions = Object.fromEntries(versionMeta.filter(v => v.arquivo).map(v => [v.id, parseVersion(v.arquivo)]));
+// What the leaf should show for a unit: its pieces, with “ … ” where the translation splits it.
+const excerpt = (pieces, k) => {
+  const mine = pieces.map((p, i) => [i, p[1]]).filter(([i]) => pieces[i][0].includes(k));
+  return mine.map(([i, t], j) => (j ? (i > mine[j - 1][0] + 1 ? ' … ' : ' ') : '') + t).join('');
+};
+for (const c of chapters) {
+  c.units.forEach((u, i) => { u.k = c.units.slice(0, i).filter(x => x.v === u.v).length + 1; });
+  for (const [id, data] of Object.entries(publicVersions)) c.unidades.versiculos.forEach((x, n) => {
+    const pieces = data[c.n]?.[n];
+    assert(pieces, `${id}: falta Gn ${c.n},${x.v}`);
+    assert.deepEqual([...new Set(pieces.flatMap(p => p[0]))].sort((a, b) => a - b), x.inicios.map((_, k) => k + 1), `${id}: unidades de Gn ${c.n},${x.v}`);
+  });
+}
+
+async function versions(browser, width, height) {
+  const {page, errors, tap} = await open(browser, width, height);
+  await tap('#tab-listen'); await page.waitForSelector('.unidade.atual');
+  const shown = await page.evaluate(() => JSON.parse(document.getElementById('escuta-versoes').textContent).map(v => v.id));
+  const expected = versionMeta.map(v => v.id).filter(id => id !== 'matos-soares' || shown.includes(id));
+  assert.deepEqual(shown, expected, 'versões na ordem de versoes.json');
+  assert.equal(shown[0], 'isotopica');
+  assert.equal(await page.textContent('#ouvir-versoes'), `Outras traduções (${shown.length - 1})`);
+  const state = () => page.evaluate(() => {
+    const p = document.getElementById('versoes'), r = p.getBoundingClientRect(), line = document.querySelector('.unidade.atual');
+    const host = document.getElementById('ouvir').getBoundingClientRect(), top = host.top + line.offsetTop;
+    return {hidden: p.hidden, mode: p.dataset.modo, side: p.dataset.lado, title: p.querySelector('h2').textContent,
+      latim: p.querySelector('.versoes-latim').textContent, expanded: document.getElementById('ouvir-versoes').getAttribute('aria-expanded'),
+      items: [...p.querySelectorAll('.versoes-lista li')].map(li => [li.dataset.versao, li.querySelector('.texto').textContent.replace(/\s+/g, ' ').trim(), li.querySelector('.texto').lang]),
+      marked: [...p.querySelectorAll('.versoes-lista mark')].length,
+      rect: [r.top, r.bottom, r.left, r.right], line: [top, top + line.offsetHeight],
+      bar: document.querySelector('.ouvir-barra').getBoundingClientRect().top, width: innerWidth,
+      focus: document.activeElement.id || document.activeElement.className};
+  });
+  const fits = s => s.rect[2] >= 0 && s.rect[3] <= s.width && s.rect[1] <= s.bar + 1 &&
+    (s.side === 'sobre' || s.rect[1] <= s.line[0] + 1 || s.rect[0] >= s.line[1] - 1);
+  // Keyboard: the button opens the leaf; Esc closes it and returns the focus.
+  await page.focus('#ouvir-versoes'); await page.keyboard.press('Enter');
+  let s = await state();
+  assert(!s.hidden && s.mode === 'pinned' && s.expanded === 'true' && fits(s), JSON.stringify(s));
+  await page.keyboard.press('Escape'); s = await state();
+  assert(s.hidden && s.expanded === 'false' && s.focus === 'ouvir-versoes', JSON.stringify(s));
+  await tap('#ouvir-versoes');
+  // Every unit of every chapter, in order: each version shows exactly its aligned pieces.
+  let units = 0, split = 0;
+  for (const c of chapters) {
+    const seen = new Set();
+    await walk(page, tap, c.n, async step => {
+      const m = step.lugar.match(/· (\d+)\/\d+/), u = c.units[Number(m[1]) - 1];
+      if (seen.has(u)) return; seen.add(u);
+      const st = await state();
+      assert(!st.hidden && fits(st), `Gn ${c.n},${u.v}: folha fora do lugar ${JSON.stringify(st)}`);
+      assert.equal(st.latim, u.li.map(i => c.latim.versiculos[u.n].palavras[i][0]).join(' '));
+      const same = c.units.filter(x => x.v === u.v).length;
+      assert.equal(st.title, `Gênesis ${c.n},${u.v}${same > 1 ? ` · frase ${u.k} de ${same}` : ''}`);
+      const want = shown.map(id => {
+        if (id === 'isotopica') return [id, u.pj.map(j => c.portugues.versiculos[u.n].palavras[j][0]).join(' '), 'pt-BR'];
+        const meta = versionMeta.find(v => v.id === id);
+        return [id, publicVersions[id] ? excerpt(publicVersions[id][c.n][u.n], u.k) : null, meta.lingua];
+      });
+      want.forEach((w, i) => { if (w[1] === null) { assert(st.items[i][1].length > 0); w[1] = st.items[i][1]; } });
+      assert.deepEqual(st.items, want.map(w => [w[0], w[1].replace(/\s+/g, ' ').trim(), w[2]]), `Gn ${c.n},${u.v} frase ${u.k}`);
+      split += st.items.filter(x => x[1].includes(' … ')).length;
+      units++;
+    });
+    await page.waitForSelector('.saindo', {state: 'detached'});
+  }
+  assert.equal(units, chapters.reduce((n, c) => n + c.units.length, 0));
+  // Reordered translation: Gn 3,8, fourth unit (abscondit se Adam et uxor ejus) in Figueiredo.
+  await tap('[data-capitulo="1"]'); await tap('[data-capitulo="3"]');
+  const at = chapters[2].units.findIndex(u => u.v === 8 && u.k === 4);
+  while (!(await page.textContent('.ouvir-lugar')).includes(`· ${at + 1}/`)) { await tap('#ouvir-seguinte'); await tap('#ouvir-tocar'); }
+  s = await state();
+  assert.equal(s.items.find(x => x[0] === 'figueiredo')[1], 'E Adão, e sua mulher, … escondêrão-se');
+  // The whole verse: the same pieces, marked in context.
+  await tap('.versoes-todo'); s = await state();
+  assert(s.marked >= shown.length && s.items.find(x => x[0] === 'figueiredo')[1].startsWith('E Adão, e sua mulher, como tivessem ouvido'), JSON.stringify(s.items));
+  await tap('.versoes-todo');
+  await tap('.versoes-fechar'); s = await state();
+  assert(s.hidden && s.focus === 'ouvir-versoes');
+  // A mouse resting on the line previews; leaving closes; a word still plays.
+  if (width >= 760 && height >= 600) {
+    // Measure the line at rest, not in the middle of a turn.
+    await page.waitForFunction(() => !document.getElementById('ouvir').getAnimations({subtree: true}).length);
+    const box = await page.locator('.unidade.atual').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForSelector('#versoes:not([hidden])');
+    s = await state(); assert(s.mode === 'preview' && fits(s), JSON.stringify(s));
+    await page.click('.unidade.atual .la .w');
+    await page.waitForFunction(() => window.tracks.some(t => !t.paused));
+    await page.click('#ouvir-tocar');
+    await page.mouse.move(2, 2); await page.waitForSelector('#versoes', {state: 'hidden'});
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`${width}×${height}: ${shown.length} traduções em ${units} frases (${split} trechos em partes), teclado, versículo inteiro${width >= 760 && height >= 600 ? ', passar o mouse' : ''}: OK`);
+}
+
 async function playing(browser, width, height) {
   const {page, errors, tap} = await open(browser, width, height);
   await tap('#tab-listen'); await page.waitForSelector('.unidade.atual');
@@ -537,9 +651,11 @@ async function playing(browser, width, height) {
     await winding(browser);
     await Promise.all([everyWord(browser), oneLine(browser, 320, 568), oneLine(browser, 375, 812), oneLine(browser, 1280, 900)]);
     await Promise.all([playing(browser, 320, 568), playing(browser, 375, 812), playing(browser, 1280, 900)]);
+    await Promise.all([versions(browser, 320, 568), versions(browser, 812, 375), versions(browser, 1280, 900)]);
     const plain = await browser.newPage({javaScriptEnabled: false}); await plain.goto(url.href);
     assert.equal(await plain.locator('.chapter-guide-static details').count(), 31);
     assert.equal(await plain.locator('a[href^="escuta/"][href$=".wav"]').count(), 2 * chapters.length);
+    assert.equal(await plain.locator('#ouvir-versoes, #versoes').count(), 0);
     console.log('Sem JS: leitor, 31 apoios e as faixas de cada capítulo em links nativos.');
   } finally { await browser.close(); }
 })();
