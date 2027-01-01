@@ -1,0 +1,271 @@
+{
+ "nota": "Gn 3, uma tomada por unidade de respiração. O texto mostrado é sempre o do corpus; isto lista, por unidade, o que foi enviado à voz latina em vez da grafia sem acentos. \"acento do corpus\" = a palavra com o acento agudo do corpus (tônica e, em -pt-, o p); \"grafia\" = adaptação para a voz (inclusive mihi → miki e sump-tus); \"IPA\" = marcador de fonemas. Inclui tomadas do teste A de Gn 3,1–5 com o mesmo trecho. Triagem automática por fonemas, altura e transcrição; a precisão da pronúncia ainda depende de escuta.",
+ "correcoes": [
+  {
+   "v": 1,
+   "unidade": 5,
+   "palavra": "paradísi",
+   "entrada": "paradísi",
+   "metodo": "acento do corpus",
+   "tomada": "un3-01-5"
+  },
+  {
+   "v": 5,
+   "unidade": 4,
+   "palavra": "éritis",
+   "entrada": "éritis",
+   "metodo": "acento do corpus",
+   "tomada": "un3-05-4"
+  },
+  {
+   "v": 6,
+   "unidade": 1,
+   "palavra": "ígitur",
+   "entrada": "ígitur",
+   "metodo": "acento do corpus",
+   "tomada": "un3-06-1"
+  },
+  {
+   "v": 6,
+   "unidade": 2,
+   "palavra": "vescéndum",
+   "entrada": "vescèndum",
+   "metodo": "grafia",
+   "tomada": "un3-06-2"
+  },
+  {
+   "v": 6,
+   "unidade": 4,
+   "palavra": "illíus",
+   "entrada": "illíus",
+   "metodo": "acento do corpus",
+   "tomada": "un3-06-4-r2"
+  },
+  {
+   "v": 6,
+   "unidade": 4,
+   "palavra": "comédit",
+   "entrada": "comédit",
+   "metodo": "acento do corpus",
+   "tomada": "un3-06-4-r2"
+  },
+  {
+   "v": 7,
+   "unidade": 4,
+   "palavra": "fecérunt",
+   "entrada": "fecérunt",
+   "metodo": "acento do corpus",
+   "tomada": "un3-07-4-r1"
+  },
+  {
+   "v": 8,
+   "unidade": 6,
+   "palavra": "paradísi",
+   "entrada": "paradísi",
+   "metodo": "acento do corpus",
+   "tomada": "un3-08-6"
+  },
+  {
+   "v": 11,
+   "unidade": 2,
+   "palavra": "indicávit",
+   "entrada": "indicàvit",
+   "metodo": "grafia",
+   "tomada": "un3-11-2-r2"
+  },
+  {
+   "v": 12,
+   "unidade": 2,
+   "palavra": "mihi",
+   "entrada": "miki",
+   "metodo": "grafia",
+   "tomada": "un3-12-2"
+  },
+  {
+   "v": 12,
+   "unidade": 3,
+   "palavra": "mihi",
+   "entrada": "miki",
+   "metodo": "grafia",
+   "tomada": "un3-12-3"
+  },
+  {
+   "v": 14,
+   "unidade": 3,
+   "palavra": "animántia",
+   "entrada": "animanzia",
+   "metodo": "grafia",
+   "tomada": "un3-14-3"
+  },
+  {
+   "v": 14,
+   "unidade": 6,
+   "palavra": "cómedes",
+   "entrada": "còmedes",
+   "metodo": "grafia",
+   "tomada": "un3-14-6-r2"
+  },
+  {
+   "v": 14,
+   "unidade": 7,
+   "palavra": "cunctis",
+   "entrada": "<|phoneme_start|>ˈkuŋktis<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-14-7"
+  },
+  {
+   "v": 15,
+   "unidade": 3,
+   "palavra": "cónteret",
+   "entrada": "cónteret",
+   "metodo": "acento do corpus",
+   "tomada": "un3-15-3-r2"
+  },
+  {
+   "v": 17,
+   "unidade": 1,
+   "palavra": "Adæ",
+   "entrada": "<|phoneme_start|>ˈaːde<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-17-1-r1"
+  },
+  {
+   "v": 17,
+   "unidade": 3,
+   "palavra": "comedísti",
+   "entrada": "comedísti",
+   "metodo": "acento do corpus",
+   "tomada": "un3-17-3-r1"
+  },
+  {
+   "v": 17,
+   "unidade": 6,
+   "palavra": "cómedes",
+   "entrada": "cómedes",
+   "metodo": "acento do corpus",
+   "tomada": "un3-17-6"
+  },
+  {
+   "v": 17,
+   "unidade": 7,
+   "palavra": "cunctis",
+   "entrada": "<|phoneme_start|>ˈkuŋktis<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-17-7"
+  },
+  {
+   "v": 18,
+   "unidade": 2,
+   "palavra": "cómedes",
+   "entrada": "cómedes",
+   "metodo": "acento do corpus",
+   "tomada": "un3-18-2"
+  },
+  {
+   "v": 20,
+   "unidade": 2,
+   "palavra": "cunctórum",
+   "entrada": "cunctórum",
+   "metodo": "acento do corpus",
+   "tomada": "un3-20-2-r1"
+  },
+  {
+   "v": 20,
+   "unidade": 2,
+   "palavra": "vivéntium",
+   "entrada": "vivénzium",
+   "metodo": "grafia",
+   "tomada": "un3-20-2-r1"
+  },
+  {
+   "v": 22,
+   "unidade": 2,
+   "palavra": "Ecce",
+   "entrada": "Èce",
+   "metodo": "grafia",
+   "tomada": "un3-22-2"
+  },
+  {
+   "v": 22,
+   "unidade": 5,
+   "palavra": "étiam",
+   "entrada": "<|phoneme_start|>ˈɛttsjam<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-22-5-r1"
+  },
+  {
+   "v": 22,
+   "unidade": 6,
+   "palavra": "cómedat",
+   "entrada": "cómedat",
+   "metodo": "acento do corpus",
+   "tomada": "un3-22-6-r1"
+  },
+  {
+   "v": 23,
+   "unidade": 2,
+   "palavra": "voluptátis",
+   "entrada": "voluptátis",
+   "metodo": "acento do corpus",
+   "tomada": "un3-23-2"
+  },
+  {
+   "v": 23,
+   "unidade": 3,
+   "palavra": "sumptus",
+   "entrada": "sump-tus",
+   "metodo": "grafia",
+   "tomada": "un3-23-3-r4"
+  },
+  {
+   "v": 24,
+   "unidade": 1,
+   "palavra": "Ejecítque",
+   "entrada": "<|phoneme_start|>ejeˈtʃitkwe<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-24-1-r1"
+  },
+  {
+   "v": 24,
+   "unidade": 2,
+   "palavra": "voluptátis",
+   "entrada": "<|phoneme_start|>volupˈtaːtis<|phoneme_end|>",
+   "metodo": "IPA",
+   "tomada": "un3-24-2-r1"
+  },
+  {
+   "v": 24,
+   "unidade": 2,
+   "palavra": "chérubim",
+   "entrada": "chérubim",
+   "metodo": "acento do corpus",
+   "tomada": "un3-24-2-r1"
+  }
+ ],
+ "a_ouvir": [
+  {
+   "v": 6,
+   "unidade": 4,
+   "tomada": "un3-06-4-r2",
+   "suspeita": [
+    "illíus,: tônica suspeita (esperada: liː)"
+   ]
+  },
+  {
+   "v": 7,
+   "unidade": 2,
+   "tomada": "un3-07-2",
+   "suspeita": [
+    "cognovíssent: ɲ→n"
+   ]
+  },
+  {
+   "v": 24,
+   "unidade": 1,
+   "tomada": "un3-24-1-r1",
+   "suspeita": [
+    "Ejecítque: conferir o final -que; o reconhecedor da frase não distinguiu o e antes de Adam."
+   ]
+  }
+ ]
+}

@@ -9,11 +9,13 @@
 
 ## Custo
 
-- Preço consultado: variante paga de `fish-audio/s3-pro` US$ 15 por milhão de caracteres de entrada (`prompt 0.000015`); variante `:free` a zero. Reconfirmar antes de gastar.
+**Unidade de cobrança.** Os cálculos históricos abaixo usavam caracteres e o preço de entrada do catálogo do OpenRouter (`prompt 0.000015`). Para estimar a [API direta da Fish](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits), usar **US$ 15 por milhão de bytes UTF-8** do texto, incluindo instrução, espaços, pontuação e marcações (consulta de 31/12/2026). Acentos e IPA podem ocupar vários bytes. São simulações, não cobranças. Reconfirmar preços, [termos](https://fish.audio/terms/) e direitos sobre a voz antes de produzir.
 - Até 27/12/2026: 214 pedidos, 70.465 caracteres → **US$ 1,06** se fossem pagos.
 - **57 % desses caracteres são a instrução entre colchetes** repetida em cada pedido (≈ 260 caracteres). Sem ela, seriam US$ 0,45. Testar instrução curta ou nenhuma (pendente).
 - **Gravando por unidade de respiração** (decisão de 27/12, abaixo): 433 pedidos (390 unidades + 43 regravações), 93.332 caracteres → **US$ 1,40** se pagos; **85 % é instrução** — sem ela, US$ 0,21. Encurtar a instrução passa a ser o teste de maior retorno.
 - Gn 1–2 completos, uma tomada por versículo nas duas línguas: ≈ 112 pedidos; por unidade de respiração: 390 pedidos (Gn 1: 112 + 112; Gn 2: 83 + 83). Correções: ≈ 11 % de regravações (43).
+
+Recontagem de Gn 1–2 (433 pedidos): 94.127 bytes com instruções completas ≈ US$ 1,41; 19.611 com a instrução C só no latim ≈ US$ 0,29; 13.923 sem instruções ≈ US$ 0,21. Extrapolando pelo volume do corpus latino (4.274.577 bytes contra 6.503 na amostra), inclusive as repetições observadas, a Bíblia bilíngue daria aproximadamente US$ 928, US$ 193 ou US$ 137, respectivamente. Não inclui clonagem, tradução, revisão ou distribuição. Português sem instrução, voz definitiva e taxa de regravações no restante do corpus ainda não foram validados.
 
 ## O que funciona (e o que não)
 
@@ -63,11 +65,20 @@
 - O restante é equivalente: as mesmas tônicas suspeitas em todas (*fécerat*, *éritis*), *lignum* sem [ɲ] ocasional em A e C. Sem instrução a leitura é ~6 % mais rápida (a instrução pede calma; a página já tem 0,8×).
 - Hipótese de trabalho para a etapa paga: **instrução mínima (C) ou nenhuma (D) + dicionário de correções por palavra** — 80–89 % mais barato que A. Falta a escuta: estilo, naturalidade e “italiano eclesiástico” não são medidos pela conferência automática (`comparar-ipa/instrucao/`).
 
+## Gn 3 completo · 01/01/2027
+
+- **102 unidades por idioma**, decididas pela sintaxe e pontuação, sem uma gravação preliminar de cada um dos 24 versículos. Mantivemos as instruções completas e as vozes de Gn 1–2. Do teste A, 16 tomadas latinas de 3,1–5 tinham texto e limites idênticos e passaram na triagem de fonemas e altura. A pergunta de 3,1 foi dividida depois de *Deus*; *éritis* em 3,5 foi regravado com acento. Não reutilizar as tomadas gratuitas em produção.
+- 86 novas em latim + 102 em português + 30 repetições (27 + 3) = **218 gerações novas, US$ 0**, sem 429, com preço conferido antes e custo por ID depois. As 16 reutilizadas já tinham custo zero confirmado. De 204 posições bilíngues, 15 ficaram com uma repetição (14 + 1). Repetir uma gravação com os mesmos parâmetros não garante melhora.
+- Os 218 pedidos novos somaram 46.254 bytes; os 16 reaproveitados pouparam 4.302 bytes de novas entradas. Para repetir todo o processo de Gn 3, sem o restante do ensaio A–D: 234 pedidos, 50.556 bytes (US$ 0,758). Substituir a instrução latina por C e remover a portuguesa daria 10.197 bytes (US$ 0,153); sem nenhuma, 7.101 (US$ 0,107). **Simulação sobre as mesmas tentativas**, não teste de equivalência de pronúncia ou entoação.
+- **Conferência**: na primeira passagem latina, 21 de 102 unidades sinalizadas, 12 por fonema, tônica ou salto de altura. Reconhecer a unidade inteira além da palavra ajuda a distinguir erros de transcrição: em *Ubi es?* o Whisper escreveu “OBS”, mas a sequência fonética foi [u b i e s]. Em português, nenhum alerta automático acima dos limiares; repetimos mesmo assim *comerdes*, *porei* e *comesses*. Só em *porei* a transcrição mudou (“porém” → “porei”); a leitura fonética indica [poɾeɪ] nas duas. Preservamos o texto exibido em todos os casos.
+- **Cinco tentativas de cada palavra, com a instrução completa.** Em 3,19, *vescéris*: “vescèris” e IPA resultaram em [k], “veshèris” em [s], “vescièris” e a forma simples “vesceris” em [ʃ]. Ficou a simples. Em 3,23, *sumptus*: o detector não encontrou [p] na grafia simples, em IPA nem com “súmptus”; encontrou em “sùmptus” e “sump-tus”. Só nesta última a frase inteira também deu [s u m p t u s]. São observações de uma tomada por grafia, não regras gerais. Em 3,20 “vivénzium” recuperou [ts]. Ouvir ainda *illíus*, *cognovíssent* (a janela isolada e a frase divergem sobre [ɲ]) e o fim de *Ejecítque*; ver [pronuncia.json](gn-3/pronuncia.json).
+- **Não confundir o silêncio antes de um /t/ com o fim da palavra.** Em dois *comédit*, três *dixit* e um *respóndit*, apareceu nova energia depois da primeira pausa ≥120 ms. Para Gn 3, a partir de 60 ms depois do fim estimado, buscar até o fim da tomada a última janela de 10 ms acima de −46 dBFS RMS e, se houver, estender a marca até 10 ms depois dessa janela. Seis marcas avançaram 210–230 ms, sem cortar ou modificar o áudio. Nenhuma das 204 unidades completas deixou uma janela acima desse limiar fora das margens de reprodução (−80/+180 ms). Isso não avalia a naturalidade nem os cortes de tela em dispositivos estreitos.
+
 ## Pendentes para a fase gratuita
 
 - [ ] Escuta das tomadas com acentos (Gn 2,8–20); se aprovado, regravar Gn 1–2 com acentos.
 - [x] Unidades gravadas como frases independentes × recorte da leitura contínua → **adotada a gravação por unidade**.
-- [ ] Escutar as 5 unidades marcadas “a ouvir” em `gn-*/pronuncia.json`.
+- [ ] Escutar as unidades marcadas `a_ouvir` em `gn-*/pronuncia.json` (5 em Gn 1–2 e 3 em Gn 3).
 - [x] Instrução curta ou nenhuma: medida (acima); **falta a escuta**.
 - [ ] Corrigir *sc* + *e/i* por palavra com instrução mínima (*véscimur*, *sciéntes*, *Scit*).
 - [ ] Lista de grafias/IPA aprovadas reutilizável como dicionário de pronúncia (a etapa paga direto na Fish também aceita dicionários).

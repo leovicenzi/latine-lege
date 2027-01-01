@@ -7,14 +7,25 @@ const path = require('node:path');
 const url = new URL(process.argv[2]);
 assert(url.protocol === 'file:' || url.hostname === '127.0.0.1');
 const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8'));
-const chapters = read('capitulos.json').map(c => ({n: c.capitulo, latim: read(`${c.pasta}/latim.json`), portugues: read(`${c.pasta}/portugues.json`), unidades: read(`${c.pasta}/unidades.json`)}));
+const chapters = read('capitulos.json').map(c => ({n: c.capitulo, dir: c.pasta, latim: read(`${c.pasta}/latim.json`), portugues: read(`${c.pasta}/portugues.json`), unidades: read(`${c.pasta}/unidades.json`)}));
 const count = d => d.versiculos.reduce((n, v) => n + v.palavras.length, 0);
-assert.deepEqual(chapters.map(c => count(c.latim)), [538, 426]);
+assert.deepEqual(chapters.map(c => c.n), [1, 2, 3]);
+assert.deepEqual(chapters.map(c => count(c.latim)), [538, 426, 457]);
+assert.deepEqual(chapters.map(c => count(c.portugues)), [668, 550, 572]);
 // Units derived independently from the data files: verse, Latin and Portuguese word positions.
 for (const c of chapters) {
   c.units = [];
+  const iso = read(`${c.dir}/isotopica.json`).versiculos;
   c.unidades.versiculos.forEach((u, n) => {
     const la = c.latim.versiculos[n], pt = c.portugues.versiculos[n];
+    // Compare the recorded pairs to the translation, not just to the embedded pair table.
+    assert.equal(iso[n].v, la.v);
+    let next = 1;
+    const pairs = iso[n].segmentos.flatMap(([indexes, text]) => {
+      const positions = text.split(/\s+/).map(() => next++);
+      return [indexes].flat().map(i => [i, positions]);
+    });
+    assert.deepEqual(pairs, pt.pares.map((positions, i) => [i + 1, positions]), `Gn ${c.n},${la.v}`);
     const b = [...u.inicios, la.palavras.length + 1];
     for (let k = 0; k + 1 < b.length; k++) {
       const li = []; for (let i = b[k] - 1; i < b[k + 1] - 1; i++) li.push(i);
@@ -23,7 +34,7 @@ for (const c of chapters) {
     }
   });
 }
-assert.deepEqual(chapters.map(c => c.units.length), [112, 83]);
+assert.deepEqual(chapters.map(c => c.units.length), [112, 83, 102]);
 // Every word in exactly one unit, in order.
 for (const c of chapters) c.unidades.versiculos.forEach((_, n) => {
   assert.deepEqual(c.units.filter(u => u.n === n).flatMap(u => u.li), c.latim.versiculos[n].palavras.map((_, i) => i));
@@ -81,6 +92,8 @@ async function walk(page, tap, n, each) {
       return {la: [...cur.querySelectorAll('.la .w')].map(e => e.textContent), pt: [...cur.querySelectorAll('.pt .w')].map(e => e.textContent),
         lugar: document.querySelector('.ouvir-lugar').textContent, fit: Number(cur.style.getPropertyValue('--fit') || 1),
         segs: tops.length, oneLine: new Set(tops).size === 1, overflow: cur.scrollWidth > cur.clientWidth + 1,
+        navFits: [...document.querySelectorAll('.ouvir-capitulos, .ouvir-capitulos > button, .ouvir-lugar')]
+          .every(e => e.scrollWidth <= e.clientWidth + 1),
         ctxOneLine: [...document.querySelectorAll('.unidade.contexto')].every(c => new Set([...c.querySelectorAll('.u')].map(u => Math.round(u.getBoundingClientRect().top))).size <= 1),
         last: document.querySelector('#ouvir-seguinte').disabled};
     });
@@ -98,6 +111,7 @@ function checkSteps(c, steps, label, key = 'la') {
   for (const s of steps) {
     assert(s.oneLine && !s.overflow, `${label}: uma linha só em ${s.lugar}`);
     assert(s.ctxOneLine, `${label}: vizinhas em uma linha em ${s.lugar}`);
+    assert(s.navFits, `${label}: cabeçalho em ${s.lugar}`);
     assert(s.fit >= 0.72 - 1e-6 || s.segs === 1, `${label}: fonte reduzida demais em ${s.lugar} (${s.fit})`);
   }
   const units = steps.map(s => s.lugar.match(/· (\d+)\/(\d+)(?: · (\d+)\/(\d+))?$/));
@@ -114,7 +128,7 @@ function checkSteps(c, steps, label, key = 'la') {
   return {extra: steps.length - c.units.length, cuts, paused};
 }
 
-// One line on every screen, in both languages: walk all steps of both chapters.
+// One line on every screen, in both languages: walk all steps of all chapters.
 async function oneLine(browser, width, height) {
   const {page, errors, tap} = await open(browser, width, height);
   await tap('#tab-listen'); await page.waitForSelector('.unidade.atual');
@@ -135,7 +149,8 @@ async function oneLine(browser, width, height) {
   assert.deepEqual(errors, []);
   await page.close();
   const sum = f => extra.reduce((n, x) => n + x[f], 0);
-  console.log(`${width}×${height}: todas as telas em uma linha, nas duas línguas (partes extras: latim ${extra[0].extra}+${extra[1].extra}, português ${extra[2].extra}+${extra[3].extra}; cortes em pausa: ${sum('paused')}/${sum('cuts')})`);
+  const parts = start => extra.slice(start, start + chapters.length).map(x => x.extra).join('+');
+  console.log(`${width}×${height}: todas as telas em uma linha, nas duas línguas (partes extras: latim ${parts(0)}, português ${parts(chapters.length)}; cortes em pausa: ${sum('paused')}/${sum('cuts')})`);
 }
 
 // Every word, paused at its midpoint, in both languages: the spoken word and exactly its counterparts.
@@ -292,7 +307,7 @@ async function library(browser, width, height) {
   await page.evaluate(() => document.getElementById('estante-movel').getAnimations()[0].finish());
   await closed();
   await page.emulateMedia({reducedMotion:'reduce'});
-  const issues = await page.evaluate(() => {
+  const issues = await page.evaluate(recorded => {
     const all = JSON.parse(document.getElementById('estante-livros').textContent), issues = [];
     const volumes = document.querySelectorAll('.secao');
     for (const [n, b] of all.entries()) {
@@ -318,12 +333,12 @@ async function library(browser, width, height) {
         const r = b.rolls[i], d = parseFloat(el.style.flexGrow) - 50;
         const rect = el.getBoundingClientRect(), label = el.querySelector('.etiqueta'), plate = label.getBoundingClientRect();
         if (Math.abs(d*d - 540 - 5.8*r.words) > .15 || plate.width > rect.width + 1 || plate.height > rect.height + 1 ||
-            label.textContent !== String(r.chapter) || Boolean(el.querySelector('i')) !== (b.id === 'Genesis' && r.chapter <= 2)) issues.push(`${b.id} ${r.chapter}`);
+            label.textContent !== String(r.chapter) || Boolean(el.querySelector('i')) !== (b.id === 'Genesis' && recorded.includes(r.chapter))) issues.push(`${b.id} ${r.chapter}`);
       });
       document.getElementById('estante-voltar').click();
     }
     return issues;
-  });
+  }, chapters.map(c => c.n));
   assert.deepEqual(issues, []);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await openVolume('Psalmi');
@@ -350,12 +365,16 @@ async function library(browser, width, height) {
   await page.waitForSelector('#view-reader:not([hidden])');
   await tap('#tab-listen'); await tap('#ouvir-estante');
   await openVolume('Genesis');
-  await tap('#nichos [data-rolo="2"]'); await tap('#estante-ouvir');
-  await page.waitForFunction(() => tracks.length === 4 && !tracks[2].paused);
-  assert.match((await state(page)).lugar, /^2,1 · 1\/83/);
-  await tap('#ouvir-estante'); await idle(page);
-  assert(await page.isHidden(drawer)); await tap(volume('Genesis'));
-  assert.equal(await page.inputValue('#estante-capitulo'), '2');
+  await page.selectOption('#estante-capitulo', '4');
+  assert(await page.isHidden('#estante-ouvir'));
+  for (const c of chapters.slice(1)) {
+    await tap(`#nichos [data-rolo="${c.n}"]`); await tap('#estante-ouvir');
+    await page.waitForFunction(file => tracks.some(t => !t.paused && t.src.endsWith('/' + file)), c.latim.faixa.arquivo);
+    assert((await state(page)).lugar.startsWith(`${c.n},1 · 1/${c.units.length}`));
+    await tap('#ouvir-estante'); await idle(page);
+    assert(await page.isHidden(drawer)); await openVolume('Genesis');
+    assert.equal(await page.inputValue('#estante-capitulo'), String(c.n));
+  }
   await tap('#estante-fechar'); assert(await page.isHidden('#estante'));
   assert.deepEqual(errors, []); await page.close();
   console.log(`${width}×${height}: estante, 73 livros e 1.334 nichos, medidas, teclado, Ler e Ouvir: OK`);

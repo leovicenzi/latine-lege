@@ -1,0 +1,29 @@
+{
+  "nota": "Unidades de respiração de Gn 3: para cada versículo, as posições latinas (1-based) em que começa uma unidade. Cortes editoriais pela pontuação e por sintagmas, antes da síntese; sem separar um segmento isotópico.",
+  "versiculos": [
+    {"v":1,"inicios":[1,9,13,17,21]},
+    {"v":2,"inicios":[1,4]},
+    {"v":3,"inicios":[1,5,10,15,19]},
+    {"v":4,"inicios":[1,6]},
+    {"v":5,"inicios":[1,4,11,14,18]},
+    {"v":6,"inicios":[1,4,10,15,22]},
+    {"v":7,"inicios":[1,6,11,14]},
+    {"v":8,"inicios":[1,7,10,14,20,24]},
+    {"v":9,"inicios":[1,5,8]},
+    {"v":10,"inicios":[1,3,8,10,14]},
+    {"v":11,"inicios":[1,3,10,14]},
+    {"v":12,"inicios":[1,3,8,12]},
+    {"v":13,"inicios":[1,7,10,12]},
+    {"v":14,"inicios":[1,7,10,15,18,22,25]},
+    {"v":15,"inicios":[1,7,13,17]},
+    {"v":16,"inicios":[1,4,10,14,19]},
+    {"v":17,"inicios":[1,4,9,13,19,24,29]},
+    {"v":18,"inicios":[1,6]},
+    {"v":19,"inicios":[1,7,11,15,18]},
+    {"v":20,"inicios":[1,8]},
+    {"v":21,"inicios":[1,5,9]},
+    {"v":22,"inicios":[1,3,11,15,22,28]},
+    {"v":23,"inicios":[1,6,9]},
+    {"v":24,"inicios":[1,3,9,14]}
+  ]
+}

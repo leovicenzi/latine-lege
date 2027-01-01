@@ -127,4 +127,12 @@ html:has(#estante[open]) { overflow:hidden; }
   #estante .nicho,#estante .secao { border:1px solid ButtonText; }
   .aberta .nicho[aria-pressed=true] .etiqueta { outline:3px solid Highlight; }
 }
+/* Leave room for three chapter shortcuts and a two-line position on small screens. */
+@media (max-width:389px) {
+  #ouvir-estante { flex:none; padding-inline:.35rem; margin-right:0; }
+  .ouvir-lugar { text-align:right; text-wrap:balance; }
+}
+@media (max-width:359px) {
+  #ouvir-estante svg { display:none; }
+}
 @media print { #estante,#ouvir-estante { display:none!important; } }
